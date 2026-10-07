@@ -47,9 +47,6 @@ export function DataFolder() {
       {loc.pending && (
         <ErrorBanner tone="info">{t("dataFolder.restart", { path: loc.pending })}</ErrorBanner>
       )}
-      {loc.moved_from && !loc.pending && (
-        <small className="text-mute wrap-anywhere">{t("dataFolder.oldKept", { path: loc.moved_from })}</small>
-      )}
       {open && <ChangeDialog loc={loc} onClose={() => setOpen(false)} />}
     </div>
   );

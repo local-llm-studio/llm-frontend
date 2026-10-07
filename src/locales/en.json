@@ -298,7 +298,6 @@
     "moveHint": "Copied when the app starts next time. The old folder is kept until you delete it.",
     "save": "Use this folder",
     "restart": "Restart the app to start using {{path}}.",
-    "oldKept": "Data was copied from {{path}}. You can delete that folder once you have checked your chats.",
     "fromEnv": "This folder is set by DATA_DIR in llm-backend\\.env. Change it there."
   },
   "errors": {
