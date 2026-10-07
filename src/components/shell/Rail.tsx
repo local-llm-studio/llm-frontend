@@ -1,4 +1,4 @@
-import { ClipboardCheck, MessageSquare, Settings } from "lucide-react";
+import { Boxes, ClipboardCheck, MessageSquare, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type Page, useUi } from "@/stores/ui";
 import { cn } from "@/lib/utils";
@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 // Only pages that exist in this phase are shown.
 const ITEMS: { page: Page; icon: typeof MessageSquare; label: string }[] = [
   { page: "chat", icon: MessageSquare, label: "nav.chat" },
+  { page: "models", icon: Boxes, label: "nav.models" },
   { page: "review", icon: ClipboardCheck, label: "nav.review" },
 ];
 

@@ -8,9 +8,10 @@ import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
 import { ChatPage } from "@/pages/ChatPage";
+import { ModelsPage } from "@/pages/ModelsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
-import { useUi } from "@/stores/ui";
+import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
 // Layout from the mockup: icon rail | chat list | main area | per-chat panel, status bar below.
@@ -45,7 +46,7 @@ export function App() {
           <ChatList />
         </div>
       )}
-      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : page === "review" ? <ReviewPage /> : <SettingsPage />}</main>
+      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
       {isChat && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />
@@ -55,4 +56,10 @@ export function App() {
       <ChatDialogs />
     </div>
   );
+}
+
+function OtherPage({ page }: { page: Page }) {
+  if (page === "models") return <ModelsPage />;
+  if (page === "review") return <ReviewPage />;
+  return <SettingsPage />;
 }

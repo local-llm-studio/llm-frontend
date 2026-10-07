@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 // Only pages that exist in the current phase are listed; later phases add theirs.
-export type Page = "chat" | "review" | "settings";
+export type Page = "chat" | "models" | "review" | "settings";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
 interface UiState {

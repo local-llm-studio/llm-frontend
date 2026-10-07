@@ -399,6 +399,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.INVALID_MODEL_NAME": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.INVALID_PARAM": {
     "where": "Error banners and messages",
     "element": "error",
@@ -475,6 +480,11 @@
     "maxLength": 240
   },
   "errors.PROVIDER_UNREACHABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PULL_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -659,6 +669,131 @@
     "element": "button",
     "maxLength": 20
   },
+  "models.actions": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.cancelInProvider": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 74
+  },
+  "models.cancelled": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.confirmDelete": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "models.delete": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.done": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.download": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "models.downloadButton": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.folder": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 28
+  },
+  "models.gb": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.hintLmstudio": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "tooltip",
+    "maxLength": 178
+  },
+  "models.hintOllama": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "tooltip",
+    "maxLength": 133
+  },
+  "models.installed": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "models.loaded": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.lowDisk": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 108
+  },
+  "models.memory": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.name": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.namePlaceholder": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "models.none": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "models.notEnoughSpace": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 111
+  },
+  "models.progress": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "models.size": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.starting": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.title": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "models.unload": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
   "nav.chat": {
     "where": "Left icon rail",
     "element": "button",
@@ -668,6 +803,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 24
+  },
+  "nav.models": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
   },
   "nav.review": {
     "where": "Left icon rail",

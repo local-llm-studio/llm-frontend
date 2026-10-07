@@ -56,6 +56,7 @@ export interface Capabilities {
   can_delete: boolean;
   can_list_loaded: boolean;
   can_unload: boolean;
+  can_cancel_pull: boolean;
   context_per_request: boolean;
   embeddings: boolean;
   tool_calling: boolean;

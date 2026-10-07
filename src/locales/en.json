@@ -22,7 +22,8 @@
     "main": "Main navigation",
     "chat": "Chat",
     "settings": "Settings",
-    "review": "Review answers"
+    "review": "Review answers",
+    "models": "Models"
   },
   "chatList": {
     "label": "Chats",
@@ -363,6 +364,33 @@
       "nothing": "Nothing matches these options."
     }
   },
+  "models": {
+    "title": "Models",
+    "download": "Download a model",
+    "name": "Model name",
+    "namePlaceholder": "e.g. {{example}}",
+    "downloadButton": "Download",
+    "hintOllama": "Names come from ollama.com/library. Ollama downloads the model into its own folder.",
+    "hintLmstudio": "Use a model name from the LM Studio catalog or a Hugging Face link. LM Studio downloads it into its own folder.",
+    "folder": "Folder: {{path}}.",
+    "lowDisk": "Only {{free}} GB free on the model drive. Large models may not fit.",
+    "progress": "{{done}} of {{total}} GB",
+    "starting": "Starting…",
+    "done": "Downloaded",
+    "cancelled": "Cancelled",
+    "notEnoughSpace": "The rest of this download is larger than the free space on the drive.",
+    "cancelInProvider": "To stop this download, cancel it in LM Studio.",
+    "installed": "Installed models",
+    "none": "No models installed yet.",
+    "size": "Size",
+    "memory": "In memory",
+    "actions": "Actions",
+    "gb": "{{value}} GB",
+    "loaded": "Loaded",
+    "unload": "Unload",
+    "delete": "Delete",
+    "confirmDelete": "Delete for good"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -411,6 +439,8 @@
     "NOT_AN_ANSWER": "Only the model's answers can be rated or corrected.",
     "CORRECTION_NOT_FOUND": "This correction no longer exists.",
     "QUESTION_REQUIRED": "Enter the question.",
-    "INVALID_DATE_RANGE": "The start date is after the end date."
+    "INVALID_DATE_RANGE": "The start date is after the end date.",
+    "PULL_FAILED": "{{provider}} could not download {{model}}. {{detail}}",
+    "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters)."
   }
 }
