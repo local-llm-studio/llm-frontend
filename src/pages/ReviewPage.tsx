@@ -43,7 +43,8 @@ export function ReviewPage() {
       <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="flex-1 text-base font-semibold">{t("review.title")}</h2>
       </header>
-      <div className="grid max-w-[1000px] content-start gap-4 overflow-auto px-6 py-5">
+      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+        <div className="mx-auto grid max-w-[1100px] content-start gap-4">
         <p className="text-mute wrap-anywhere">{t("review.intro")}</p>
         <div role="tablist" aria-label={t("review.title")} className="flex flex-wrap gap-1.5">
           {tabs.map((x) => (
@@ -62,6 +63,7 @@ export function ReviewPage() {
           {tab === "queue" && <QueueTab items={queue.data} error={queue.error} />}
           {tab === "corrections" && <CorrectionsTab />}
           {tab === "export" && <ExportTab />}
+        </div>
         </div>
       </div>
     </section>

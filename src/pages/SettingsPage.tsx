@@ -48,7 +48,9 @@ export function SettingsPage() {
       <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="flex-1 text-base font-semibold">{t("settings.title")}</h2>
       </header>
-      <div className="grid max-w-[1100px] content-start gap-4 overflow-auto px-6 py-5">
+      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+        {/* One column up to ~1500px wide; two columns beyond, so wide screens are not half empty. */}
+        <div className="mx-auto grid max-w-[1100px] content-start items-start gap-4 min-[1500px]:max-w-[1800px] min-[1500px]:grid-cols-2">
         <Card className={formGrid}>
           <CardTitle className="col-span-full">{t("settings.interface")}</CardTitle>
           <Row label={t("settings.language")} htmlFor="s-lang">
@@ -111,6 +113,7 @@ export function SettingsPage() {
             </label>
           </Row>
         </Card>
+        </div>
       </div>
     </section>
   );
