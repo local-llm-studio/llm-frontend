@@ -272,7 +272,7 @@
     },
     "startListening": "Start listening",
     "listening": "Listening…",
-    "hearing": "Hearing you… (click to send)",
+    "hearing": "Hearing you…",
     "stopListening": "Click to stop listening (Ctrl+Space)",
     "clickToStart": "Click anywhere to start listening",
     "pausedReply": "Waiting for the reply…",

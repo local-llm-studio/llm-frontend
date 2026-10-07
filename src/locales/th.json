@@ -267,7 +267,7 @@
     },
     "startListening": "เริ่มฟัง",
     "listening": "กำลังฟัง…",
-    "hearing": "กำลังได้ยิน… (คลิกเพื่อส่ง)",
+    "hearing": "กำลังได้ยิน…",
     "stopListening": "คลิกเพื่อหยุดฟัง (Ctrl+Space)",
     "clickToStart": "คลิกที่ใดก็ได้เพื่อเริ่มฟัง",
     "pausedReply": "รอคำตอบ…",

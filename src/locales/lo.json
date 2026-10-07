@@ -267,7 +267,7 @@
     },
     "startListening": "ເລີ່ມຟັງ",
     "listening": "ກຳລັງຟັງ…",
-    "hearing": "ກຳລັງໄດ້ຍິນ… (ຄລິກເພື່ອສົ່ງ)",
+    "hearing": "ກຳລັງໄດ້ຍິນ…",
     "stopListening": "ຄລິກເພື່ອຢຸດຟັງ (Ctrl+Space)",
     "clickToStart": "ຄລິກບ່ອນໃດກໍໄດ້ເພື່ອເລີ່ມຟັງ",
     "pausedReply": "ລໍຖ້າຄຳຕອບ…",

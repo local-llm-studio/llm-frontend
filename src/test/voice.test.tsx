@@ -64,7 +64,7 @@ describe("mic button", () => {
     act(() => useVoice.setState({ mic: "listening", mode: "always" }));
     expect(screen.getByRole("button", { name: /Listening/ })).toHaveAttribute("data-state", "listening");
     act(() => useVoice.setState({ mic: "recording", mode: "always" }));
-    expect(screen.getByRole("button", { name: "Hearing you… (click to send)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hearing you…" })).toBeInTheDocument();
     act(() => useVoice.setState({ mic: "transcribing", mode: "always" }));
     expect(screen.getByRole("button", { name: "Transcribing…" })).toBeEnabled();
   });
