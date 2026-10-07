@@ -4,6 +4,7 @@ import { errorMessage } from "@/api/client";
 import { type Language, type SettingsValues, type Theme, useSettings, useUpdateSettings } from "@/api/settings";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Input, Select } from "@/components/ui/input";
 import { LANGUAGES } from "@/i18n";
 
@@ -86,6 +87,8 @@ export function SettingsPage() {
           <span />
           <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
         </Card>
+
+        <VoiceCard />
 
         <SystemCard />
 

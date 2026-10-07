@@ -4,7 +4,9 @@ import { create } from "zustand";
 import { ApiError } from "@/api/client";
 import { postStream } from "@/api/stream";
 import type { Message } from "@/api/types";
+import type { SettingsResponse } from "@/api/settings";
 import { queryClient } from "@/lib/queryClient";
+import { useVoice } from "./voice";
 
 interface StreamState {
   chatId: string | null;
@@ -45,7 +47,12 @@ export const useStream = create<StreamState>((set, get) => {
             if (a) set({ assistant: { ...a, content: a.content + text } });
           },
           onThinking: () => set({ thinking: true }),
-          onDone: () => {},
+          onDone: (result) => {
+            const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
+            if (settings?.values["voice.read_aloud"] && result.status === "complete" && result.content) {
+              void useVoice.getState().speak(result.content);
+            }
+          },
           onError: () => {}, // the saved message carries status and error_code
         },
         controller.signal,

@@ -8,7 +8,9 @@ import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
+import { MicButton, VoiceBanner, VoiceOptions } from "@/components/voice/VoiceControls";
 import { useStream } from "@/stores/stream";
+import { useVoice } from "@/stores/voice";
 import { useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
@@ -64,11 +66,18 @@ export function ChatPage() {
     setTimeout(() => el?.classList.remove(...FLASH), 2000);
   }, [focusId, focusShown]);
 
-  const send = () => {
-    const text = draft.trim();
+  const send = (override?: string) => {
+    const text = (override ?? draft).trim();
     if (!text || !chatId || busy) return;
     setDraft("");
     void stream.send(chatId, text);
+  };
+
+  // A transcript is added to what is already typed; with "Send after speaking" it is sent.
+  const onTranscript = (text: string, autoSend: boolean) => {
+    const combined = [draft.trim(), text].filter(Boolean).join(" ");
+    if (autoSend) send(combined);
+    else setDraft(combined);
   };
 
   const chooseModel = () => document.getElementById(MODEL_SELECT_ID)?.focus();
@@ -126,6 +135,7 @@ export function ChatPage() {
             onEdit={(id, content) => void stream.edit(chatId, id, content)}
             onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}
+            onReadAloud={(text) => void useVoice.getState().speak(text)}
           />
           </div>
         ))}
@@ -143,6 +153,7 @@ export function ChatPage() {
             {errorMessage(t, stream.startError)}
           </ErrorBanner>
         )}
+        <VoiceBanner />
         <div className="flex items-end gap-2">
           <Textarea
             className="h-[58px]"
@@ -157,14 +168,16 @@ export function ChatPage() {
               }
             }}
           />
+          <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
             <Button onClick={() => void stream.stop()}>{t("message.stop")}</Button>
           ) : (
-            <Button variant="primary" onClick={send} disabled={busy || !draft.trim()}>
+            <Button variant="primary" onClick={() => send()} disabled={busy || !draft.trim()}>
               {t("composer.send")}
             </Button>
           )}
         </div>
+        <VoiceOptions />
       </div>
     </section>
   );

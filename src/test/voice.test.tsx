@@ -1,0 +1,74 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { MicButton } from "@/components/voice/VoiceControls";
+import i18n from "@/i18n";
+import { detectLang, pickVoice, stripMarkdown } from "@/lib/speech";
+import { useVoice } from "@/stores/voice";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("en");
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  act(() => useVoice.setState({ mic: "idle", error: null, recorder: null }));
+});
+
+const voice = (lang: string, localService: boolean, name = lang) => ({ lang, localService, name }) as SpeechSynthesisVoice;
+
+describe("speech helpers", () => {
+  it("detects the reply language by script", () => {
+    expect(detectLang("ສະບາຍດີ ທ່ານ")).toBe("lo");
+    expect(detectLang("สวัสดีครับ")).toBe("th");
+    expect(detectLang("Hello there")).toBe("en");
+    expect(detectLang("OK ສະບາຍດີ ok")).toBe("lo");
+  });
+
+  it("prefers a voice installed on this PC", () => {
+    const voices = [voice("th-TH", false, "online"), voice("th-TH", true, "local"), voice("en-US", true)];
+    expect(pickVoice(voices, "th")?.name).toBe("local");
+    expect(pickVoice([voice("th-TH", false, "online")], "th")?.name).toBe("online");
+    expect(pickVoice([voice("en-US", true)], "th")).toBeNull();
+  });
+
+  it("strips Markdown before speaking", () => {
+    expect(stripMarkdown("# Title\n**bold** and [a link](http://x) `code`\n```py\nprint(1)\n```\n- item")).toBe(
+      "Title bold and a link code item",
+    );
+  });
+});
+
+function renderMic() {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ values: {} }))));
+  const onTranscript = vi.fn();
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MicButton onTranscript={onTranscript} />
+    </QueryClientProvider>,
+  );
+  return onTranscript;
+}
+
+describe("mic button", () => {
+  it("shows the three states", () => {
+    renderMic();
+    expect(screen.getByRole("button", { name: "Speak" })).toHaveAttribute("data-state", "idle");
+    act(() => useVoice.setState({ mic: "recording" }));
+    expect(screen.getByRole("button", { name: "Stop recording" })).toHaveAttribute("aria-pressed", "true");
+    act(() => useVoice.setState({ mic: "transcribing" }));
+    expect(screen.getByRole("button", { name: "Transcribing…" })).toBeDisabled();
+  });
+
+  it("Ctrl+Space toggles recording, and a blocked mic gives MIC_DENIED", async () => {
+    const getUserMedia = vi.fn(async () => {
+      throw new DOMException("denied", "NotAllowedError");
+    });
+    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
+    renderMic();
+    await act(async () => {
+      fireEvent.keyDown(document, { code: "Space", key: " ", ctrlKey: true });
+    });
+    expect(getUserMedia).toHaveBeenCalledWith({ audio: true });
+    expect(useVoice.getState().error?.code).toBe("MIC_DENIED");
+  });
+});

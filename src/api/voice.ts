@@ -1,0 +1,72 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { ApiError, api } from "./client";
+
+export type ModelKind = "whisper" | "tts";
+
+export interface DownloadState {
+  kind: ModelKind;
+  size: string | null;
+  state: "missing" | "running" | "done" | "error";
+  total_bytes: number | null;
+  done_bytes: number;
+  error_code: string | null;
+}
+
+export interface VoiceStatus {
+  whisper: {
+    installed: boolean;
+    size: string;
+    downloaded: boolean;
+    loaded: boolean;
+    device: "cuda" | "cpu" | null;
+    fallback_reason: string | null;
+    vram_used_mb: number | null;
+  };
+  tts: { installed: boolean; downloaded: boolean; loaded: boolean; device: "cpu" | null };
+  downloads: { whisper: DownloadState; tts: DownloadState };
+}
+
+export function useVoiceStatus() {
+  return useQuery({
+    queryKey: ["voice"],
+    queryFn: () => api<VoiceStatus>("/api/voice/status"),
+    // Poll faster while a download runs, so the progress bar moves.
+    refetchInterval: (q) => {
+      const d = q.state.data?.downloads;
+      return d && (d.whisper.state === "running" || d.tts.state === "running") ? 1000 : 10_000;
+    },
+  });
+}
+
+export function useStartDownload() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { kind: ModelKind; size?: string }) =>
+      api<DownloadState>("/api/voice/download", { method: "POST", body: JSON.stringify(body) }),
+    onSettled: () => void qc.invalidateQueries({ queryKey: ["voice"] }),
+  });
+}
+
+async function rawPost(path: string, body: BodyInit, contentType: string): Promise<Response> {
+  let res: Response;
+  try {
+    res = await fetch(path, { method: "POST", body, headers: { "Content-Type": contentType } });
+  } catch {
+    throw new ApiError("NETWORK");
+  }
+  if (!res.ok) {
+    const err = (await res.json().catch(() => null))?.error;
+    throw new ApiError(err?.code ?? "UNKNOWN", err?.params ?? { code: res.status }, res.status);
+  }
+  return res;
+}
+
+export async function transcribe(audio: Blob, lang: string): Promise<{ text: string; language: string; device: string }> {
+  const res = await rawPost(`/api/voice/transcribe?lang=${encodeURIComponent(lang)}`, audio, audio.type || "application/octet-stream");
+  return res.json();
+}
+
+export async function laoSpeech(text: string): Promise<Blob> {
+  const res = await rawPost("/api/voice/tts", JSON.stringify({ text }), "application/json");
+  return res.blob();
+}

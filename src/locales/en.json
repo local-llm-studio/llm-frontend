@@ -171,7 +171,8 @@
     "loadedUnsupported": "{{provider}} does not report which model is loaded.",
     "vram": "VRAM",
     "ram": "RAM",
-    "usedOf": "{{used}} / {{total}} GB"
+    "usedOf": "{{used}} / {{total}} GB",
+    "voice": "Voice: {{device}}"
   },
   "settings": {
     "title": "Settings",
@@ -222,6 +223,47 @@
       "NOT_LOADED": "not loaded"
     }
   },
+  "voice": {
+    "title": "Voice",
+    "speak": "Speak",
+    "stopRecording": "Stop recording",
+    "transcribing": "Transcribing…",
+    "shortcut": "Ctrl+Space starts or stops recording",
+    "language": "Voice language",
+    "langs": {
+      "auto": "Auto",
+      "lo": "ລາວ (Lao)",
+      "th": "ไทย (Thai)",
+      "en": "English"
+    },
+    "autoSend": "Send after speaking",
+    "readAloud": "Read replies aloud",
+    "readAloudOne": "Read aloud",
+    "escHint": "Esc stops speech",
+    "size": "Speech recognition size",
+    "laoVoice": "Lao voice",
+    "idle": "Unload after idle",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "never": "Never",
+    "runningOn": "Running on",
+    "gpu": "GPU",
+    "cpu": "CPU",
+    "notLoaded": "not loaded",
+    "vramUsed": "uses about {{gb}} GB VRAM",
+    "fallback": {
+      "NO_NVIDIA_GPU": "No NVIDIA GPU found, so the CPU is used.",
+      "VRAM_LOW": "Not enough free VRAM next to the chat model, so the CPU is used.",
+      "CUDA_FAILED": "The GPU could not run speech recognition, so the CPU is used. See README: GPU fallback."
+    },
+    "whisperModel": "speech model {{size}}",
+    "ttsModel": "Lao voice model",
+    "download": "Download {{name}}",
+    "downloading": "Downloading {{name}}: {{done}} of {{total}} GB",
+    "downloaded": "{{name}} is downloaded",
+    "downloadHint": "Downloads from Hugging Face into the app's data folder. Nothing else is sent.",
+    "freeSpace": "{{free}} GB free."
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "This request was blocked because it did not come from the app itself.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -247,6 +289,20 @@
     "IMPORT_INVALID": "This file is not a chat export this app can read. Use a JSON file exported from this app or from the old logger.",
     "IMPORT_TOO_LARGE": "This file is too large to import.",
     "NOTHING_SELECTED": "Select at least one message to share.",
-    "INVALID_FORMAT": "This file format is not supported."
+    "INVALID_FORMAT": "This file format is not supported.",
+    "VOICE_EXTRA_MISSING": "Speech features are not installed. Run this in llm-backend, then restart the app:",
+    "VOICE_MODEL_MISSING": "The speech model is not downloaded yet.",
+    "MIC_DENIED": "The microphone is blocked. Allow microphone access for this app, then press Speak again.",
+    "MIC_NOT_FOUND": "No microphone was found. Connect one, then press Speak again.",
+    "MIC_FAILED": "The microphone could not be started. Check that no other app is using it.",
+    "AUDIO_EMPTY": "No sound was recorded. Try again and speak a little longer.",
+    "AUDIO_TOO_LARGE": "The recording is too long. Record a shorter message.",
+    "TRANSCRIBE_FAILED": "Speech could not be turned into text. Try again, or choose a smaller speech recognition size in Settings.",
+    "TTS_FAILED": "The reply could not be read aloud. Try again.",
+    "TTS_EMPTY": "There is no text to read aloud.",
+    "TTS_UROMAN_REQUIRED": "The Lao voice needs the uroman package. Run \"pip install uroman\" in llm-backend, then restart the app.",
+    "TTS_NO_VOICE": "No {{language}} voice is installed in Windows. Add one in Settings > Time & language > Speech.",
+    "DOWNLOAD_FAILED": "The download failed. Check the internet connection, then try again.",
+    "DISK_SPACE_LOW": "Not enough free disk space for this download."
   }
 }

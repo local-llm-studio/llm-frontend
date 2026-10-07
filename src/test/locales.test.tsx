@@ -22,6 +22,11 @@ function settingsResponse(language: string) {
       "chat.last_system_prompt": "",
       "chat.last_provider": "ollama",
       "chat.last_model": "",
+      "voice.whisper_model": "small",
+      "voice.idle_unload_minutes": 15,
+      "voice.language": "auto",
+      "voice.auto_send": false,
+      "voice.read_aloud": false,
     },
     data_dir: "C:\\data",
   };
@@ -35,6 +40,14 @@ function mockFetch(language: string) {
         "/api/health": { ok: true, version: "0.1.0", port: 8765 },
         "/api/settings": settingsResponse(language),
         "/api/chats": [],
+        "/api/voice/status": {
+          whisper: { installed: false, size: "small", downloaded: false, loaded: false, device: null, fallback_reason: null, vram_used_mb: null },
+          tts: { installed: false, downloaded: false, loaded: false, device: null },
+          downloads: {
+            whisper: { kind: "whisper", size: "small", state: "missing", total_bytes: null, done_bytes: 0, error_code: null },
+            tts: { kind: "tts", size: null, state: "missing", total_bytes: null, done_bytes: 0, error_code: null },
+          },
+        },
         "/api/system": {
           cpu: { status: "ok", name: "Test CPU", cores: 8, threads: 16, usage_percent: 12 },
           ram: { status: "ok", total_bytes: 32 * 2 ** 30, used_bytes: 18 * 2 ** 30 },

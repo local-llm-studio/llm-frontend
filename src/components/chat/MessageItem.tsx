@@ -20,6 +20,7 @@ interface Props {
   onEdit: (messageId: string, content: string) => void;
   onSwitchVersion: (messageId: string) => void;
   onChooseModel: () => void;
+  onReadAloud?: (text: string) => void;
 }
 
 /** ‹ 2/3 › switcher between versions of a message (regenerated replies or edited questions). */
@@ -112,7 +113,7 @@ function UserMessage({ m, busy, onEdit, onSwitchVersion }: Pick<Props, "busy" | 
 }
 
 export function MessageItem(props: Props) {
-  const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel } = props;
+  const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel, onReadAloud } = props;
   const { t, i18n } = useTranslation();
   if (m.role === "user") return <UserMessage m={m} {...props} />;
 
@@ -181,6 +182,11 @@ export function MessageItem(props: Props) {
             )}
             {m.status === "stopped" && <Pill>{t("message.stopped")}</Pill>}
             {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} />}
+            {m.content && onReadAloud && (
+              <Button size="sm" onClick={() => onReadAloud(m.content)}>
+                {t("voice.readAloudOne")}
+              </Button>
+            )}
             {m.status !== "error" && m.status !== "interrupted" && (
               <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
                 {t("message.regenerate")}
