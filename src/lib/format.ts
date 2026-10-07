@@ -21,3 +21,8 @@ export function formatListDate(iso: string, lang: string, now = new Date()): str
 export function formatNumber(value: number, lang: string, digits = 1): string {
   return new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(value);
 }
+
+/** Bytes as GB (1 GB = 1024³ bytes, like Windows Explorer), e.g. "11.2". */
+export function formatGB(bytes: number, lang: string, digits = 1): string {
+  return formatNumber(bytes / 1024 ** 3, lang, digits);
+}

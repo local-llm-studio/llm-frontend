@@ -35,6 +35,13 @@ function mockFetch(language: string) {
         "/api/health": { ok: true, version: "0.1.0", port: 8765 },
         "/api/settings": settingsResponse(language),
         "/api/chats": [],
+        "/api/system": {
+          cpu: { status: "ok", name: "Test CPU", cores: 8, threads: 16, usage_percent: 12 },
+          ram: { status: "ok", total_bytes: 32 * 2 ** 30, used_bytes: 18 * 2 ** 30 },
+          gpu: { status: "unavailable", reason: "NO_NVIDIA_GPU" },
+          disks: [{ label: "data", path: "C:/data", status: "ok", drive: "C:", total_bytes: 2 ** 40, free_bytes: 2 ** 39 }],
+          voice: { status: "unavailable", reason: "NOT_LOADED" },
+        },
         "/api/providers": [
           {
             name: "ollama",

@@ -164,7 +164,10 @@
     "autosaveFiles": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນ ແລະ ໄຟລ໌)",
     "autosaveDb": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນເທົ່ານັ້ນ)",
     "loadedNone": "ໂຫຼດຢູ່: ບໍ່ມີ",
-    "loadedUnsupported": "{{provider}} ບໍ່ແຈ້ງວ່າໂຫຼດໂມເດວໃດຢູ່"
+    "loadedUnsupported": "{{provider}} ບໍ່ແຈ້ງວ່າໂຫຼດໂມເດວໃດຢູ່",
+    "vram": "VRAM",
+    "ram": "RAM",
+    "usedOf": "{{used}} / {{total}} GB"
   },
   "settings": {
     "title": "ການຕັ້ງຄ່າ",
@@ -187,6 +190,33 @@
     "saveToFiles": "ບັນທຶກແຊັດເປັນໄຟລ໌",
     "saveToFilesHint": "ເກັບສຳເນົາ .json ແລະ .md ໄວ້ໃນ chat_logs/",
     "saved": "ບັນທຶກແລ້ວ"
+  },
+  "system": {
+    "title": "ລະບົບ",
+    "cpu": "ໜ່ວຍປະມວນຜົນ",
+    "memory": "ໜ່ວຍຄວາມຈຳ",
+    "graphics": "ກາດຈໍ",
+    "coresThreads": "{{cores}} ຄອ, {{threads}} ເທຣດ",
+    "inUse": "ໃຊ້ຢູ່ {{percent}}%",
+    "usedOfGB": "ໃຊ້ຢູ່ {{used}} ຈາກ {{total}} GB",
+    "vramOf": "VRAM {{used}} ຈາກ {{total}} GB",
+    "temperature": "{{value}} °C",
+    "diskFree": "{{drive}} ຫວ່າງ {{free}} GB ຈາກ {{total}} GB",
+    "unknownName": "ບໍ່ຮູ້ລຸ້ນ",
+    "hint": "ຄ່າທີ່ອ່ານບໍ່ໄດ້ຈະສະແດງ \"ບໍ່ມີຂໍ້ມູນ\" ພ້ອມເຫດຜົນ",
+    "copySpecs": "ສຳເນົາສະເປັກ",
+    "disk": {
+      "data": "ພື້ນທີ່ (ຂໍ້ມູນແອັບ)",
+      "ollama": "ພື້ນທີ່ (ໂມເດວ Ollama)",
+      "lmstudio": "ພື້ນທີ່ (ໂມເດວ LM Studio)"
+    },
+    "reasons": {
+      "NO_NVIDIA_GPU": "ບໍ່ພົບກາດຈໍ ຫຼື ໄດເວີ NVIDIA",
+      "NVML_ERROR": "ໄດເວີ NVIDIA ບໍ່ຕອບສະໜອງ",
+      "NVML_MISSING": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງໄລບຣາຣີສຳລັບກາດຈໍ",
+      "READ_FAILED": "ອ່ານຄ່າບໍ່ໄດ້",
+      "NOT_LOADED": "ຍັງບໍ່ໄດ້ໂຫຼດ"
+    }
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "ຄຳຂໍນີ້ຖືກບລັອກ ເພາະບໍ່ໄດ້ມາຈາກແອັບເອງ",

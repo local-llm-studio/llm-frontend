@@ -168,7 +168,10 @@
     "autosaveFiles": "Auto-save on (database and files)",
     "autosaveDb": "Auto-save on (database only)",
     "loadedNone": "Loaded: none",
-    "loadedUnsupported": "{{provider}} does not report which model is loaded."
+    "loadedUnsupported": "{{provider}} does not report which model is loaded.",
+    "vram": "VRAM",
+    "ram": "RAM",
+    "usedOf": "{{used}} / {{total}} GB"
   },
   "settings": {
     "title": "Settings",
@@ -191,6 +194,33 @@
     "saveToFiles": "Save chats to files",
     "saveToFilesHint": "Keep a .json and .md copy in chat_logs/",
     "saved": "Saved"
+  },
+  "system": {
+    "title": "System",
+    "cpu": "Processor",
+    "memory": "Memory",
+    "graphics": "Graphics",
+    "coresThreads": "{{cores}} cores, {{threads}} threads",
+    "inUse": "{{percent}}% in use",
+    "usedOfGB": "{{used}} of {{total}} GB in use",
+    "vramOf": "{{used}} of {{total}} GB VRAM",
+    "temperature": "{{value}} °C",
+    "diskFree": "{{drive}} {{free}} GB free of {{total}} GB",
+    "unknownName": "Unknown model",
+    "hint": "A value that cannot be read shows \"Not available\" with the reason.",
+    "copySpecs": "Copy specs",
+    "disk": {
+      "data": "Storage (app data)",
+      "ollama": "Storage (Ollama models)",
+      "lmstudio": "Storage (LM Studio models)"
+    },
+    "reasons": {
+      "NO_NVIDIA_GPU": "no NVIDIA GPU or driver found",
+      "NVML_ERROR": "the NVIDIA driver did not answer",
+      "NVML_MISSING": "the GPU library is not installed",
+      "READ_FAILED": "could not be read",
+      "NOT_LOADED": "not loaded"
+    }
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "This request was blocked because it did not come from the app itself.",

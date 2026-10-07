@@ -164,7 +164,10 @@
     "autosaveFiles": "บันทึกอัตโนมัติ (ฐานข้อมูลและไฟล์)",
     "autosaveDb": "บันทึกอัตโนมัติ (ฐานข้อมูลเท่านั้น)",
     "loadedNone": "โหลดอยู่: ไม่มี",
-    "loadedUnsupported": "{{provider}} ไม่แจ้งว่าโหลดโมเดลใดอยู่"
+    "loadedUnsupported": "{{provider}} ไม่แจ้งว่าโหลดโมเดลใดอยู่",
+    "vram": "VRAM",
+    "ram": "RAM",
+    "usedOf": "{{used}} / {{total}} GB"
   },
   "settings": {
     "title": "การตั้งค่า",
@@ -187,6 +190,33 @@
     "saveToFiles": "บันทึกแชตเป็นไฟล์",
     "saveToFilesHint": "เก็บสำเนา .json และ .md ไว้ใน chat_logs/",
     "saved": "บันทึกแล้ว"
+  },
+  "system": {
+    "title": "ระบบ",
+    "cpu": "หน่วยประมวลผล",
+    "memory": "หน่วยความจำ",
+    "graphics": "การ์ดจอ",
+    "coresThreads": "{{cores}} คอร์, {{threads}} เธรด",
+    "inUse": "ใช้อยู่ {{percent}}%",
+    "usedOfGB": "ใช้อยู่ {{used}} จาก {{total}} GB",
+    "vramOf": "VRAM {{used}} จาก {{total}} GB",
+    "temperature": "{{value}} °C",
+    "diskFree": "{{drive}} ว่าง {{free}} GB จาก {{total}} GB",
+    "unknownName": "ไม่ทราบรุ่น",
+    "hint": "ค่าที่อ่านไม่ได้จะแสดง \"ไม่พร้อมใช้งาน\" พร้อมเหตุผล",
+    "copySpecs": "คัดลอกสเปก",
+    "disk": {
+      "data": "พื้นที่ (ข้อมูลแอป)",
+      "ollama": "พื้นที่ (โมเดล Ollama)",
+      "lmstudio": "พื้นที่ (โมเดล LM Studio)"
+    },
+    "reasons": {
+      "NO_NVIDIA_GPU": "ไม่พบการ์ดจอหรือไดรเวอร์ NVIDIA",
+      "NVML_ERROR": "ไดรเวอร์ NVIDIA ไม่ตอบสนอง",
+      "NVML_MISSING": "ยังไม่ได้ติดตั้งไลบรารีสำหรับการ์ดจอ",
+      "READ_FAILED": "อ่านค่าไม่ได้",
+      "NOT_LOADED": "ยังไม่ได้โหลด"
+    }
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "คำขอนี้ถูกบล็อก เพราะไม่ได้มาจากตัวแอปเอง",

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useChat, useLoadedModels, useProviders } from "@/api/chats";
 import { useHealth, useSettings } from "@/api/settings";
 import { cn } from "@/lib/utils";
+import { ResourceReadouts } from "./ResourceReadouts";
 import { useUi } from "@/stores/ui";
 
 function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
@@ -16,7 +17,7 @@ function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
   );
 }
 
-// Provider connection, loaded model and auto-save state. VRAM/RAM/voice arrive in Phase 2.
+// Provider connection, loaded model, auto-save state, then voice device, VRAM and RAM.
 export function StatusBar() {
   const { t } = useTranslation();
   const health = useHealth();
@@ -63,6 +64,7 @@ export function StatusBar() {
         </span>
       )}
       {saveFiles !== undefined && <span>{saveFiles ? t("status.autosaveFiles") : t("status.autosaveDb")}</span>}
+      <ResourceReadouts />
     </footer>
   );
 }
