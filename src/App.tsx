@@ -30,7 +30,8 @@ export function App() {
   return (
     <div
       className={cn(
-        "grid h-full grid-rows-[1fr_30px] overflow-hidden",
+        // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
+        "grid h-dvh grid-rows-[minmax(0,1fr)_30px] overflow-hidden",
         isChat
           ? "grid-cols-[60px_1fr] min-[900px]:grid-cols-[60px_272px_1fr_284px]"
           : "grid-cols-[60px_1fr]",
