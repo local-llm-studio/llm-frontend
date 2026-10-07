@@ -54,6 +54,7 @@ export function VoiceCard() {
       </label>
       <Select
         id="v-idle"
+        className="justify-self-start"
         value={values["voice.idle_unload_minutes"]}
         onChange={(e) => save({ "voice.idle_unload_minutes": Number(e.target.value) as SettingsValues["voice.idle_unload_minutes"] })}
       >
