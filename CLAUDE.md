@@ -76,8 +76,16 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
 - Plurals: English uses `_one`/`_other`; Lao and Thai use `_other` only.
 - `scripts/i18n-check.mjs` fails on missing or extra keys or different `{{placeholders}}`. Every new
   string needs drafts in all three languages.
-- Lao/Thai are AI drafts. Never call them reviewed. The "Draft translation" badge stays until the
-  Phase 3 review workflow exists.
+- Lao/Thai are AI drafts. Never call them reviewed.
+- **Every new key also needs a `context.en.json` entry and a `priority.json` entry.** Run
+  `pnpm i18n:meta`, then adjust the generated entries by hand. `i18n:check` fails without them.
+- Translation review (Phase 3): `pnpm i18n:review-export`, then a person fills in
+  `TRANSLATION_REVIEW.<lang>.md`, then `pnpm i18n:review-apply`.
+  - Logic is in `scripts/i18n-lib.mjs`: pure functions that the app also imports, for
+    `lib/translationStatus.ts`.
+  - The "Draft translation" badge stays until every P1 key is reviewed for the current English
+    (`review-state.json` stores a hash of it).
+  - Never edit `review-state.json` by hand to remove the badge.
 - Format dates and numbers with Intl (`lib/format.ts`).
 - Thai and Lao have no spaces between words: use `wrap-anywhere` (`overflow-wrap:anywhere`) on user
   and model text. Layouts must tolerate longer translations.
