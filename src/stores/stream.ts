@@ -10,6 +10,8 @@ interface StreamState {
   chatId: string | null;
   userMessage: Message | null;
   assistant: Message | null;
+  /** The model is reasoning; no answer text yet. */
+  thinking: boolean;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
   startError: ApiError | null;
   controller: AbortController | null;
@@ -23,13 +25,13 @@ export const useStream = create<StreamState>((set, get) => {
   async function run(chatId: string, path: string, body?: unknown) {
     if (get().controller) return; // one reply at a time
     const controller = new AbortController();
-    set({ chatId, userMessage: null, assistant: null, startError: null, controller });
+    set({ chatId, userMessage: null, assistant: null, thinking: false, startError: null, controller });
     const finish = async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["chat", chatId] }),
         queryClient.invalidateQueries({ queryKey: ["chats"] }),
       ]);
-      set({ chatId: null, userMessage: null, assistant: null, controller: null });
+      set({ chatId: null, userMessage: null, assistant: null, thinking: false, controller: null });
     };
     try {
       await postStream(
@@ -41,6 +43,7 @@ export const useStream = create<StreamState>((set, get) => {
             const a = get().assistant;
             if (a) set({ assistant: { ...a, content: a.content + text } });
           },
+          onThinking: () => set({ thinking: true }),
           onDone: () => {},
           onError: () => {}, // the saved message carries status and error_code
         },
@@ -57,6 +60,7 @@ export const useStream = create<StreamState>((set, get) => {
     chatId: null,
     userMessage: null,
     assistant: null,
+    thinking: false,
     startError: null,
     controller: null,
     send: (chatId, content) => run(chatId, `/api/chats/${chatId}/messages`, { content }),

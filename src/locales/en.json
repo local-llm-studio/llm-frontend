@@ -53,7 +53,8 @@
     "interrupted": "This reply was interrupted when the app closed, so the text is incomplete.",
     "chooseModel": "Choose model",
     "seconds": "{{value}} s",
-    "tokensPerSec": "{{value}} tok/s"
+    "tokensPerSec": "{{value}} tok/s",
+    "thinking": "Thinking…"
   },
   "panel": {
     "label": "Chat settings",

@@ -52,7 +52,8 @@
     "interrupted": "ຄຳຕອບນີ້ຖືກຕັດ ເພາະແອັບປິດໄປລະຫວ່າງຕອບ ຂໍ້ຄວາມຈຶ່ງບໍ່ຄົບ",
     "chooseModel": "ເລືອກໂມເດວ",
     "seconds": "{{value}} ວິນາທີ",
-    "tokensPerSec": "{{value}} tok/s"
+    "tokensPerSec": "{{value}} tok/s",
+    "thinking": "ກຳລັງຄິດ…"
   },
   "panel": {
     "label": "ການຕັ້ງຄ່າແຊັດ",

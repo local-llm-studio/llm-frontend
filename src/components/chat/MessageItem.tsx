@@ -10,13 +10,14 @@ interface Props {
   message: Message;
   providerUrl?: string;
   busy: boolean; // another reply is streaming
+  thinking?: boolean; // the model is reasoning before it answers
   onStop: () => void;
   onRetry: (messageId: string) => void;
   onChooseModel: () => void;
 }
 
 // Plain text for now; Markdown and code blocks arrive in Phase 1 step 4.
-export function MessageItem({ message: m, providerUrl, busy, onStop, onRetry, onChooseModel }: Props) {
+export function MessageItem({ message: m, providerUrl, busy, thinking, onStop, onRetry, onChooseModel }: Props) {
   const { t, i18n } = useTranslation();
   if (m.role === "user") {
     return (
@@ -71,7 +72,7 @@ export function MessageItem({ message: m, providerUrl, busy, onStop, onRetry, on
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
         {streaming ? (
           <>
-            <Pill tone="warn">{t("message.streaming")}</Pill>
+            <Pill tone="warn">{t(thinking && !m.content ? "message.thinking" : "message.streaming")}</Pill>
             <Button size="sm" onClick={onStop}>
               {t("message.stop")}
             </Button>

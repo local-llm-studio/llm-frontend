@@ -52,7 +52,8 @@
     "interrupted": "คำตอบนี้ถูกตัดเพราะแอปปิดไประหว่างตอบ ข้อความจึงไม่ครบ",
     "chooseModel": "เลือกโมเดล",
     "seconds": "{{value}} วินาที",
-    "tokensPerSec": "{{value}} tok/s"
+    "tokensPerSec": "{{value}} tok/s",
+    "thinking": "กำลังคิด…"
   },
   "panel": {
     "label": "การตั้งค่าแชต",

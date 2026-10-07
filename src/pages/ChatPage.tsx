@@ -95,6 +95,7 @@ export function ChatPage() {
             message={m}
             providerUrl={providers.data?.find((p) => p.name === m.provider)?.base_url}
             busy={busy}
+            thinking={streamingHere && stream.thinking && m.id === stream.assistant?.id}
             onStop={() => void stream.stop()}
             onRetry={(id) => chatId && void stream.regenerate(chatId, id)}
             onChooseModel={chooseModel}

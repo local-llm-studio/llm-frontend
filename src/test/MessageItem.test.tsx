@@ -67,3 +67,19 @@ describe("MessageItem", () => {
     expect(p.onStop).toHaveBeenCalled();
   });
 });
+
+describe("MessageItem thinking state", () => {
+  it("shows Thinking while a reasoning model has not answered yet", () => {
+    render(
+      <MessageItem
+        message={{ ...base, status: "streaming", content: "" }}
+        busy
+        thinking
+        onStop={vi.fn()}
+        onRetry={vi.fn()}
+        onChooseModel={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Thinking…")).toBeInTheDocument();
+  });
+});
