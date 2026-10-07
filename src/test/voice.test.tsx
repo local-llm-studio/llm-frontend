@@ -64,7 +64,7 @@ describe("mic button", () => {
     act(() => useVoice.setState({ mic: "listening", mode: "always" }));
     expect(screen.getByRole("button", { name: /Listening/ })).toHaveAttribute("data-state", "listening");
     act(() => useVoice.setState({ mic: "recording", mode: "always" }));
-    expect(screen.getByRole("button", { name: "Hearing you…" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hearing you… (click to send)" })).toBeInTheDocument();
     act(() => useVoice.setState({ mic: "transcribing", mode: "always" }));
     expect(screen.getByRole("button", { name: "Transcribing…" })).toBeEnabled();
   });
@@ -78,7 +78,9 @@ describe("mic button", () => {
     await act(async () => {
       fireEvent.keyDown(document, { code: "Space", key: " ", ctrlKey: true });
     });
-    expect(getUserMedia).toHaveBeenCalledWith({ audio: true });
+    expect(getUserMedia).toHaveBeenCalledWith({
+      audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true },
+    });
     expect(useVoice.getState().error?.code).toBe("MIC_DENIED");
   });
 });

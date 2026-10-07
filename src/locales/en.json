@@ -272,13 +272,14 @@
     },
     "startListening": "Start listening",
     "listening": "Listening…",
-    "hearing": "Hearing you…",
+    "hearing": "Hearing you… (click to send)",
     "stopListening": "Click to stop listening (Ctrl+Space)",
     "clickToStart": "Click anywhere to start listening",
     "pausedReply": "Waiting for the reply…",
     "pausedSpeaking": "Reading aloud… (Esc to skip)",
     "micLevel": "Microphone level",
-    "micLevelHint": "Speech counts once the bar passes the mark. If it never does, raise the microphone level in Windows sound settings."
+    "micLevelHint": "Speech counts once the bar passes the mark. If it never does, raise the microphone level in Windows sound settings.",
+    "sendNow": "Click to send what you said now (Ctrl+Space)"
   },
   "dataFolder": {
     "change": "Change folder",

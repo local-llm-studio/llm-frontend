@@ -86,7 +86,9 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       onClick={toggle}
       // In hands-free mode the button stays clickable so listening can always be stopped.
       disabled={mic === "transcribing" && !always}
-      title={always && mic !== "idle" ? t("voice.stopListening") : t("voice.shortcut")}
+      title={
+        always && mic === "recording" ? t("voice.sendNow") : always && mic !== "idle" ? t("voice.stopListening") : t("voice.shortcut")
+      }
       aria-pressed={mic !== "idle"}
       data-state={mic}
       className={cn(

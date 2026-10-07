@@ -88,4 +88,37 @@ describe("SilenceDetector", () => {
     expect(Math.max(...levels)).toBeLessThanOrEqual(0.04); // threshold is capped
     d.stop();
   });
+
+  it("detects the pause after speech in a room that is never quiet", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSpeechStart = vi.fn();
+    const onSilence = vi.fn();
+    const d = new SilenceDetector({} as MediaStream, 1200, { onSpeechStart, onSilence });
+    level = 0.06; // loud fan, far above the old fixed threshold
+    d.start();
+    vi.advanceTimersByTime(4000);
+    expect(onSpeechStart).not.toHaveBeenCalled();
+    level = 0.3; // talking over the fan
+    vi.advanceTimersByTime(2000);
+    expect(onSpeechStart).toHaveBeenCalledOnce();
+    level = 0.06; // stopped talking; the fan is still on
+    vi.advanceTimersByTime(1300);
+    expect(onSilence).toHaveBeenCalledOnce();
+    d.stop();
+  });
+
+  it("cuts an utterance that never ends", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSilence = vi.fn();
+    const d = new SilenceDetector({} as MediaStream, 1200, { onSilence }, 5000);
+    level = 0.002;
+    d.start();
+    vi.advanceTimersByTime(500);
+    level = 0.3; // e.g. music that keeps going
+    vi.advanceTimersByTime(5100);
+    expect(onSilence).toHaveBeenCalledOnce();
+    d.stop();
+  });
 });

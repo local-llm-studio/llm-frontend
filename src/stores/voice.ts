@@ -54,6 +54,7 @@ let detector: SilenceDetector | null = null;
 let recorder: MediaRecorder | null = null;
 let recorderStartedAt = 0;
 let poller: ReturnType<typeof setInterval> | null = null;
+let sendNow: (() => void) | null = null; // hands-free: end the current utterance now
 let session = 0; // bumps on stop, so late callbacks from an old session do nothing
 
 let player: HTMLAudioElement | null = null;
@@ -145,6 +146,7 @@ export const useVoice = create<VoiceState>((set, get) => {
 
   function closeSession() {
     session++;
+    sendNow = null;
     if (poller) clearInterval(poller);
     poller = null;
     detector?.stop();
@@ -176,6 +178,15 @@ export const useVoice = create<VoiceState>((set, get) => {
 
   function startAlways(opts: MicOptions, mySession: number) {
     let cutting = false;
+    const cut = () => {
+      if (!recorder || cutting) return;
+      cutting = true;
+      const rec = recorder;
+      recorder = null;
+      detector?.reset();
+      rec.stop(); // onstop transcribes and sends it
+    };
+    sendNow = cut;
     const listen = () => {
       if (mySession !== session || recorder) return;
       detector?.reset();
@@ -190,13 +201,7 @@ export const useVoice = create<VoiceState>((set, get) => {
       onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
       onLevel: (level, threshold) => set({ micLevel: level, micThreshold: threshold }),
       onSpeechStart: () => recorder && set({ mic: "recording" }),
-      onSilence: () => {
-        if (!recorder || cutting) return;
-        cutting = true;
-        const rec = recorder;
-        recorder = null;
-        rec.stop(); // onstop above transcribes and sends it
-      },
+      onSilence: () => cut(),
     });
     detector.start();
     poller = setInterval(() => {
@@ -231,11 +236,14 @@ export const useVoice = create<VoiceState>((set, get) => {
     toggleMic: async (opts) => {
       const { mic, mode } = get();
       if (mic !== "idle") {
-        // Press mode: a second click ends the utterance now. Always-on: a click stops listening.
+        // Press mode: a second click ends the utterance now. Hands-free: a click while you are
+        // being heard sends it now (useful in a noisy room); otherwise a click stops listening.
         if (mode === "press" && mic === "recording" && recorder) {
           const rec = recorder;
           recorder = null;
           rec.stop();
+        } else if (mode === "always" && mic === "recording" && sendNow) {
+          sendNow();
         } else if (mode === "always") {
           get().stopMic();
           set({ handsFreeStopped: true });
@@ -244,7 +252,11 @@ export const useVoice = create<VoiceState>((set, get) => {
       }
       get().stopSpeech();
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        // Ask the browser to clean the signal: less background noise, and no echo of the reply
+        // being read aloud.
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true },
+        });
       } catch (e) {
         // Do not retry by itself after a refusal: that would loop on a blocked microphone.
         set({ error: micError(e), handsFreeStopped: true });
