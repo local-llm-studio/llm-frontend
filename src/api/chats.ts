@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { ChatDetail, ChatParams, ChatSummary, ModelInfo, ProviderInfo, ProviderName } from "./types";
+import type { ChatDetail, ChatParams, ChatSummary, ModelInfo, ProviderInfo, ProviderName, SearchResult } from "./types";
 
 export function useChats() {
   return useQuery({ queryKey: ["chats"], queryFn: () => api<ChatSummary[]>("/api/chats") });
@@ -110,5 +110,15 @@ export function useActivateMessage() {
   return useMutation({
     mutationFn: (messageId: string) => api<ChatDetail>(`/api/messages/${messageId}/activate`, { method: "POST" }),
     onSuccess: (chat) => qc.setQueryData(["chat", chat.id], chat),
+  });
+}
+
+export function useSearch(q: string) {
+  const query = q.trim();
+  return useQuery({
+    queryKey: ["search", query],
+    queryFn: () => api<SearchResult[]>(`/api/search?q=${encodeURIComponent(query)}`),
+    enabled: query.length > 0,
+    placeholderData: (prev) => prev,
   });
 }

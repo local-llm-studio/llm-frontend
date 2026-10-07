@@ -46,6 +46,15 @@
     "tags": "แก้ไขแท็ก",
     "delete": "ลบ"
   },
+  "search": {
+    "results": "ผลการค้นหา",
+    "count_other": "พบ {{count}} รายการ",
+    "inTitle": "ชื่อแชต",
+    "role": {
+      "user": "คุณ",
+      "assistant": "โมเดล"
+    }
+  },
   "chat": {
     "untitled": "แชตใหม่",
     "emptyTitle": "เริ่มการสนทนา",

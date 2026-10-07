@@ -47,6 +47,16 @@
     "tags": "Edit tags",
     "delete": "Delete"
   },
+  "search": {
+    "results": "Search results",
+    "count_one": "{{count}} result",
+    "count_other": "{{count}} results",
+    "inTitle": "Chat title",
+    "role": {
+      "user": "You",
+      "assistant": "Model"
+    }
+  },
   "chat": {
     "untitled": "New chat",
     "emptyTitle": "Start a conversation",

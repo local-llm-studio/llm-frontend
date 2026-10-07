@@ -1,18 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { ChatSummary } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useDebounced } from "@/lib/useDebounced";
 import { ChatMenu } from "./ChatMenu";
+import { SearchResults } from "./SearchResults";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 
 const GROUPS: DateGroup[] = ["today", "thisWeek", "older"];
 
-// Search and import/export arrive in later Phase 1 steps (disabled for now).
+// Import/export arrive in Phase 1 step 6 (disabled for now).
 export function ChatList() {
   const { t, i18n } = useTranslation();
   const chats = useChats();
@@ -23,6 +25,10 @@ export function ChatList() {
   useEffect(() => {
     if (!selectedChatId && chats.data?.length) selectChat(chats.data[0].id);
   }, [chats.data, selectedChatId, selectChat]);
+
+  const [query, setQuery] = useState("");
+  const debounced = useDebounced(query, 250);
+  const searching = query.trim().length > 0;
 
   const newChat = () => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
 
@@ -74,7 +80,14 @@ export function ChatList() {
           <Button disabled>{t("chatList.import")}</Button>
           <Button disabled>{t("chatList.export")}</Button>
         </div>
-        <Input type="search" placeholder={t("chatList.search")} aria-label={t("chatList.search")} disabled />
+        <Input
+          type="search"
+          placeholder={t("chatList.search")}
+          aria-label={t("chatList.search")}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+        />
         {create.isError && (
           <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
             {errorMessage(t, create.error)}
@@ -82,12 +95,18 @@ export function ChatList() {
         )}
       </div>
       <div className="min-h-0 overflow-auto pb-2">
+        {searching ? (
+          <SearchResults query={debounced} onOpen={() => setQuery("")} />
+        ) : (
+          <>
         {chats.isError && <p className="px-3.5 text-rec wrap-anywhere">{errorMessage(t, chats.error)}</p>}
         {chats.isSuccess && list.length === 0 && (
           <p className="px-3.5 py-2 text-mute wrap-anywhere">{t("chatList.empty")}</p>
         )}
         {section("pinned", t("chatList.groups.pinned"), pinned)}
         {grouped.map((g) => section(g.group, t(`chatList.groups.${g.group}`), g.items))}
+          </>
+        )}
       </div>
     </aside>
   );

@@ -12,6 +12,7 @@ import { useStream } from "@/stores/stream";
 import { useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
+const FLASH = ["ring-2", "ring-acc", "ring-offset-2", "ring-offset-bg"];
 
 /**
  * Saved path plus the reply that is streaming right now. The new branch starts under the user
@@ -44,10 +45,24 @@ export function ChatPage() {
   const provider = providers.data?.find((p) => p.name === data?.provider);
   const lastText = messages.at(-1)?.content;
 
+  const focusId = useUi((s) => s.focusMessageId);
+  const focusShown = !!focusId && messages.some((m) => m.id === focusId);
+
   useEffect(() => {
+    if (focusId) return; // opening a search result scrolls to that message instead
     const el = scroller.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages.length, lastText]);
+  }, [messages.length, lastText, focusId]);
+
+  // Scroll to the message picked in search, flash it, then go back to normal scrolling.
+  useEffect(() => {
+    if (!focusId || !focusShown) return;
+    const el = document.getElementById(`msg-${focusId}`);
+    el?.scrollIntoView({ block: "center" });
+    el?.classList.add(...FLASH);
+    useUi.setState({ focusMessageId: null });
+    setTimeout(() => el?.classList.remove(...FLASH), 2000);
+  }, [focusId, focusShown]);
 
   const send = () => {
     const text = draft.trim();
@@ -93,8 +108,12 @@ export function ChatPage() {
           </div>
         )}
         {messages.map((m) => (
-          <MessageItem
+          <div
             key={m.id}
+            id={`msg-${m.id}`}
+            className="flex flex-col rounded-[10px]"
+          >
+          <MessageItem
             message={m}
             providerUrl={providers.data?.find((p) => p.name === m.provider)?.base_url}
             busy={busy}
@@ -105,6 +124,7 @@ export function ChatPage() {
             onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}
           />
+          </div>
         ))}
       </div>
 

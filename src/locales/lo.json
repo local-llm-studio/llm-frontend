@@ -46,6 +46,15 @@
     "tags": "ແກ້ໄຂແທັກ",
     "delete": "ລຶບ"
   },
+  "search": {
+    "results": "ຜົນການຄົ້ນຫາ",
+    "count_other": "ພົບ {{count}} ລາຍການ",
+    "inTitle": "ຊື່ແຊັດ",
+    "role": {
+      "user": "ທ່ານ",
+      "assistant": "ໂມເດວ"
+    }
+  },
   "chat": {
     "untitled": "ແຊັດໃໝ່",
     "emptyTitle": "ເລີ່ມການສົນທະນາ",

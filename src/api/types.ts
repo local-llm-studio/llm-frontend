@@ -80,3 +80,14 @@ export interface StreamResult {
   prompt_tokens: number | null;
   completion_tokens: number | null;
 }
+
+export interface SearchResult {
+  chat_id: string;
+  title: string;
+  updated_at: string;
+  /** null when the chat title matched */
+  message_id: string | null;
+  role: "user" | "assistant" | null;
+  /** Matches are wrapped in  …  */
+  snippet: string | null;
+}
