@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
@@ -27,6 +27,8 @@ export function visibleMessages(saved: Message[], user: Message | null, assistan
   return [...saved.slice(0, cut + 1), user, assistant];
 }
 
+const COMPOSER_MAX_PX = 160;
+
 export function ChatPage() {
   const { t } = useTranslation();
   const chatId = useUi((s) => s.selectedChatId);
@@ -40,6 +42,15 @@ export function ChatPage() {
   const stream = useStream();
   const [draft, setDraft] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
+  const composer = useRef<HTMLTextAreaElement>(null);
+
+  // Fit the message box to its text (one line when empty), up to a few lines, then scroll.
+  useLayoutEffect(() => {
+    const box = composer.current;
+    if (!box) return;
+    box.style.height = "auto";
+    box.style.height = `${Math.min(box.scrollHeight + 2, COMPOSER_MAX_PX)}px`; // +2: top and bottom border
+  }, [draft]);
 
   const streamingHere = stream.controller !== null && stream.chatId === chatId;
   const busy = stream.controller !== null;
@@ -159,9 +170,12 @@ export function ChatPage() {
           </ErrorBanner>
         )}
         <VoiceBanner />
+        {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
         <div className="flex items-end gap-2">
           <Textarea
-            className="h-[58px]"
+            ref={composer}
+            rows={1}
+            className="h-9 leading-5"
             aria-label={t("composer.label")}
             placeholder={t("composer.placeholder")}
             value={draft}
@@ -175,9 +189,11 @@ export function ChatPage() {
           />
           <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
-            <Button onClick={() => void stream.stop()}>{t("message.stop")}</Button>
+            <Button className="h-9 min-w-[72px]" onClick={() => void stream.stop()}>
+              {t("message.stop")}
+            </Button>
           ) : (
-            <Button variant="primary" onClick={() => send()} disabled={busy || !draft.trim()}>
+            <Button className="h-9 min-w-[72px]" variant="primary" onClick={() => send()} disabled={busy || !draft.trim()}>
               {t("composer.send")}
             </Button>
           )}

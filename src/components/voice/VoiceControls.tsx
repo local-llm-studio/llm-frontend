@@ -93,7 +93,7 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       aria-pressed={mic !== "idle"}
       data-state={mic}
       className={cn(
-        "min-w-[104px] font-semibold",
+        "h-9 min-w-[104px] font-semibold",
         mic === "recording" && "border-rec bg-rec text-white",
         mic === "listening" && !paused && "border-ok text-ok",
         mic === "listening" && paused && "border-line text-mute",
@@ -124,7 +124,7 @@ function MicMeter() {
       aria-valuemax={1}
       aria-valuenow={Number(micLevel.toFixed(3))}
       title={t("voice.micLevelHint")}
-      className="relative mb-2.5 inline-block h-2 w-14 shrink-0 overflow-hidden rounded-full bg-line"
+      className="relative inline-block h-2 w-14 shrink-0 self-center overflow-hidden rounded-full bg-line"
     >
       <i
         className={cn("block h-full", micLevel > micThreshold ? "bg-rec" : "bg-ok")}
