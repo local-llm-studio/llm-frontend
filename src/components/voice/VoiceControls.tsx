@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { errorMessage } from "@/api/client";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
@@ -154,6 +155,11 @@ export function VoiceOptions() {
         {t("voice.readAloud")}
       </label>
       <span>{t("voice.escHint")}</span>
+      {update.isError && (
+        <span role="alert" className="basis-full text-rec wrap-anywhere">
+          {errorMessage(t, update.error)}
+        </span>
+      )}
     </div>
   );
 }
