@@ -40,6 +40,13 @@ function mockFetch(language: string) {
         "/api/health": { ok: true, version: "0.1.0", port: 8765 },
         "/api/settings": settingsResponse(language),
         "/api/chats": [],
+        "/api/data-location": {
+          current: "C:/data",
+          source: "default",
+          pending: "E:/LocalLLMStudio",
+          moved_from: null,
+          drives: [{ drive: "E:\\", total_bytes: 2 ** 40, free_bytes: 2 ** 39 }],
+        },
         "/api/voice/status": {
           whisper: { installed: false, size: "small", downloaded: false, loaded: false, device: null, fallback_reason: null, vram_used_mb: null },
           tts: { installed: false, downloaded: false, loaded: false, device: null },

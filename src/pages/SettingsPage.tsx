@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { type Language, type SettingsValues, type Theme, useSettings, useUpdateSettings } from "@/api/settings";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { DataFolder } from "@/components/settings/DataFolder";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Input, Select } from "@/components/ui/input";
@@ -95,7 +96,7 @@ export function SettingsPage() {
         <Card className={formGrid}>
           <CardTitle className="col-span-full">{t("settings.data")}</CardTitle>
           <Row label={t("settings.folder")}>
-            <code className="break-all">{data?.data_dir}</code>
+            <DataFolder />
           </Row>
           <Row label={t("settings.saveToFiles")} htmlFor="s-files">
             <label className="flex items-center gap-1.5">

@@ -264,6 +264,20 @@
     "downloadHint": "Downloads from Hugging Face into the app's data folder. Nothing else is sent.",
     "freeSpace": "{{free}} GB free."
   },
+  "dataFolder": {
+    "change": "Change folder",
+    "title": "Move app data",
+    "subtitle": "Chats, chat_logs, backups and voice models are kept in this folder.",
+    "drive": "Drive",
+    "driveOption": "{{drive}}  {{free}} GB free of {{total}} GB",
+    "folder": "Folder",
+    "move": "Move my current data there",
+    "moveHint": "Copied when the app starts next time. The old folder is kept until you delete it.",
+    "save": "Use this folder",
+    "restart": "Restart the app to start using {{path}}.",
+    "oldKept": "Data was copied from {{path}}. You can delete that folder once you have checked your chats.",
+    "fromEnv": "This folder is set by DATA_DIR in llm-backend\\.env. Change it there."
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "This request was blocked because it did not come from the app itself.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -303,6 +317,11 @@
     "TTS_UROMAN_REQUIRED": "The Lao voice needs the uroman package. Run \"pip install uroman\" in llm-backend, then restart the app.",
     "TTS_NO_VOICE": "No {{language}} voice is installed in Windows. Add one in Settings > Time & language > Speech.",
     "DOWNLOAD_FAILED": "The download failed. Check the internet connection, then try again.",
-    "DISK_SPACE_LOW": "Not enough free disk space for this download."
+    "DISK_SPACE_LOW": "Not enough free disk space for this download.",
+    "DATA_DIR_INVALID": "\"{{path}}\" is not a full folder path. Use a form like E:\\LocalLLMStudio.",
+    "DATA_DIR_SAME": "This is already the data folder.",
+    "DATA_DIR_NESTED": "The new folder cannot be inside the current one, or the other way round.",
+    "DATA_DIR_NOT_WRITABLE": "The app cannot write to {{path}}. Choose another folder.",
+    "DATA_DIR_FROM_ENV": "The data folder is set by DATA_DIR in .env, so it cannot be changed here."
   }
 }
