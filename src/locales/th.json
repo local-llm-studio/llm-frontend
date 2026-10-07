@@ -269,7 +269,9 @@
     "listening": "กำลังฟัง…",
     "hearing": "กำลังได้ยิน…",
     "stopListening": "คลิกเพื่อหยุดฟัง (Ctrl+Space)",
-    "clickToStart": "คลิกที่ใดก็ได้เพื่อเริ่มฟัง"
+    "clickToStart": "คลิกที่ใดก็ได้เพื่อเริ่มฟัง",
+    "pausedReply": "รอคำตอบ…",
+    "pausedSpeaking": "กำลังอ่าน… (Esc เพื่อข้าม)"
   },
   "dataFolder": {
     "change": "เปลี่ยนโฟลเดอร์",

@@ -9,7 +9,7 @@
 import { create } from "zustand";
 import { ApiError } from "@/api/client";
 import { laoSpeech, transcribe } from "@/api/voice";
-import { BCP47, detectLang, pickVoice, stripMarkdown } from "@/lib/speech";
+import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { SilenceDetector } from "@/lib/vad";
 
 export type MicMode = "press" | "always";
@@ -32,6 +32,8 @@ interface VoiceState {
   mode: MicMode | null;
   /** Hands-free listening is waiting for one click on the page (browser audio policy). */
   needsGesture: boolean;
+  /** Hands-free listening is paused while a reply is written or read aloud. */
+  paused: boolean;
   /** The user stopped hands-free listening; do not start it again by itself. */
   handsFreeStopped: boolean;
   error: ApiError | null;
@@ -59,6 +61,33 @@ function micError(e: unknown): ApiError {
   if (name === "NotAllowedError" || name === "SecurityError") return new ApiError("MIC_DENIED");
   if (name === "NotFoundError" || name === "OverconstrainedError") return new ApiError("MIC_NOT_FOUND");
   return new ApiError("MIC_FAILED");
+}
+
+/**
+ * Speak one piece and resolve when it is over. Chromium sometimes never fires "end" (for
+ * example after a long utterance), which would leave hands-free mode waiting forever, so a
+ * watchdog also resolves once the engine reports it is no longer speaking.
+ */
+function speakPiece(text: string, voice: SpeechSynthesisVoice, lang: string, cancelled: () => boolean): Promise<void> {
+  return new Promise((resolve) => {
+    let done = false;
+    const started = Date.now();
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearInterval(watchdog);
+      resolve();
+    };
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = voice;
+    u.lang = lang;
+    u.onend = u.onerror = finish;
+    speechSynthesis.speak(u);
+    const watchdog = setInterval(() => {
+      if (cancelled()) finish();
+      else if (Date.now() - started > 1000 && !speechSynthesis.speaking && !speechSynthesis.pending) finish();
+    }, 250);
+  });
 }
 
 async function waitForVoices(): Promise<SpeechSynthesisVoice[]> {
@@ -169,6 +198,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     poller = setInterval(() => {
       if (mySession !== session) return;
       const busy = opts.isBusy() || get().speaking || get().mic === "transcribing" || cutting;
+      if (busy !== get().paused) set({ paused: busy });
       if (busy) {
         // Do not record the reply being read aloud; keep an utterance already in progress.
         if (recorder && !detector?.heardSpeech) discardRecorder();
@@ -187,6 +217,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     mic: "idle",
     mode: null,
     needsGesture: false,
+    paused: false,
     handsFreeStopped: false,
     error: null,
     speaking: false,
@@ -221,7 +252,7 @@ export const useVoice = create<VoiceState>((set, get) => {
 
     stopMic: () => {
       closeSession();
-      set({ mic: "idle", mode: null, needsGesture: false });
+      set({ mic: "idle", mode: null, needsGesture: false, paused: false });
     },
 
     speak: async (markdown) => {
@@ -249,13 +280,11 @@ export const useVoice = create<VoiceState>((set, get) => {
             set({ error: new ApiError("TTS_NO_VOICE", { language: lang }) });
             return;
           }
-          const u = new SpeechSynthesisUtterance(text);
-          u.voice = voice;
-          u.lang = BCP47[lang];
-          await new Promise<void>((resolve) => {
-            u.onend = u.onerror = () => resolve();
-            speechSynthesis.speak(u);
-          });
+          // Short pieces, one after the other: Chromium can stop long utterances silently.
+          for (const piece of speechChunks(text)) {
+            if (token !== speechToken) return;
+            await speakPiece(piece, voice, BCP47[lang], () => token !== speechToken);
+          }
         }
       } catch (e) {
         if (token === speechToken) set({ error: e instanceof ApiError ? e : new ApiError("TTS_FAILED") });

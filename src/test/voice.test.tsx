@@ -124,3 +124,38 @@ describe("conversation mode", () => {
     expect(screen.getByRole("button", { name: "Click anywhere to start listening" })).toBeInTheDocument();
   });
 });
+
+describe("reading aloud", () => {
+  it("cuts long text into short pieces", async () => {
+    const { speechChunks } = await import("@/lib/speech");
+    const text = "สวัสดีครับ ".repeat(60).trim();
+    const pieces = speechChunks(text, 180);
+    expect(pieces.length).toBeGreaterThan(1);
+    expect(pieces.every((p) => p.length <= 180)).toBe(true);
+    expect(pieces.join(" ")).toBe(text);
+  });
+
+  it("finishes even when the browser never fires 'end' (so hands-free can listen again)", async () => {
+    const spoken: string[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class {
+      voice: unknown = null;
+      lang = "";
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(public text: string) {}
+    });
+    vi.stubGlobal("speechSynthesis", {
+      getVoices: () => [{ lang: "th-TH", localService: true, name: "Thai" }],
+      speak: (u: { text: string }) => spoken.push(u.text), // never calls onend
+      cancel: () => {},
+      speaking: false,
+      pending: false,
+      addEventListener: () => {},
+    });
+    const start = Date.now();
+    await useVoice.getState().speak("สวัสดีครับ ".repeat(40));
+    expect(spoken.length).toBeGreaterThan(1);
+    expect(useVoice.getState().speaking).toBe(false);
+    expect(Date.now() - start).toBeLessThan(15_000);
+  }, 20_000);
+});

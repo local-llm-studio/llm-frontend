@@ -35,3 +35,24 @@ export function pickVoice(voices: SpeechSynthesisVoice[], lang: SpeechLang): Spe
 }
 
 export const BCP47: Record<SpeechLang, string> = { lo: "lo-LA", th: "th-TH", en: "en-US" };
+
+/** Text cut at sentence ends or spaces into pieces of at most `limit` characters. */
+export function speechChunks(text: string, limit = 180): string[] {
+  const words = text.split(/(?<=[.!?…])\s+|\s+/).filter(Boolean);
+  const out: string[] = [];
+  let cur = "";
+  for (let w of words) {
+    while (w.length > limit) {
+      if (cur) out.push(cur);
+      cur = "";
+      out.push(w.slice(0, limit));
+      w = w.slice(limit);
+    }
+    if (cur && cur.length + 1 + w.length > limit) {
+      out.push(cur);
+      cur = w;
+    } else cur = cur ? `${cur} ${w}` : w;
+  }
+  if (cur) out.push(cur);
+  return out;
+}

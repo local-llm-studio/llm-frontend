@@ -274,7 +274,9 @@
     "listening": "Listening…",
     "hearing": "Hearing you…",
     "stopListening": "Click to stop listening (Ctrl+Space)",
-    "clickToStart": "Click anywhere to start listening"
+    "clickToStart": "Click anywhere to start listening",
+    "pausedReply": "Waiting for the reply…",
+    "pausedSpeaking": "Reading aloud… (Esc to skip)"
   },
   "dataFolder": {
     "change": "Change folder",

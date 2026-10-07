@@ -269,7 +269,9 @@
     "listening": "ກຳລັງຟັງ…",
     "hearing": "ກຳລັງໄດ້ຍິນ…",
     "stopListening": "ຄລິກເພື່ອຢຸດຟັງ (Ctrl+Space)",
-    "clickToStart": "ຄລິກບ່ອນໃດກໍໄດ້ເພື່ອເລີ່ມຟັງ"
+    "clickToStart": "ຄລິກບ່ອນໃດກໍໄດ້ເພື່ອເລີ່ມຟັງ",
+    "pausedReply": "ລໍຖ້າຄຳຕອບ…",
+    "pausedSpeaking": "ກຳລັງອ່ານ… (Esc ເພື່ອຂ້າມ)"
   },
   "dataFolder": {
     "change": "ປ່ຽນໂຟນເດີ",

@@ -20,7 +20,7 @@ const LANGS = ["auto", "lo", "th", "en"] as const;
  */
 export function MicButton({ onTranscript }: { onTranscript: (text: string, autoSend: boolean) => void }) {
   const { t } = useTranslation();
-  const { mic, mode: activeMode, needsGesture, handsFreeStopped, toggleMic, stopMic } = useVoice();
+  const { mic, mode: activeMode, needsGesture, paused, speaking, handsFreeStopped, toggleMic, stopMic } = useVoice();
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;
@@ -69,7 +69,11 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
         ? t("voice.startListening")
         : t("voice.speak")
       : mic === "listening"
-        ? t("voice.listening")
+        ? paused
+          ? speaking
+            ? t("voice.pausedSpeaking")
+            : t("voice.pausedReply")
+          : t("voice.listening")
         : mic === "recording"
           ? always
             ? t("voice.hearing")
@@ -86,11 +90,12 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       className={cn(
         "min-w-[104px] font-semibold",
         mic === "recording" && "border-rec bg-rec text-white",
-        mic === "listening" && "border-ok text-ok",
+        mic === "listening" && !paused && "border-ok text-ok",
+        mic === "listening" && paused && "border-line text-mute",
         mic === "transcribing" && "border-warn text-warn disabled:opacity-100",
       )}
     >
-      {mic === "listening" && <span aria-hidden className="mr-1 inline-block size-2 rounded-full bg-ok motion-safe:animate-pulse" />}
+      {mic === "listening" && !paused && <span aria-hidden className="mr-1 inline-block size-2 rounded-full bg-ok motion-safe:animate-pulse" />}
       {label}
     </Button>
   );
