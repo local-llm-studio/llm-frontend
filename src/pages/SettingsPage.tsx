@@ -8,6 +8,7 @@ import { SystemCard } from "@/components/settings/SystemCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Input, Select } from "@/components/ui/input";
 import { LANGUAGES } from "@/i18n";
+import { isDraftLanguage } from "@/lib/translationStatus";
 
 const THEMES: Theme[] = ["system", "light", "dark"];
 type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
@@ -59,11 +60,11 @@ export function SettingsPage() {
               >
                 {LANGUAGES.map((l) => (
                   <option key={l} value={l}>
-                    {t(`languages.${l}`)}
+                    {isDraftLanguage(l) ? `${t(`languages.${l}`)} · ${t("settings.draft")}` : t(`languages.${l}`)}
                   </option>
                 ))}
               </Select>
-              {v["ui.language"] !== "en" && (
+              {isDraftLanguage(v["ui.language"]) && (
                 <Pill tone="warn" title={t("settings.draftHint")}>
                   {t("settings.draft")}
                 </Pill>

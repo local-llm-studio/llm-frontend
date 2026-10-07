@@ -116,3 +116,12 @@ describe.each(["en", "lo", "th"])("UI in %s", (lang) => {
     expect(leakedKeys(container)).toEqual([]);
   });
 });
+
+describe("draft translation badge", () => {
+  it("marks Lao and Thai as drafts while their P1 keys are not reviewed", async () => {
+    const { isDraftLanguage } = await import("@/lib/translationStatus");
+    expect(isDraftLanguage("en")).toBe(false);
+    expect(isDraftLanguage("lo")).toBe(true);
+    expect(isDraftLanguage("th")).toBe(true);
+  });
+});
