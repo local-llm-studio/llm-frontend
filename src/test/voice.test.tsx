@@ -72,3 +72,24 @@ describe("mic button", () => {
     expect(useVoice.getState().error?.code).toBe("MIC_DENIED");
   });
 });
+
+describe("voice error text", () => {
+  it("translates the code and shows the install command", async () => {
+    const { ApiError } = await import("@/api/client");
+    const { VoiceErrorText } = await import("@/components/voice/VoiceErrorText");
+    const { VoiceBanner } = await import("@/components/voice/VoiceControls");
+    render(<VoiceErrorText error={new ApiError("VOICE_EXTRA_MISSING", { command: 'pip install -e ".[voice]"' })} />);
+    expect(screen.getByText(/Speech features are not installed/)).toBeInTheDocument();
+    expect(screen.getByText('pip install -e ".[voice]"')).toBeInTheDocument();
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({}))));
+    act(() => useVoice.setState({ error: new ApiError("VOICE_MODEL_MISSING", { kind: "whisper", size: "small" }) }));
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <VoiceBanner />
+      </QueryClientProvider>,
+    );
+    expect(screen.getByText("The speech model is not downloaded yet.")).toBeInTheDocument();
+    expect(screen.queryByText(/Something went wrong/)).toBeNull();
+  });
+});

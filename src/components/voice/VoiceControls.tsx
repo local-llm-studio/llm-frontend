@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/api/client";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
@@ -8,6 +7,7 @@ import { Select } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useVoice } from "@/stores/voice";
 import { ModelDownload } from "./ModelDownload";
+import { VoiceErrorText } from "./VoiceErrorText";
 
 const LANGS = ["auto", "lo", "th", "en"] as const;
 
@@ -107,8 +107,6 @@ export function VoiceBanner() {
       {t("common.dismiss")}
     </Button>
   );
-  const params: Record<string, unknown> = { ...error.params };
-  if (typeof params.language === "string") params.language = t(`voice.langs.${params.language}`);
   return (
     <ErrorBanner
       tone={error.code === "VOICE_MODEL_MISSING" ? "info" : "error"}
@@ -123,13 +121,7 @@ export function VoiceBanner() {
         )
       }
     >
-      {errorMessage(t, { ...error, params } as typeof error)}
-      {error.code === "VOICE_EXTRA_MISSING" && typeof error.params.command === "string" && (
-        <>
-          {" "}
-          <code className="rounded bg-acc-soft px-1">{error.params.command}</code>
-        </>
-      )}
+      <VoiceErrorText error={error} />
     </ErrorBanner>
   );
 }

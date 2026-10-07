@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/api/client";
 import { useSystem } from "@/api/system";
 import { type ModelKind, useStartDownload, useVoiceStatus } from "@/api/voice";
 import { Button } from "@/components/ui/button";
 import { formatGB } from "@/lib/format";
+import { VoiceErrorText } from "./VoiceErrorText";
 
 /** Download button and progress for a voice model. Downloads start only from this button. */
 export function ModelDownload({ kind }: { kind: ModelKind }) {
@@ -41,7 +41,7 @@ export function ModelDownload({ kind }: { kind: ModelKind }) {
       </small>
       {(start.isError || job.state === "error") && (
         <span role="alert" className="text-[12.5px] text-rec wrap-anywhere">
-          {start.isError ? errorMessage(t, start.error) : t("errors.DOWNLOAD_FAILED")}
+          {start.isError ? <VoiceErrorText error={start.error} /> : t("errors.DOWNLOAD_FAILED")}
         </span>
       )}
     </div>
