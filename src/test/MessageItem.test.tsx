@@ -116,10 +116,9 @@ describe("assistant message", () => {
     expect(p.onSwitchVersion).toHaveBeenCalledWith("z");
   });
 
-  it("regenerates", () => {
-    const p = renderItem({ content: "answer" });
-    fireEvent.click(screen.getByRole("button", { name: "Regenerate" }));
-    expect(p.onRegenerate).toHaveBeenCalledWith("a1");
+  it("has no Regenerate button under a finished answer (Retry stays for failed ones)", () => {
+    renderItem({ content: "answer" });
+    expect(screen.queryByRole("button", { name: "Regenerate" })).toBeNull();
   });
 });
 

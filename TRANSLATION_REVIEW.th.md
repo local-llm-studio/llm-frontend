@@ -95,6 +95,7 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | errors.NOTHING_SELECTED | Error banners and messages · error · max 240 | Select at least one message to share. | เลือกอย่างน้อยหนึ่งข้อความเพื่อแชร์ |  |  |  |
 | P1 | errors.PROVIDER_HTTP_ERROR | Error banners and messages · error · max 240 | {{provider}} returned an error. Try again, or check the {{provider}} app. | {{provider}} แจ้งข้อผิดพลาด ลองอีกครั้ง หรือตรวจสอบในโปรแกรม {{provider}} |  |  |  |
 | P1 | errors.PROVIDER_UNREACHABLE | Error banners and messages · error · max 240 | Cannot reach {{provider}} at {{url}}. Check that {{provider}} is running, then try again. | เชื่อมต่อ {{provider}} ที่ {{url}} ไม่ได้ ตรวจสอบว่า {{provider}} เปิดอยู่ แล้วลองอีกครั้ง |  |  |  |
+| P1 | errors.QUESTION_REQUIRED | Error banners and messages · error · max 240 | Enter the question. | กรุณาใส่คำถาม |  |  |  |
 | P1 | errors.STREAM_FAILED | Error banners and messages · error · max 240 | The reply could not be read. Try again. | อ่านคำตอบไม่ได้ ลองอีกครั้ง |  |  |  |
 | P1 | errors.TRANSCRIBE_FAILED | Error banners and messages · error · max 240 | Speech could not be turned into text. Try again, or choose a smaller speech recognition size in Settings. | แปลงเสียงเป็นข้อความไม่ได้ ลองอีกครั้ง หรือเลือกขนาดโมเดลถอดเสียงที่เล็กลงในการตั้งค่า |  |  |  |
 | P1 | errors.TTS_FAILED | Error banners and messages · error · max 240 | The reply could not be read aloud. Try again. | อ่านคำตอบออกเสียงไม่ได้ ลองอีกครั้ง |  |  |  |
@@ -109,7 +110,6 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | message.interrupted | Chat page, message and its buttons · message · max 240 | This reply was interrupted when the app closed, so the text is incomplete. | คำตอบนี้ถูกตัดเพราะแอปปิดไประหว่างตอบ ข้อความจึงไม่ครบ |  |  |  |
 | P1 | message.nextVersion | Chat page, message and its buttons · button · max 20 | Next version | เวอร์ชันถัดไป |  |  |  |
 | P1 | message.prevVersion | Chat page, message and its buttons · button · max 26 | Previous version | เวอร์ชันก่อนหน้า |  |  |  |
-| P1 | message.regenerate | Chat page, message and its buttons · button · max 20 | Regenerate | สร้างคำตอบใหม่ |  |  |  |
 | P1 | message.saveAndSend | Chat page, message and its buttons · button · max 21 | Save and send | บันทึกแล้วส่ง |  |  |  |
 | P1 | message.seconds | Chat page, message and its buttons · button · max 20 | {{value}} s | {{value}} วินาที |  |  |  |
 | P1 | message.stop | Chat page, message and its buttons · button · max 20 | Stop | หยุด |  |  |  |
@@ -121,9 +121,29 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | message.versions | Chat page, message and its buttons · button · max 20 | Versions | เวอร์ชัน |  |  |  |
 | P1 | nav.chat | Left icon rail · button · max 20 | Chat | แชต |  |  |  |
 | P1 | nav.main | Left icon rail · button · max 24 | Main navigation | เมนูหลัก |  |  |  |
+| P1 | nav.review | Left icon rail · button · max 23 | Review answers | ตรวจคำตอบ |  |  |  |
 | P1 | nav.settings | Left icon rail · button · max 20 | Settings | การตั้งค่า |  |  |  |
 | P1 | providers.lmstudio | Provider names · button · max 20 | LM Studio | LM Studio |  |  |  |
 | P1 | providers.ollama | Provider names · button · max 20 | Ollama | Ollama |  |  |  |
+| P1 | review.bad | Review answers page / rating and correction under a chat answer · button · max 20 | Bad answer | คำตอบไม่ดี |  |  |  |
+| P1 | review.correct | Review answers page / rating and correction under a chat answer · button · max 29 | Correct the answer | แก้คำตอบ |  |  |  |
+| P1 | review.correctAnswer | Review answers page / rating and correction under a chat answer · button · max 23 | Correct answer | คำตอบที่ถูกต้อง |  |  |  |
+| P1 | review.corrected | Review answers page / rating and correction under a chat answer · button · max 20 | Corrected | แก้แล้ว |  |  |  |
+| P1 | review.editCorrection | Review answers page / rating and correction under a chat answer · button · max 24 | Edit correction | แก้ไขคำตอบที่แก้ |  |  |  |
+| P1 | review.editorHint | Review answers page / rating and correction under a chat answer · tooltip · max 168 | When a similar question is asked in a chat that uses corrected answers, the model sees this answer first. | เมื่อมีคำถามคล้ายกันในแชทที่เปิดใช้คำตอบที่แก้แล้ว โมเดลจะเห็นคำตอบนี้ก่อนตอบ |  |  |  |
+| P1 | review.good | Review answers page / rating and correction under a chat answer · button · max 20 | Good answer | คำตอบดี |  |  |  |
+| P1 | review.kind | Review answers page / rating and correction under a chat answer · button · max 20 | Problem | ปัญหา |  |  |  |
+| P1 | review.kinds.other | Review answers page / rating and correction under a chat answer · button · max 20 | Other | อื่นๆ |  |  |  |
+| P1 | review.kinds.wrong_answer | Review answers page / rating and correction under a chat answer · button · max 20 | Wrong answer | ตอบผิด |  |  |  |
+| P1 | review.kinds.wrong_translation | Review answers page / rating and correction under a chat answer · button · max 28 | Wrong translation | แปลผิด |  |  |  |
+| P1 | review.note | Review answers page / rating and correction under a chat answer · button · max 24 | Note (optional) | หมายเหตุ (ไม่บังคับ) |  |  |  |
+| P1 | review.notePlaceholder | Review answers page / rating and correction under a chat answer · placeholder · max 80 | Why it was wrong | ผิดเพราะอะไร |  |  |  |
+| P1 | review.rating | Review answers page / rating and correction under a chat answer · button · max 26 | Rate this answer | ให้คะแนนคำตอบนี้ |  |  |  |
+| P1 | review.saveCorrection | Review answers page / rating and correction under a chat answer · button · max 24 | Save correction | บันทึกคำตอบที่แก้ |  |  |  |
+| P1 | review.used | Review answers page / rating and correction under a chat answer · label · max 42 | Used {{count}} corrections | ใช้คำตอบที่แก้แล้ว {{count}} ข้อ |  |  |  |
+| P1 | review.usedHint | Review answers page / rating and correction under a chat answer · tooltip · max 125 | Corrected answers to similar questions were given to the model for this reply. | ส่งคำตอบที่แก้แล้วของคำถามที่คล้ายกันให้โมเดลดูก่อนตอบข้อนี้ |  |  |  |
+| P1 | review.useInChat | Review answers page / rating and correction under a chat answer · button · max 34 | Use corrected answers | ใช้คำตอบที่แก้แล้ว |  |  |  |
+| P1 | review.useInChatHint | Review answers page / rating and correction under a chat answer · tooltip · max 120 | Shows the model your corrections to similar questions. | ให้โมเดลเห็นคำตอบที่คุณแก้ไว้สำหรับคำถามที่คล้ายกัน |  |  |  |
 | P1 | status.autosaveDb | Status bar (bottom) · label · max 45 | Auto-save on (database only) | บันทึกอัตโนมัติ (ฐานข้อมูลเท่านั้น) |  |  |  |
 | P1 | status.autosaveFiles | Status bar (bottom) · label · max 53 | Auto-save on (database and files) | บันทึกอัตโนมัติ (ฐานข้อมูลและไฟล์) |  |  |  |
 | P1 | status.backendDown | Status bar (bottom) · label · max 40 | App server not reachable | เชื่อมต่อเซิร์ฟเวอร์ของแอปไม่ได้ |  |  |  |
@@ -212,6 +232,40 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P2 | panel.title | Chat settings panel (right column) · heading · max 40 | This chat | แชตนี้ |  |  |  |
 | P2 | panel.unsaved | Chat settings panel (right column) · label · max 69 | Not saved yet (Ctrl+Enter or click outside) | ยังไม่ได้บันทึก (Ctrl+Enter หรือคลิกนอกช่อง) |  |  |  |
 | P2 | panel.useDefault | Chat settings panel (right column) · button · max 20 | Use default | ใช้ค่าเริ่มต้น |  |  |  |
+| P2 | review.add | Review answers page / rating and correction under a chat answer · button · max 23 | Add correction | เพิ่มคำตอบที่แก้ |  |  |  |
+| P2 | review.addTitle | Review answers page / rating and correction under a chat answer · heading · max 40 | New correction | คำตอบที่แก้ใหม่ |  |  |  |
+| P2 | review.allKinds | Review answers page / rating and correction under a chat answer · button · max 20 | All problems | ทุกปัญหา |  |  |  |
+| P2 | review.chatDeleted | Review answers page / rating and correction under a chat answer · button · max 20 | Chat deleted | แชทถูกลบแล้ว |  |  |  |
+| P2 | review.confirmDelete | Review answers page / rating and correction under a chat answer · button · max 24 | Delete for good | ยืนยันลบ |  |  |  |
+| P2 | review.correctionsEmpty | Review answers page / rating and correction under a chat answer · label · max 40 | No corrected answers yet. | ยังไม่มีคำตอบที่แก้แล้ว |  |  |  |
+| P2 | review.delete | Review answers page / rating and correction under a chat answer · button · max 20 | Delete | ลบ |  |  |  |
+| P2 | review.edit | Review answers page / rating and correction under a chat answer · button · max 20 | Edit | แก้ไข |  |  |  |
+| P2 | review.enabled | Review answers page / rating and correction under a chat answer · button · max 28 | Use when chatting | ใช้ตอนแชท |  |  |  |
+| P2 | review.export.body | Review answers page / rating and correction under a chat answer · message · max 240 | One conversation per line in chat-message format, for fine-tuning tools such as Unsloth. The file is saved on this PC only. | หนึ่งบรรทัดต่อหนึ่งบทสนทนาในรูปแบบ chat-message สำหรับเครื่องมือ fine-tune เช่น Unsloth ไฟล์จะบันทึกไว้ในเครื่องนี้เท่านั้น |  |  |  |
+| P2 | review.export.button | Review answers page / rating and correction under a chat answer · button · max 20 | Export JSONL | ส่งออก JSONL |  |  |  |
+| P2 | review.export.corrections | Review answers page / rating and correction under a chat answer · label · max 79 | Corrected answers (only those used when chatting) | คำตอบที่แก้แล้ว (เฉพาะที่เปิดใช้) |  |  |  |
+| P2 | review.export.done | Review answers page / rating and correction under a chat answer · label · max 45 | Exported {{count}} examples. | ส่งออก {{count}} ตัวอย่างแล้ว |  |  |  |
+| P2 | review.export.from | Review answers page / rating and correction under a chat answer · button · max 20 | From | ตั้งแต่ |  |  |  |
+| P2 | review.export.include | Review answers page / rating and correction under a chat answer · button · max 20 | Include | รวม |  |  |  |
+| P2 | review.export.includeSystem | Review answers page / rating and correction under a chat answer · label · max 52 | Include the chat's system prompt | รวม System prompt ของแชท |  |  |  |
+| P2 | review.export.nothing | Review answers page / rating and correction under a chat answer · label · max 48 | Nothing matches these options. | ไม่มีข้อมูลตรงกับตัวเลือกนี้ |  |  |  |
+| P2 | review.export.redact | Review answers page / rating and correction under a chat answer · label · max 103 | Hide emails, phone numbers and 13-digit ID numbers (best effort) | ซ่อนอีเมล เบอร์โทร และเลขบัตรประชาชน 13 หลัก (เท่าที่ทำได้) |  |  |  |
+| P2 | review.export.thumbsUp | Review answers page / rating and correction under a chat answer · label · max 80 | Answers rated 👍, with the conversation before them | คำตอบที่ได้ 👍 พร้อมบทสนทนาก่อนหน้า |  |  |  |
+| P2 | review.export.title | Review answers page / rating and correction under a chat answer · heading · max 45 | Export training data (JSONL) | ส่งออกข้อมูล train (JSONL) |  |  |  |
+| P2 | review.export.to | Review answers page / rating and correction under a chat answer · button · max 20 | To | ถึง |  |  |  |
+| P2 | review.export.warning | Review answers page / rating and correction under a chat answer · message · max 240 | Hiding is not guaranteed: unusual formats can be missed. Check the file before you use or share it. | การซ่อนไม่รับประกัน รูปแบบที่แปลกอาจหลุดได้ ตรวจไฟล์ก่อนนำไปใช้หรือส่งต่อ |  |  |  |
+| P2 | review.intro | Review answers page / rating and correction under a chat answer · message · max 412 | Local models do not learn from chats on their own. Rate answers and write the right answer for wrong ones: the app shows those corrections to the model when a similar question comes up. You can also export them to train (fine-tune) a model outside this app. | โมเดลในเครื่องไม่ได้เรียนรู้จากการแชทเอง ให้คะแนนคำตอบและเขียนคำตอบที่ถูกสำหรับคำตอบที่ผิด แล้วแอปจะส่งคำตอบที่แก้แล้วให้โมเดลดูเมื่อมีคำถามคล้ายกัน คุณยังส่งออกข้อมูลนี้ไป train (fine-tune) โมเดลนอกแอปได้ด้วย |  |  |  |
+| P2 | review.modelAnswer | Review answers page / rating and correction under a chat answer · button · max 23 | Model's answer | คำตอบของโมเดล |  |  |  |
+| P2 | review.notWrong | Review answers page / rating and correction under a chat answer · button · max 20 | Not wrong | ไม่ผิด |  |  |  |
+| P2 | review.off | Review answers page / rating and correction under a chat answer · button · max 20 | Not used | ไม่ได้ใช้ |  |  |  |
+| P2 | review.originalAnswer | Review answers page / rating and correction under a chat answer · label · max 40 | Model's original answer | คำตอบเดิมของโมเดล |  |  |  |
+| P2 | review.question | Review answers page / rating and correction under a chat answer · button · max 20 | Question | คำถาม |  |  |  |
+| P2 | review.queueEmpty | Review answers page / rating and correction under a chat answer · label · max 98 | No answers waiting. Answers you mark 👎 in a chat appear here. | ไม่มีคำตอบที่รอแก้ คำตอบที่คุณกด 👎 ในแชทจะมาแสดงที่นี่ |  |  |  |
+| P2 | review.search | Review answers page / rating and correction under a chat answer · button · max 29 | Search corrections | ค้นหาคำตอบที่แก้ |  |  |  |
+| P2 | review.tabs.corrections | Review answers page / rating and correction under a chat answer · button · max 28 | Corrected answers | คำตอบที่แก้แล้ว |  |  |  |
+| P2 | review.tabs.export | Review answers page / rating and correction under a chat answer · button · max 31 | Export for training | ส่งออกเพื่อ train |  |  |  |
+| P2 | review.tabs.queue | Review answers page / rating and correction under a chat answer · button · max 36 | To correct ({{count}}) | รอแก้ ({{count}}) |  |  |  |
+| P2 | review.title | Review answers page / rating and correction under a chat answer · heading · max 40 | Review answers | ตรวจคำตอบ |  |  |  |
 | P2 | search.count | Chat list, search results · button · max 28 | {{count}} results | พบ {{count}} รายการ |  |  |  |
 | P2 | search.inTitle | Chat list, search results · heading · max 40 | Chat title | ชื่อแชต |  |  |  |
 | P2 | search.results | Chat list, search results · button · max 23 | Search results | ผลการค้นหา |  |  |  |
@@ -290,6 +344,7 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P3 | errors.AUDIO_TOO_LARGE | Error banners and messages · error · max 240 | The recording is too long. Record a shorter message. | เสียงที่อัดยาวเกินไป ลองอัดให้สั้นลง |  |  |  |
 | P3 | errors.CANNOT_EDIT | Error banners and messages · error · max 240 | Only your own messages can be edited. | แก้ไขได้เฉพาะข้อความของคุณเท่านั้น |  |  |  |
 | P3 | errors.CANNOT_REGENERATE | Error banners and messages · error · max 240 | Only replies from the model can be regenerated. | สร้างคำตอบใหม่ได้เฉพาะข้อความที่โมเดลตอบเท่านั้น |  |  |  |
+| P3 | errors.CORRECTION_NOT_FOUND | Error banners and messages · error · max 240 | This correction no longer exists. | ไม่พบคำตอบที่แก้นี้แล้ว |  |  |  |
 | P3 | errors.DATA_DIR_FROM_ENV | Error banners and messages · error · max 240 | The data folder is set by DATA_DIR in .env, so it cannot be changed here. | โฟลเดอร์ข้อมูลถูกกำหนดด้วย DATA_DIR ในไฟล์ .env จึงเปลี่ยนที่นี่ไม่ได้ |  |  |  |
 | P3 | errors.DATA_DIR_INVALID | Error banners and messages · error · max 240 | "{{path}}" is not a full folder path. Use a form like E:\\LocalLLMStudio. | "{{path}}" ไม่ใช่ที่อยู่โฟลเดอร์แบบเต็ม ใช้รูปแบบเช่น E:\\LocalLLMStudio |  |  |  |
 | P3 | errors.DATA_DIR_NESTED | Error banners and messages · error · max 240 | The new folder cannot be inside the current one, or the other way round. | โฟลเดอร์ใหม่อยู่ในโฟลเดอร์เดิมไม่ได้ และกลับกันก็ไม่ได้ |  |  |  |
@@ -299,10 +354,12 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P3 | errors.DOWNLOAD_FAILED | Error banners and messages · error · max 240 | The download failed. Check the internet connection, then try again. | ดาวน์โหลดไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต แล้วลองอีกครั้ง |  |  |  |
 | P3 | errors.FORBIDDEN_ORIGIN | Error banners and messages · error · max 344 | The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173. | เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173 |  |  |  |
 | P3 | errors.IMPORT_TOO_LARGE | Error banners and messages · error · max 240 | This file is too large to import. | ไฟล์ใหญ่เกินกว่าจะนำเข้าได้ |  |  |  |
+| P3 | errors.INVALID_DATE_RANGE | Error banners and messages · error · max 240 | The start date is after the end date. | วันที่เริ่มอยู่หลังวันที่สิ้นสุด |  |  |  |
 | P3 | errors.INVALID_FORMAT | Error banners and messages · error · max 240 | This file format is not supported. | ไม่รองรับรูปแบบไฟล์นี้ |  |  |  |
 | P3 | errors.INVALID_PARAM | Error banners and messages · error · max 240 | The value for {{key}} is out of range. | ค่าของ {{key}} อยู่นอกช่วงที่รับได้ |  |  |  |
 | P3 | errors.INVALID_SETTING | Error banners and messages · error · max 240 | The value for {{key}} is not valid. | ค่าของ {{key}} ไม่ถูกต้อง |  |  |  |
 | P3 | errors.INVALID_TAG | Error banners and messages · error · max 240 | A tag can be at most 40 characters. | แท็กยาวได้ไม่เกิน 40 ตัวอักษร |  |  |  |
+| P3 | errors.NOT_AN_ANSWER | Error banners and messages · error · max 240 | Only the model's answers can be rated or corrected. | ให้คะแนนหรือแก้ได้เฉพาะคำตอบของโมเดล |  |  |  |
 | P3 | errors.NOT_FOUND | Error banners and messages · error · max 240 | The app could not find what was requested. | แอปไม่พบสิ่งที่ร้องขอ |  |  |  |
 | P3 | errors.NOT_SUPPORTED | Error banners and messages · error · max 240 | {{provider}} does not support this action. | {{provider}} ไม่รองรับการทำงานนี้ |  |  |  |
 | P3 | errors.TTS_EMPTY | Error banners and messages · error · max 240 | There is no text to read aloud. | ไม่มีข้อความให้อ่านออกเสียง |  |  |  |

@@ -614,11 +614,6 @@
     "element": "button",
     "maxLength": 26
   },
-  "message.regenerate": {
-    "where": "Chat page, message and its buttons",
-    "element": "button",
-    "maxLength": 20
-  },
   "message.saveAndSend": {
     "where": "Chat page, message and its buttons",
     "element": "button",

@@ -255,11 +255,6 @@ export function MessageItem(props: Props) {
                 {t("voice.readAloudOne")}
               </Button>
             )}
-            {m.status !== "error" && m.status !== "interrupted" && (
-              <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
-                {t("message.regenerate")}
-              </Button>
-            )}
             {reviewable && (
               <ReviewActions
                 m={m}

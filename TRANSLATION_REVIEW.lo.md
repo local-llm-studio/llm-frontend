@@ -95,6 +95,7 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | errors.NOTHING_SELECTED | Error banners and messages · error · max 240 | Select at least one message to share. | ເລືອກຢ່າງໜ້ອຍໜຶ່ງຂໍ້ຄວາມເພື່ອແບ່ງປັນ |  |  |  |
 | P1 | errors.PROVIDER_HTTP_ERROR | Error banners and messages · error · max 240 | {{provider}} returned an error. Try again, or check the {{provider}} app. | {{provider}} ແຈ້ງຂໍ້ຜິດພາດ ລອງໃໝ່ ຫຼື ກວດສອບໃນໂປຣແກຣມ {{provider}} |  |  |  |
 | P1 | errors.PROVIDER_UNREACHABLE | Error banners and messages · error · max 240 | Cannot reach {{provider}} at {{url}}. Check that {{provider}} is running, then try again. | ເຊື່ອມຕໍ່ {{provider}} ທີ່ {{url}} ບໍ່ໄດ້ ກວດສອບວ່າ {{provider}} ເປີດຢູ່ ແລ້ວລອງໃໝ່ |  |  |  |
+| P1 | errors.QUESTION_REQUIRED | Error banners and messages · error · max 240 | Enter the question. | ກະລຸນາໃສ່ຄຳຖາມ. |  |  |  |
 | P1 | errors.STREAM_FAILED | Error banners and messages · error · max 240 | The reply could not be read. Try again. | ອ່ານຄຳຕອບບໍ່ໄດ້ ລອງໃໝ່ |  |  |  |
 | P1 | errors.TRANSCRIBE_FAILED | Error banners and messages · error · max 240 | Speech could not be turned into text. Try again, or choose a smaller speech recognition size in Settings. | ແປງສຽງເປັນຂໍ້ຄວາມບໍ່ໄດ້ ລອງໃໝ່ ຫຼື ເລືອກຂະໜາດໂມເດວຖອດສຽງທີ່ນ້ອຍລົງໃນການຕັ້ງຄ່າ |  |  |  |
 | P1 | errors.TTS_FAILED | Error banners and messages · error · max 240 | The reply could not be read aloud. Try again. | ອ່ານຄຳຕອບອອກສຽງບໍ່ໄດ້ ລອງໃໝ່ |  |  |  |
@@ -109,7 +110,6 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | message.interrupted | Chat page, message and its buttons · message · max 240 | This reply was interrupted when the app closed, so the text is incomplete. | ຄຳຕອບນີ້ຖືກຕັດ ເພາະແອັບປິດໄປລະຫວ່າງຕອບ ຂໍ້ຄວາມຈຶ່ງບໍ່ຄົບ |  |  |  |
 | P1 | message.nextVersion | Chat page, message and its buttons · button · max 20 | Next version | ເວີຊັນຖັດໄປ |  |  |  |
 | P1 | message.prevVersion | Chat page, message and its buttons · button · max 26 | Previous version | ເວີຊັນກ່ອນໜ້າ |  |  |  |
-| P1 | message.regenerate | Chat page, message and its buttons · button · max 20 | Regenerate | ສ້າງຄຳຕອບໃໝ່ |  |  |  |
 | P1 | message.saveAndSend | Chat page, message and its buttons · button · max 21 | Save and send | ບັນທຶກແລ້ວສົ່ງ |  |  |  |
 | P1 | message.seconds | Chat page, message and its buttons · button · max 20 | {{value}} s | {{value}} ວິນາທີ |  |  |  |
 | P1 | message.stop | Chat page, message and its buttons · button · max 20 | Stop | ຢຸດ |  |  |  |
@@ -121,9 +121,29 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P1 | message.versions | Chat page, message and its buttons · button · max 20 | Versions | ເວີຊັນ |  |  |  |
 | P1 | nav.chat | Left icon rail · button · max 20 | Chat | ແຊັດ |  |  |  |
 | P1 | nav.main | Left icon rail · button · max 24 | Main navigation | ເມນູຫຼັກ |  |  |  |
+| P1 | nav.review | Left icon rail · button · max 23 | Review answers | ກວດຄຳຕອບ |  |  |  |
 | P1 | nav.settings | Left icon rail · button · max 20 | Settings | ການຕັ້ງຄ່າ |  |  |  |
 | P1 | providers.lmstudio | Provider names · button · max 20 | LM Studio | LM Studio |  |  |  |
 | P1 | providers.ollama | Provider names · button · max 20 | Ollama | Ollama |  |  |  |
+| P1 | review.bad | Review answers page / rating and correction under a chat answer · button · max 20 | Bad answer | ຄຳຕອບບໍ່ດີ |  |  |  |
+| P1 | review.correct | Review answers page / rating and correction under a chat answer · button · max 29 | Correct the answer | ແກ້ຄຳຕອບ |  |  |  |
+| P1 | review.correctAnswer | Review answers page / rating and correction under a chat answer · button · max 23 | Correct answer | ຄຳຕອບທີ່ຖືກຕ້ອງ |  |  |  |
+| P1 | review.corrected | Review answers page / rating and correction under a chat answer · button · max 20 | Corrected | ແກ້ແລ້ວ |  |  |  |
+| P1 | review.editCorrection | Review answers page / rating and correction under a chat answer · button · max 24 | Edit correction | ແກ້ໄຂຄຳຕອບທີ່ແກ້ |  |  |  |
+| P1 | review.editorHint | Review answers page / rating and correction under a chat answer · tooltip · max 168 | When a similar question is asked in a chat that uses corrected answers, the model sees this answer first. | ເມື່ອມີຄຳຖາມຄ້າຍກັນໃນແຊັດທີ່ເປີດໃຊ້ຄຳຕອບທີ່ແກ້ແລ້ວ, ໂມເດວຈະເຫັນຄຳຕອບນີ້ກ່ອນຕອບ. |  |  |  |
+| P1 | review.good | Review answers page / rating and correction under a chat answer · button · max 20 | Good answer | ຄຳຕອບດີ |  |  |  |
+| P1 | review.kind | Review answers page / rating and correction under a chat answer · button · max 20 | Problem | ບັນຫາ |  |  |  |
+| P1 | review.kinds.other | Review answers page / rating and correction under a chat answer · button · max 20 | Other | ອື່ນໆ |  |  |  |
+| P1 | review.kinds.wrong_answer | Review answers page / rating and correction under a chat answer · button · max 20 | Wrong answer | ຕອບຜິດ |  |  |  |
+| P1 | review.kinds.wrong_translation | Review answers page / rating and correction under a chat answer · button · max 28 | Wrong translation | ແປຜິດ |  |  |  |
+| P1 | review.note | Review answers page / rating and correction under a chat answer · button · max 24 | Note (optional) | ໝາຍເຫດ (ບໍ່ບັງຄັບ) |  |  |  |
+| P1 | review.notePlaceholder | Review answers page / rating and correction under a chat answer · placeholder · max 80 | Why it was wrong | ຜິດຍ້ອນຫຍັງ |  |  |  |
+| P1 | review.rating | Review answers page / rating and correction under a chat answer · button · max 26 | Rate this answer | ໃຫ້ຄະແນນຄຳຕອບນີ້ |  |  |  |
+| P1 | review.saveCorrection | Review answers page / rating and correction under a chat answer · button · max 24 | Save correction | ບັນທຶກຄຳຕອບທີ່ແກ້ |  |  |  |
+| P1 | review.used | Review answers page / rating and correction under a chat answer · label · max 42 | Used {{count}} corrections | ໃຊ້ຄຳຕອບທີ່ແກ້ແລ້ວ {{count}} ຂໍ້ |  |  |  |
+| P1 | review.usedHint | Review answers page / rating and correction under a chat answer · tooltip · max 125 | Corrected answers to similar questions were given to the model for this reply. | ສົ່ງຄຳຕອບທີ່ແກ້ແລ້ວຂອງຄຳຖາມທີ່ຄ້າຍກັນໃຫ້ໂມເດວເບິ່ງກ່ອນຕອບຂໍ້ນີ້. |  |  |  |
+| P1 | review.useInChat | Review answers page / rating and correction under a chat answer · button · max 34 | Use corrected answers | ໃຊ້ຄຳຕອບທີ່ແກ້ແລ້ວ |  |  |  |
+| P1 | review.useInChatHint | Review answers page / rating and correction under a chat answer · tooltip · max 120 | Shows the model your corrections to similar questions. | ໃຫ້ໂມເດວເຫັນຄຳຕອບທີ່ທ່ານແກ້ໄວ້ສຳລັບຄຳຖາມທີ່ຄ້າຍກັນ. |  |  |  |
 | P1 | status.autosaveDb | Status bar (bottom) · label · max 45 | Auto-save on (database only) | ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນເທົ່ານັ້ນ) |  |  |  |
 | P1 | status.autosaveFiles | Status bar (bottom) · label · max 53 | Auto-save on (database and files) | ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນ ແລະ ໄຟລ໌) |  |  |  |
 | P1 | status.backendDown | Status bar (bottom) · label · max 40 | App server not reachable | ເຊື່ອມຕໍ່ເຊີບເວີຂອງແອັບບໍ່ໄດ້ |  |  |  |
@@ -212,6 +232,40 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P2 | panel.title | Chat settings panel (right column) · heading · max 40 | This chat | ແຊັດນີ້ |  |  |  |
 | P2 | panel.unsaved | Chat settings panel (right column) · label · max 69 | Not saved yet (Ctrl+Enter or click outside) | ຍັງບໍ່ໄດ້ບັນທຶກ (Ctrl+Enter ຫຼື ຄລິກນອກຊ່ອງ) |  |  |  |
 | P2 | panel.useDefault | Chat settings panel (right column) · button · max 20 | Use default | ໃຊ້ຄ່າເລີ່ມຕົ້ນ |  |  |  |
+| P2 | review.add | Review answers page / rating and correction under a chat answer · button · max 23 | Add correction | ເພີ່ມຄຳຕອບທີ່ແກ້ |  |  |  |
+| P2 | review.addTitle | Review answers page / rating and correction under a chat answer · heading · max 40 | New correction | ຄຳຕອບທີ່ແກ້ໃໝ່ |  |  |  |
+| P2 | review.allKinds | Review answers page / rating and correction under a chat answer · button · max 20 | All problems | ທຸກບັນຫາ |  |  |  |
+| P2 | review.chatDeleted | Review answers page / rating and correction under a chat answer · button · max 20 | Chat deleted | ແຊັດຖືກລຶບແລ້ວ |  |  |  |
+| P2 | review.confirmDelete | Review answers page / rating and correction under a chat answer · button · max 24 | Delete for good | ຢືນຢັນລຶບ |  |  |  |
+| P2 | review.correctionsEmpty | Review answers page / rating and correction under a chat answer · label · max 40 | No corrected answers yet. | ຍັງບໍ່ມີຄຳຕອບທີ່ແກ້ແລ້ວ. |  |  |  |
+| P2 | review.delete | Review answers page / rating and correction under a chat answer · button · max 20 | Delete | ລຶບ |  |  |  |
+| P2 | review.edit | Review answers page / rating and correction under a chat answer · button · max 20 | Edit | ແກ້ໄຂ |  |  |  |
+| P2 | review.enabled | Review answers page / rating and correction under a chat answer · button · max 28 | Use when chatting | ໃຊ້ຕອນແຊັດ |  |  |  |
+| P2 | review.export.body | Review answers page / rating and correction under a chat answer · message · max 240 | One conversation per line in chat-message format, for fine-tuning tools such as Unsloth. The file is saved on this PC only. | ໜຶ່ງແຖວຕໍ່ໜຶ່ງບົດສົນທະນາໃນຮູບແບບ chat-message ສຳລັບເຄື່ອງມື fine-tune ເຊັ່ນ Unsloth. ໄຟລ໌ຈະບັນທຶກໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. |  |  |  |
+| P2 | review.export.button | Review answers page / rating and correction under a chat answer · button · max 20 | Export JSONL | ສົ່ງອອກ JSONL |  |  |  |
+| P2 | review.export.corrections | Review answers page / rating and correction under a chat answer · label · max 79 | Corrected answers (only those used when chatting) | ຄຳຕອບທີ່ແກ້ແລ້ວ (ສະເພາະທີ່ເປີດໃຊ້) |  |  |  |
+| P2 | review.export.done | Review answers page / rating and correction under a chat answer · label · max 45 | Exported {{count}} examples. | ສົ່ງອອກ {{count}} ຕົວຢ່າງແລ້ວ |  |  |  |
+| P2 | review.export.from | Review answers page / rating and correction under a chat answer · button · max 20 | From | ຕັ້ງແຕ່ |  |  |  |
+| P2 | review.export.include | Review answers page / rating and correction under a chat answer · button · max 20 | Include | ລວມ |  |  |  |
+| P2 | review.export.includeSystem | Review answers page / rating and correction under a chat answer · label · max 52 | Include the chat's system prompt | ລວມ System prompt ຂອງແຊັດ |  |  |  |
+| P2 | review.export.nothing | Review answers page / rating and correction under a chat answer · label · max 48 | Nothing matches these options. | ບໍ່ມີຂໍ້ມູນທີ່ກົງກັບຕົວເລືອກນີ້. |  |  |  |
+| P2 | review.export.redact | Review answers page / rating and correction under a chat answer · label · max 103 | Hide emails, phone numbers and 13-digit ID numbers (best effort) | ເຊື່ອງອີເມວ, ເບີໂທ ແລະ ເລກບັດປະຈຳຕົວ 13 ຫຼັກ (ເທົ່າທີ່ເຮັດໄດ້) |  |  |  |
+| P2 | review.export.thumbsUp | Review answers page / rating and correction under a chat answer · label · max 80 | Answers rated 👍, with the conversation before them | ຄຳຕອບທີ່ໄດ້ 👍 ພ້ອມບົດສົນທະນາກ່ອນໜ້າ |  |  |  |
+| P2 | review.export.title | Review answers page / rating and correction under a chat answer · heading · max 45 | Export training data (JSONL) | ສົ່ງອອກຂໍ້ມູນ train (JSONL) |  |  |  |
+| P2 | review.export.to | Review answers page / rating and correction under a chat answer · button · max 20 | To | ເຖິງ |  |  |  |
+| P2 | review.export.warning | Review answers page / rating and correction under a chat answer · message · max 240 | Hiding is not guaranteed: unusual formats can be missed. Check the file before you use or share it. | ການເຊື່ອງບໍ່ຮັບປະກັນ, ຮູບແບບທີ່ແປກອາດຫຼຸດໄດ້. ກວດໄຟລ໌ກ່ອນນຳໄປໃຊ້ ຫຼື ສົ່ງຕໍ່. |  |  |  |
+| P2 | review.intro | Review answers page / rating and correction under a chat answer · message · max 412 | Local models do not learn from chats on their own. Rate answers and write the right answer for wrong ones: the app shows those corrections to the model when a similar question comes up. You can also export them to train (fine-tune) a model outside this app. | ໂມເດວໃນເຄື່ອງບໍ່ໄດ້ຮຽນຮູ້ຈາກການແຊັດເອງ. ໃຫ້ຄະແນນຄຳຕອບ ແລະ ຂຽນຄຳຕອບທີ່ຖືກສຳລັບຄຳຕອບທີ່ຜິດ, ແລ້ວແອັບຈະສົ່ງຄຳຕອບທີ່ແກ້ແລ້ວໃຫ້ໂມເດວເບິ່ງເມື່ອມີຄຳຖາມຄ້າຍກັນ. ທ່ານຍັງສາມາດສົ່ງອອກຂໍ້ມູນນີ້ໄປ train (fine-tune) ໂມເດວນອກແອັບໄດ້ນຳ. |  |  |  |
+| P2 | review.modelAnswer | Review answers page / rating and correction under a chat answer · button · max 23 | Model's answer | ຄຳຕອບຂອງໂມເດວ |  |  |  |
+| P2 | review.notWrong | Review answers page / rating and correction under a chat answer · button · max 20 | Not wrong | ບໍ່ຜິດ |  |  |  |
+| P2 | review.off | Review answers page / rating and correction under a chat answer · button · max 20 | Not used | ບໍ່ໄດ້ໃຊ້ |  |  |  |
+| P2 | review.originalAnswer | Review answers page / rating and correction under a chat answer · label · max 40 | Model's original answer | ຄຳຕອບເດີມຂອງໂມເດວ |  |  |  |
+| P2 | review.question | Review answers page / rating and correction under a chat answer · button · max 20 | Question | ຄຳຖາມ |  |  |  |
+| P2 | review.queueEmpty | Review answers page / rating and correction under a chat answer · label · max 98 | No answers waiting. Answers you mark 👎 in a chat appear here. | ບໍ່ມີຄຳຕອບທີ່ລໍຖ້າແກ້. ຄຳຕອບທີ່ທ່ານກົດ 👎 ໃນແຊັດຈະມາສະແດງຢູ່ນີ້. |  |  |  |
+| P2 | review.search | Review answers page / rating and correction under a chat answer · button · max 29 | Search corrections | ຊອກຫາຄຳຕອບທີ່ແກ້ |  |  |  |
+| P2 | review.tabs.corrections | Review answers page / rating and correction under a chat answer · button · max 28 | Corrected answers | ຄຳຕອບທີ່ແກ້ແລ້ວ |  |  |  |
+| P2 | review.tabs.export | Review answers page / rating and correction under a chat answer · button · max 31 | Export for training | ສົ່ງອອກເພື່ອ train |  |  |  |
+| P2 | review.tabs.queue | Review answers page / rating and correction under a chat answer · button · max 36 | To correct ({{count}}) | ລໍຖ້າແກ້ ({{count}}) |  |  |  |
+| P2 | review.title | Review answers page / rating and correction under a chat answer · heading · max 40 | Review answers | ກວດຄຳຕອບ |  |  |  |
 | P2 | search.count | Chat list, search results · button · max 28 | {{count}} results | ພົບ {{count}} ລາຍການ |  |  |  |
 | P2 | search.inTitle | Chat list, search results · heading · max 40 | Chat title | ຊື່ແຊັດ |  |  |  |
 | P2 | search.results | Chat list, search results · button · max 23 | Search results | ຜົນການຄົ້ນຫາ |  |  |  |
@@ -290,6 +344,7 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P3 | errors.AUDIO_TOO_LARGE | Error banners and messages · error · max 240 | The recording is too long. Record a shorter message. | ສຽງທີ່ອັດຍາວເກີນໄປ ລອງອັດໃຫ້ສັ້ນລົງ |  |  |  |
 | P3 | errors.CANNOT_EDIT | Error banners and messages · error · max 240 | Only your own messages can be edited. | ແກ້ໄຂໄດ້ສະເພາະຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ |  |  |  |
 | P3 | errors.CANNOT_REGENERATE | Error banners and messages · error · max 240 | Only replies from the model can be regenerated. | ສ້າງຄຳຕອບໃໝ່ໄດ້ສະເພາະຂໍ້ຄວາມທີ່ໂມເດວຕອບເທົ່ານັ້ນ |  |  |  |
+| P3 | errors.CORRECTION_NOT_FOUND | Error banners and messages · error · max 240 | This correction no longer exists. | ບໍ່ພົບຄຳຕອບທີ່ແກ້ນີ້ແລ້ວ. |  |  |  |
 | P3 | errors.DATA_DIR_FROM_ENV | Error banners and messages · error · max 240 | The data folder is set by DATA_DIR in .env, so it cannot be changed here. | ໂຟນເດີຂໍ້ມູນຖືກກຳນົດດ້ວຍ DATA_DIR ໃນໄຟລ໌ .env ຈຶ່ງປ່ຽນທີ່ນີ້ບໍ່ໄດ້ |  |  |  |
 | P3 | errors.DATA_DIR_INVALID | Error banners and messages · error · max 240 | "{{path}}" is not a full folder path. Use a form like E:\\LocalLLMStudio. | "{{path}}" ບໍ່ແມ່ນທີ່ຢູ່ໂຟນເດີແບບເຕັມ ໃຊ້ຮູບແບບເຊັ່ນ E:\\LocalLLMStudio |  |  |  |
 | P3 | errors.DATA_DIR_NESTED | Error banners and messages · error · max 240 | The new folder cannot be inside the current one, or the other way round. | ໂຟນເດີໃໝ່ຢູ່ໃນໂຟນເດີເດີມບໍ່ໄດ້ ແລະ ກົງກັນຂ້າມກໍບໍ່ໄດ້ |  |  |  |
@@ -299,10 +354,12 @@ Do not change the Key, English or Term columns. Mode: `translate`, `transliterat
 | P3 | errors.DOWNLOAD_FAILED | Error banners and messages · error · max 240 | The download failed. Check the internet connection, then try again. | ດາວໂຫຼດບໍ່ສຳເລັດ ກວດສອບອິນເຕີເນັດ ແລ້ວລອງໃໝ່ |  |  |  |
 | P3 | errors.FORBIDDEN_ORIGIN | Error banners and messages · error · max 344 | The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173. | ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173 |  |  |  |
 | P3 | errors.IMPORT_TOO_LARGE | Error banners and messages · error · max 240 | This file is too large to import. | ໄຟລ໌ໃຫຍ່ເກີນກວ່າຈະນຳເຂົ້າໄດ້ |  |  |  |
+| P3 | errors.INVALID_DATE_RANGE | Error banners and messages · error · max 240 | The start date is after the end date. | ວັນທີເລີ່ມຢູ່ຫຼັງວັນທີສິ້ນສຸດ. |  |  |  |
 | P3 | errors.INVALID_FORMAT | Error banners and messages · error · max 240 | This file format is not supported. | ບໍ່ຮອງຮັບຮູບແບບໄຟລ໌ນີ້ |  |  |  |
 | P3 | errors.INVALID_PARAM | Error banners and messages · error · max 240 | The value for {{key}} is out of range. | ຄ່າຂອງ {{key}} ຢູ່ນອກຂອບເຂດທີ່ຮັບໄດ້ |  |  |  |
 | P3 | errors.INVALID_SETTING | Error banners and messages · error · max 240 | The value for {{key}} is not valid. | ຄ່າຂອງ {{key}} ບໍ່ຖືກຕ້ອງ |  |  |  |
 | P3 | errors.INVALID_TAG | Error banners and messages · error · max 240 | A tag can be at most 40 characters. | ແທັກຍາວໄດ້ບໍ່ເກີນ 40 ຕົວອັກສອນ |  |  |  |
+| P3 | errors.NOT_AN_ANSWER | Error banners and messages · error · max 240 | Only the model's answers can be rated or corrected. | ໃຫ້ຄະແນນ ຫຼື ແກ້ໄດ້ສະເພາະຄຳຕອບຂອງໂມເດວ. |  |  |  |
 | P3 | errors.NOT_FOUND | Error banners and messages · error · max 240 | The app could not find what was requested. | ແອັບບໍ່ພົບສິ່ງທີ່ຮ້ອງຂໍ |  |  |  |
 | P3 | errors.NOT_SUPPORTED | Error banners and messages · error · max 240 | {{provider}} does not support this action. | {{provider}} ບໍ່ຮອງຮັບການເຮັດວຽກນີ້ |  |  |  |
 | P3 | errors.TTS_EMPTY | Error banners and messages · error · max 240 | There is no text to read aloud. | ບໍ່ມີຂໍ້ຄວາມໃຫ້ອ່ານອອກສຽງ |  |  |  |
