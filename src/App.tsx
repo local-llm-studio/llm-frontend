@@ -8,6 +8,7 @@ import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
 import { ChatPage } from "@/pages/ChatPage";
+import { ComparePage } from "@/pages/ComparePage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
@@ -59,6 +60,7 @@ export function App() {
 }
 
 function OtherPage({ page }: { page: Page }) {
+  if (page === "compare") return <ComparePage />;
   if (page === "models") return <ModelsPage />;
   if (page === "review") return <ReviewPage />;
   return <SettingsPage />;

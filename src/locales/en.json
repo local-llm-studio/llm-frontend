@@ -23,7 +23,8 @@
     "chat": "Chat",
     "settings": "Settings",
     "review": "Review answers",
-    "models": "Models"
+    "models": "Models",
+    "compare": "Compare models"
   },
   "chatList": {
     "label": "Chats",
@@ -393,6 +394,22 @@
     "unload": "Unload",
     "delete": "Delete",
     "confirmDelete": "Delete for good"
+  },
+  "compare": {
+    "title": "Compare models",
+    "prompt": "Prompt",
+    "promptPlaceholder": "Type one question to send to every model.",
+    "model": "Model {{n}}",
+    "chooseModel": "Choose a model",
+    "addModel": "Add model",
+    "removeModel": "Remove model {{n}}",
+    "run": "Run on all",
+    "oneAtATime": "Models answer one after another, so each gets the whole GPU and the times are fair.",
+    "vramWarning": "These models together take {{size}} GB, more than the GPU's {{vram}} GB of VRAM. Each one is loaded in turn; large ones may run partly on the CPU and be slower.",
+    "waiting": "Waiting",
+    "continue": "Continue as chat",
+    "recent": "Recent comparisons",
+    "deleteRun": "Delete comparison: {{title}}"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

@@ -26,6 +26,7 @@ const WHERE = {
   settings: "Settings page",
   system: "Settings > System card",
   dataFolder: "Settings > Data folder dialog",
+  compare: "Compare page (one prompt, several models side by side)",
   models: "Models page (download, delete, unload models)",
   review: "Review answers page / rating and correction under a chat answer",
   errors: "Error banners and messages",

@@ -179,6 +179,76 @@
     "element": "button",
     "maxLength": 20
   },
+  "compare.addModel": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "compare.chooseModel": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "compare.continue": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "compare.deleteRun": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "compare.model": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "compare.oneAtATime": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "compare.prompt": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "compare.promptPlaceholder": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "compare.recent": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "compare.removeModel": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "compare.run": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "compare.title": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "compare.vramWarning": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "message",
+    "maxLength": 256
+  },
+  "compare.waiting": {
+    "where": "Compare page (one prompt, several models side by side)",
+    "element": "button",
+    "maxLength": 20
+  },
   "composer.label": {
     "where": "Chat page, message box",
     "element": "aria",
@@ -818,6 +888,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 20
+  },
+  "nav.compare": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 23
   },
   "nav.main": {
     "where": "Left icon rail",
