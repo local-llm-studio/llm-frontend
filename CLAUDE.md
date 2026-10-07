@@ -50,6 +50,9 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
 - **Phase 4 pages** (`pages/ModelsPage.tsx`, `pages/ComparePage.tsx`): Models polls `/api/pulls`
   only while a download runs; Compare streams each target in turn with `postStream` and keeps the
   live answers in component state (not the chat stream store).
+- **Knowledge** (`pages/KnowledgePage.tsx`, `api/knowledge.ts`): uploads send the `File` as the
+  raw body (`uploadDocument`, not `api()`, which forces JSON headers); documents are polled while
+  indexing. `MessageItem` shows `message.sources`; the panel switch reads `/api/knowledge/status`.
 - **Stream store.** `done` releases the composer; the stream may stay open for a `title` event,
   which refreshes the chat list. `summarizing` arrives before `start` on long chats.
 - **Errors.**
