@@ -227,6 +227,7 @@
   "review.editCorrection": "P1",
   "review.editorHint": "P1",
   "review.enabled": "P2",
+  "review.export.allChats": "P2",
   "review.export.body": "P2",
   "review.export.button": "P2",
   "review.export.corrections": "P2",

@@ -1139,6 +1139,11 @@
     "element": "button",
     "maxLength": 28
   },
+  "review.export.allChats": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 74
+  },
   "review.export.body": {
     "where": "Review answers page / rating and correction under a chat answer",
     "element": "message",

@@ -375,7 +375,8 @@
       "button": "Export JSONL",
       "done_one": "Exported {{count}} example.",
       "done_other": "Exported {{count}} examples.",
-      "nothing": "Nothing matches these options."
+      "nothing": "Nothing matches these options.",
+      "allChats": "Every chat (its current version, rated or not)"
     }
   },
   "models": {

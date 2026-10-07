@@ -14,7 +14,7 @@ export interface NewCorrection {
 export type CorrectionPatch = Partial<Pick<Correction, "question" | "corrected_answer" | "kind" | "note" | "enabled">>;
 
 export interface DatasetOptions {
-  sources: ("corrections" | "thumbs_up")[];
+  sources: ("corrections" | "thumbs_up" | "all_chats")[];
   date_from: string | null;
   date_to: string | null;
   redact: boolean;

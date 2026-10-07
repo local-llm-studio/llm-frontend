@@ -323,6 +323,15 @@ function ExportTab() {
           <input
             type="checkbox"
             className="mt-1"
+            checked={opts.sources.includes("all_chats")}
+            onChange={(e) => toggleSource("all_chats", e.target.checked)}
+          />
+          {t("review.export.allChats")}
+        </label>
+        <label className={check}>
+          <input
+            type="checkbox"
+            className="mt-1"
             checked={opts.include_system}
             onChange={(e) => set({ include_system: e.target.checked })}
           />

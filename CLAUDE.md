@@ -47,6 +47,11 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
   sit under each finished reply (`MessageItem` gets `onRate`/`onCorrect`, so it stays hook-free for
   tests); `CorrectionEditor` is shared with the Review page. Tabs: queue of 👎 answers, corrections
   list, JSONL export. Review mutations invalidate `["chat"]` and `["review"]`.
+- **Phase 4 pages** (`pages/ModelsPage.tsx`, `pages/ComparePage.tsx`): Models polls `/api/pulls`
+  only while a download runs; Compare streams each target in turn with `postStream` and keeps the
+  live answers in component state (not the chat stream store).
+- **Stream store.** `done` releases the composer; the stream may stay open for a `title` event,
+  which refreshes the chat list. `summarizing` arrives before `start` on long chats.
 - **Errors.**
   - The backend sends only `{code, params}`.
   - Show them with `errorMessage` / `errorText` (`api/client.ts`), which translate `errors.<CODE>`
