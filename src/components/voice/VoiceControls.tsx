@@ -80,6 +80,8 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
             : t("voice.stopRecording")
           : t("voice.transcribing");
   return (
+    <>
+    {always && (mic === "listening" || mic === "recording") && !paused && <MicMeter />}
     <Button
       onClick={toggle}
       // In hands-free mode the button stays clickable so listening can always be stopped.
@@ -98,6 +100,35 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       {mic === "listening" && !paused && <span aria-hidden className="mr-1 inline-block size-2 rounded-full bg-ok motion-safe:animate-pulse" />}
       {label}
     </Button>
+    </>
+  );
+}
+
+/**
+ * How loud the microphone is, with a mark where speech starts to count. If the bar never passes
+ * the mark while talking, the microphone is too quiet (Windows sound settings) or too far away.
+ */
+function MicMeter() {
+  const { t } = useTranslation();
+  const { micLevel, micThreshold } = useVoice();
+  // Square root so quiet levels are still visible; 0.1 RMS fills the bar.
+  const pos = (v: number) => Math.min(100, Math.sqrt(v / 0.1) * 100);
+  return (
+    <span
+      role="meter"
+      aria-label={t("voice.micLevel")}
+      aria-valuemin={0}
+      aria-valuemax={1}
+      aria-valuenow={Number(micLevel.toFixed(3))}
+      title={t("voice.micLevelHint")}
+      className="relative mb-2.5 inline-block h-2 w-14 shrink-0 overflow-hidden rounded-full bg-line"
+    >
+      <i
+        className={cn("block h-full", micLevel > micThreshold ? "bg-rec" : "bg-ok")}
+        style={{ width: `${pos(micLevel)}%` }}
+      />
+      <i aria-hidden className="absolute top-0 h-full w-0.5 bg-ink" style={{ left: `${pos(micThreshold)}%` }} />
+    </span>
   );
 }
 

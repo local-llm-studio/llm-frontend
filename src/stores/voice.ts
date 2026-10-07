@@ -34,6 +34,9 @@ interface VoiceState {
   needsGesture: boolean;
   /** Hands-free listening is paused while a reply is written or read aloud. */
   paused: boolean;
+  /** Live microphone loudness and the speech threshold (hands-free mode), for the level meter. */
+  micLevel: number;
+  micThreshold: number;
   /** The user stopped hands-free listening; do not start it again by itself. */
   handsFreeStopped: boolean;
   error: ApiError | null;
@@ -185,6 +188,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     };
     detector = new SilenceDetector(stream!, ALWAYS_SILENCE_MS, {
       onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
+      onLevel: (level, threshold) => set({ micLevel: level, micThreshold: threshold }),
       onSpeechStart: () => recorder && set({ mic: "recording" }),
       onSilence: () => {
         if (!recorder || cutting) return;
@@ -218,6 +222,8 @@ export const useVoice = create<VoiceState>((set, get) => {
     mode: null,
     needsGesture: false,
     paused: false,
+    micLevel: 0,
+    micThreshold: 0,
     handsFreeStopped: false,
     error: null,
     speaking: false,
@@ -252,7 +258,7 @@ export const useVoice = create<VoiceState>((set, get) => {
 
     stopMic: () => {
       closeSession();
-      set({ mic: "idle", mode: null, needsGesture: false, paused: false });
+      set({ mic: "idle", mode: null, needsGesture: false, paused: false, micLevel: 0, micThreshold: 0 });
     },
 
     speak: async (markdown) => {

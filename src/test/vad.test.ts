@@ -66,4 +66,26 @@ describe("SilenceDetector", () => {
     expect(onSilence).not.toHaveBeenCalled();
     d.stop();
   });
+
+  it("a click while the mic opens does not make normal speech too quiet to count", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSpeechStart = vi.fn();
+    const levels: number[] = [];
+    const d = new SilenceDetector({} as MediaStream, 1200, {
+      onSpeechStart,
+      onSilence: vi.fn(),
+      onLevel: (_level, threshold) => levels.push(threshold),
+    });
+    level = 0.3; // mouse click picked up by the mic
+    d.start();
+    vi.advanceTimersByTime(60);
+    level = 0.002; // quiet room
+    vi.advanceTimersByTime(2000);
+    level = 0.03; // quiet speech from a laptop mic
+    vi.advanceTimersByTime(300);
+    expect(onSpeechStart).toHaveBeenCalledOnce();
+    expect(Math.max(...levels)).toBeLessThanOrEqual(0.04); // threshold is capped
+    d.stop();
+  });
 });

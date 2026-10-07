@@ -276,7 +276,9 @@
     "stopListening": "Click to stop listening (Ctrl+Space)",
     "clickToStart": "Click anywhere to start listening",
     "pausedReply": "Waiting for the reply…",
-    "pausedSpeaking": "Reading aloud… (Esc to skip)"
+    "pausedSpeaking": "Reading aloud… (Esc to skip)",
+    "micLevel": "Microphone level",
+    "micLevelHint": "Speech counts once the bar passes the mark. If it never does, raise the microphone level in Windows sound settings."
   },
   "dataFolder": {
     "change": "Change folder",
