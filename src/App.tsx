@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSettings } from "@/api/settings";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
+import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { ChatList } from "@/components/shell/ChatList";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
@@ -50,6 +51,7 @@ export function App() {
         </div>
       )}
       <StatusBar />
+      <ChatDialogs />
     </div>
   );
 }

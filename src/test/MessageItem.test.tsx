@@ -15,6 +15,8 @@ const base: Message = {
   provider: "ollama",
   duration_ms: 3200,
   tokens_per_sec: 41,
+  prompt_tokens: null,
+  completion_tokens: null,
   rating: null,
   error_code: null,
   created_at: "2026-10-07T10:00:00Z",

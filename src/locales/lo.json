@@ -6,7 +6,9 @@
     "notAvailable": "ບໍ່ມີຂໍ້ມູນ",
     "retry": "ລອງໃໝ່",
     "dismiss": "ປິດ",
-    "loading": "ກຳລັງໂຫຼດ…"
+    "loading": "ກຳລັງໂຫຼດ…",
+    "cancel": "ຍົກເລີກ",
+    "save": "ບັນທຶກ"
   },
   "languages": {
     "en": "English",
@@ -32,6 +34,14 @@
       "thisWeek": "ອາທິດນີ້",
       "older": "ກ່ອນໜ້ານີ້"
     }
+  },
+  "chatMenu": {
+    "label": "ການເຮັດວຽກສຳລັບ {{title}}",
+    "rename": "ປ່ຽນຊື່",
+    "pin": "ປັກໝຸດ",
+    "unpin": "ເຊົາປັກໝຸດ",
+    "tags": "ແກ້ໄຂແທັກ",
+    "delete": "ລຶບ"
   },
   "chat": {
     "untitled": "ແຊັດໃໝ່",
@@ -67,7 +77,27 @@
     "empty": "ສ້າງ ຫຼື ເປີດແຊັດເພື່ອປັບການຕັ້ງຄ່າ",
     "selectModel": "ເລືອກໂມເດວ",
     "refreshModels": "ໂຫຼດລາຍການໂມເດວໃໝ່",
-    "noModels": "ບໍ່ພົບໂມເດວໃນ {{provider}} ໃຫ້ດາວໂຫຼດໂມເດວໃນໂປຣແກຣມນັ້ນກ່ອນ"
+    "noModels": "ບໍ່ພົບໂມເດວໃນ {{provider}} ໃຫ້ດາວໂຫຼດໂມເດວໃນໂປຣແກຣມນັ້ນກ່ອນ",
+    "default": "ຄ່າເລີ່ມຕົ້ນ",
+    "useDefault": "ໃຊ້ຄ່າເລີ່ມຕົ້ນ",
+    "contextSetOnLoad": "{{provider}} ກຳນົດຄ່ານີ້ຕອນໂຫຼດໂມເດວ ໃຫ້ປ່ຽນໃນ {{provider}}",
+    "contextUsed": "context ທີ່ໃຊ້ໄປ",
+    "contextLimitUnknown": "ບໍ່ຮູ້ຂີດຈຳກັດ ຕັ້ງຄວາມຍາວ context ເພື່ອເບິ່ງວ່າແຊັດໃກ້ເຕັມປານໃດ",
+    "contextNear": "ໃກ້ຮອດຂີດຈຳກັດແລ້ວ ເລີ່ມແຊັດໃໝ່ເພື່ອໃຫ້ຄຳຕອບຍັງຖືກຕ້ອງ",
+    "contextOver": "ເກີນຂີດຈຳກັດແລ້ວ ໂມເດວບໍ່ເຫັນຊ່ວງຕົ້ນຂອງແຊັດນີ້"
+  },
+  "dialogs": {
+    "renameTitle": "ປ່ຽນຊື່ແຊັດ",
+    "renameLabel": "ຊື່ແຊັດ",
+    "tagsTitle": "ແກ້ໄຂແທັກ",
+    "tagsHint": "ກົດ Enter ເພື່ອເພີ່ມແທັກ",
+    "tagsCurrent": "ແທັກຂອງແຊັດນີ້",
+    "tagsNone": "ຍັງບໍ່ມີແທັກ",
+    "tagsPlaceholder": "ເພີ່ມແທັກ",
+    "tagRemove": "ລຶບແທັກ {{tag}}",
+    "deleteTitle": "ລຶບແຊັດນີ້ບໍ?",
+    "deleteBody": "\"{{title}}\" ແລະ ຂໍ້ຄວາມທັງໝົດຈະຖືກລຶບອອກຈາກເຄື່ອງນີ້ ແລະ ກູ້ຄືນບໍ່ໄດ້",
+    "deleteConfirm": "ລຶບ"
   },
   "providers": {
     "ollama": "Ollama",
@@ -125,6 +155,7 @@
     "MESSAGE_NOT_FOUND": "ບໍ່ພົບຂໍ້ຄວາມນີ້ແລ້ວ",
     "CANNOT_REGENERATE": "ສ້າງຄຳຕອບໃໝ່ໄດ້ສະເພາະຂໍ້ຄວາມທີ່ໂມເດວຕອບເທົ່ານັ້ນ",
     "NOT_SUPPORTED": "{{provider}} ບໍ່ຮອງຮັບການເຮັດວຽກນີ້",
-    "STREAM_FAILED": "ອ່ານຄຳຕອບບໍ່ໄດ້ ລອງໃໝ່"
+    "STREAM_FAILED": "ອ່ານຄຳຕອບບໍ່ໄດ້ ລອງໃໝ່",
+    "INVALID_TAG": "ແທັກຍາວໄດ້ບໍ່ເກີນ 40 ຕົວອັກສອນ"
   }
 }

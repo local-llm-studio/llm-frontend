@@ -6,12 +6,13 @@ import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/input";
 import { MODEL_SELECT_ID } from "@/pages/ChatPage";
+import { ContextMeter } from "./ContextMeter";
+import { ParamFields } from "./ParamFields";
 import { useUi } from "@/stores/ui";
 
 const label = "grid gap-[3px] text-[12.5px] text-mute";
 
-// Provider, model and system prompt for the open chat. Temperature, max tokens,
-// context length and the context meter arrive in Phase 1 step 3.
+// Provider, model, system prompt and model settings for the open chat, plus the context meter.
 export function ChatSettingsPanel() {
   const { t } = useTranslation();
   const chatId = useUi((s) => s.selectedChatId);
@@ -38,6 +39,10 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
   const names = models.data?.map((m) => m.name) ?? [];
   // Keep a saved model visible even if the provider no longer lists it.
   const options = chat.model && !names.includes(chat.model) ? [chat.model, ...names] : names;
+  const provider = providers.data?.find((p) => p.name === chat.provider);
+  const modelContext = models.data?.find((m) => m.name === chat.model)?.context_length ?? null;
+  // Ollama: the chat's own setting. LM Studio: the value the model was loaded with.
+  const contextLimit = provider?.capabilities.context_per_request ? (chat.params.num_ctx ?? null) : modelContext;
 
   return (
     <>
@@ -97,6 +102,10 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
           onBlur={() => system !== chat.system_prompt && update.mutate({ system_prompt: system })}
         />
       </label>
+
+      <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
+
+      <ContextMeter messages={chat.messages} limit={contextLimit} />
 
       {update.isError && (
         <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">

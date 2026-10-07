@@ -5,13 +5,14 @@ import { errorMessage } from "@/api/client";
 import type { ChatSummary } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ChatMenu } from "./ChatMenu";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 
 const GROUPS: DateGroup[] = ["today", "thisWeek", "older"];
 
-// Search, import/export and the chat menu arrive in later Phase 1 steps (disabled for now).
+// Search and import/export arrive in later Phase 1 steps (disabled for now).
 export function ChatList() {
   const { t, i18n } = useTranslation();
   const chats = useChats();
@@ -32,22 +33,28 @@ export function ChatList() {
     items: list.filter((c) => !c.pinned && dateGroup(c.updated_at) === g),
   }));
 
-  const row = (c: ChatSummary) => (
-    <li key={c.id}>
-      <button
-        type="button"
-        onClick={() => selectChat(c.id)}
-        aria-current={c.id === selectedChatId ? "true" : undefined}
-        className={cn(
-          "block w-full border-l-[3px] border-transparent px-3.5 py-2 text-left",
-          c.id === selectedChatId && "border-acc bg-acc-soft",
-        )}
-      >
-        <b className="block truncate font-medium">{c.title || t("chat.untitled")}</b>
-        <small className="text-mute">{formatListDate(c.updated_at, i18n.language)}</small>
-      </button>
-    </li>
-  );
+  const row = (c: ChatSummary) => {
+    const title = c.title || t("chat.untitled");
+    return (
+      <li key={c.id} className={cn("relative border-l-[3px] border-transparent", c.id === selectedChatId && "border-acc bg-acc-soft")}>
+        <button
+          type="button"
+          onClick={() => selectChat(c.id)}
+          aria-current={c.id === selectedChatId ? "true" : undefined}
+          className="block w-full py-2 pr-9 pl-3.5 text-left"
+        >
+          <b className="block truncate font-medium">{title}</b>
+          <small className="text-mute">{formatListDate(c.updated_at, i18n.language)}</small>
+          {c.tags.map((tag) => (
+            <span key={tag} className="ml-1 inline-block rounded-full border border-line px-2 text-xs text-mute">
+              {tag}
+            </span>
+          ))}
+        </button>
+        <ChatMenu chat={c} title={title} />
+      </li>
+    );
+  };
 
   const section = (key: string, title: string, items: ChatSummary[]) =>
     items.length > 0 && (

@@ -74,3 +74,32 @@ export function useLoadedModels(provider: ProviderName | null, enabled: boolean)
     retry: false,
   });
 }
+
+export function useDeleteChat() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api<{ deleted: string }>(`/api/chats/${id}`, { method: "DELETE" }),
+    onSuccess: ({ deleted }) => {
+      qc.removeQueries({ queryKey: ["chat", deleted] });
+      void qc.invalidateQueries({ queryKey: ["chats"] });
+      void qc.invalidateQueries({ queryKey: ["tags"] });
+    },
+  });
+}
+
+export function useTags() {
+  return useQuery({ queryKey: ["tags"], queryFn: () => api<string[]>("/api/tags") });
+}
+
+export function useSetTags(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (names: string[]) =>
+      api<ChatDetail>(`/api/chats/${id}/tags`, { method: "PUT", body: JSON.stringify({ names }) }),
+    onSuccess: (chat) => {
+      qc.setQueryData(["chat", chat.id], chat);
+      void qc.invalidateQueries({ queryKey: ["chats"] });
+      void qc.invalidateQueries({ queryKey: ["tags"] });
+    },
+  });
+}

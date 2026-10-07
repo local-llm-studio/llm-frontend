@@ -6,7 +6,9 @@
     "notAvailable": "ไม่พร้อมใช้งาน",
     "retry": "ลองอีกครั้ง",
     "dismiss": "ปิด",
-    "loading": "กำลังโหลด…"
+    "loading": "กำลังโหลด…",
+    "cancel": "ยกเลิก",
+    "save": "บันทึก"
   },
   "languages": {
     "en": "English",
@@ -32,6 +34,14 @@
       "thisWeek": "สัปดาห์นี้",
       "older": "ก่อนหน้านี้"
     }
+  },
+  "chatMenu": {
+    "label": "การทำงานสำหรับ {{title}}",
+    "rename": "เปลี่ยนชื่อ",
+    "pin": "ปักหมุด",
+    "unpin": "เลิกปักหมุด",
+    "tags": "แก้ไขแท็ก",
+    "delete": "ลบ"
   },
   "chat": {
     "untitled": "แชตใหม่",
@@ -67,7 +77,27 @@
     "empty": "สร้างหรือเปิดแชตเพื่อปรับการตั้งค่า",
     "selectModel": "เลือกโมเดล",
     "refreshModels": "โหลดรายการโมเดลใหม่",
-    "noModels": "ไม่พบโมเดลใน {{provider}} ให้ดาวน์โหลดโมเดลในโปรแกรมนั้นก่อน"
+    "noModels": "ไม่พบโมเดลใน {{provider}} ให้ดาวน์โหลดโมเดลในโปรแกรมนั้นก่อน",
+    "default": "ค่าเริ่มต้น",
+    "useDefault": "ใช้ค่าเริ่มต้น",
+    "contextSetOnLoad": "{{provider}} กำหนดค่านี้ตอนโหลดโมเดล ให้เปลี่ยนใน {{provider}}",
+    "contextUsed": "context ที่ใช้ไป",
+    "contextLimitUnknown": "ไม่ทราบขีดจำกัด ตั้งความยาว context เพื่อดูว่าแชตใกล้เต็มแค่ไหน",
+    "contextNear": "ใกล้ถึงขีดจำกัดแล้ว เริ่มแชตใหม่เพื่อให้คำตอบยังแม่นยำ",
+    "contextOver": "เกินขีดจำกัดแล้ว โมเดลมองไม่เห็นช่วงต้นของแชตนี้"
+  },
+  "dialogs": {
+    "renameTitle": "เปลี่ยนชื่อแชต",
+    "renameLabel": "ชื่อแชต",
+    "tagsTitle": "แก้ไขแท็ก",
+    "tagsHint": "กด Enter เพื่อเพิ่มแท็ก",
+    "tagsCurrent": "แท็กของแชตนี้",
+    "tagsNone": "ยังไม่มีแท็ก",
+    "tagsPlaceholder": "เพิ่มแท็ก",
+    "tagRemove": "ลบแท็ก {{tag}}",
+    "deleteTitle": "ลบแชตนี้ไหม?",
+    "deleteBody": "\"{{title}}\" และข้อความทั้งหมดจะถูกลบออกจากเครื่องนี้ และกู้คืนไม่ได้",
+    "deleteConfirm": "ลบ"
   },
   "providers": {
     "ollama": "Ollama",
@@ -125,6 +155,7 @@
     "MESSAGE_NOT_FOUND": "ไม่พบข้อความนี้แล้ว",
     "CANNOT_REGENERATE": "สร้างคำตอบใหม่ได้เฉพาะข้อความที่โมเดลตอบเท่านั้น",
     "NOT_SUPPORTED": "{{provider}} ไม่รองรับการทำงานนี้",
-    "STREAM_FAILED": "อ่านคำตอบไม่ได้ ลองอีกครั้ง"
+    "STREAM_FAILED": "อ่านคำตอบไม่ได้ ลองอีกครั้ง",
+    "INVALID_TAG": "แท็กยาวได้ไม่เกิน 40 ตัวอักษร"
   }
 }

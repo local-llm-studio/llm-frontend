@@ -12,6 +12,8 @@ export interface Message {
   provider: ProviderName | null;
   duration_ms: number | null;
   tokens_per_sec: number | null;
+  prompt_tokens: number | null;
+  completion_tokens: number | null;
   rating: number | null;
   error_code: string | null;
   created_at: string;
@@ -34,6 +36,7 @@ export interface ChatSummary {
   params: ChatParams;
   active_leaf_id: string | null;
   pinned: boolean;
+  tags: string[];
   created_at: string;
   updated_at: string;
 }
@@ -62,6 +65,8 @@ export interface ProviderInfo {
 export interface ModelInfo {
   name: string;
   size_bytes: number | null;
+  /** Loaded instance's context window, else the model maximum (LM Studio only). */
+  context_length: number | null;
 }
 
 /** Result sent with the final "done" or "error" stream event. */

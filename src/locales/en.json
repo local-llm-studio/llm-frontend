@@ -6,7 +6,9 @@
     "notAvailable": "Not available",
     "retry": "Retry",
     "dismiss": "Dismiss",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "save": "Save"
   },
   "languages": {
     "en": "English",
@@ -33,6 +35,14 @@
       "thisWeek": "This week",
       "older": "Older"
     }
+  },
+  "chatMenu": {
+    "label": "Actions for {{title}}",
+    "rename": "Rename",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "tags": "Edit tags",
+    "delete": "Delete"
   },
   "chat": {
     "untitled": "New chat",
@@ -68,7 +78,27 @@
     "empty": "Create or open a chat to change its settings.",
     "selectModel": "Choose a model",
     "refreshModels": "Refresh model list",
-    "noModels": "No models found in {{provider}}. Download a model there first."
+    "noModels": "No models found in {{provider}}. Download a model there first.",
+    "default": "Default",
+    "useDefault": "Use default",
+    "contextSetOnLoad": "{{provider}} sets this when the model is loaded. Change it in {{provider}}.",
+    "contextUsed": "Context used",
+    "contextLimitUnknown": "Limit not known. Set a context length to see how full the chat is.",
+    "contextNear": "Nearing the limit. Start a new chat to keep answers accurate.",
+    "contextOver": "Over the limit. The model no longer sees the start of this chat."
+  },
+  "dialogs": {
+    "renameTitle": "Rename chat",
+    "renameLabel": "Chat name",
+    "tagsTitle": "Edit tags",
+    "tagsHint": "Press Enter to add a tag.",
+    "tagsCurrent": "Tags on this chat",
+    "tagsNone": "No tags yet.",
+    "tagsPlaceholder": "Add a tag",
+    "tagRemove": "Remove tag {{tag}}",
+    "deleteTitle": "Delete this chat?",
+    "deleteBody": "\"{{title}}\" and all its messages will be deleted from this computer. This cannot be undone.",
+    "deleteConfirm": "Delete"
   },
   "providers": {
     "ollama": "Ollama",
@@ -126,6 +156,7 @@
     "MESSAGE_NOT_FOUND": "This message no longer exists.",
     "CANNOT_REGENERATE": "Only replies from the model can be regenerated.",
     "NOT_SUPPORTED": "{{provider}} does not support this action.",
-    "STREAM_FAILED": "The reply could not be read. Try again."
+    "STREAM_FAILED": "The reply could not be read. Try again.",
+    "INVALID_TAG": "A tag can be at most 40 characters."
   }
 }
