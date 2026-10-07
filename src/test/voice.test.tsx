@@ -159,3 +159,42 @@ describe("reading aloud", () => {
     expect(Date.now() - start).toBeLessThan(15_000);
   }, 20_000);
 });
+
+describe("switching mic mode", () => {
+  it("leaving conversation mode closes the mic and does not reopen it", async () => {
+    const getUserMedia = vi.fn(async () => {
+      throw new DOMException("denied", "NotAllowedError");
+    });
+    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
+    const { VoiceOptions } = await import("@/components/voice/VoiceControls");
+    const values = {
+      "voice.mic_mode": "always",
+      "voice.language": "lo",
+      "voice.auto_send": true,
+      "voice.read_aloud": true,
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_u: string, init?: RequestInit) => {
+        const changes = init?.body ? JSON.parse(String(init.body)) : {};
+        Object.assign(values, changes);
+        return new Response(JSON.stringify({ values, data_dir: "" }));
+      }),
+    );
+    const qc = new QueryClient();
+    render(
+      <QueryClientProvider client={qc}>
+        <MicButton onTranscript={() => {}} />
+        <VoiceOptions />
+      </QueryClientProvider>,
+    );
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(1)); // conversation mode starts by itself
+    const select = await screen.findByRole("combobox", { name: /Mic/ });
+    const before = getUserMedia.mock.calls.length;
+    fireEvent.change(select, { target: { value: "press" } });
+    await new Promise((r) => setTimeout(r, 100));
+    expect(getUserMedia.mock.calls.length).toBe(before); // not reopened after leaving the mode
+    expect(useVoice.getState().handsFreeStopped).toBe(true);
+    expect(screen.getByRole("button", { name: "Speak" })).toBeInTheDocument();
+  });
+});

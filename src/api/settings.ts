@@ -50,6 +50,14 @@ export function useUpdateSettings() {
   return useMutation({
     mutationFn: (changes: Partial<SettingsValues>) =>
       api<SettingsResponse>("/api/settings", { method: "PATCH", body: JSON.stringify(changes) }),
+    // Show the new value at once (e.g. the mic mode must switch before the server answers),
+    // and put the old values back if the server refuses the change.
+    onMutate: (changes) => {
+      const previous = qc.getQueryData<SettingsResponse>(["settings"]);
+      if (previous) qc.setQueryData(["settings"], { ...previous, values: { ...previous.values, ...changes } });
+      return { previous };
+    },
+    onError: (_e, _changes, ctx) => ctx?.previous && qc.setQueryData(["settings"], ctx.previous),
     onSuccess: (data) => qc.setQueryData(["settings"], data),
   });
 }

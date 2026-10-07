@@ -133,7 +133,8 @@ export function VoiceOptions() {
           onChange={(e) => {
             const next = e.target.value as SettingsValues["voice.mic_mode"];
             useVoice.getState().stopMic();
-            useVoice.setState({ handsFreeStopped: false });
+            // Only conversation mode may start listening by itself.
+            useVoice.setState({ handsFreeStopped: next !== "always" });
             // A spoken conversation: replies are read aloud too (can be switched off again).
             save(next === "always" ? { "voice.mic_mode": next, "voice.read_aloud": true } : { "voice.mic_mode": next });
           }}
