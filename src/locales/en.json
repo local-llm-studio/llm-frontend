@@ -268,12 +268,13 @@
     "micMode": "Mic",
     "modes": {
       "press": "Press to speak (sends after 3 s of quiet)",
-      "always": "Always listening (hands-free)"
+      "always": "Conversation (always listening)"
     },
     "startListening": "Start listening",
     "listening": "Listening…",
     "hearing": "Hearing you…",
-    "stopListening": "Click to stop listening (Ctrl+Space)"
+    "stopListening": "Click to stop listening (Ctrl+Space)",
+    "clickToStart": "Click anywhere to start listening"
   },
   "dataFolder": {
     "change": "Change folder",

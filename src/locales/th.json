@@ -263,12 +263,13 @@
     "micMode": "ไมค์",
     "modes": {
       "press": "กดแล้วพูด (ส่งเมื่อเงียบ 3 วินาที)",
-      "always": "เปิดไมค์ค้างไว้ (ไม่ต้องกด)"
+      "always": "สนทนาต่อเนื่อง (เปิดไมค์ค้างไว้)"
     },
     "startListening": "เริ่มฟัง",
     "listening": "กำลังฟัง…",
     "hearing": "กำลังได้ยิน…",
-    "stopListening": "คลิกเพื่อหยุดฟัง (Ctrl+Space)"
+    "stopListening": "คลิกเพื่อหยุดฟัง (Ctrl+Space)",
+    "clickToStart": "คลิกที่ใดก็ได้เพื่อเริ่มฟัง"
   },
   "dataFolder": {
     "change": "เปลี่ยนโฟลเดอร์",

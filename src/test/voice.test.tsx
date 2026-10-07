@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { MicButton } from "@/components/voice/VoiceControls";
 import i18n from "@/i18n";
@@ -11,7 +11,7 @@ beforeAll(async () => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
-  act(() => useVoice.setState({ mic: "idle", mode: null, error: null }));
+  act(() => useVoice.setState({ mic: "idle", mode: null, error: null, handsFreeStopped: false, needsGesture: false }));
 });
 
 const voice = (lang: string, localService: boolean, name = lang) => ({ lang, localService, name }) as SpeechSynthesisVoice;
@@ -38,8 +38,8 @@ describe("speech helpers", () => {
   });
 });
 
-function renderMic() {
-  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ values: {} }))));
+function renderMic(values: Record<string, unknown> = {}) {
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ values }))));
   const onTranscript = vi.fn();
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -101,5 +101,26 @@ describe("voice error text", () => {
     );
     expect(screen.getByText("The speech model is not downloaded yet.")).toBeInTheDocument();
     expect(screen.queryByText(/Something went wrong/)).toBeNull();
+  });
+});
+
+describe("conversation mode", () => {
+  it("starts listening by itself, and not again after a refused microphone", async () => {
+    const getUserMedia = vi.fn(async () => {
+      throw new DOMException("denied", "NotAllowedError");
+    });
+    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
+    renderMic({ "voice.mic_mode": "always", "voice.language": "lo" });
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledOnce());
+    expect(useVoice.getState().error?.code).toBe("MIC_DENIED");
+    expect(useVoice.getState().handsFreeStopped).toBe(true);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(getUserMedia).toHaveBeenCalledOnce();
+  });
+
+  it("asks for one click when the browser keeps audio paused", () => {
+    renderMic();
+    act(() => useVoice.setState({ mic: "listening", mode: "always", needsGesture: true }));
+    expect(screen.getByRole("button", { name: "Click anywhere to start listening" })).toBeInTheDocument();
   });
 });

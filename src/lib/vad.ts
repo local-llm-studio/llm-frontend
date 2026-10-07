@@ -4,6 +4,8 @@
 
 export interface VadEvents {
   onSpeechStart?: () => void;
+  /** The browser keeps audio paused until the user clicks or presses a key on the page. */
+  onNeedsGesture?: (waiting: boolean) => void;
   /** Called once per utterance when it has been quiet for `silenceMs` after speech. */
   onSilence: () => void;
 }
@@ -46,6 +48,18 @@ export class SilenceDetector {
   start() {
     this.startedAt = performance.now();
     this.timer = setInterval(() => this.tick(), POLL_MS);
+    if (this.ctx.state === "suspended") {
+      // Started without a click (hands-free auto start): resume on the first interaction.
+      this.events.onNeedsGesture?.(true);
+      const resume = () => {
+        void this.ctx.resume().then(() => {
+          this.startedAt = performance.now(); // calibrate again now that audio flows
+          this.events.onNeedsGesture?.(false);
+        });
+      };
+      void this.ctx.resume().then(() => this.ctx.state === "running" && this.events.onNeedsGesture?.(false));
+      for (const type of ["pointerdown", "keydown"]) document.addEventListener(type, resume, { once: true });
+    }
   }
 
   /** Forget the current utterance and listen for the next one. */

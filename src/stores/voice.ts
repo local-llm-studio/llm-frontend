@@ -32,6 +32,10 @@ export interface MicOptions {
 interface VoiceState {
   mic: MicState;
   mode: MicMode | null;
+  /** Hands-free listening is waiting for one click on the page (browser audio policy). */
+  needsGesture: boolean;
+  /** The user stopped hands-free listening; do not start it again by itself. */
+  handsFreeStopped: boolean;
   error: ApiError | null;
   speaking: boolean;
   toggleMic: (opts: MicOptions) => Promise<void>;
@@ -102,7 +106,11 @@ export const useVoice = create<VoiceState>((set, get) => {
       if (mySession === session && text) opts.onText(text);
     } catch (e) {
       if (mySession === session) set({ error: e instanceof ApiError ? e : new ApiError("TRANSCRIBE_FAILED") });
-      if (opts.mode === "always") get().stopMic(); // do not keep failing in a loop
+      if (opts.mode === "always") {
+        // Stop, and do not start again by itself: it would keep failing in a loop.
+        get().stopMic();
+        set({ handsFreeStopped: true });
+      }
     }
   }
 
@@ -172,6 +180,7 @@ export const useVoice = create<VoiceState>((set, get) => {
       set({ mic: "listening" });
     };
     detector = new SilenceDetector(stream!, ALWAYS_SILENCE_MS, {
+      onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
       onSpeechStart: () => recorder && set({ mic: "recording" }),
       onSilence: () => {
         if (!recorder || cutting) return;
@@ -202,6 +211,8 @@ export const useVoice = create<VoiceState>((set, get) => {
   return {
     mic: "idle",
     mode: null,
+    needsGesture: false,
+    handsFreeStopped: false,
     error: null,
     speaking: false,
 
@@ -216,6 +227,7 @@ export const useVoice = create<VoiceState>((set, get) => {
           rec.stop();
         } else if (mode === "always") {
           get().stopMic();
+          set({ handsFreeStopped: true });
         }
         return;
       }
@@ -223,18 +235,19 @@ export const useVoice = create<VoiceState>((set, get) => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch (e) {
-        set({ error: micError(e) });
+        // Do not retry by itself after a refusal: that would loop on a blocked microphone.
+        set({ error: micError(e), handsFreeStopped: true });
         return;
       }
       const mySession = ++session;
-      set({ mode: opts.mode, error: null });
+      set({ mode: opts.mode, error: null, handsFreeStopped: false });
       if (opts.mode === "always") startAlways(opts, mySession);
       else await startPress(opts, mySession);
     },
 
     stopMic: () => {
       closeSession();
-      set({ mic: "idle", mode: null });
+      set({ mic: "idle", mode: null, needsGesture: false });
     },
 
     speak: async (markdown) => {

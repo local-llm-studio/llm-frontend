@@ -263,12 +263,13 @@
     "micMode": "ໄມ",
     "modes": {
       "press": "ກົດແລ້ວເວົ້າ (ສົ່ງເມື່ອງຽບ 3 ວິນາທີ)",
-      "always": "ເປີດໄມຄ້າງໄວ້ (ບໍ່ຕ້ອງກົດ)"
+      "always": "ສົນທະນາຕໍ່ເນື່ອງ (ເປີດໄມຄ້າງໄວ້)"
     },
     "startListening": "ເລີ່ມຟັງ",
     "listening": "ກຳລັງຟັງ…",
     "hearing": "ກຳລັງໄດ້ຍິນ…",
-    "stopListening": "ຄລິກເພື່ອຢຸດຟັງ (Ctrl+Space)"
+    "stopListening": "ຄລິກເພື່ອຢຸດຟັງ (Ctrl+Space)",
+    "clickToStart": "ຄລິກບ່ອນໃດກໍໄດ້ເພື່ອເລີ່ມຟັງ"
   },
   "dataFolder": {
     "change": "ປ່ຽນໂຟນເດີ",

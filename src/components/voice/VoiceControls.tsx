@@ -19,7 +19,7 @@ const LANGS = ["auto", "lo", "th", "en"] as const;
  */
 export function MicButton({ onTranscript }: { onTranscript: (text: string, autoSend: boolean) => void }) {
   const { t } = useTranslation();
-  const { mic, mode: activeMode, toggleMic, stopMic } = useVoice();
+  const { mic, mode: activeMode, needsGesture, handsFreeStopped, toggleMic, stopMic } = useVoice();
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;
@@ -50,9 +50,20 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
   // Leaving the chat page closes the microphone.
   useEffect(() => () => stopMic(), [stopMic]);
 
+  // Hands-free: start listening by itself (on opening the chat or choosing the mode), unless the
+  // user stopped it or the microphone was refused.
+  const loaded = !!values;
+  useEffect(() => {
+    if (loaded && mode === "always" && mic === "idle" && !handsFreeStopped) toggle();
+    // toggle is recreated every render; the conditions above are what matter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loaded, mode, mic, handsFreeStopped]);
+
   const always = (activeMode ?? mode) === "always";
   const label =
-    mic === "idle"
+    needsGesture
+      ? t("voice.clickToStart")
+      : mic === "idle"
       ? always
         ? t("voice.startListening")
         : t("voice.speak")
@@ -114,8 +125,11 @@ export function VoiceOptions() {
           className="px-1.5 py-0.5"
           value={values["voice.mic_mode"]}
           onChange={(e) => {
+            const next = e.target.value as SettingsValues["voice.mic_mode"];
             useVoice.getState().stopMic();
-            save({ "voice.mic_mode": e.target.value as SettingsValues["voice.mic_mode"] });
+            useVoice.setState({ handsFreeStopped: false });
+            // A spoken conversation: replies are read aloud too (can be switched off again).
+            save(next === "always" ? { "voice.mic_mode": next, "voice.read_aloud": true } : { "voice.mic_mode": next });
           }}
         >
           <option value="press">{t("voice.modes.press")}</option>
