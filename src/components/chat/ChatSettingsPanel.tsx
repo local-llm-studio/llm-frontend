@@ -1,12 +1,108 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
+import { errorMessage } from "@/api/client";
+import type { ChatDetail, ProviderName } from "@/api/types";
+import { Button } from "@/components/ui/button";
+import { Select, Textarea } from "@/components/ui/input";
+import { MODEL_SELECT_ID } from "@/pages/ChatPage";
+import { useUi } from "@/stores/ui";
 
-// Per-chat provider, model, system prompt and parameters. Filled in Phase 1 step 3.
+const label = "grid gap-[3px] text-[12.5px] text-mute";
+
+// Provider, model and system prompt for the open chat. Temperature, max tokens,
+// context length and the context meter arrive in Phase 1 step 3.
 export function ChatSettingsPanel() {
   const { t } = useTranslation();
+  const chatId = useUi((s) => s.selectedChatId);
+  const chat = useChat(chatId);
+
   return (
     <aside aria-label={t("panel.label")} className="flex flex-col gap-3 overflow-auto border-l border-line bg-panel p-3.5">
       <h3 className="text-[13px] font-semibold text-mute">{t("panel.title")}</h3>
-      <p className="text-[12.5px] text-mute wrap-anywhere">{t("panel.empty")}</p>
+      {chat.data ? (
+        <PanelFields key={chat.data.id} chat={chat.data} />
+      ) : (
+        <p className="text-[12.5px] text-mute wrap-anywhere">{t("panel.empty")}</p>
+      )}
     </aside>
+  );
+}
+
+function PanelFields({ chat }: { chat: ChatDetail }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const providers = useProviders();
+  const models = useModels(chat.provider);
+  const [system, setSystem] = useState(chat.system_prompt);
+  const names = models.data?.map((m) => m.name) ?? [];
+  // Keep a saved model visible even if the provider no longer lists it.
+  const options = chat.model && !names.includes(chat.model) ? [chat.model, ...names] : names;
+
+  return (
+    <>
+      <label className={label}>
+        {t("panel.provider")}
+        <Select
+          className="w-full"
+          value={chat.provider ?? "ollama"}
+          onChange={(e) => update.mutate({ provider: e.target.value as ProviderName, model: null })}
+        >
+          {(providers.data ?? []).map((p) => (
+            <option key={p.name} value={p.name}>
+              {t(`providers.${p.name}`)}
+            </option>
+          ))}
+        </Select>
+      </label>
+
+      <div className={label}>
+        <label htmlFor={MODEL_SELECT_ID}>{t("panel.model")}</label>
+        <div className="flex gap-1.5">
+          <Select
+            id={MODEL_SELECT_ID}
+            className="w-full min-w-0"
+            value={chat.model ?? ""}
+            onChange={(e) => update.mutate({ model: e.target.value || null })}
+          >
+            <option value="">{t("panel.selectModel")}</option>
+            {options.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </Select>
+          <Button
+            onClick={() => void models.refetch()}
+            aria-label={t("panel.refreshModels")}
+            title={t("panel.refreshModels")}
+          >
+            ↻
+          </Button>
+        </div>
+        {models.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, models.error)}</span>}
+        {models.isSuccess && names.length === 0 && (
+          <span className="wrap-anywhere">
+            {t("panel.noModels", { provider: t(`providers.${chat.provider ?? "ollama"}`) })}
+          </span>
+        )}
+      </div>
+
+      <label className={label}>
+        {t("panel.systemPrompt")}
+        <Textarea
+          className="h-[92px] resize-y"
+          value={system}
+          onChange={(e) => setSystem(e.target.value)}
+          onBlur={() => system !== chat.system_prompt && update.mutate({ system_prompt: system })}
+        />
+      </label>
+
+      {update.isError && (
+        <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+          {errorMessage(t, update.error)}
+        </p>
+      )}
+    </>
   );
 }

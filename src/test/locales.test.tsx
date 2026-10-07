@@ -31,7 +31,20 @@ function mockFetch(language: string) {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string) => {
-      const body = url.endsWith("/api/health") ? { ok: true, version: "0.1.0", port: 8765 } : settingsResponse(language);
+      const routes: Record<string, unknown> = {
+        "/api/health": { ok: true, version: "0.1.0", port: 8765 },
+        "/api/settings": settingsResponse(language),
+        "/api/chats": [],
+        "/api/providers": [
+          {
+            name: "ollama",
+            base_url: "http://localhost:11434",
+            reachable: false,
+            capabilities: { can_list_loaded: true },
+          },
+        ],
+      };
+      const body = routes[url] ?? [];
       return new Response(JSON.stringify(body), { status: 200 });
     }),
   );

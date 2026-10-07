@@ -1,27 +1,140 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useChat, useCreateChat, useProviders } from "@/api/chats";
+import { errorMessage } from "@/api/client";
+import type { Message } from "@/api/types";
+import { ErrorBanner } from "@/components/chat/ErrorBanner";
+import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
+import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
+import { useStream } from "@/stores/stream";
+import { useUi } from "@/stores/ui";
 
-// Phase 1 step 1: empty state and composer layout. Sending is enabled with the provider layer.
+export const MODEL_SELECT_ID = "panel-model";
+
+/** Saved path plus the reply that is streaming right now (if it belongs to this chat). */
+function visibleMessages(saved: Message[], user: Message | null, assistant: Message | null): Message[] {
+  if (!user || !assistant) return saved;
+  const cut = saved.findIndex((m) => m.id === user.id);
+  const base = cut >= 0 ? saved.slice(0, cut + 1) : [...saved, user];
+  return [...base, assistant];
+}
+
 export function ChatPage() {
   const { t } = useTranslation();
+  const chatId = useUi((s) => s.selectedChatId);
+  const selectChat = useUi((s) => s.selectChat);
+  const chat = useChat(chatId);
+  const create = useCreateChat();
+  const providers = useProviders();
+  const stream = useStream();
+  const [draft, setDraft] = useState("");
+  const scroller = useRef<HTMLDivElement>(null);
+
+  const streamingHere = stream.controller !== null && stream.chatId === chatId;
+  const busy = stream.controller !== null;
+  const data = chat.data;
+  const messages = data
+    ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
+    : [];
+  const provider = providers.data?.find((p) => p.name === data?.provider);
+  const lastText = messages.at(-1)?.content;
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, lastText]);
+
+  const send = () => {
+    const text = draft.trim();
+    if (!text || !chatId || busy) return;
+    setDraft("");
+    void stream.send(chatId, text);
+  };
+
+  const chooseModel = () => document.getElementById(MODEL_SELECT_ID)?.focus();
+
+  if (!chatId) {
+    return (
+      <section className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-mute">
+        <p className="font-semibold text-ink">{t("chat.emptyTitle")}</p>
+        <p className="max-w-sm wrap-anywhere">{t("chat.emptyBody")}</p>
+        <Button variant="primary" onClick={() => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) })}>
+          {t("chatList.newChat")}
+        </Button>
+      </section>
+    );
+  }
+
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
-        <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{t("chat.untitled")}</h2>
+      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
+        <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{data?.title || t("chat.untitled")}</h2>
+        {provider && (
+          <Pill tone={provider.reachable ? "ok" : "default"}>
+            {t(provider.reachable ? "chat.providerOk" : "chat.providerDown", {
+              provider: t(`providers.${provider.name}`),
+            })}
+          </Pill>
+        )}
+        {data?.model && <Pill className="max-w-60 truncate">{data.model}</Pill>}
       </header>
-      <div className="flex min-h-0 flex-1 flex-col overflow-auto px-[18px] py-5">
-        <div className="m-auto max-w-sm text-center text-mute wrap-anywhere">
-          <p className="mb-1 font-semibold text-ink">{t("chat.emptyTitle")}</p>
-          <p>{t("chat.emptyBody")}</p>
-        </div>
+
+      <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5">
+        {chat.isError && <ErrorBanner>{errorMessage(t, chat.error)}</ErrorBanner>}
+        {data && messages.length === 0 && (
+          <div className="m-auto max-w-sm text-center text-mute wrap-anywhere">
+            <p className="mb-1 font-semibold text-ink">{t("chat.emptyTitle")}</p>
+            <p>{t("chat.emptyBody")}</p>
+          </div>
+        )}
+        {messages.map((m) => (
+          <MessageItem
+            key={m.id}
+            message={m}
+            providerUrl={providers.data?.find((p) => p.name === m.provider)?.base_url}
+            busy={busy}
+            onStop={() => void stream.stop()}
+            onRetry={(id) => chatId && void stream.regenerate(chatId, id)}
+            onChooseModel={chooseModel}
+          />
+        ))}
       </div>
+
       <div className="grid gap-2 border-t border-line bg-panel px-[18px] pt-2.5 pb-3">
+        {stream.startError && (
+          <ErrorBanner
+            actions={
+              <Button size="sm" onClick={stream.clearError}>
+                {t("common.dismiss")}
+              </Button>
+            }
+          >
+            {errorMessage(t, stream.startError)}
+          </ErrorBanner>
+        )}
         <div className="flex items-end gap-2">
-          <Textarea className="h-[58px]" aria-label={t("composer.label")} placeholder={t("composer.placeholder")} disabled />
-          <Button variant="primary" disabled>
-            {t("composer.send")}
-          </Button>
+          <Textarea
+            className="h-[58px]"
+            aria-label={t("composer.label")}
+            placeholder={t("composer.placeholder")}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                send();
+              }
+            }}
+          />
+          {streamingHere ? (
+            <Button onClick={() => void stream.stop()}>{t("message.stop")}</Button>
+          ) : (
+            <Button variant="primary" onClick={send} disabled={busy || !draft.trim()}>
+              {t("composer.send")}
+            </Button>
+          )}
         </div>
       </div>
     </section>

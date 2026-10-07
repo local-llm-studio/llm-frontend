@@ -1,0 +1,61 @@
+// Reads the backend's Server-Sent Events from a POST request (EventSource only supports GET).
+import { ApiError } from "./client";
+import type { Message, StreamResult } from "./types";
+
+export interface StreamHandlers {
+  onStart: (data: { user_message: Message; assistant_message: Message }) => void;
+  onDelta: (text: string) => void;
+  onDone: (result: StreamResult) => void;
+  onError: (code: string, params: Record<string, unknown>, result?: StreamResult) => void;
+}
+
+export async function postStream(path: string, body: unknown, handlers: StreamHandlers, signal?: AbortSignal) {
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") return;
+    throw new ApiError("NETWORK");
+  }
+  if (!res.ok || !res.body) {
+    const err = (await res.json().catch(() => null))?.error;
+    throw new ApiError(err?.code ?? "UNKNOWN", err?.params ?? { code: res.status }, res.status);
+  }
+
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    let chunk: ReadableStreamReadResult<string>;
+    try {
+      chunk = await reader.read();
+    } catch {
+      return; // aborted or connection closed; the backend keeps what was received
+    }
+    if (chunk.done) break;
+    buffer += chunk.value;
+    let sep: number;
+    while ((sep = buffer.indexOf("\n\n")) >= 0) {
+      dispatch(buffer.slice(0, sep), handlers);
+      buffer = buffer.slice(sep + 2);
+    }
+  }
+}
+
+function dispatch(block: string, h: StreamHandlers) {
+  let event = "message";
+  let data = "";
+  for (const line of block.split("\n")) {
+    if (line.startsWith("event: ")) event = line.slice(7);
+    else if (line.startsWith("data: ")) data += line.slice(6);
+  }
+  const payload = data ? JSON.parse(data) : {};
+  if (event === "start") h.onStart(payload);
+  else if (event === "delta") h.onDelta(payload.text);
+  else if (event === "done") h.onDone(payload.message);
+  else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
+}

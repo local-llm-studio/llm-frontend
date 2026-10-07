@@ -34,9 +34,13 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export function errorMessage(t: TFunction, err: unknown): string {
-  if (err instanceof ApiError) {
-    const key = `errors.${err.code}`;
-    return t(key, { ...err.params, defaultValue: t("errors.UNKNOWN", { code: err.code }) });
-  }
+  if (err instanceof ApiError) return errorText(t, err.code, err.params);
   return t("errors.UNKNOWN", { code: "?" });
+}
+
+/** Translated text for an error code. Provider ids in params are shown by display name. */
+export function errorText(t: TFunction, code: string, params: Record<string, unknown> = {}): string {
+  const p: Record<string, unknown> = { ...params };
+  if (typeof p.provider === "string") p.provider = t(`providers.${p.provider}`, { defaultValue: p.provider });
+  return t(`errors.${code}`, { ...p, defaultValue: t("errors.UNKNOWN", { code }) });
 }

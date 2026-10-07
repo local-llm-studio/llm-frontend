@@ -37,12 +37,23 @@
   "chat": {
     "untitled": "New chat",
     "emptyTitle": "Start a conversation",
-    "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer."
+    "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer.",
+    "providerOk": "{{provider}} connected",
+    "providerDown": "{{provider}} not reachable"
   },
   "composer": {
     "label": "Message",
     "placeholder": "Type a message. Enter to send, Shift+Enter for a new line.",
     "send": "Send"
+  },
+  "message": {
+    "stop": "Stop",
+    "streaming": "Streaming",
+    "stopped": "Stopped",
+    "interrupted": "This reply was interrupted when the app closed, so the text is incomplete.",
+    "chooseModel": "Choose model",
+    "seconds": "{{value}} s",
+    "tokensPerSec": "{{value}} tok/s"
   },
   "panel": {
     "label": "Chat settings",
@@ -53,7 +64,10 @@
     "temperature": "Temperature",
     "maxTokens": "Max tokens",
     "contextLength": "Context length",
-    "empty": "Create or open a chat to change its settings."
+    "empty": "Create or open a chat to change its settings.",
+    "selectModel": "Choose a model",
+    "refreshModels": "Refresh model list",
+    "noModels": "No models found in {{provider}}. Download a model there first."
   },
   "providers": {
     "ollama": "Ollama",
@@ -66,7 +80,9 @@
     "checking": "Checking…",
     "loaded": "Loaded: {{model}}",
     "autosaveFiles": "Auto-save on (database and files)",
-    "autosaveDb": "Auto-save on (database only)"
+    "autosaveDb": "Auto-save on (database only)",
+    "loadedNone": "Loaded: none",
+    "loadedUnsupported": "{{provider}} does not report which model is loaded."
   },
   "settings": {
     "title": "Settings",
@@ -98,6 +114,17 @@
     "UNKNOWN_SETTING": "The setting {{key}} does not exist.",
     "INVALID_SETTING": "The value for {{key}} is not valid.",
     "NETWORK": "Cannot reach the app server. Check that it is running, then try again.",
-    "UNKNOWN": "Something went wrong (code {{code}}). Try again."
+    "UNKNOWN": "Something went wrong (code {{code}}). Try again.",
+    "PROVIDER_UNREACHABLE": "Cannot reach {{provider}} at {{url}}. Check that {{provider}} is running, then try again.",
+    "PROVIDER_HTTP_ERROR": "{{provider}} returned an error. Try again, or check the {{provider}} app.",
+    "MODEL_NOT_FOUND": "Model {{model}} is not installed in {{provider}}. Choose another model or download it.",
+    "NO_MODEL_SELECTED": "Choose a model in the panel on the right before sending.",
+    "UNKNOWN_PROVIDER": "Unknown provider {{provider}}.",
+    "INVALID_PARAM": "The value for {{key}} is out of range.",
+    "CHAT_NOT_FOUND": "This chat no longer exists.",
+    "MESSAGE_NOT_FOUND": "This message no longer exists.",
+    "CANNOT_REGENERATE": "Only replies from the model can be regenerated.",
+    "NOT_SUPPORTED": "{{provider}} does not support this action.",
+    "STREAM_FAILED": "The reply could not be read. Try again."
   }
 }

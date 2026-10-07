@@ -36,12 +36,23 @@
   "chat": {
     "untitled": "ແຊັດໃໝ່",
     "emptyTitle": "ເລີ່ມການສົນທະນາ",
-    "emptyBody": "ເລືອກຜູ້ໃຫ້ບໍລິການ ແລະ ໂມເດວທາງຂວາ ແລ້ວພິມຂໍ້ຄວາມ ທຸກແຊັດຈະຖືກບັນທຶກໄວ້ໃນເຄື່ອງນີ້"
+    "emptyBody": "ເລືອກຜູ້ໃຫ້ບໍລິການ ແລະ ໂມເດວທາງຂວາ ແລ້ວພິມຂໍ້ຄວາມ ທຸກແຊັດຈະຖືກບັນທຶກໄວ້ໃນເຄື່ອງນີ້",
+    "providerOk": "ເຊື່ອມຕໍ່ {{provider}} ແລ້ວ",
+    "providerDown": "ເຊື່ອມຕໍ່ {{provider}} ບໍ່ໄດ້"
   },
   "composer": {
     "label": "ຂໍ້ຄວາມ",
     "placeholder": "ພິມຂໍ້ຄວາມ ກົດ Enter ເພື່ອສົ່ງ, Shift+Enter ເພື່ອຂຶ້ນແຖວໃໝ່",
     "send": "ສົ່ງ"
+  },
+  "message": {
+    "stop": "ຢຸດ",
+    "streaming": "ກຳລັງຕອບ",
+    "stopped": "ຢຸດແລ້ວ",
+    "interrupted": "ຄຳຕອບນີ້ຖືກຕັດ ເພາະແອັບປິດໄປລະຫວ່າງຕອບ ຂໍ້ຄວາມຈຶ່ງບໍ່ຄົບ",
+    "chooseModel": "ເລືອກໂມເດວ",
+    "seconds": "{{value}} ວິນາທີ",
+    "tokensPerSec": "{{value}} tok/s"
   },
   "panel": {
     "label": "ການຕັ້ງຄ່າແຊັດ",
@@ -52,7 +63,10 @@
     "temperature": "Temperature",
     "maxTokens": "Max tokens",
     "contextLength": "ຄວາມຍາວ context",
-    "empty": "ສ້າງ ຫຼື ເປີດແຊັດເພື່ອປັບການຕັ້ງຄ່າ"
+    "empty": "ສ້າງ ຫຼື ເປີດແຊັດເພື່ອປັບການຕັ້ງຄ່າ",
+    "selectModel": "ເລືອກໂມເດວ",
+    "refreshModels": "ໂຫຼດລາຍການໂມເດວໃໝ່",
+    "noModels": "ບໍ່ພົບໂມເດວໃນ {{provider}} ໃຫ້ດາວໂຫຼດໂມເດວໃນໂປຣແກຣມນັ້ນກ່ອນ"
   },
   "providers": {
     "ollama": "Ollama",
@@ -65,7 +79,9 @@
     "checking": "ກຳລັງກວດສອບ…",
     "loaded": "ໂຫຼດຢູ່: {{model}}",
     "autosaveFiles": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນ ແລະ ໄຟລ໌)",
-    "autosaveDb": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນເທົ່ານັ້ນ)"
+    "autosaveDb": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນເທົ່ານັ້ນ)",
+    "loadedNone": "ໂຫຼດຢູ່: ບໍ່ມີ",
+    "loadedUnsupported": "{{provider}} ບໍ່ແຈ້ງວ່າໂຫຼດໂມເດວໃດຢູ່"
   },
   "settings": {
     "title": "ການຕັ້ງຄ່າ",
@@ -97,6 +113,17 @@
     "UNKNOWN_SETTING": "ບໍ່ມີການຕັ້ງຄ່າ {{key}}",
     "INVALID_SETTING": "ຄ່າຂອງ {{key}} ບໍ່ຖືກຕ້ອງ",
     "NETWORK": "ເຊື່ອມຕໍ່ເຊີບເວີຂອງແອັບບໍ່ໄດ້ ກວດສອບວ່າເປີດຢູ່ ແລ້ວລອງໃໝ່",
-    "UNKNOWN": "ເກີດຂໍ້ຜິດພາດ (ລະຫັດ {{code}}) ລອງໃໝ່"
+    "UNKNOWN": "ເກີດຂໍ້ຜິດພາດ (ລະຫັດ {{code}}) ລອງໃໝ່",
+    "PROVIDER_UNREACHABLE": "ເຊື່ອມຕໍ່ {{provider}} ທີ່ {{url}} ບໍ່ໄດ້ ກວດສອບວ່າ {{provider}} ເປີດຢູ່ ແລ້ວລອງໃໝ່",
+    "PROVIDER_HTTP_ERROR": "{{provider}} ແຈ້ງຂໍ້ຜິດພາດ ລອງໃໝ່ ຫຼື ກວດສອບໃນໂປຣແກຣມ {{provider}}",
+    "MODEL_NOT_FOUND": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງໂມເດວ {{model}} ໃນ {{provider}} ເລືອກໂມເດວອື່ນ ຫຼື ດາວໂຫຼດກ່ອນ",
+    "NO_MODEL_SELECTED": "ເລືອກໂມເດວໃນແຜງດ້ານຂວາກ່ອນສົ່ງຂໍ້ຄວາມ",
+    "UNKNOWN_PROVIDER": "ບໍ່ຮູ້ຈັກຜູ້ໃຫ້ບໍລິການ {{provider}}",
+    "INVALID_PARAM": "ຄ່າຂອງ {{key}} ຢູ່ນອກຂອບເຂດທີ່ຮັບໄດ້",
+    "CHAT_NOT_FOUND": "ບໍ່ພົບແຊັດນີ້ແລ້ວ",
+    "MESSAGE_NOT_FOUND": "ບໍ່ພົບຂໍ້ຄວາມນີ້ແລ້ວ",
+    "CANNOT_REGENERATE": "ສ້າງຄຳຕອບໃໝ່ໄດ້ສະເພາະຂໍ້ຄວາມທີ່ໂມເດວຕອບເທົ່ານັ້ນ",
+    "NOT_SUPPORTED": "{{provider}} ບໍ່ຮອງຮັບການເຮັດວຽກນີ້",
+    "STREAM_FAILED": "ອ່ານຄຳຕອບບໍ່ໄດ້ ລອງໃໝ່"
   }
 }

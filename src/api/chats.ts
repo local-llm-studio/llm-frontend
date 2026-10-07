@@ -1,0 +1,76 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api } from "./client";
+import type { ChatDetail, ChatParams, ChatSummary, ModelInfo, ProviderInfo, ProviderName } from "./types";
+
+export function useChats() {
+  return useQuery({ queryKey: ["chats"], queryFn: () => api<ChatSummary[]>("/api/chats") });
+}
+
+export function useChat(id: string | null) {
+  return useQuery({
+    queryKey: ["chat", id],
+    queryFn: () => api<ChatDetail>(`/api/chats/${id}`),
+    enabled: !!id,
+  });
+}
+
+export function useCreateChat() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<ChatDetail>("/api/chats", { method: "POST" }),
+    onSuccess: (chat) => {
+      qc.setQueryData(["chat", chat.id], chat);
+      void qc.invalidateQueries({ queryKey: ["chats"] });
+    },
+  });
+}
+
+export interface ChatPatch {
+  title?: string;
+  system_prompt?: string;
+  provider?: ProviderName;
+  model?: string | null;
+  params?: ChatParams;
+  pinned?: boolean;
+  active_leaf_id?: string;
+}
+
+export function useUpdateChat(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (patch: ChatPatch) =>
+      api<ChatDetail>(`/api/chats/${id}`, { method: "PATCH", body: JSON.stringify(patch) }),
+    onSuccess: (chat) => {
+      qc.setQueryData(["chat", chat.id], chat);
+      void qc.invalidateQueries({ queryKey: ["chats"] });
+    },
+  });
+}
+
+/** Provider list with reachability; polled so the status bar stays current. */
+export function useProviders() {
+  return useQuery({
+    queryKey: ["providers"],
+    queryFn: () => api<ProviderInfo[]>("/api/providers"),
+    refetchInterval: 10_000,
+  });
+}
+
+export function useModels(provider: ProviderName | null) {
+  return useQuery({
+    queryKey: ["models", provider],
+    queryFn: () => api<ModelInfo[]>(`/api/providers/${provider}/models`),
+    enabled: !!provider,
+    retry: false,
+  });
+}
+
+export function useLoadedModels(provider: ProviderName | null, enabled: boolean) {
+  return useQuery({
+    queryKey: ["loaded", provider],
+    queryFn: () => api<string[]>(`/api/providers/${provider}/loaded`),
+    enabled: !!provider && enabled,
+    refetchInterval: 10_000,
+    retry: false,
+  });
+}
