@@ -93,6 +93,32 @@ export function SettingsPage() {
           <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
         </Card>
 
+        <Card className={formGrid}>
+          <CardTitle className="col-span-full">{t("settings.chats")}</CardTitle>
+          <Row label={t("settings.autoTitle")} htmlFor="s-title">
+            <label className="flex items-center gap-1.5">
+              <input
+                id="s-title"
+                type="checkbox"
+                checked={v["chat.auto_title"]}
+                onChange={(e) => save({ "chat.auto_title": e.target.checked })}
+              />
+              <span className="wrap-anywhere">{t("settings.autoTitleHint")}</span>
+            </label>
+          </Row>
+          <Row label={t("settings.autoSummarize")} htmlFor="s-summary">
+            <label className="flex items-center gap-1.5">
+              <input
+                id="s-summary"
+                type="checkbox"
+                checked={v["chat.auto_summarize"]}
+                onChange={(e) => save({ "chat.auto_summarize": e.target.checked })}
+              />
+              <span className="wrap-anywhere">{t("settings.autoSummarizeHint")}</span>
+            </label>
+          </Row>
+        </Card>
+
         <VoiceCard />
 
         <SystemCard />

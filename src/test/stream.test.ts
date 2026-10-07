@@ -36,6 +36,25 @@ describe("postStream", () => {
     expect(h.onDone).toHaveBeenCalledWith({ id: "a", status: "complete" });
   });
 
+  it("passes on the summarizing and title events", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        sseResponse([
+          "event: summarizing\ndata: {}\n\n",
+          'event: start\ndata: {"user_message":{"id":"u"},"assistant_message":{"id":"a"}}\n\n',
+          'event: done\ndata: {"message":{"id":"a","status":"complete"}}\n\n',
+          'event: title\ndata: {"title":"ນະຄອນຫຼວງ"}\n\n',
+        ]),
+      ),
+    );
+    const h = { ...handlers(), onSummarizing: vi.fn(), onTitle: vi.fn() };
+    await postStream("/x", undefined, h);
+    expect(h.onSummarizing).toHaveBeenCalledOnce();
+    expect(h.onTitle).toHaveBeenCalledWith("ນະຄອນຫຼວງ");
+    expect(h.onSummarizing.mock.invocationCallOrder[0]).toBeLessThan(h.onStart.mock.invocationCallOrder[0]);
+  });
+
   it("reports stream errors with code and params", async () => {
     vi.stubGlobal(
       "fetch",

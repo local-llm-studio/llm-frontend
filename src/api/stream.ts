@@ -9,6 +9,10 @@ export interface StreamHandlers {
   onThinking?: () => void;
   onDone: (result: StreamResult) => void;
   onError: (code: string, params: Record<string, unknown>, result?: StreamResult) => void;
+  /** Older messages are being summarized before the reply starts (long chats). */
+  onSummarizing?: () => void;
+  /** Sent after "done" when the model named a new chat. */
+  onTitle?: (title: string) => void;
 }
 
 export async function postStream(path: string, body: unknown, handlers: StreamHandlers, signal?: AbortSignal) {
@@ -61,4 +65,6 @@ function dispatch(block: string, h: StreamHandlers) {
   else if (event === "thinking") h.onThinking?.();
   else if (event === "done") h.onDone(payload.message);
   else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
+  else if (event === "summarizing") h.onSummarizing?.();
+  else if (event === "title") h.onTitle?.(payload.title);
 }

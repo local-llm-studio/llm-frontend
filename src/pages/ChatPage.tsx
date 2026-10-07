@@ -167,8 +167,14 @@ export function ChatPage() {
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
           />
+          {data?.summary && m.id === data.summary_upto_id && <SummaryDivider summary={data.summary} />}
           </div>
         ))}
+        {streamingHere && stream.summarizing && (
+          <Pill tone="warn" className="self-start" role="status">
+            {t("chat.summarizing")}
+          </Pill>
+        )}
       </div>
 
       <div className="grid gap-2 border-t border-line bg-panel px-[18px] pt-2.5 pb-3">
@@ -217,5 +223,17 @@ export function ChatPage() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Shown after the last message folded into the chat's summary: the model now gets the summary
+ * instead of the messages above. */
+function SummaryDivider({ summary }: { summary: string }) {
+  const { t } = useTranslation();
+  return (
+    <details className="mt-4 rounded-md border border-dashed border-line px-3 py-2 text-[12.5px] text-mute">
+      <summary className="cursor-pointer">{t("chat.summaryDivider")}</summary>
+      <div className="mt-1.5 whitespace-pre-wrap text-ink wrap-anywhere">{summary}</div>
+    </details>
   );
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
+import { useChat, useModels, useProviders, useSummarize, useUpdateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -97,6 +97,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
 
       <ContextMeter messages={chat.messages} limit={contextLimit} />
+      <SummarizeButton chatId={chat.id} hasSummary={!!chat.summary} />
 
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
@@ -117,5 +118,24 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
         </p>
       )}
     </>
+  );
+}
+
+/** Fold older messages into a summary now, instead of waiting for the chat to near its limit. */
+function SummarizeButton({ chatId, hasSummary }: { chatId: string; hasSummary: boolean }) {
+  const { t } = useTranslation();
+  const summarize = useSummarize(chatId);
+  return (
+    <div className="grid gap-1 text-[12.5px]">
+      <Button size="sm" className="justify-self-start" disabled={summarize.isPending} onClick={() => summarize.mutate()}>
+        {summarize.isPending ? t("chat.summarizing") : t("panel.summarize")}
+      </Button>
+      <span className="text-mute">{t(hasSummary ? "panel.summarizeAgainHint" : "panel.summarizeHint")}</span>
+      {summarize.isError && (
+        <span role="alert" className="text-rec wrap-anywhere">
+          {errorMessage(t, summarize.error)}
+        </span>
+      )}
+    </div>
   );
 }

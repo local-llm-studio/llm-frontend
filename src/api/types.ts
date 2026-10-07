@@ -42,6 +42,9 @@ export interface ChatSummary {
   pinned: boolean;
   /** Replies see corrected answers to similar questions (Review page). */
   use_corrections: boolean;
+  /** Older messages folded into a summary for the model (long chats). */
+  summary: string | null;
+  summary_upto_id: string | null;
   /** Set on a chat made with Branch. */
   parent_chat_id: string | null;
   branched_from_message_id: string | null;

@@ -14,6 +14,8 @@ interface StreamState {
   assistant: Message | null;
   /** The model is reasoning; no answer text yet. */
   thinking: boolean;
+  /** Older messages are being summarized before the reply starts. */
+  summarizing: boolean;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
   startError: ApiError | null;
   controller: AbortController | null;
@@ -28,26 +30,37 @@ export const useStream = create<StreamState>((set, get) => {
   async function run(chatId: string, path: string, body?: unknown) {
     if (get().controller) return; // one reply at a time
     const controller = new AbortController();
-    set({ chatId, userMessage: null, assistant: null, thinking: false, startError: null, controller });
-    const finish = async () => {
-      await Promise.all([
+    set({ chatId, userMessage: null, assistant: null, thinking: false, summarizing: false, startError: null, controller });
+    const refresh = () =>
+      Promise.all([
         queryClient.invalidateQueries({ queryKey: ["chat", chatId] }),
         queryClient.invalidateQueries({ queryKey: ["chats"] }),
       ]);
-      set({ chatId: null, userMessage: null, assistant: null, thinking: false, controller: null });
+    // The reply is saved at "done"; the stream may stay open a little longer for the chat title,
+    // so the composer is released then rather than when the stream closes.
+    let released = false;
+    const release = async () => {
+      if (released) return;
+      released = true;
+      await refresh();
+      if (get().controller === controller)
+        set({ chatId: null, userMessage: null, assistant: null, thinking: false, summarizing: false, controller: null });
     };
     try {
       await postStream(
         path,
         body,
         {
-          onStart: (d) => set({ userMessage: d.user_message, assistant: d.assistant_message }),
+          onStart: (d) => set({ userMessage: d.user_message, assistant: d.assistant_message, summarizing: false }),
           onDelta: (text) => {
             const a = get().assistant;
             if (a) set({ assistant: { ...a, content: a.content + text } });
           },
           onThinking: () => set({ thinking: true }),
+          onSummarizing: () => set({ summarizing: true }),
+          onTitle: () => void refresh(),
           onDone: (result) => {
+            void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
             if (settings?.values["voice.read_aloud"] && result.status === "complete" && result.content) {
               void useVoice.getState().speak(result.content);
@@ -60,7 +73,7 @@ export const useStream = create<StreamState>((set, get) => {
     } catch (e) {
       set({ startError: e instanceof ApiError ? e : new ApiError("UNKNOWN") });
     } finally {
-      await finish();
+      await release();
     }
   }
 
@@ -69,6 +82,7 @@ export const useStream = create<StreamState>((set, get) => {
     userMessage: null,
     assistant: null,
     thinking: false,
+    summarizing: false,
     startError: null,
     controller: null,
     send: (chatId, content) => run(chatId, `/api/chats/${chatId}/messages`, { content }),

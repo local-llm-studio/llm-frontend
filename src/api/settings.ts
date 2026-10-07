@@ -13,6 +13,8 @@ export interface SettingsValues {
   "chat.last_system_prompt": string;
   "chat.last_provider": string;
   "chat.last_model": string;
+  "chat.auto_title": boolean;
+  "chat.auto_summarize": boolean;
   "voice.whisper_model": "tiny" | "base" | "small" | "medium" | "large-v3";
   "voice.idle_unload_minutes": 0 | 5 | 15 | 60;
   "voice.language": "auto" | "lo" | "th" | "en";

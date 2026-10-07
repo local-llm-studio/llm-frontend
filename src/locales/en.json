@@ -77,7 +77,9 @@
     "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer.",
     "providerOk": "{{provider}} connected",
     "providerDown": "{{provider}} not reachable",
-    "branchedFrom": "Branched from: {{title}}"
+    "branchedFrom": "Branched from: {{title}}",
+    "summarizing": "Summarizing older messages…",
+    "summaryDivider": "Messages above are summarized for the model. Show summary"
   },
   "composer": {
     "label": "Message",
@@ -125,7 +127,10 @@
     "contextNear": "Nearing the limit. Start a new chat to keep answers accurate.",
     "contextOver": "Over the limit. The model no longer sees the start of this chat.",
     "unsaved": "Not saved yet (Ctrl+Enter or click outside)",
-    "systemHint": "Used for new messages in this chat; new chats start with it."
+    "systemHint": "Used for new messages in this chat; new chats start with it.",
+    "summarize": "Summarize older messages",
+    "summarizeHint": "Frees context: all but the newest 6 messages go to the model as a summary.",
+    "summarizeAgainHint": "This chat already has a summary; this adds newer messages to it."
   },
   "dialogs": {
     "renameTitle": "Rename chat",
@@ -201,7 +206,12 @@
     "folder": "Folder",
     "saveToFiles": "Save chats to files",
     "saveToFilesHint": "Keep a .json and .md copy in chat_logs/",
-    "saved": "Saved"
+    "saved": "Saved",
+    "chats": "Chats",
+    "autoTitle": "Name new chats",
+    "autoTitleHint": "After the first reply, the model gives the chat a short title. A name you set yourself is never changed.",
+    "autoSummarize": "Summarize long chats",
+    "autoSummarizeHint": "When a chat fills 75% of the context, older messages are summarized so the model still sees them. Needs a known context length."
   },
   "system": {
     "title": "System",
@@ -462,6 +472,8 @@
     "INVALID_DATE_RANGE": "The start date is after the end date.",
     "PULL_FAILED": "{{provider}} could not download {{model}}. {{detail}}",
     "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters).",
-    "CANNOT_BRANCH": "Wait for the reply to finish before branching."
+    "CANNOT_BRANCH": "Wait for the reply to finish before branching.",
+    "NOTHING_TO_SUMMARIZE": "There is nothing new to summarize yet: the newest 6 messages are always sent in full.",
+    "SUMMARY_FAILED": "{{provider}} did not return a summary. Try again or choose another model."
   }
 }

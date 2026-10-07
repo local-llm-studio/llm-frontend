@@ -129,6 +129,16 @@
     "element": "button",
     "maxLength": 36
   },
+  "chat.summarizing": {
+    "where": "Chat page, header and empty state",
+    "element": "label",
+    "maxLength": 44
+  },
+  "chat.summaryDivider": {
+    "where": "Chat page, header and empty state",
+    "element": "label",
+    "maxLength": 92
+  },
   "chat.untitled": {
     "where": "Chat page, header and empty state",
     "element": "heading",
@@ -549,6 +559,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NOTHING_TO_SUMMARIZE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NOT_SUPPORTED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -575,6 +590,11 @@
     "maxLength": 240
   },
   "errors.STREAM_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SUMMARY_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -989,6 +1009,21 @@
     "element": "button",
     "maxLength": 23
   },
+  "panel.summarize": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "panel.summarizeAgainHint": {
+    "where": "Chat settings panel (right column)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "panel.summarizeHint": {
+    "where": "Chat settings panel (right column)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
   "panel.systemHint": {
     "where": "Chat settings panel (right column)",
     "element": "tooltip",
@@ -1316,6 +1351,31 @@
   },
   "search.role.user": {
     "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.autoSummarize": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 32
+  },
+  "settings.autoSummarizeHint": {
+    "where": "Settings page",
+    "element": "tooltip",
+    "maxLength": 204
+  },
+  "settings.autoTitle": {
+    "where": "Settings page",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "settings.autoTitleHint": {
+    "where": "Settings page",
+    "element": "tooltip",
+    "maxLength": 167
+  },
+  "settings.chats": {
+    "where": "Settings page",
     "element": "button",
     "maxLength": 20
   },
