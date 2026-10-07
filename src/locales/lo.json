@@ -286,7 +286,7 @@
     "fromEnv": "ໂຟນເດີນີ້ກຳນົດດ້ວຍ DATA_DIR ໃນ llm-backend\\.env ໃຫ້ປ່ຽນທີ່ນັ້ນ"
   },
   "errors": {
-    "FORBIDDEN_ORIGIN": "ຄຳຂໍນີ້ຖືກບລັອກ ເພາະບໍ່ໄດ້ມາຈາກແອັບເອງ",
+    "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "ແອັບບໍ່ພົບສິ່ງທີ່ຮ້ອງຂໍ",
     "INVALID_BASE_URL": "\"{{url}}\" ບໍ່ແມ່ນທີ່ຢູ່ທີ່ຖືກຕ້ອງ ໃຊ້ຮູບແບບເຊັ່ນ http://localhost:11434",
     "HOST_NOT_ALLOWED": "{{host}} ບໍ່ແມ່ນທີ່ຢູ່ໃນເຄື່ອງນີ້ ໃຊ້ localhost ຫຼື 127.0.0.1 ຫຼື ເພີ່ມໂຮສໃນ HOST_ALLOWLIST ໃນໄຟລ໌ .env",

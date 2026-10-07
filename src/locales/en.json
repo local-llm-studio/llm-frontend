@@ -291,7 +291,7 @@
     "fromEnv": "This folder is set by DATA_DIR in llm-backend\\.env. Change it there."
   },
   "errors": {
-    "FORBIDDEN_ORIGIN": "This request was blocked because it did not come from the app itself.",
+    "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
     "INVALID_BASE_URL": "\"{{url}}\" is not a valid address. Use a form like http://localhost:11434.",
     "HOST_NOT_ALLOWED": "{{host}} is not a local address. Use localhost or 127.0.0.1, or add the host to HOST_ALLOWLIST in .env.",

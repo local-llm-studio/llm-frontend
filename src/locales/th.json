@@ -286,7 +286,7 @@
     "fromEnv": "โฟลเดอร์นี้กำหนดด้วย DATA_DIR ใน llm-backend\\.env ให้เปลี่ยนที่นั่น"
   },
   "errors": {
-    "FORBIDDEN_ORIGIN": "คำขอนี้ถูกบล็อก เพราะไม่ได้มาจากตัวแอปเอง",
+    "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "แอปไม่พบสิ่งที่ร้องขอ",
     "INVALID_BASE_URL": "\"{{url}}\" ไม่ใช่ที่อยู่ที่ถูกต้อง ใช้รูปแบบเช่น http://localhost:11434",
     "HOST_NOT_ALLOWED": "{{host}} ไม่ใช่ที่อยู่ในเครื่องนี้ ใช้ localhost หรือ 127.0.0.1 หรือเพิ่มโฮสต์ใน HOST_ALLOWLIST ในไฟล์ .env",
