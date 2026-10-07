@@ -1,0 +1,54 @@
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { useSettings } from "@/api/settings";
+import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
+import { ChatList } from "@/components/shell/ChatList";
+import { Rail } from "@/components/shell/Rail";
+import { StatusBar } from "@/components/shell/StatusBar";
+import { cn } from "@/lib/utils";
+import { ChatPage } from "@/pages/ChatPage";
+import { SettingsPage } from "@/pages/SettingsPage";
+import { useUi } from "@/stores/ui";
+import { applyTheme } from "@/theme";
+
+// Layout from the mockup: icon rail | chat list | main area | per-chat panel, status bar below.
+// The chat list and panel only show on the Chat page; below 900px they are hidden.
+export function App() {
+  const { i18n } = useTranslation();
+  const page = useUi((s) => s.page);
+  const settings = useSettings().data?.values;
+  const language = settings?.["ui.language"];
+  const theme = settings?.["ui.theme"] ?? "system";
+
+  useEffect(() => {
+    if (language && language !== i18n.language) void i18n.changeLanguage(language);
+  }, [language, i18n]);
+
+  useEffect(() => applyTheme(theme), [theme]);
+
+  const isChat = page === "chat";
+  return (
+    <div
+      className={cn(
+        "grid h-full grid-rows-[1fr_30px] overflow-hidden",
+        isChat
+          ? "grid-cols-[60px_1fr] min-[900px]:grid-cols-[60px_272px_1fr_284px]"
+          : "grid-cols-[60px_1fr]",
+      )}
+    >
+      <Rail />
+      {isChat && (
+        <div className="hidden min-h-0 min-[900px]:contents">
+          <ChatList />
+        </div>
+      )}
+      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <SettingsPage />}</main>
+      {isChat && (
+        <div className="hidden min-h-0 min-[900px]:contents">
+          <ChatSettingsPanel />
+        </div>
+      )}
+      <StatusBar />
+    </div>
+  );
+}

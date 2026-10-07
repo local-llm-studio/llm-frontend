@@ -1,0 +1,77 @@
+// Renders the app in each UI language and checks that no raw translation key leaks into
+// visible text or accessible attributes.
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "@/App";
+import i18n from "@/i18n";
+import en from "@/locales/en.json";
+import { useUi } from "@/stores/ui";
+import { flatten } from "../../scripts/i18n-check.mjs";
+
+const RAW_KEYS = new Set(Object.keys(flatten(en)).map((k) => k.replace(/_(one|other)$/, "")));
+
+function settingsResponse(language: string) {
+  return {
+    values: {
+      "ui.language": language,
+      "ui.theme": "system",
+      "providers.ollama.base_url": "http://localhost:11434",
+      "providers.lmstudio.base_url": "http://localhost:1234",
+      "storage.save_to_files": true,
+      "chat.last_system_prompt": "",
+      "chat.last_provider": "ollama",
+      "chat.last_model": "",
+    },
+    data_dir: "C:\\data",
+  };
+}
+
+function mockFetch(language: string) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      const body = url.endsWith("/api/health") ? { ok: true, version: "0.1.0", port: 8765 } : settingsResponse(language);
+      return new Response(JSON.stringify(body), { status: 200 });
+    }),
+  );
+}
+
+function leakedKeys(root: HTMLElement): string[] {
+  const found: string[] = [];
+  const texts = [root.textContent ?? ""];
+  root.querySelectorAll("*").forEach((el) => {
+    for (const attr of ["aria-label", "placeholder", "title"]) {
+      const v = el.getAttribute(attr);
+      if (v) texts.push(v);
+    }
+  });
+  for (const key of RAW_KEYS) if (texts.some((t) => t.includes(key))) found.push(key);
+  return found;
+}
+
+async function renderApp() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const view = render(
+    <QueryClientProvider client={qc}>
+      <App />
+    </QueryClientProvider>,
+  );
+  await screen.findByText((_, el) => el?.tagName === "FOOTER");
+  return view;
+}
+
+describe.each(["en", "lo", "th"])("UI in %s", (lang) => {
+  beforeEach(async () => {
+    mockFetch(lang);
+    await i18n.changeLanguage("en");
+  });
+
+  it.each(["chat", "settings"] as const)("shows no raw keys on the %s page", async (page) => {
+    act(() => useUi.setState({ page }));
+    const { container } = await renderApp();
+    await vi.waitFor(() => expect(i18n.language).toBe(lang));
+    if (page === "settings") await screen.findByRole("combobox", { name: i18n.t("settings.language") });
+    expect(leakedKeys(container)).toEqual([]);
+  });
+});

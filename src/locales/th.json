@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "Local LLM Studio"
+  },
+  "common": {
+    "notAvailable": "ไม่พร้อมใช้งาน",
+    "retry": "ลองอีกครั้ง",
+    "dismiss": "ปิด",
+    "loading": "กำลังโหลด…"
+  },
+  "languages": {
+    "en": "English",
+    "lo": "ລາວ (Lao)",
+    "th": "ไทย (Thai)"
+  },
+  "nav": {
+    "main": "เมนูหลัก",
+    "chat": "แชต",
+    "settings": "การตั้งค่า"
+  },
+  "chatList": {
+    "label": "รายการแชต",
+    "newChat": "แชตใหม่",
+    "import": "นำเข้า",
+    "export": "ส่งออก",
+    "search": "ค้นหาในทุกแชต",
+    "empty": "ยังไม่มีแชต กด แชตใหม่ เพื่อเริ่ม",
+    "count_other": "{{count}} แชต",
+    "groups": {
+      "pinned": "ปักหมุด",
+      "today": "วันนี้",
+      "thisWeek": "สัปดาห์นี้",
+      "older": "ก่อนหน้านี้"
+    }
+  },
+  "chat": {
+    "untitled": "แชตใหม่",
+    "emptyTitle": "เริ่มการสนทนา",
+    "emptyBody": "เลือกผู้ให้บริการและโมเดลทางขวา แล้วพิมพ์ข้อความ ทุกแชตจะถูกบันทึกไว้ในเครื่องนี้"
+  },
+  "composer": {
+    "label": "ข้อความ",
+    "placeholder": "พิมพ์ข้อความ กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่",
+    "send": "ส่ง"
+  },
+  "panel": {
+    "label": "การตั้งค่าแชต",
+    "title": "แชตนี้",
+    "provider": "ผู้ให้บริการ",
+    "model": "โมเดล",
+    "systemPrompt": "System prompt",
+    "temperature": "Temperature",
+    "maxTokens": "Max tokens",
+    "contextLength": "ความยาว context",
+    "empty": "สร้างหรือเปิดแชตเพื่อปรับการตั้งค่า"
+  },
+  "providers": {
+    "ollama": "Ollama",
+    "lmstudio": "LM Studio"
+  },
+  "status": {
+    "label": "สถานะ",
+    "backendOk": "เซิร์ฟเวอร์ของแอปทำงานอยู่",
+    "backendDown": "เชื่อมต่อเซิร์ฟเวอร์ของแอปไม่ได้",
+    "checking": "กำลังตรวจสอบ…",
+    "loaded": "โหลดอยู่: {{model}}",
+    "autosaveFiles": "บันทึกอัตโนมัติ (ฐานข้อมูลและไฟล์)",
+    "autosaveDb": "บันทึกอัตโนมัติ (ฐานข้อมูลเท่านั้น)"
+  },
+  "settings": {
+    "title": "การตั้งค่า",
+    "interface": "การแสดงผล",
+    "language": "ภาษา",
+    "draft": "คำแปลฉบับร่าง",
+    "draftHint": "คำแปลนี้ร่างด้วย AI และยังไม่ได้ตรวจทาน",
+    "theme": "ธีม",
+    "themes": {
+      "system": "ตามระบบ",
+      "light": "สว่าง",
+      "dark": "มืด"
+    },
+    "providers": "ผู้ให้บริการ",
+    "ollamaUrl": "ที่อยู่ Ollama",
+    "lmstudioUrl": "ที่อยู่ LM Studio",
+    "localOnly": "รับเฉพาะที่อยู่ในเครื่องนี้เท่านั้น",
+    "data": "ข้อมูล",
+    "folder": "โฟลเดอร์",
+    "saveToFiles": "บันทึกแชตเป็นไฟล์",
+    "saveToFilesHint": "เก็บสำเนา .json และ .md ไว้ใน chat_logs/",
+    "saved": "บันทึกแล้ว"
+  },
+  "errors": {
+    "FORBIDDEN_ORIGIN": "คำขอนี้ถูกบล็อก เพราะไม่ได้มาจากตัวแอปเอง",
+    "NOT_FOUND": "แอปไม่พบสิ่งที่ร้องขอ",
+    "INVALID_BASE_URL": "\"{{url}}\" ไม่ใช่ที่อยู่ที่ถูกต้อง ใช้รูปแบบเช่น http://localhost:11434",
+    "HOST_NOT_ALLOWED": "{{host}} ไม่ใช่ที่อยู่ในเครื่องนี้ ใช้ localhost หรือ 127.0.0.1 หรือเพิ่มโฮสต์ใน HOST_ALLOWLIST ในไฟล์ .env",
+    "UNKNOWN_SETTING": "ไม่มีการตั้งค่า {{key}}",
+    "INVALID_SETTING": "ค่าของ {{key}} ไม่ถูกต้อง",
+    "NETWORK": "เชื่อมต่อเซิร์ฟเวอร์ของแอปไม่ได้ ตรวจสอบว่าเปิดอยู่ แล้วลองอีกครั้ง",
+    "UNKNOWN": "เกิดข้อผิดพลาด (รหัส {{code}}) ลองอีกครั้ง"
+  }
+}

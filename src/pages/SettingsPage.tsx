@@ -1,0 +1,136 @@
+import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { errorMessage } from "@/api/client";
+import { type Language, type SettingsValues, type Theme, useSettings, useUpdateSettings } from "@/api/settings";
+import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { Input, Select } from "@/components/ui/input";
+import { LANGUAGES } from "@/i18n";
+
+const THEMES: Theme[] = ["system", "light", "dark"];
+type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
+
+function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
+  return (
+    <>
+      <label htmlFor={htmlFor} className="wrap-anywhere">
+        {label}
+      </label>
+      <div className="min-w-0">{children}</div>
+    </>
+  );
+}
+
+const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
+
+export function SettingsPage() {
+  const { t } = useTranslation();
+  const settings = useSettings();
+  const update = useUpdateSettings();
+  const data = settings.data;
+  const v = data?.values;
+
+  if (!v) {
+    return (
+      <section className="flex flex-1 flex-col p-6 text-mute">
+        {settings.isError ? errorMessage(t, settings.error) : t("common.loading")}
+      </section>
+    );
+  }
+
+  const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
+
+  return (
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
+        <h2 className="flex-1 text-base font-semibold">{t("settings.title")}</h2>
+      </header>
+      <div className="grid max-w-[1100px] content-start gap-4 overflow-auto px-6 py-5">
+        <Card className={formGrid}>
+          <CardTitle className="col-span-full">{t("settings.interface")}</CardTitle>
+          <Row label={t("settings.language")} htmlFor="s-lang">
+            <div className="flex flex-wrap items-center gap-2">
+              <Select
+                id="s-lang"
+                value={v["ui.language"]}
+                onChange={(e) => save({ "ui.language": e.target.value as Language })}
+              >
+                {LANGUAGES.map((l) => (
+                  <option key={l} value={l}>
+                    {t(`languages.${l}`)}
+                  </option>
+                ))}
+              </Select>
+              {v["ui.language"] !== "en" && (
+                <Pill tone="warn" title={t("settings.draftHint")}>
+                  {t("settings.draft")}
+                </Pill>
+              )}
+            </div>
+          </Row>
+          <Row label={t("settings.theme")} htmlFor="s-theme">
+            <Select id="s-theme" value={v["ui.theme"]} onChange={(e) => save({ "ui.theme": e.target.value as Theme })}>
+              {THEMES.map((th) => (
+                <option key={th} value={th}>
+                  {t(`settings.themes.${th}`)}
+                </option>
+              ))}
+            </Select>
+          </Row>
+        </Card>
+
+        <Card className={formGrid}>
+          <CardTitle className="col-span-full">{t("settings.providers")}</CardTitle>
+          <UrlField id="s-ollama" label={t("settings.ollamaUrl")} settingKey="providers.ollama.base_url" value={v["providers.ollama.base_url"]} />
+          <UrlField id="s-lms" label={t("settings.lmstudioUrl")} settingKey="providers.lmstudio.base_url" value={v["providers.lmstudio.base_url"]} />
+          <span />
+          <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
+        </Card>
+
+        <Card className={formGrid}>
+          <CardTitle className="col-span-full">{t("settings.data")}</CardTitle>
+          <Row label={t("settings.folder")}>
+            <code className="break-all">{data?.data_dir}</code>
+          </Row>
+          <Row label={t("settings.saveToFiles")} htmlFor="s-files">
+            <label className="flex items-center gap-1.5">
+              <input
+                id="s-files"
+                type="checkbox"
+                checked={v["storage.save_to_files"]}
+                onChange={(e) => save({ "storage.save_to_files": e.target.checked })}
+              />
+              <span className="wrap-anywhere">{t("settings.saveToFilesHint")}</span>
+            </label>
+          </Row>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+// Saves on blur; shows the backend's validation error (translated) under the field.
+function UrlField({ id, label, settingKey, value }: { id: string; label: string; settingKey: UrlKey; value: string }) {
+  const { t } = useTranslation();
+  const update = useUpdateSettings();
+  const [draft, setDraft] = useState(value);
+  const errorId = `${id}-error`;
+
+  return (
+    <Row label={label} htmlFor={id}>
+      <Input
+        id={id}
+        className="max-w-[340px]"
+        value={draft}
+        aria-invalid={update.isError || undefined}
+        aria-describedby={update.isError ? errorId : undefined}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={() => draft !== value && update.mutate({ [settingKey]: draft })}
+      />
+      {update.isError && (
+        <p id={errorId} role="alert" className="mt-1 text-[12.5px] text-rec wrap-anywhere">
+          {errorMessage(t, update.error)}
+        </p>
+      )}
+    </Row>
+  );
+}

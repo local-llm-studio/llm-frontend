@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "Local LLM Studio"
+  },
+  "common": {
+    "notAvailable": "ບໍ່ມີຂໍ້ມູນ",
+    "retry": "ລອງໃໝ່",
+    "dismiss": "ປິດ",
+    "loading": "ກຳລັງໂຫຼດ…"
+  },
+  "languages": {
+    "en": "English",
+    "lo": "ລາວ (Lao)",
+    "th": "ไทย (Thai)"
+  },
+  "nav": {
+    "main": "ເມນູຫຼັກ",
+    "chat": "ແຊັດ",
+    "settings": "ການຕັ້ງຄ່າ"
+  },
+  "chatList": {
+    "label": "ລາຍການແຊັດ",
+    "newChat": "ແຊັດໃໝ່",
+    "import": "ນຳເຂົ້າ",
+    "export": "ສົ່ງອອກ",
+    "search": "ຄົ້ນຫາໃນທຸກແຊັດ",
+    "empty": "ຍັງບໍ່ມີແຊັດ ກົດ ແຊັດໃໝ່ ເພື່ອເລີ່ມ",
+    "count_other": "{{count}} ແຊັດ",
+    "groups": {
+      "pinned": "ປັກໝຸດ",
+      "today": "ມື້ນີ້",
+      "thisWeek": "ອາທິດນີ້",
+      "older": "ກ່ອນໜ້ານີ້"
+    }
+  },
+  "chat": {
+    "untitled": "ແຊັດໃໝ່",
+    "emptyTitle": "ເລີ່ມການສົນທະນາ",
+    "emptyBody": "ເລືອກຜູ້ໃຫ້ບໍລິການ ແລະ ໂມເດວທາງຂວາ ແລ້ວພິມຂໍ້ຄວາມ ທຸກແຊັດຈະຖືກບັນທຶກໄວ້ໃນເຄື່ອງນີ້"
+  },
+  "composer": {
+    "label": "ຂໍ້ຄວາມ",
+    "placeholder": "ພິມຂໍ້ຄວາມ ກົດ Enter ເພື່ອສົ່ງ, Shift+Enter ເພື່ອຂຶ້ນແຖວໃໝ່",
+    "send": "ສົ່ງ"
+  },
+  "panel": {
+    "label": "ການຕັ້ງຄ່າແຊັດ",
+    "title": "ແຊັດນີ້",
+    "provider": "ຜູ້ໃຫ້ບໍລິການ",
+    "model": "ໂມເດວ",
+    "systemPrompt": "System prompt",
+    "temperature": "Temperature",
+    "maxTokens": "Max tokens",
+    "contextLength": "ຄວາມຍາວ context",
+    "empty": "ສ້າງ ຫຼື ເປີດແຊັດເພື່ອປັບການຕັ້ງຄ່າ"
+  },
+  "providers": {
+    "ollama": "Ollama",
+    "lmstudio": "LM Studio"
+  },
+  "status": {
+    "label": "ສະຖານະ",
+    "backendOk": "ເຊີບເວີຂອງແອັບກຳລັງເຮັດວຽກ",
+    "backendDown": "ເຊື່ອມຕໍ່ເຊີບເວີຂອງແອັບບໍ່ໄດ້",
+    "checking": "ກຳລັງກວດສອບ…",
+    "loaded": "ໂຫຼດຢູ່: {{model}}",
+    "autosaveFiles": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນ ແລະ ໄຟລ໌)",
+    "autosaveDb": "ບັນທຶກອັດຕະໂນມັດ (ຖານຂໍ້ມູນເທົ່ານັ້ນ)"
+  },
+  "settings": {
+    "title": "ການຕັ້ງຄ່າ",
+    "interface": "ການສະແດງຜົນ",
+    "language": "ພາສາ",
+    "draft": "ຄຳແປສະບັບຮ່າງ",
+    "draftHint": "ຄຳແປນີ້ຮ່າງດ້ວຍ AI ແລະ ຍັງບໍ່ໄດ້ກວດທານ",
+    "theme": "ທີມ",
+    "themes": {
+      "system": "ຕາມລະບົບ",
+      "light": "ແຈ້ງ",
+      "dark": "ມືດ"
+    },
+    "providers": "ຜູ້ໃຫ້ບໍລິການ",
+    "ollamaUrl": "ທີ່ຢູ່ Ollama",
+    "lmstudioUrl": "ທີ່ຢູ່ LM Studio",
+    "localOnly": "ຮັບສະເພາະທີ່ຢູ່ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ",
+    "data": "ຂໍ້ມູນ",
+    "folder": "ໂຟນເດີ",
+    "saveToFiles": "ບັນທຶກແຊັດເປັນໄຟລ໌",
+    "saveToFilesHint": "ເກັບສຳເນົາ .json ແລະ .md ໄວ້ໃນ chat_logs/",
+    "saved": "ບັນທຶກແລ້ວ"
+  },
+  "errors": {
+    "FORBIDDEN_ORIGIN": "ຄຳຂໍນີ້ຖືກບລັອກ ເພາະບໍ່ໄດ້ມາຈາກແອັບເອງ",
+    "NOT_FOUND": "ແອັບບໍ່ພົບສິ່ງທີ່ຮ້ອງຂໍ",
+    "INVALID_BASE_URL": "\"{{url}}\" ບໍ່ແມ່ນທີ່ຢູ່ທີ່ຖືກຕ້ອງ ໃຊ້ຮູບແບບເຊັ່ນ http://localhost:11434",
+    "HOST_NOT_ALLOWED": "{{host}} ບໍ່ແມ່ນທີ່ຢູ່ໃນເຄື່ອງນີ້ ໃຊ້ localhost ຫຼື 127.0.0.1 ຫຼື ເພີ່ມໂຮສໃນ HOST_ALLOWLIST ໃນໄຟລ໌ .env",
+    "UNKNOWN_SETTING": "ບໍ່ມີການຕັ້ງຄ່າ {{key}}",
+    "INVALID_SETTING": "ຄ່າຂອງ {{key}} ບໍ່ຖືກຕ້ອງ",
+    "NETWORK": "ເຊື່ອມຕໍ່ເຊີບເວີຂອງແອັບບໍ່ໄດ້ ກວດສອບວ່າເປີດຢູ່ ແລ້ວລອງໃໝ່",
+    "UNKNOWN": "ເກີດຂໍ້ຜິດພາດ (ລະຫັດ {{code}}) ລອງໃໝ່"
+  }
+}

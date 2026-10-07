@@ -1,0 +1,16 @@
+import type * as React from "react";
+import { cn } from "@/lib/utils";
+
+const field = "w-full rounded-md border border-line bg-panel px-2 py-1.5 text-ink placeholder:text-mute";
+
+export function Input({ className, ...props }: React.ComponentProps<"input">) {
+  return <input className={cn(field, className)} {...props} />;
+}
+
+export function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+  return <textarea className={cn(field, "resize-none", className)} {...props} />;
+}
+
+export function Select({ className, ...props }: React.ComponentProps<"select">) {
+  return <select className={cn(field, "w-auto", className)} {...props} />;
+}

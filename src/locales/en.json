@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "Local LLM Studio"
+  },
+  "common": {
+    "notAvailable": "Not available",
+    "retry": "Retry",
+    "dismiss": "Dismiss",
+    "loading": "Loading…"
+  },
+  "languages": {
+    "en": "English",
+    "lo": "ລາວ (Lao)",
+    "th": "ไทย (Thai)"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "chat": "Chat",
+    "settings": "Settings"
+  },
+  "chatList": {
+    "label": "Chats",
+    "newChat": "New chat",
+    "import": "Import",
+    "export": "Export",
+    "search": "Search all chats",
+    "empty": "No chats yet. Start one with New chat.",
+    "count_one": "{{count}} chat",
+    "count_other": "{{count}} chats",
+    "groups": {
+      "pinned": "Pinned",
+      "today": "Today",
+      "thisWeek": "This week",
+      "older": "Older"
+    }
+  },
+  "chat": {
+    "untitled": "New chat",
+    "emptyTitle": "Start a conversation",
+    "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer."
+  },
+  "composer": {
+    "label": "Message",
+    "placeholder": "Type a message. Enter to send, Shift+Enter for a new line.",
+    "send": "Send"
+  },
+  "panel": {
+    "label": "Chat settings",
+    "title": "This chat",
+    "provider": "Provider",
+    "model": "Model",
+    "systemPrompt": "System prompt",
+    "temperature": "Temperature",
+    "maxTokens": "Max tokens",
+    "contextLength": "Context length",
+    "empty": "Create or open a chat to change its settings."
+  },
+  "providers": {
+    "ollama": "Ollama",
+    "lmstudio": "LM Studio"
+  },
+  "status": {
+    "label": "Status",
+    "backendOk": "App server running",
+    "backendDown": "App server not reachable",
+    "checking": "Checking…",
+    "loaded": "Loaded: {{model}}",
+    "autosaveFiles": "Auto-save on (database and files)",
+    "autosaveDb": "Auto-save on (database only)"
+  },
+  "settings": {
+    "title": "Settings",
+    "interface": "Interface",
+    "language": "Language",
+    "draft": "Draft translation",
+    "draftHint": "This translation was drafted with AI and has not been reviewed yet.",
+    "theme": "Theme",
+    "themes": {
+      "system": "Follow system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "providers": "Providers",
+    "ollamaUrl": "Ollama address",
+    "lmstudioUrl": "LM Studio address",
+    "localOnly": "Only local addresses are accepted.",
+    "data": "Data",
+    "folder": "Folder",
+    "saveToFiles": "Save chats to files",
+    "saveToFilesHint": "Keep a .json and .md copy in chat_logs/",
+    "saved": "Saved"
+  },
+  "errors": {
+    "FORBIDDEN_ORIGIN": "This request was blocked because it did not come from the app itself.",
+    "NOT_FOUND": "The app could not find what was requested.",
+    "INVALID_BASE_URL": "\"{{url}}\" is not a valid address. Use a form like http://localhost:11434.",
+    "HOST_NOT_ALLOWED": "{{host}} is not a local address. Use localhost or 127.0.0.1, or add the host to HOST_ALLOWLIST in .env.",
+    "UNKNOWN_SETTING": "The setting {{key}} does not exist.",
+    "INVALID_SETTING": "The value for {{key}} is not valid.",
+    "NETWORK": "Cannot reach the app server. Check that it is running, then try again.",
+    "UNKNOWN": "Something went wrong (code {{code}}). Try again."
+  }
+}
