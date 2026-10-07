@@ -49,8 +49,9 @@ export function SettingsPage() {
         <h2 className="flex-1 text-base font-semibold">{t("settings.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        {/* One column up to ~1500px wide; two columns beyond, so wide screens are not half empty. */}
-        <div className="mx-auto grid max-w-[1100px] content-start items-start gap-4 min-[1500px]:max-w-[1800px] min-[1500px]:grid-cols-2">
+        {/* One column up to ~1500px wide; beyond that, two newspaper-style columns: each card
+            sits right under the previous one, with no gaps from rows of unequal height. */}
+        <div className="mx-auto max-w-[1100px] gap-4 min-[1500px]:max-w-[1800px] min-[1500px]:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
         <Card className={formGrid}>
           <CardTitle className="col-span-full">{t("settings.interface")}</CardTitle>
           <Row label={t("settings.language")} htmlFor="s-lang">
