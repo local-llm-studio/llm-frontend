@@ -1,3 +1,4 @@
+import type { ToolCallRecord } from "./agent";
 import type { Sources } from "./knowledge";
 
 export type ProviderName = "ollama" | "lmstudio";
@@ -20,6 +21,10 @@ export interface Message {
   error_code: string | null;
   /** Document excerpts given to the model for this reply ("Use my documents"). */
   sources?: Sources | null;
+  /** Agent mode: the tool calls the model proposed in this reply, in order. */
+  tool_calls?: ToolCallRecord[];
+  /** "voice" when the user message came from speech. */
+  input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */
   corrections_used: number | null;
   /** The user's corrected answer; set on assistant messages in a chat's detail. */
@@ -48,6 +53,10 @@ export interface ChatSummary {
   use_corrections: boolean;
   /** Replies get excerpts from the Knowledge page documents. */
   use_knowledge: boolean;
+  /** Agent mode: the model may propose tool calls (off by default). */
+  agent_mode: boolean;
+  /** "Allow for this chat" choices made in the confirmation dialog. */
+  agent_grants: { tools: string[]; folders: string[] } | null;
   /** Older messages folded into a summary for the model (long chats). */
   summary: string | null;
   summary_upto_id: string | null;

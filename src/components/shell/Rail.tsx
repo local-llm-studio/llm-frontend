@@ -1,4 +1,4 @@
-import { BookOpen, Boxes, ClipboardCheck, Columns3, MessageSquare, Settings } from "lucide-react";
+import { BookOpen, Boxes, ClipboardCheck, Columns3, MessageSquare, ScrollText, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type Page, useUi } from "@/stores/ui";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ const ITEMS: { page: Page; icon: typeof MessageSquare; label: string }[] = [
   { page: "models", icon: Boxes, label: "nav.models" },
   { page: "knowledge", icon: BookOpen, label: "nav.knowledge" },
   { page: "review", icon: ClipboardCheck, label: "nav.review" },
+  { page: "activity", icon: ScrollText, label: "nav.activity" },
 ];
 
 export function Rail() {

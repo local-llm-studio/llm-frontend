@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
+import { useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useSummarize, useUpdateChat } from "@/api/chats";
 import { useKnowledgeStatus } from "@/api/knowledge";
-import { errorMessage } from "@/api/client";
+import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
@@ -102,6 +103,8 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
 
+      <AgentSwitch chat={chat} />
+
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
           type="checkbox"
@@ -169,6 +172,34 @@ function KnowledgeSwitch({ chatId, on }: { chatId: string; on: boolean }) {
       <span>
         {t("knowledge.useInChat")}
         <span className="block text-mute">{why ?? t("knowledge.useInChatHint")}</span>
+      </span>
+    </label>
+  );
+}
+
+/** Agent mode for this chat: off by default; unavailable (with the reason) when the master switch
+ * is off, the app runs as administrator, or the model cannot call tools. */
+function AgentSwitch({ chat }: { chat: ChatDetail }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const state = useChatAgentState(chat.id, chat.model).data;
+  const why = state && !state.available ? errorText(t, state.reason ?? "UNKNOWN") : null;
+  return (
+    <label className="flex items-start gap-2 text-[12.5px]">
+      <input
+        type="checkbox"
+        className="mt-0.5"
+        checked={chat.agent_mode}
+        disabled={!!why && !chat.agent_mode}
+        onChange={(e) => update.mutate({ agent_mode: e.target.checked })}
+      />
+      <span>
+        {t("agent.useInChat")}
+        {chat.agent_mode && why ? (
+          <span className="block text-warn wrap-anywhere">{why}</span>
+        ) : (
+          <span className="block text-mute wrap-anywhere">{why ?? t("agent.useInChatHint")}</span>
+        )}
       </span>
     </label>
   );

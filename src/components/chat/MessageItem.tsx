@@ -6,6 +6,7 @@ import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
+import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { formatNumber } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
@@ -215,6 +216,13 @@ export function MessageItem(props: Props) {
       aria-live={isStreaming ? "polite" : undefined}
       aria-busy={isStreaming || undefined}
     >
+      {!!m.tool_calls?.length && (
+        <div className="mb-2 grid gap-1.5" aria-label={t("agent.callsLabel")}>
+          {m.tool_calls.map((c) => (
+            <ToolCallCard key={c.id} call={c} />
+          ))}
+        </div>
+      )}
       {m.content &&
         // While streaming, plain text avoids re-parsing Markdown on every token.
         (isStreaming ? <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div> : <Markdown text={m.content} />)}

@@ -1,9 +1,10 @@
 // Reads the backend's Server-Sent Events from a POST request (EventSource only supports GET).
+import type { ChatAgentState, PendingCall, ToolCallRecord } from "./agent";
 import { ApiError } from "./client";
 import type { Message, StreamResult } from "./types";
 
 export interface StreamHandlers {
-  onStart: (data: { user_message: Message; assistant_message: Message }) => void;
+  onStart: (data: { user_message: Message; assistant_message: Message; agent?: ChatAgentState }) => void;
   onDelta: (text: string) => void;
   /** The model started reasoning before answering (sent once). */
   onThinking?: () => void;
@@ -13,6 +14,10 @@ export interface StreamHandlers {
   onSummarizing?: () => void;
   /** Sent after "done" when the model named a new chat. */
   onTitle?: (title: string) => void;
+  /** Agent mode: a tool call waits for the user's decision. */
+  onToolPending?: (call: PendingCall) => void;
+  /** Agent mode: a call is running, or has an outcome (done, denied, failed…). */
+  onToolUpdate?: (call: ToolCallRecord) => void;
 }
 
 export async function postStream(path: string, body: unknown, handlers: StreamHandlers, signal?: AbortSignal) {
@@ -67,4 +72,6 @@ function dispatch(block: string, h: StreamHandlers) {
   else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
   else if (event === "summarizing") h.onSummarizing?.();
   else if (event === "title") h.onTitle?.(payload.title);
+  else if (event === "tool_pending") h.onToolPending?.(payload);
+  else if (event === "tool_running" || event === "tool_result") h.onToolUpdate?.(payload);
 }

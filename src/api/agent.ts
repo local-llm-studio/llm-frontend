@@ -1,0 +1,141 @@
+// Agent mode (Phase 6). The backend decides and runs everything; this file only shows the
+// state and sends the user's own decisions (approve with the exact argument hash, or deny).
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { api } from "./client";
+import type { FilePayload } from "./io";
+
+export type Tier = "T0" | "T1" | "T2" | "T3";
+export type ToolCallStatus = "pending" | "approved" | "denied" | "expired" | "running" | "done" | "failed" | "cancelled";
+
+/** One row of the audit log; also what the chat shows under an answer. */
+export interface ToolCallRecord {
+  id: string;
+  chat_id: string;
+  message_id: string | null;
+  tool: string;
+  tier: Tier;
+  args: Record<string, unknown>;
+  args_hash: string | null;
+  /** What the backend will actually do: resolved paths, final URL, exact command, diff. */
+  preview: Record<string, unknown> | null;
+  status: ToolCallStatus;
+  decision: "user" | "policy" | null;
+  decided_at: string | null;
+  expires_at: string | null;
+  result_summary: string | null;
+  error: { code: string; params: Record<string, unknown> } | null;
+  duration_ms: number | null;
+  /** Untrusted content was already in the turn, so this call had to ask. */
+  tainted: boolean;
+  source: "text" | "voice";
+  created_at: string;
+  /** Activity page only. */
+  chat_title?: string;
+}
+
+/** A call waiting for the user (SSE tool_pending). */
+export interface PendingCall extends ToolCallRecord {
+  /** The dialog may offer "allow for this chat". */
+  can_remember: boolean;
+}
+
+export interface AgentApp {
+  id: string;
+  name: string;
+  path: string;
+}
+
+export interface AgentSettings {
+  enabled: boolean;
+  roots: string[];
+  apps: AgentApp[];
+  policy: { T0: "ask" | "auto"; T1: "ask" | "chat"; T2: "ask" | "chat_folder" };
+  max_steps: number;
+  run_command: boolean;
+  web_fetch: boolean;
+}
+
+export interface AgentStatus {
+  elevated: boolean;
+  settings: AgentSettings;
+  /** Folders no tool may touch, even inside an allowed folder. */
+  protected: string[];
+  approval_seconds: number;
+  tools: { name: string; tier: Tier; enabled: boolean }[];
+}
+
+/** Whether this chat's next reply can use tools, and if not, why (an error code). */
+export interface ChatAgentState {
+  available: boolean;
+  reason: string | null;
+  enabled: boolean;
+}
+
+export function useAgent() {
+  return useQuery({ queryKey: ["agent"], queryFn: () => api<AgentStatus>("/api/agent") });
+}
+
+export function useUpdateAgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (changes: Partial<AgentSettings>) =>
+      api<AgentStatus>("/api/agent/settings", { method: "PUT", body: JSON.stringify(changes) }),
+    onSuccess: (data) => {
+      qc.setQueryData(["agent"], data);
+      void qc.invalidateQueries({ queryKey: ["chat-agent"] });
+    },
+  });
+}
+
+export function useChatAgentState(chatId: string | null, model: string | null) {
+  return useQuery({
+    queryKey: ["chat-agent", chatId, model],
+    queryFn: () => api<ChatAgentState>(`/api/chats/${chatId}/agent`),
+    enabled: !!chatId,
+    retry: false,
+  });
+}
+
+export const approveCall = (id: string, argsHash: string, remember: boolean) =>
+  api<{ approved: string }>(`/api/agent/calls/${id}/approve`, {
+    method: "POST",
+    body: JSON.stringify({ args_hash: argsHash, remember }),
+  });
+
+export const denyCall = (id: string) => api<{ denied: string }>(`/api/agent/calls/${id}/deny`, { method: "POST" });
+
+export interface CallFilters {
+  chat_id?: string;
+  tool?: string;
+  status?: ToolCallStatus | "";
+  tier?: Tier | "";
+  date_from?: string;
+  date_to?: string;
+}
+
+function query(f: CallFilters, extra: Record<string, string> = {}) {
+  const p = new URLSearchParams(extra);
+  for (const [k, v] of Object.entries(f)) if (v) p.set(k, v);
+  const s = p.toString();
+  return s ? `?${s}` : "";
+}
+
+export function useAgentCalls(filters: CallFilters, limit = 100) {
+  return useQuery({
+    queryKey: ["agent-calls", filters, limit],
+    queryFn: () =>
+      api<{ items: ToolCallRecord[]; total: number }>(`/api/agent/calls${query(filters, { limit: String(limit) })}`),
+    // Calls that are waiting or running change on their own.
+    refetchInterval: (q) => (q.state.data?.items.some((c) => c.status === "pending" || c.status === "running") ? 2000 : false),
+  });
+}
+
+export const exportCalls = (filters: CallFilters) => api<FilePayload>(`/api/agent/calls/export${query(filters)}`);
+
+export function useClearCalls() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ deleted: number }>("/api/agent/calls", { method: "DELETE" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["agent-calls"] }),
+  });
+}

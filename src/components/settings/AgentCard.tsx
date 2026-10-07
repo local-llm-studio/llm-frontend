@@ -1,0 +1,197 @@
+import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { type AgentSettings, useAgent, useUpdateAgent } from "@/api/agent";
+import { errorMessage } from "@/api/client";
+import { TierPill } from "@/components/agent/parts";
+import { Button } from "@/components/ui/button";
+import { Card, CardTitle } from "@/components/ui/card";
+import { Input, Select } from "@/components/ui/input";
+
+const STEPS = [2, 4, 8, 12, 16, 20];
+const POLICY_CHOICES = { T0: ["ask", "auto"], T1: ["ask", "chat"], T2: ["ask", "chat_folder"] } as const;
+
+function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
+  return (
+    <>
+      <label htmlFor={htmlFor} className="wrap-anywhere">
+        {label}
+      </label>
+      <div className="min-w-0">{children}</div>
+    </>
+  );
+}
+
+/** Settings → Agent: the master switch (kill switch), allowed folders, apps and per-tier policy.
+ * Every change is checked by the backend; its error is shown under the card. */
+export function AgentCard() {
+  const { t } = useTranslation();
+  const agent = useAgent();
+  const update = useUpdateAgent();
+  const [folder, setFolder] = useState("");
+  const [appName, setAppName] = useState("");
+  const [appPath, setAppPath] = useState("");
+  const data = agent.data;
+  if (!data) return null;
+  const s = data.settings;
+  const save = (changes: Partial<AgentSettings>, onSuccess?: () => void) => update.mutate(changes, { onSuccess });
+
+  return (
+    <Card className="grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]">
+      <CardTitle className="col-span-full">{t("agent.settingsTitle")}</CardTitle>
+      <p className="col-span-full text-[12.5px] text-mute wrap-anywhere">{t("agent.settingsIntro")}</p>
+      {data.elevated && (
+        <p role="alert" className="col-span-full rounded-md border border-rec px-2.5 py-1.5 text-[12.5px] text-rec">
+          {t("errors.AGENT_ADMIN_REFUSED")}
+        </p>
+      )}
+
+      <Row label={t("agent.master")} htmlFor="ag-on">
+        <label className="flex items-center gap-1.5">
+          <input
+            id="ag-on"
+            type="checkbox"
+            checked={s.enabled}
+            disabled={data.elevated && !s.enabled}
+            onChange={(e) => save({ enabled: e.target.checked })}
+          />
+          <span className="wrap-anywhere">{t("agent.masterHint")}</span>
+        </label>
+      </Row>
+
+      <Row label={t("agent.roots")} htmlFor="ag-root">
+        <div className="grid gap-1.5">
+          {s.roots.length === 0 && <span className="text-[12.5px] text-mute">{t("agent.noRoots")}</span>}
+          {s.roots.map((r) => (
+            <div key={r} className="flex items-center gap-2">
+              <code className="min-w-0 flex-1 text-xs wrap-anywhere">{r}</code>
+              <Button size="sm" variant="danger" onClick={() => save({ roots: s.roots.filter((x) => x !== r) })}>
+                {t("agent.remove")}
+              </Button>
+            </div>
+          ))}
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (folder.trim()) save({ roots: [...s.roots, folder.trim()] }, () => setFolder(""));
+            }}
+          >
+            <Input
+              id="ag-root"
+              className="min-w-0 flex-1"
+              placeholder={t("agent.rootPlaceholder")}
+              value={folder}
+              onChange={(e) => setFolder(e.target.value)}
+            />
+            <Button type="submit" disabled={!folder.trim() || update.isPending}>
+              {t("agent.add")}
+            </Button>
+          </form>
+          <span className="text-[12.5px] text-mute">{t("agent.rootsHint")}</span>
+        </div>
+      </Row>
+
+      <Row label={t("agent.apps")} htmlFor="ag-app-name">
+        <div className="grid gap-1.5">
+          {s.apps.length === 0 && <span className="text-[12.5px] text-mute">{t("agent.noApps")}</span>}
+          {s.apps.map((a) => (
+            <div key={a.id} className="flex items-center gap-2">
+              <span className="font-semibold">{a.name}</span>
+              <code className="min-w-0 flex-1 text-xs text-mute wrap-anywhere">{a.path}</code>
+              <Button size="sm" variant="danger" onClick={() => save({ apps: s.apps.filter((x) => x.id !== a.id) })}>
+                {t("agent.remove")}
+              </Button>
+            </div>
+          ))}
+          <form
+            className="flex flex-wrap gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              save({ apps: [...s.apps, { id: "", name: appName.trim(), path: appPath.trim() }] }, () => {
+                setAppName("");
+                setAppPath("");
+              });
+            }}
+          >
+            <Input
+              id="ag-app-name"
+              className="w-36"
+              aria-label={t("agent.appName")}
+              placeholder={t("agent.appName")}
+              value={appName}
+              onChange={(e) => setAppName(e.target.value)}
+            />
+            <Input
+              className="min-w-0 flex-1"
+              aria-label={t("agent.appPath")}
+              placeholder={t("agent.appPathPlaceholder")}
+              value={appPath}
+              onChange={(e) => setAppPath(e.target.value)}
+            />
+            <Button type="submit" disabled={!appName.trim() || !appPath.trim() || update.isPending}>
+              {t("agent.add")}
+            </Button>
+          </form>
+        </div>
+      </Row>
+
+      {(["T0", "T1", "T2"] as const).map((tier) => (
+        <Row key={tier} label={t(`agent.tier.${tier}`)} htmlFor={`ag-${tier}`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <TierPill tier={tier} />
+            <Select
+              id={`ag-${tier}`}
+              value={s.policy[tier]}
+              onChange={(e) => save({ policy: { ...s.policy, [tier]: e.target.value } })}
+            >
+              {POLICY_CHOICES[tier].map((p) => (
+                <option key={p} value={p}>
+                  {t(`agent.policy.${p}`)}
+                </option>
+              ))}
+            </Select>
+            <span className="text-[12.5px] text-mute wrap-anywhere">{t(`agent.tierHint.${tier}`)}</span>
+          </div>
+        </Row>
+      ))}
+      <Row label={t("agent.tier.T3")}>
+        <div className="flex flex-wrap items-center gap-2">
+          <TierPill tier="T3" />
+          <span className="text-[12.5px] wrap-anywhere">{t("agent.policy.always")}</span>
+        </div>
+      </Row>
+
+      <Row label={t("agent.maxSteps")} htmlFor="ag-steps">
+        <div className="flex flex-wrap items-center gap-2">
+          <Select id="ag-steps" value={s.max_steps} onChange={(e) => save({ max_steps: Number(e.target.value) })}>
+            {[...new Set([...STEPS, s.max_steps])].sort((a, b) => a - b).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </Select>
+          <span className="text-[12.5px] text-mute wrap-anywhere">{t("agent.maxStepsHint")}</span>
+        </div>
+      </Row>
+
+      <Row label={t("agent.protected")}>
+        <details className="text-[12.5px]">
+          <summary className="cursor-pointer text-mute">{t("agent.protectedHint", { count: data.protected.length })}</summary>
+          <ul className="mt-1 grid gap-0.5">
+            {data.protected.map((p) => (
+              <li key={p}>
+                <code className="text-xs wrap-anywhere">{p}</code>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </Row>
+
+      {update.isError && (
+        <p role="alert" className="col-span-full text-[12.5px] text-rec wrap-anywhere">
+          {errorMessage(t, update.error)}
+        </p>
+      )}
+    </Card>
+  );
+}

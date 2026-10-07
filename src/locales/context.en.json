@@ -1,4 +1,509 @@
 {
+  "activity.all": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.clear": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.clearConfirm": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "activity.clearYes": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.empty": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "activity.export": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.from": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.intro": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "activity.showing": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "label",
+    "maxLength": 68
+  },
+  "activity.status": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.tier": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.title": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "activity.to": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "activity.tool": {
+    "where": "Agent activity page (log of every tool call)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.add": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.afterUntrusted": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 40
+  },
+  "agent.allow": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.appName": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.appPath": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 31
+  },
+  "agent.appPathPlaceholder": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "agent.apps": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
+  "agent.arguments": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
+  },
+  "agent.callsLabel": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "agent.confirmBody": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.confirmTitle": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "agent.decidedBy.policy": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 40
+  },
+  "agent.decidedBy.user": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
+  },
+  "agent.deny": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.expired": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 76
+  },
+  "agent.expiresIn": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 31
+  },
+  "agent.fromVoice": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.master": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
+  "agent.masterHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "agent.maxSteps": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 28
+  },
+  "agent.maxStepsHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "agent.noApps": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.noRoots": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 53
+  },
+  "agent.policy.always": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 88
+  },
+  "agent.policy.ask": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
+  },
+  "agent.policy.auto": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 32
+  },
+  "agent.policy.chat": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 44
+  },
+  "agent.policy.chat_folder": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 68
+  },
+  "agent.preview.app": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.command": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.cwd": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
+  },
+  "agent.preview.destination": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.diff": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.folder": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.items": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.overwrite": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 40
+  },
+  "agent.preview.path": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.query": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.size_bytes": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.url": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.protected": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 28
+  },
+  "agent.protectedHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "agent.rememberFolder": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.rememberTool": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.remove": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.result": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.rootPlaceholder": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "agent.roots": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
+  },
+  "agent.rootsHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 191
+  },
+  "agent.settingsIntro": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.settingsTitle": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "agent.status.approved": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.cancelled": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.denied": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.done": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.expired": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.failed": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.status.pending": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
+  },
+  "agent.status.running": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.taintedWarning": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.tierHint.T0": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 104
+  },
+  "agent.tierHint.T1": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 109
+  },
+  "agent.tierHint.T2": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 112
+  },
+  "agent.tierHint.T3": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
+  "agent.tier.T0": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tier.T1": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 36
+  },
+  "agent.tier.T2": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tier.T3": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 42
+  },
+  "agent.tools.copy": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.create_file": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 21
+  },
+  "agent.tools.delete": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 40
+  },
+  "agent.tools.find_files": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.list_dir": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 21
+  },
+  "agent.tools.move": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.open_app": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.open_url": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
+  },
+  "agent.tools.read_text_file": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
+  "agent.tools.rename": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.run_command": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 21
+  },
+  "agent.tools.web_fetch": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
+  "agent.tools.web_search": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
+  },
+  "agent.tools.write_file": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.tools.youtube_search": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
+  },
+  "agent.useInChat": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.useInChatHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 122
+  },
+  "agent.voiceWarning": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "label",
+    "maxLength": 96
+  },
+  "agent.willDo": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
   "app.name": {
     "where": "App name",
     "element": "button",
@@ -174,6 +679,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "common.no": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
   "common.notAvailable": {
     "where": "Buttons and labels used everywhere",
     "element": "button",
@@ -185,6 +695,11 @@
     "maxLength": 20
   },
   "common.save": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.yes": {
     "where": "Buttons and labels used everywhere",
     "element": "button",
     "maxLength": 20
@@ -384,6 +899,51 @@
     "element": "heading",
     "maxLength": 40
   },
+  "errors.AGENT_ADMIN_REFUSED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AGENT_DISABLED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AGENT_REPEATED_CALL": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AGENT_STEP_LIMIT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.APP_NOT_ALLOWED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.APP_RESTARTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.APPROVAL_EXPIRED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.APPROVAL_MISMATCH": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.APPROVAL_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.AUDIO_EMPTY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -410,6 +970,11 @@
     "maxLength": 240
   },
   "errors.CHAT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.COMMAND_TIMEOUT": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -559,6 +1124,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.INVALID_TOOL_ARGS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MESSAGE_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
@@ -619,6 +1189,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PATH_NOT_ALLOWED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PATH_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PERMISSION_DENIED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PROVIDER_HTTP_ERROR": {
     "where": "Error banners and messages",
     "element": "error",
@@ -644,12 +1229,102 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.contains_app_data": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.device": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.drive_relative": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.drive_root": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.empty": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.invalid": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.network": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.no_roots": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.not_absolute": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.not_exe": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.outside_roots": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.parent": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.protected": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.stream": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.trailing": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.unc": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.STREAM_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
   },
   "errors.SUMMARY_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TOOL_CALLING_UNSUPPORTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TOOL_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1158,6 +1833,11 @@
     "where": "Models page (download, delete, unload models)",
     "element": "button",
     "maxLength": 20
+  },
+  "nav.activity": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 23
   },
   "nav.chat": {
     "where": "Left icon rail",
@@ -1828,6 +2508,16 @@
     "where": "Share dialog",
     "element": "button",
     "maxLength": 20
+  },
+  "status.agent": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "status.agentHint": {
+    "where": "Status bar (bottom)",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "status.autosaveDb": {
     "where": "Status bar (bottom)",

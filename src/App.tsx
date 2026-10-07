@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useSettings } from "@/api/settings";
+import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { ChatList } from "@/components/shell/ChatList";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
+import { ActivityPage } from "@/pages/ActivityPage";
 import { ChatPage } from "@/pages/ChatPage";
 import { ComparePage } from "@/pages/ComparePage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
@@ -56,6 +58,7 @@ export function App() {
       )}
       <StatusBar />
       <ChatDialogs />
+      <ApprovalDialog />
     </div>
   );
 }
@@ -65,5 +68,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "models") return <ModelsPage />;
   if (page === "knowledge") return <KnowledgePage />;
   if (page === "review") return <ReviewPage />;
+  if (page === "activity") return <ActivityPage />;
   return <SettingsPage />;
 }

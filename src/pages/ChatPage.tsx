@@ -42,6 +42,8 @@ export function ChatPage() {
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
+  // The text came (partly) from speech: Agent mode treats such turns more strictly.
+  const [fromVoice, setFromVoice] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
 
@@ -81,18 +83,22 @@ export function ChatPage() {
     setTimeout(() => el?.classList.remove(...FLASH), 2000);
   }, [focusId, focusShown]);
 
-  const send = (override?: string) => {
+  const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
     if (!text || !chatId || busy) return;
     setDraft("");
-    void stream.send(chatId, text);
+    setFromVoice(false);
+    void stream.send(chatId, text, voice || fromVoice ? "voice" : "text");
   };
 
   // A transcript is added to what is already typed; with "Send after speaking" it is sent.
   const onTranscript = (text: string, autoSend: boolean) => {
     const combined = [draft.trim(), text].filter(Boolean).join(" ");
-    if (autoSend) send(combined);
-    else setDraft(combined);
+    if (autoSend) send(combined, true);
+    else {
+      setDraft(combined);
+      setFromVoice(true);
+    }
   };
 
   const chooseModel = () => document.getElementById(MODEL_SELECT_ID)?.focus();
@@ -199,7 +205,10 @@ export function ChatPage() {
             aria-label={t("composer.label")}
             placeholder={t("composer.placeholder")}
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              if (!e.target.value) setFromVoice(false);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();

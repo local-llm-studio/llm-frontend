@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { type Language, type SettingsValues, type Theme, useSettings, useUpdateSettings } from "@/api/settings";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { AgentCard } from "@/components/settings/AgentCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
@@ -120,6 +121,8 @@ export function SettingsPage() {
         </Card>
 
         <VoiceCard />
+
+        <AgentCard />
 
         <SystemCard />
 

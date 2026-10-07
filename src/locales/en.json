@@ -11,7 +11,9 @@
     "save": "Save",
     "copy": "Copy",
     "copied": "Copied",
-    "copyFailed": "Copy failed"
+    "copyFailed": "Copy failed",
+    "yes": "Yes",
+    "no": "No"
   },
   "languages": {
     "en": "English",
@@ -25,7 +27,8 @@
     "review": "Review answers",
     "models": "Models",
     "compare": "Compare models",
-    "knowledge": "Knowledge"
+    "knowledge": "Knowledge",
+    "activity": "Agent activity"
   },
   "chatList": {
     "label": "Chats",
@@ -185,7 +188,9 @@
     "vram": "VRAM",
     "ram": "RAM",
     "usedOf": "{{used}} / {{total}} GB",
-    "voice": "Voice: {{device}}"
+    "voice": "Voice: {{device}}",
+    "agent": "AGENT",
+    "agentHint": "Agent mode is on for this chat: the model can propose actions on this PC."
   },
   "settings": {
     "title": "Settings",
@@ -467,6 +472,125 @@
     "sources_other": "{{count}} sources",
     "noSources": "No document parts were used"
   },
+  "agent": {
+    "useInChat": "Agent mode",
+    "useInChatHint": "The model can propose actions on this PC. Anything important asks you first.",
+    "callsLabel": "Actions the model asked for",
+    "confirmTitle": "Allow: {{tool}}?",
+    "confirmBody": "The model wants to do this. Check exactly what will happen before you allow it.",
+    "willDo": "What will happen",
+    "arguments": "Exact arguments",
+    "result": "Result",
+    "deny": "Deny",
+    "allow": "Allow",
+    "expired": "Expired: the model was told it was not allowed.",
+    "expiresIn": "Expires in {{time}}",
+    "taintedWarning": "Text from files or tools is already in this reply. It could be trying to trick the model, so every action now asks you.",
+    "voiceWarning": "This request came from speech. Check it was heard correctly.",
+    "rememberTool": "Also allow “{{tool}}” for the rest of this chat (still asks for speech and after file text)",
+    "rememberFolder": "Also allow new files and changes in {{folder}} for the rest of this chat (overwrites still ask)",
+    "fromVoice": "From speech",
+    "afterUntrusted": "After file or tool text",
+    "decidedBy": {
+      "user": "Decided by you",
+      "policy": "Decided by your settings"
+    },
+    "tier": {
+      "T0": "Read only",
+      "T1": "Open apps and websites",
+      "T2": "Change files",
+      "T3": "Delete, commands, internet"
+    },
+    "tierHint": {
+      "T0": "List and read files inside your allowed folders. Changes nothing.",
+      "T1": "Open an app from your list, or a web page or search in your browser.",
+      "T2": "Create, write, copy, move or rename files inside your allowed folders.",
+      "T3": "Delete (to the Recycle Bin), run a command, or fetch from the internet. Always asks."
+    },
+    "status": {
+      "pending": "Waiting for you",
+      "approved": "Allowed",
+      "running": "Running",
+      "done": "Done",
+      "denied": "Denied",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "failed": "Failed"
+    },
+    "preview": {
+      "path": "Path",
+      "folder": "Folder",
+      "destination": "Destination",
+      "url": "Web address",
+      "query": "Search for",
+      "app": "App",
+      "command": "Command",
+      "cwd": "Working folder",
+      "overwrite": "Replaces an existing file",
+      "items": "Items inside",
+      "size_bytes": "Size (bytes)",
+      "diff": "Changes"
+    },
+    "tools": {
+      "list_dir": "List a folder",
+      "find_files": "Find files",
+      "read_text_file": "Read a text file",
+      "open_app": "Open an app",
+      "open_url": "Open a web page",
+      "web_search": "Search the web",
+      "youtube_search": "Search YouTube",
+      "create_file": "Create a file",
+      "write_file": "Write a file",
+      "copy": "Copy",
+      "move": "Move",
+      "rename": "Rename",
+      "delete": "Delete to the Recycle Bin",
+      "run_command": "Run a command",
+      "web_fetch": "Fetch a web page"
+    },
+    "settingsTitle": "Agent mode",
+    "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
+    "master": "Allow Agent mode",
+    "masterHint": "Turning this off stops every action at once.",
+    "roots": "Allowed folders",
+    "noRoots": "None yet: file tools are refused.",
+    "rootPlaceholder": "Folder path, e.g. E:\\AgentTest",
+    "rootsHint": "File tools work only inside these folders. Drives, Windows, Program Files, AppData and this app's data cannot be added.",
+    "apps": "Apps it may open",
+    "noApps": "None yet.",
+    "appName": "Name",
+    "appPath": "Program file (.exe)",
+    "appPathPlaceholder": "Full path to the .exe file",
+    "add": "Add",
+    "remove": "Remove",
+    "policy": {
+      "ask": "Ask every time",
+      "auto": "Allow without asking",
+      "chat": "Offer “allow for this chat”",
+      "chat_folder": "Offer “allow in this folder for this chat”",
+      "always": "Always asks, every single time. This cannot be changed."
+    },
+    "maxSteps": "Actions per reply",
+    "maxStepsHint": "The reply stops after this many actions.",
+    "protected": "Always off limits",
+    "protectedHint": "{{count}} folders no tool may touch"
+  },
+  "activity": {
+    "title": "Agent activity",
+    "intro": "Every action the model asked for, who decided and what happened. Kept until you clear it.",
+    "export": "Export",
+    "clear": "Clear log",
+    "clearConfirm": "Delete the whole log?",
+    "clearYes": "Delete",
+    "tool": "Tool",
+    "status": "Status",
+    "tier": "Risk",
+    "from": "From",
+    "to": "To",
+    "all": "All",
+    "empty": "No actions yet.",
+    "showing": "Showing the newest {{shown}} of {{total}}."
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -531,6 +655,40 @@
     "DOCUMENT_EMPTY": "No text was found. A scanned PDF has only images; it needs text recognition (OCR) first.",
     "DOCUMENT_NOT_FOUND": "This document no longer exists.",
     "INDEX_INTERRUPTED": "Indexing stopped when the app closed. Index it again.",
-    "INDEX_FAILED": "Indexing failed: {{detail}}"
+    "INDEX_FAILED": "Indexing failed: {{detail}}",
+    "PERMISSION_DENIED": "Not allowed: the app does not permit this action.",
+    "PATH_NOT_ALLOWED": "This location is not allowed: {{path}}. {{reasonText}}",
+    "PATH_NOT_FOUND": "Not found: {{path}}",
+    "APP_NOT_ALLOWED": "This app cannot be used: {{path}}",
+    "COMMAND_TIMEOUT": "Stopped: it took longer than {{seconds}} seconds.",
+    "TOOL_CALLING_UNSUPPORTED": "This model cannot use tools, so Agent mode is off for it. Choose a model made for tool use.",
+    "AGENT_STEP_LIMIT": "Stopped after {{limit}} actions (the limit per reply).",
+    "AGENT_ADMIN_REFUSED": "Agent mode is refused because this app is running as Administrator. Close it and start it normally.",
+    "APPROVAL_EXPIRED": "The approval time ran out, so it was not done.",
+    "APPROVAL_MISMATCH": "The action changed after it was shown, so it was not allowed.",
+    "APPROVAL_NOT_FOUND": "This action is no longer waiting for a decision.",
+    "AGENT_REPEATED_CALL": "Stopped: the model asked for the same action twice.",
+    "AGENT_DISABLED": "Agent mode is off. Turn it on in Settings → Agent mode.",
+    "INVALID_TOOL_ARGS": "The model sent wrong details for this action ({{field}}).",
+    "TOOL_FAILED": "The action failed: {{detail}}",
+    "APP_RESTARTED": "Cancelled because the app was restarted.",
+    "reasons": {
+      "empty": "The path is empty.",
+      "invalid": "It has characters a path cannot have.",
+      "unc": "Network and device paths are not allowed.",
+      "network": "Network drives are not allowed.",
+      "drive_relative": "Use a full path that starts with a drive letter, e.g. E:\\folder.",
+      "not_absolute": "Use a full path that starts with a drive letter, e.g. E:\\folder.",
+      "stream": "Alternate data streams (name:stream) are not allowed.",
+      "parent": "“..” is not allowed in paths.",
+      "trailing": "A name cannot end with a dot or a space.",
+      "device": "Device names such as CON or NUL are not allowed.",
+      "no_roots": "Add an allowed folder in Settings → Agent mode first.",
+      "outside_roots": "It is outside your allowed folders.",
+      "protected": "It is a protected folder (system, programs, AppData, keys or this app's data).",
+      "drive_root": "A whole drive cannot be allowed; choose a folder.",
+      "contains_app_data": "This folder holds this app's own data or program.",
+      "not_exe": "Choose an existing .exe file on a local drive."
+    }
   }
 }

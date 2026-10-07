@@ -30,6 +30,8 @@ const WHERE = {
   knowledge: "Knowledge page (documents for answers), chat panel switch, sources under answers",
   models: "Models page (download, delete, unload models)",
   review: "Review answers page / rating and correction under a chat answer",
+  agent: "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+  activity: "Agent activity page (log of every tool call)",
   errors: "Error banners and messages",
 };
 
@@ -39,14 +41,17 @@ const P3_NAMESPACES = new Set(["system", "dataFolder", "languages"]);
 const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*)$/;
 // Rating and correcting happen under each chat answer, so those strings are P1; the Review page is P2.
 const P1_REVIEW = /^review\.(rating|good|bad|correct|editCorrection|corrected|used|usedHint|correctAnswer|kind|kinds\..*|note|notePlaceholder|editorHint|saveCorrection|useInChat|useInChatHint)$/;
+// The confirmation dialog, tool cards and chat switch are part of chatting: P1. Agent settings: P2.
+const P1_AGENT = /^agent\.(useInChat|useInChatHint|callsLabel|confirmTitle|confirmBody|willDo|arguments|result|deny|allow|expired|expiresIn|taintedWarning|voiceWarning|rememberTool|rememberFolder|fromVoice|afterUntrusted|decidedBy\..*|tier\..*|tierHint\..*|status\..*|preview\..*|tools\..*)$/;
 // Errors that only show in rare situations.
-const P3_ERRORS = /^errors\.(DATA_DIR_.*|IMPORT_TOO_LARGE|UNKNOWN_SETTING|INVALID_SETTING|INVALID_PARAM|INVALID_FORMAT|INVALID_TAG|CANNOT_REGENERATE|CANNOT_EDIT|DOCUMENT_NOT_FOUND|INDEX_FAILED|INDEX_INTERRUPTED|CANNOT_BRANCH|INVALID_MODEL_NAME|NOT_AN_ANSWER|CORRECTION_NOT_FOUND|INVALID_DATE_RANGE|NOT_FOUND|AUDIO_TOO_LARGE|TTS_EMPTY|NOT_SUPPORTED|UNKNOWN_PROVIDER|FORBIDDEN_ORIGIN|DISK_SPACE_LOW|DOWNLOAD_FAILED|TTS_UROMAN_REQUIRED)$/;
+const P3_ERRORS = /^errors\.(DATA_DIR_.*|IMPORT_TOO_LARGE|UNKNOWN_SETTING|INVALID_SETTING|INVALID_PARAM|INVALID_FORMAT|INVALID_TAG|CANNOT_REGENERATE|CANNOT_EDIT|DOCUMENT_NOT_FOUND|INDEX_FAILED|INDEX_INTERRUPTED|CANNOT_BRANCH|INVALID_MODEL_NAME|NOT_AN_ANSWER|CORRECTION_NOT_FOUND|INVALID_DATE_RANGE|APPROVAL_MISMATCH|APPROVAL_NOT_FOUND|APP_RESTARTED|reasons\.(stream|device|trailing|invalid|empty)|NOT_FOUND|AUDIO_TOO_LARGE|TTS_EMPTY|NOT_SUPPORTED|UNKNOWN_PROVIDER|FORBIDDEN_ORIGIN|DISK_SPACE_LOW|DOWNLOAD_FAILED|TTS_UROMAN_REQUIRED)$/;
 
 export function priorityFor(key) {
   const ns = key.split(".")[0];
   if (P3_ERRORS.test(key)) return "P3";
   if (ns === "voice") return P1_VOICE.test(key) ? "P1" : "P2";
   if (ns === "review") return P1_REVIEW.test(key) ? "P1" : "P2";
+  if (ns === "agent") return P1_AGENT.test(key) ? "P1" : "P2";
   if (P1_NAMESPACES.has(ns)) return "P1";
   if (P3_NAMESPACES.has(ns)) return "P3";
   return "P2";

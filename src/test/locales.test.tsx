@@ -63,6 +63,21 @@ function mockFetch(language: string) {
           disks: [{ label: "data", path: "C:/data", status: "ok", drive: "C:", total_bytes: 2 ** 40, free_bytes: 2 ** 39 }],
           voice: { status: "unavailable", reason: "NOT_LOADED" },
         },
+        "/api/agent": {
+          elevated: false,
+          settings: {
+            enabled: true,
+            roots: ["E:\\AgentTest"],
+            apps: [{ id: "a1", name: "Notepad", path: "C:\\Windows\\notepad.exe" }],
+            policy: { T0: "ask", T1: "chat", T2: "ask" },
+            max_steps: 8,
+            run_command: false,
+            web_fetch: false,
+          },
+          protected: ["C:\\Windows"],
+          approval_seconds: 120,
+          tools: [],
+        },
         "/api/providers": [
           {
             name: "ollama",

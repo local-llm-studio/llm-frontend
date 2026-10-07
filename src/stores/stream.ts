@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { ApiError } from "@/api/client";
 import { postStream } from "@/api/stream";
+import type { ChatAgentState, PendingCall, ToolCallRecord } from "@/api/agent";
 import type { Message } from "@/api/types";
 import type { SettingsResponse } from "@/api/settings";
 import { queryClient } from "@/lib/queryClient";
@@ -18,8 +19,14 @@ interface StreamState {
   summarizing: boolean;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
   startError: ApiError | null;
+  /** Agent mode: whether this reply may use tools, and if not, why. */
+  agent: ChatAgentState | null;
+  /** Agent mode: calls waiting for the user's decision (the confirmation dialog). */
+  pending: PendingCall[];
   controller: AbortController | null;
-  send: (chatId: string, content: string) => Promise<void>;
+  send: (chatId: string, content: string, source?: "text" | "voice") => Promise<void>;
+  /** The dialog answered (or the call ended some other way): stop showing it. */
+  dismissPending: (callId: string) => void;
   regenerate: (chatId: string, messageId: string) => Promise<void>;
   edit: (chatId: string, messageId: string, content: string) => Promise<void>;
   stop: () => Promise<void>;
@@ -27,10 +34,29 @@ interface StreamState {
 }
 
 export const useStream = create<StreamState>((set, get) => {
+  /** Show a tool call under the streaming answer (added, or replaced by its newer state). */
+  function putCall(call: ToolCallRecord) {
+    const a = get().assistant;
+    if (!a) return;
+    const calls = a.tool_calls ?? [];
+    const next = calls.some((c) => c.id === call.id) ? calls.map((c) => (c.id === call.id ? call : c)) : [...calls, call];
+    set({ assistant: { ...a, tool_calls: next } });
+  }
+
   async function run(chatId: string, path: string, body?: unknown) {
     if (get().controller) return; // one reply at a time
     const controller = new AbortController();
-    set({ chatId, userMessage: null, assistant: null, thinking: false, summarizing: false, startError: null, controller });
+    set({
+      chatId,
+      userMessage: null,
+      assistant: null,
+      thinking: false,
+      summarizing: false,
+      startError: null,
+      agent: null,
+      pending: [],
+      controller,
+    });
     const refresh = () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ["chat", chatId] }),
@@ -44,14 +70,32 @@ export const useStream = create<StreamState>((set, get) => {
       released = true;
       await refresh();
       if (get().controller === controller)
-        set({ chatId: null, userMessage: null, assistant: null, thinking: false, summarizing: false, controller: null });
+        set({
+          chatId: null,
+          userMessage: null,
+          assistant: null,
+          thinking: false,
+          summarizing: false,
+          agent: null,
+          pending: [],
+          controller: null,
+        });
     };
     try {
       await postStream(
         path,
         body,
         {
-          onStart: (d) => set({ userMessage: d.user_message, assistant: d.assistant_message, summarizing: false }),
+          onStart: (d) =>
+            set({ userMessage: d.user_message, assistant: d.assistant_message, summarizing: false, agent: d.agent ?? null }),
+          onToolPending: (call) => {
+            putCall(call);
+            set({ pending: [...get().pending.filter((p) => p.id !== call.id), call] });
+          },
+          onToolUpdate: (call) => {
+            putCall(call);
+            set({ pending: get().pending.filter((p) => p.id !== call.id) });
+          },
           onDelta: (text) => {
             const a = get().assistant;
             if (a) set({ assistant: { ...a, content: a.content + text } });
@@ -84,8 +128,11 @@ export const useStream = create<StreamState>((set, get) => {
     thinking: false,
     summarizing: false,
     startError: null,
+    agent: null,
+    pending: [],
     controller: null,
-    send: (chatId, content) => run(chatId, `/api/chats/${chatId}/messages`, { content }),
+    send: (chatId, content, source = "text") => run(chatId, `/api/chats/${chatId}/messages`, { content, source }),
+    dismissPending: (callId) => set({ pending: get().pending.filter((p) => p.id !== callId) }),
     regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
     edit: (chatId, messageId, content) => run(chatId, `/api/messages/${messageId}/edit`, { content }),
     stop: async () => {

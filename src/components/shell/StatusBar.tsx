@@ -58,6 +58,14 @@ export function StatusBar() {
             : t(provider.reachable ? "chat.providerOk" : "chat.providerDown", { provider: displayName })}
         </span>
       )}
+      {chat.data?.agent_mode && (
+        <span
+          className="rounded-sm bg-warn px-1.5 font-semibold tracking-wide text-black"
+          title={t("status.agentHint")}
+        >
+          {t("status.agent")}
+        </span>
+      )}
       {provider?.reachable && (
         <span title={canListLoaded ? undefined : t("status.loadedUnsupported", { provider: displayName })}>
           {loadedText}

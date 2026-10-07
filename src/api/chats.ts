@@ -34,6 +34,7 @@ export interface ChatPatch {
   pinned?: boolean;
   use_corrections?: boolean;
   use_knowledge?: boolean;
+  agent_mode?: boolean;
   active_leaf_id?: string;
 }
 
