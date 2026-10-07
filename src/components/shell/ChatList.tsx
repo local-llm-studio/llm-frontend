@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
 import { ChatMenu } from "./ChatMenu";
+import { ExportMenu, ImportButton } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,6 @@ import { useUi } from "@/stores/ui";
 
 const GROUPS: DateGroup[] = ["today", "thisWeek", "older"];
 
-// Import/export arrive in Phase 1 step 6 (disabled for now).
 export function ChatList() {
   const { t, i18n } = useTranslation();
   const chats = useChats();
@@ -27,6 +27,7 @@ export function ChatList() {
   }, [chats.data, selectedChatId, selectChat]);
 
   const [query, setQuery] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
   const debounced = useDebounced(query, 250);
   const searching = query.trim().length > 0;
 
@@ -77,8 +78,8 @@ export function ChatList() {
           <Button variant="primary" className="flex-1" onClick={newChat} disabled={create.isPending}>
             {t("chatList.newChat")}
           </Button>
-          <Button disabled>{t("chatList.import")}</Button>
-          <Button disabled>{t("chatList.export")}</Button>
+          <ImportButton onResult={setNotice} />
+          <ExportMenu chatId={selectedChatId} onError={setNotice} />
         </div>
         <Input
           type="search"
@@ -88,6 +89,11 @@ export function ChatList() {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Escape" && setQuery("")}
         />
+        {notice && (
+          <p role="status" className="text-[12.5px] wrap-anywhere">
+            {notice}
+          </p>
+        )}
         {create.isError && (
           <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
             {errorMessage(t, create.error)}

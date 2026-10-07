@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useUi } from "@/stores/ui";
+import { ShareDialog } from "./ShareDialog";
 
-/** Renders whichever chat dialog the chat menu opened (rename, tags, delete). */
+/** Renders whichever chat dialog the chat menu opened (rename, tags, delete, share). */
 export function ChatDialogs() {
   const dialog = useUi((s) => s.dialog);
   const close = useUi((s) => s.closeDialog);
@@ -20,6 +21,7 @@ export function ChatDialogs() {
       {dialog.kind === "rename" && <RenameDialog chat={chat} onDone={close} />}
       {dialog.kind === "tags" && <TagsDialog chat={chat} onDone={close} />}
       {dialog.kind === "delete" && <DeleteDialog chat={chat} onDone={close} />}
+      {dialog.kind === "share" && <ShareDialog chatId={chat.id} />}
     </Dialog>
   );
 }

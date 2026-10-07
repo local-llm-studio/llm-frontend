@@ -97,6 +97,9 @@ export function ChatPage() {
           </Pill>
         )}
         {data?.model && <Pill className="max-w-60 truncate">{data.model}</Pill>}
+        <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
+          {t("chatMenu.share")}
+        </Button>
       </header>
 
       <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5">

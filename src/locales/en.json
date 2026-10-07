@@ -45,7 +45,10 @@
     "pin": "Pin",
     "unpin": "Unpin",
     "tags": "Edit tags",
-    "delete": "Delete"
+    "delete": "Delete",
+    "share": "Share",
+    "exportJson": "Export as JSON",
+    "exportMd": "Export as Markdown"
   },
   "search": {
     "results": "Search results",
@@ -56,6 +59,14 @@
       "user": "You",
       "assistant": "Model"
     }
+  },
+  "io": {
+    "importLabel": "Import chats from a JSON file",
+    "imported_one": "Imported {{count}} chat, skipped {{skipped}} already here.",
+    "imported_other": "Imported {{count}} chats, skipped {{skipped}} already here.",
+    "exportThisJson": "This chat (JSON)",
+    "exportThisMd": "This chat (Markdown)",
+    "exportAll": "All chats (JSON)"
   },
   "chat": {
     "untitled": "New chat",
@@ -122,6 +133,28 @@
     "deleteBody": "\"{{title}}\" and all its messages will be deleted from this computer. This cannot be undone.",
     "deleteConfirm": "Delete"
   },
+  "share": {
+    "title": "Share this chat",
+    "subtitle": "Creates a file you can send. Nothing is uploaded and no link is made.",
+    "format": "Format",
+    "html": "Web page (.html)",
+    "htmlHint": "Opens in any browser, works offline",
+    "md": "Markdown (.md)",
+    "include": "What to include",
+    "whole": "Whole chat",
+    "selected_one": "Selected messages ({{count}})",
+    "selected_other": "Selected messages ({{count}})",
+    "pick": "Messages to include",
+    "pickHint": "Tick the messages you want to share.",
+    "system": "System prompt",
+    "versions": "Other answer versions",
+    "meta": "Model names and times",
+    "redact": "Try to hide emails, phone numbers and Thai ID numbers",
+    "redactWarning": "Hiding personal data is best effort and not guaranteed. Open the file and check it before you send it.",
+    "preview": "Preview",
+    "copyMarkdown": "Copy as Markdown",
+    "save": "Save file"
+  },
   "providers": {
     "ollama": "Ollama",
     "lmstudio": "LM Studio"
@@ -180,6 +213,10 @@
     "NOT_SUPPORTED": "{{provider}} does not support this action.",
     "STREAM_FAILED": "The reply could not be read. Try again.",
     "INVALID_TAG": "A tag can be at most 40 characters.",
-    "CANNOT_EDIT": "Only your own messages can be edited."
+    "CANNOT_EDIT": "Only your own messages can be edited.",
+    "IMPORT_INVALID": "This file is not a chat export this app can read. Use a JSON file exported from this app or from the old logger.",
+    "IMPORT_TOO_LARGE": "This file is too large to import.",
+    "NOTHING_SELECTED": "Select at least one message to share.",
+    "INVALID_FORMAT": "This file format is not supported."
   }
 }

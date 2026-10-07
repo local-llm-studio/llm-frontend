@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { useUpdateChat } from "@/api/chats";
+import { exportChat, saveFile } from "@/api/io";
 import type { ChatSummary } from "@/api/types";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useUi } from "@/stores/ui";
 
-/** The "…" menu on each chat in the list: rename, pin, edit tags, delete. */
+/** The "…" menu on each chat in the list: rename, pin, edit tags, share, export, delete. */
 export function ChatMenu({ chat, title }: { chat: ChatSummary; title: string }) {
   const { t } = useTranslation();
   const openDialog = useUi((s) => s.openDialog);
@@ -24,6 +25,13 @@ export function ChatMenu({ chat, title }: { chat: ChatSummary; title: string }) 
           {chat.pinned ? t("chatMenu.unpin") : t("chatMenu.pin")}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => openDialog("tags", chat.id)}>{t("chatMenu.tags")}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => openDialog("share", chat.id)}>{t("chatMenu.share")}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void exportChat(chat.id, "json").then(saveFile)}>
+          {t("chatMenu.exportJson")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => void exportChat(chat.id, "md").then(saveFile)}>
+          {t("chatMenu.exportMd")}
+        </DropdownMenuItem>
         <DropdownMenuItem danger onSelect={() => openDialog("delete", chat.id)}>
           {t("chatMenu.delete")}
         </DropdownMenuItem>
