@@ -18,6 +18,7 @@ const msg = (m: Partial<Message>): Message => ({
   prompt_tokens: null,
   completion_tokens: null,
   rating: null,
+  corrections_used: null,
   error_code: null,
   created_at: "2026-10-07T10:00:00Z",
   ...m,

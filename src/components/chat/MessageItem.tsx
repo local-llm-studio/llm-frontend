@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorText } from "@/api/client";
+import { errorMessage, errorText } from "@/api/client";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
+import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { Markdown } from "./Markdown";
 
@@ -21,7 +22,52 @@ interface Props {
   onSwitchVersion: (messageId: string) => void;
   onChooseModel: () => void;
   onReadAloud?: (text: string) => void;
+  /** Good / bad answer; null clears the rating. */
+  onRate?: (messageId: string, rating: -1 | 1 | null) => void;
+  /** Save the right answer for this reply (Review page data). */
+  onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
 }
+
+/** 👍 / 👎 and "Correct the answer" under a finished reply. */
+function ReviewActions({ m, onRate, onEdit }: { m: Message; onRate?: Props["onRate"]; onEdit?: () => void }) {
+  const { t } = useTranslation();
+  const rate = (value: -1 | 1) => onRate?.(m.id, m.rating === value ? null : value);
+  return (
+    <>
+      {onRate && (
+        <span className="flex items-center gap-1" role="group" aria-label={t("review.rating")}>
+          <Button
+            size="sm"
+            variant={m.rating === 1 ? "primary" : "default"}
+            aria-pressed={m.rating === 1}
+            aria-label={t("review.good")}
+            title={t("review.good")}
+            onClick={() => rate(1)}
+          >
+            <span aria-hidden>👍</span>
+          </Button>
+          <Button
+            size="sm"
+            variant={m.rating === -1 ? "primary" : "default"}
+            aria-pressed={m.rating === -1}
+            aria-label={t("review.bad")}
+            title={t("review.bad")}
+            onClick={() => rate(-1)}
+          >
+            <span aria-hidden>👎</span>
+          </Button>
+        </span>
+      )}
+      {onEdit && (
+        <Button size="sm" onClick={onEdit}>
+          {t(m.correction ? "review.editCorrection" : "review.correct")}
+        </Button>
+      )}
+    </>
+  );
+}
+
+const streaming = (m: Message) => m.status === "streaming";
 
 /** ‹ 2/3 › switcher between versions of a message (regenerated replies or edited questions). */
 function VersionSwitcher({ m, busy, onSwitch }: { m: Message; busy: boolean; onSwitch: (id: string) => void }) {
@@ -115,9 +161,27 @@ function UserMessage({ m, busy, onEdit, onSwitchVersion }: Pick<Props, "busy" | 
 export function MessageItem(props: Props) {
   const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel, onReadAloud } = props;
   const { t, i18n } = useTranslation();
+  const [correcting, setCorrecting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   if (m.role === "user") return <UserMessage m={m} {...props} />;
 
-  const streaming = m.status === "streaming";
+  const { onCorrect } = props;
+  const saveCorrection = async (draft: CorrectionDraft) => {
+    if (!onCorrect) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      await onCorrect(m.id, draft);
+      setCorrecting(false);
+    } catch (e) {
+      setSaveError(errorMessage(t, e));
+    } finally {
+      setSaving(false);
+    }
+  };
+  const isStreaming = streaming(m);
+  const reviewable = !isStreaming && !!m.content && m.status !== "error";
   const params = { provider: m.provider ?? "", model: m.model ?? "", url: providerUrl ?? "" };
   const retry = (
     <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
@@ -128,13 +192,13 @@ export function MessageItem(props: Props) {
   return (
     <div
       className="max-w-[760px] rounded-[10px_10px_10px_2px] border border-line bg-panel px-3.5 py-3"
-      aria-live={streaming ? "polite" : undefined}
-      aria-busy={streaming || undefined}
+      aria-live={isStreaming ? "polite" : undefined}
+      aria-busy={isStreaming || undefined}
     >
       {m.content &&
         // While streaming, plain text avoids re-parsing Markdown on every token.
-        (streaming ? <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div> : <Markdown text={m.content} />)}
-      {streaming && (
+        (isStreaming ? <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div> : <Markdown text={m.content} />)}
+      {isStreaming && (
         <span aria-hidden className="text-acc motion-safe:animate-pulse">
           ▮
         </span>
@@ -162,7 +226,7 @@ export function MessageItem(props: Props) {
       )}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
-        {streaming ? (
+        {isStreaming ? (
           <>
             <Pill tone="warn">{t(thinking && !m.content ? "message.thinking" : "message.streaming")}</Pill>
             <Button size="sm" onClick={onStop}>
@@ -181,6 +245,10 @@ export function MessageItem(props: Props) {
               <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
             )}
             {m.status === "stopped" && <Pill>{t("message.stopped")}</Pill>}
+            {!!m.corrections_used && (
+              <Pill title={t("review.usedHint")}>{t("review.used", { count: m.corrections_used })}</Pill>
+            )}
+            {m.correction && <Pill tone="ok">{t("review.corrected")}</Pill>}
             {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} />}
             {m.content && onReadAloud && (
               <Button size="sm" onClick={() => onReadAloud(m.content)}>
@@ -192,9 +260,32 @@ export function MessageItem(props: Props) {
                 {t("message.regenerate")}
               </Button>
             )}
+            {reviewable && (
+              <ReviewActions
+                m={m}
+                onRate={props.onRate}
+                onEdit={onCorrect && !correcting ? () => setCorrecting(true) : undefined}
+              />
+            )}
           </>
         )}
       </div>
+      {correcting && (
+        <CorrectionEditor
+          initial={{
+            corrected_answer: m.correction?.corrected_answer ?? m.content,
+            kind: m.correction?.kind ?? "wrong_answer",
+            note: m.correction?.note ?? "",
+          }}
+          saving={saving}
+          error={saveError}
+          onSave={(d) => void saveCorrection(d)}
+          onCancel={() => {
+            setCorrecting(false);
+            setSaveError(null);
+          }}
+        />
+      )}
     </div>
   );
 }

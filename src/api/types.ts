@@ -16,6 +16,10 @@ export interface Message {
   completion_tokens: number | null;
   rating: number | null;
   error_code: string | null;
+  /** How many corrected answers were given to the model for this reply. */
+  corrections_used: number | null;
+  /** The user's corrected answer; set on assistant messages in a chat's detail. */
+  correction?: Pick<Correction, "id" | "corrected_answer" | "kind" | "note" | "enabled"> | null;
   created_at: string;
   version?: { index: number; count: number; ids: string[] };
 }
@@ -36,6 +40,8 @@ export interface ChatSummary {
   params: ChatParams;
   active_leaf_id: string | null;
   pinned: boolean;
+  /** Replies see corrected answers to similar questions (Review page). */
+  use_corrections: boolean;
   tags: string[];
   created_at: string;
   updated_at: string;
@@ -90,4 +96,31 @@ export interface SearchResult {
   role: "user" | "assistant" | null;
   /** Matches are wrapped in  …  */
   snippet: string | null;
+}
+
+export type CorrectionKind = "wrong_answer" | "wrong_translation" | "other";
+
+export interface Correction {
+  id: string;
+  message_id: string | null;
+  chat_id: string | null;
+  chat_title: string | null;
+  question: string;
+  original_answer: string;
+  corrected_answer: string;
+  kind: CorrectionKind;
+  note: string;
+  enabled: boolean;
+  model: string | null;
+  provider: ProviderName | null;
+  created_at: string;
+  updated_at: string;
+}
+
+/** An answer rated bad that has no correction yet. */
+export interface ReviewQueueItem {
+  message: Message;
+  question: string;
+  chat_id: string;
+  chat_title: string;
 }

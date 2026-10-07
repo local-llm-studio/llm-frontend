@@ -8,6 +8,7 @@ import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
 import { ChatPage } from "@/pages/ChatPage";
+import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
@@ -44,7 +45,7 @@ export function App() {
           <ChatList />
         </div>
       )}
-      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <SettingsPage />}</main>
+      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : page === "review" ? <ReviewPage /> : <SettingsPage />}</main>
       {isChat && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />

@@ -21,7 +21,8 @@
   "nav": {
     "main": "Main navigation",
     "chat": "Chat",
-    "settings": "Settings"
+    "settings": "Settings",
+    "review": "Review answers"
   },
   "chatList": {
     "label": "Chats",
@@ -300,6 +301,69 @@
     "restart": "Restart the app to start using {{path}}.",
     "fromEnv": "This folder is set by DATA_DIR in llm-backend\\.env. Change it there."
   },
+  "review": {
+    "title": "Review answers",
+    "intro": "Local models do not learn from chats on their own. Rate answers and write the right answer for wrong ones: the app shows those corrections to the model when a similar question comes up. You can also export them to train (fine-tune) a model outside this app.",
+    "tabs": {
+      "queue": "To correct ({{count}})",
+      "corrections": "Corrected answers",
+      "export": "Export for training"
+    },
+    "queueEmpty": "No answers waiting. Answers you mark 👎 in a chat appear here.",
+    "correctionsEmpty": "No corrected answers yet.",
+    "question": "Question",
+    "modelAnswer": "Model's answer",
+    "correctAnswer": "Correct answer",
+    "originalAnswer": "Model's original answer",
+    "kind": "Problem",
+    "kinds": {
+      "wrong_answer": "Wrong answer",
+      "wrong_translation": "Wrong translation",
+      "other": "Other"
+    },
+    "allKinds": "All problems",
+    "note": "Note (optional)",
+    "notePlaceholder": "Why it was wrong",
+    "editorHint": "When a similar question is asked in a chat that uses corrected answers, the model sees this answer first.",
+    "saveCorrection": "Save correction",
+    "correct": "Correct the answer",
+    "editCorrection": "Edit correction",
+    "corrected": "Corrected",
+    "rating": "Rate this answer",
+    "good": "Good answer",
+    "bad": "Bad answer",
+    "used_one": "Used {{count}} correction",
+    "used_other": "Used {{count}} corrections",
+    "usedHint": "Corrected answers to similar questions were given to the model for this reply.",
+    "useInChat": "Use corrected answers",
+    "useInChatHint": "Shows the model your corrections to similar questions.",
+    "notWrong": "Not wrong",
+    "chatDeleted": "Chat deleted",
+    "search": "Search corrections",
+    "add": "Add correction",
+    "addTitle": "New correction",
+    "enabled": "Use when chatting",
+    "off": "Not used",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete for good",
+    "export": {
+      "title": "Export training data (JSONL)",
+      "body": "One conversation per line in chat-message format, for fine-tuning tools such as Unsloth. The file is saved on this PC only.",
+      "include": "Include",
+      "corrections": "Corrected answers (only those used when chatting)",
+      "thumbsUp": "Answers rated 👍, with the conversation before them",
+      "includeSystem": "Include the chat's system prompt",
+      "from": "From",
+      "to": "To",
+      "redact": "Hide emails, phone numbers and 13-digit ID numbers (best effort)",
+      "warning": "Hiding is not guaranteed: unusual formats can be missed. Check the file before you use or share it.",
+      "button": "Export JSONL",
+      "done_one": "Exported {{count}} example.",
+      "done_other": "Exported {{count}} examples.",
+      "nothing": "Nothing matches these options."
+    }
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -344,6 +408,10 @@
     "DATA_DIR_SAME": "This is already the data folder.",
     "DATA_DIR_NESTED": "The new folder cannot be inside the current one, or the other way round.",
     "DATA_DIR_NOT_WRITABLE": "The app cannot write to {{path}}. Choose another folder.",
-    "DATA_DIR_FROM_ENV": "The data folder is set by DATA_DIR in .env, so it cannot be changed here."
+    "DATA_DIR_FROM_ENV": "The data folder is set by DATA_DIR in .env, so it cannot be changed here.",
+    "NOT_AN_ANSWER": "Only the model's answers can be rated or corrected.",
+    "CORRECTION_NOT_FOUND": "This correction no longer exists.",
+    "QUESTION_REQUIRED": "Enter the question.",
+    "INVALID_DATE_RANGE": "The start date is after the end date."
   }
 }

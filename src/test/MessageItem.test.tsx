@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
@@ -19,6 +19,7 @@ const base: Message = {
   prompt_tokens: null,
   completion_tokens: null,
   rating: null,
+  corrections_used: null,
   error_code: null,
   created_at: "2026-10-07T10:00:00Z",
 };
@@ -30,6 +31,8 @@ function renderItem(m: Partial<Message>, opts: { busy?: boolean; thinking?: bool
     onEdit: vi.fn(),
     onSwitchVersion: vi.fn(),
     onChooseModel: vi.fn(),
+    onRate: vi.fn(),
+    onCorrect: vi.fn(() => Promise.resolve()),
   };
   const { container } = render(
     <MessageItem
@@ -117,6 +120,56 @@ describe("assistant message", () => {
     const p = renderItem({ content: "answer" });
     fireEvent.click(screen.getByRole("button", { name: "Regenerate" }));
     expect(p.onRegenerate).toHaveBeenCalledWith("a1");
+  });
+});
+
+describe("rating and correcting", () => {
+  it("rates good", () => {
+    const p = renderItem({ content: "answer" });
+    fireEvent.click(screen.getByRole("button", { name: "Good answer" }));
+    expect(p.onRate).toHaveBeenCalledWith("a1", 1);
+  });
+
+  it("clears a rating when its button is clicked again", () => {
+    const p = renderItem({ content: "answer", rating: -1 });
+    const bad = screen.getByRole("button", { name: "Bad answer" });
+    expect(bad).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(bad);
+    expect(p.onRate).toHaveBeenCalledWith("a1", null);
+  });
+
+  it("saves a corrected answer with its kind and note", async () => {
+    const p = renderItem({ content: "Paris" });
+    fireEvent.click(screen.getByRole("button", { name: "Correct the answer" }));
+    const answer = screen.getByRole("textbox", { name: "Correct answer" });
+    expect(answer).toHaveValue("Paris");
+    fireEvent.change(answer, { target: { value: "Vientiane" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Problem" }), { target: { value: "wrong_translation" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Note (optional)" }), { target: { value: "capital" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save correction" }));
+    expect(p.onCorrect).toHaveBeenCalledWith("a1", {
+      corrected_answer: "Vientiane",
+      kind: "wrong_translation",
+      note: "capital",
+    });
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: "Correct answer" })).toBeNull());
+  });
+
+  it("edits an existing correction and shows how many corrections were used", () => {
+    renderItem({
+      content: "Paris",
+      corrections_used: 2,
+      correction: { id: "c1", corrected_answer: "Vientiane", kind: "other", note: "", enabled: true },
+    });
+    expect(screen.getByText("Corrected")).toBeInTheDocument();
+    expect(screen.getByText("Used 2 corrections")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Edit correction" }));
+    expect(screen.getByRole("textbox", { name: "Correct answer" })).toHaveValue("Vientiane");
+  });
+
+  it("does not offer rating on a failed or streaming reply", () => {
+    renderItem({ status: "error", error_code: "PROVIDER_UNREACHABLE" });
+    expect(screen.queryByRole("button", { name: "Good answer" })).toBeNull();
   });
 });
 

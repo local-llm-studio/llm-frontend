@@ -324,6 +324,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.CORRECTION_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.DATA_DIR_FROM_ENV": {
     "where": "Error banners and messages",
     "element": "error",
@@ -384,6 +389,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.INVALID_DATE_RANGE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.INVALID_FORMAT": {
     "where": "Error banners and messages",
     "element": "error",
@@ -439,6 +449,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NOT_AN_ANSWER": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
@@ -460,6 +475,11 @@
     "maxLength": 240
   },
   "errors.PROVIDER_UNREACHABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.QUESTION_REQUIRED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -654,6 +674,11 @@
     "element": "button",
     "maxLength": 24
   },
+  "nav.review": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 23
+  },
   "nav.settings": {
     "where": "Left icon rail",
     "element": "button",
@@ -773,6 +798,271 @@
     "where": "Provider names",
     "element": "button",
     "maxLength": 20
+  },
+  "review.add": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 23
+  },
+  "review.addTitle": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "review.allKinds": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.bad": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.chatDeleted": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.confirmDelete": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 24
+  },
+  "review.correct": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 29
+  },
+  "review.correctAnswer": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 23
+  },
+  "review.corrected": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.correctionsEmpty": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 40
+  },
+  "review.delete": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.edit": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.editCorrection": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 24
+  },
+  "review.editorHint": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "tooltip",
+    "maxLength": 168
+  },
+  "review.enabled": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 28
+  },
+  "review.export.body": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "message",
+    "maxLength": 240
+  },
+  "review.export.button": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.export.corrections": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 79
+  },
+  "review.export.done": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 45
+  },
+  "review.export.from": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.export.include": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.export.includeSystem": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 52
+  },
+  "review.export.nothing": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 48
+  },
+  "review.export.redact": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 103
+  },
+  "review.export.thumbsUp": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 80
+  },
+  "review.export.title": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "heading",
+    "maxLength": 45
+  },
+  "review.export.to": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.export.warning": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "message",
+    "maxLength": 240
+  },
+  "review.good": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.intro": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "message",
+    "maxLength": 412
+  },
+  "review.kind": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.kinds.other": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.kinds.wrong_answer": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.kinds.wrong_translation": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 28
+  },
+  "review.modelAnswer": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 23
+  },
+  "review.note": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 24
+  },
+  "review.notePlaceholder": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "review.notWrong": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.off": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.originalAnswer": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 40
+  },
+  "review.question": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "review.queueEmpty": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 98
+  },
+  "review.rating": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 26
+  },
+  "review.saveCorrection": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 24
+  },
+  "review.search": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 29
+  },
+  "review.tabs.corrections": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 28
+  },
+  "review.tabs.export": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 31
+  },
+  "review.tabs.queue": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 36
+  },
+  "review.title": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "review.used": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "label",
+    "maxLength": 42
+  },
+  "review.usedHint": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "tooltip",
+    "maxLength": 125
+  },
+  "review.useInChat": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "button",
+    "maxLength": 34
+  },
+  "review.useInChatHint": {
+    "where": "Review answers page / rating and correction under a chat answer",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "search.count": {
     "where": "Chat list, search results",

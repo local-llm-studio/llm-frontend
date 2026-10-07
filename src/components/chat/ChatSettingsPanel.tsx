@@ -98,6 +98,19 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <ContextMeter messages={chat.messages} limit={contextLimit} />
 
+      <label className="flex items-start gap-2 text-[12.5px]">
+        <input
+          type="checkbox"
+          className="mt-0.5"
+          checked={chat.use_corrections}
+          onChange={(e) => update.mutate({ use_corrections: e.target.checked })}
+        />
+        <span>
+          {t("review.useInChat")}
+          <span className="block text-mute">{t("review.useInChatHint")}</span>
+        </span>
+      </label>
+
       {update.isError && (
         <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
           {errorMessage(t, update.error)}

@@ -43,6 +43,10 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
   - `ChatPage.visibleMessages` merges the saved path with the live message. The new branch starts at
     the user message's parent, which covers a new message, regenerate and edit-and-resend.
   - Stop calls `POST /api/messages/{id}/stop` first, then aborts the request.
+- **Review answers** (`pages/ReviewPage.tsx`, `api/review.ts`). 👍/👎 and "Correct the answer"
+  sit under each finished reply (`MessageItem` gets `onRate`/`onCorrect`, so it stays hook-free for
+  tests); `CorrectionEditor` is shared with the Review page. Tabs: queue of 👎 answers, corrections
+  list, JSONL export. Review mutations invalidate `["chat"]` and `["review"]`.
 - **Errors.**
   - The backend sends only `{code, params}`.
   - Show them with `errorMessage` / `errorText` (`api/client.ts`), which translate `errors.<CODE>`

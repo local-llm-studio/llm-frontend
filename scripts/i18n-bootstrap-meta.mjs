@@ -26,6 +26,7 @@ const WHERE = {
   settings: "Settings page",
   system: "Settings > System card",
   dataFolder: "Settings > Data folder dialog",
+  review: "Review answers page / rating and correction under a chat answer",
   errors: "Error banners and messages",
 };
 
@@ -33,13 +34,16 @@ const P1_NAMESPACES = new Set(["app", "common", "nav", "chatList", "chat", "comp
 const P3_NAMESPACES = new Set(["system", "dataFolder", "languages"]);
 // Voice controls on the chat screen are P1; the Voice card in Settings is P2.
 const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*)$/;
+// Rating and correcting happen under each chat answer, so those strings are P1; the Review page is P2.
+const P1_REVIEW = /^review\.(rating|good|bad|correct|editCorrection|corrected|used|usedHint|correctAnswer|kind|kinds\..*|note|notePlaceholder|editorHint|saveCorrection|useInChat|useInChatHint)$/;
 // Errors that only show in rare situations.
-const P3_ERRORS = /^errors\.(DATA_DIR_.*|IMPORT_TOO_LARGE|UNKNOWN_SETTING|INVALID_SETTING|INVALID_PARAM|INVALID_FORMAT|INVALID_TAG|CANNOT_REGENERATE|CANNOT_EDIT|NOT_FOUND|AUDIO_TOO_LARGE|TTS_EMPTY|NOT_SUPPORTED|UNKNOWN_PROVIDER|FORBIDDEN_ORIGIN|DISK_SPACE_LOW|DOWNLOAD_FAILED|TTS_UROMAN_REQUIRED)$/;
+const P3_ERRORS = /^errors\.(DATA_DIR_.*|IMPORT_TOO_LARGE|UNKNOWN_SETTING|INVALID_SETTING|INVALID_PARAM|INVALID_FORMAT|INVALID_TAG|CANNOT_REGENERATE|CANNOT_EDIT|NOT_AN_ANSWER|CORRECTION_NOT_FOUND|INVALID_DATE_RANGE|NOT_FOUND|AUDIO_TOO_LARGE|TTS_EMPTY|NOT_SUPPORTED|UNKNOWN_PROVIDER|FORBIDDEN_ORIGIN|DISK_SPACE_LOW|DOWNLOAD_FAILED|TTS_UROMAN_REQUIRED)$/;
 
 export function priorityFor(key) {
   const ns = key.split(".")[0];
   if (P3_ERRORS.test(key)) return "P3";
   if (ns === "voice") return P1_VOICE.test(key) ? "P1" : "P2";
+  if (ns === "review") return P1_REVIEW.test(key) ? "P1" : "P2";
   if (P1_NAMESPACES.has(ns)) return "P1";
   if (P3_NAMESPACES.has(ns)) return "P3";
   return "P2";

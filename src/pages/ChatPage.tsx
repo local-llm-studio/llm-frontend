@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
+import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { MessageItem } from "@/components/chat/MessageItem";
@@ -33,6 +34,8 @@ export function ChatPage() {
   const chat = useChat(chatId);
   const create = useCreateChat();
   const activate = useActivateMessage();
+  const rate = useRateMessage();
+  const saveCorrection = useSaveCorrection();
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
@@ -136,6 +139,8 @@ export function ChatPage() {
             onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}
             onReadAloud={(text) => void useVoice.getState().speak(text)}
+            onRate={(id, rating) => rate.mutate({ id, rating })}
+            onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
           />
           </div>
         ))}

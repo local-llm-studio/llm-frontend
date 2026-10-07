@@ -32,6 +32,7 @@ export interface ChatPatch {
   model?: string | null;
   params?: ChatParams;
   pinned?: boolean;
+  use_corrections?: boolean;
   active_leaf_id?: string;
 }
 
