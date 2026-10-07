@@ -8,7 +8,10 @@
     "dismiss": "ປິດ",
     "loading": "ກຳລັງໂຫຼດ…",
     "cancel": "ຍົກເລີກ",
-    "save": "ບັນທຶກ"
+    "save": "ບັນທຶກ",
+    "copy": "ສຳເນົາ",
+    "copied": "ສຳເນົາແລ້ວ",
+    "copyFailed": "ສຳເນົາບໍ່ສຳເລັດ"
   },
   "languages": {
     "en": "English",
@@ -63,7 +66,16 @@
     "chooseModel": "ເລືອກໂມເດວ",
     "seconds": "{{value}} ວິນາທີ",
     "tokensPerSec": "{{value}} tok/s",
-    "thinking": "ກຳລັງຄິດ…"
+    "thinking": "ກຳລັງຄິດ…",
+    "versions": "ເວີຊັນ",
+    "prevVersion": "ເວີຊັນກ່ອນໜ້າ",
+    "nextVersion": "ເວີຊັນຖັດໄປ",
+    "versionOf": "{{index}}/{{count}}",
+    "editAndResend": "ແກ້ໄຂແລ້ວສົ່ງໃໝ່",
+    "editLabel": "ແກ້ໄຂຂໍ້ຄວາມ",
+    "saveAndSend": "ບັນທຶກແລ້ວສົ່ງ",
+    "regenerate": "ສ້າງຄຳຕອບໃໝ່",
+    "copyMarkdown": "ສຳເນົາເປັນ Markdown"
   },
   "panel": {
     "label": "ການຕັ້ງຄ່າແຊັດ",
@@ -156,6 +168,7 @@
     "CANNOT_REGENERATE": "ສ້າງຄຳຕອບໃໝ່ໄດ້ສະເພາະຂໍ້ຄວາມທີ່ໂມເດວຕອບເທົ່ານັ້ນ",
     "NOT_SUPPORTED": "{{provider}} ບໍ່ຮອງຮັບການເຮັດວຽກນີ້",
     "STREAM_FAILED": "ອ່ານຄຳຕອບບໍ່ໄດ້ ລອງໃໝ່",
-    "INVALID_TAG": "ແທັກຍາວໄດ້ບໍ່ເກີນ 40 ຕົວອັກສອນ"
+    "INVALID_TAG": "ແທັກຍາວໄດ້ບໍ່ເກີນ 40 ຕົວອັກສອນ",
+    "CANNOT_EDIT": "ແກ້ໄຂໄດ້ສະເພາະຂໍ້ຄວາມຂອງທ່ານເທົ່ານັ້ນ"
   }
 }

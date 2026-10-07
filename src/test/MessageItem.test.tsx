@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
 import i18n from "@/i18n";
+import { visibleMessages } from "@/pages/ChatPage";
 
 const base: Message = {
   id: "a1",
@@ -22,17 +23,31 @@ const base: Message = {
   created_at: "2026-10-07T10:00:00Z",
 };
 
-function renderItem(m: Partial<Message>, busy = false) {
-  const props = { onStop: vi.fn(), onRetry: vi.fn(), onChooseModel: vi.fn() };
-  render(<MessageItem message={{ ...base, ...m }} providerUrl="http://localhost:11434" busy={busy} {...props} />);
-  return props;
+function renderItem(m: Partial<Message>, opts: { busy?: boolean; thinking?: boolean } = {}) {
+  const props = {
+    onStop: vi.fn(),
+    onRegenerate: vi.fn(),
+    onEdit: vi.fn(),
+    onSwitchVersion: vi.fn(),
+    onChooseModel: vi.fn(),
+  };
+  const { container } = render(
+    <MessageItem
+      message={{ ...base, ...m }}
+      providerUrl="http://localhost:11434"
+      busy={!!opts.busy}
+      thinking={opts.thinking}
+      {...props}
+    />,
+  );
+  return { ...props, container };
 }
 
 beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
 
-describe("MessageItem", () => {
+describe("assistant message", () => {
   it("shows provider, model, duration and tokens/sec", () => {
     renderItem({ content: "Hello" });
     expect(screen.getByText("Hello")).toBeInTheDocument();
@@ -47,7 +62,7 @@ describe("MessageItem", () => {
       "Cannot reach Ollama at http://localhost:11434. Check that Ollama is running",
     );
     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(p.onRetry).toHaveBeenCalledWith("a1");
+    expect(p.onRegenerate).toHaveBeenCalledWith("a1");
   });
 
   it("offers Choose model when the model is missing", () => {
@@ -58,30 +73,84 @@ describe("MessageItem", () => {
   });
 
   it("marks interrupted replies and disables Retry while another reply streams", () => {
-    renderItem({ status: "interrupted", content: "partial" }, true);
+    renderItem({ status: "interrupted", content: "partial" }, { busy: true });
     expect(screen.getByRole("status")).toHaveTextContent("interrupted when the app closed");
     expect(screen.getByRole("button", { name: "Retry" })).toBeDisabled();
   });
 
-  it("shows Stop while streaming", () => {
-    const p = renderItem({ status: "streaming", content: "Sure" });
+  it("shows Stop while streaming and Thinking before the first words", () => {
+    const p = renderItem({ status: "streaming", content: "" }, { busy: true, thinking: true });
+    expect(screen.getByText("Thinking…")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Stop" }));
     expect(p.onStop).toHaveBeenCalled();
   });
+
+  it("renders Markdown and code, never raw HTML or remote images", () => {
+    const md = [
+      "**bold** <script>alert(1)</script> <img src=x onerror=alert(2)>",
+      "",
+      "![tracker](http://example.com/pixel.png)",
+      "",
+      "```python",
+      "print('hi')",
+      "```",
+    ].join("\n");
+    const { container } = renderItem({ content: md });
+    expect(container.querySelector("strong")).toHaveTextContent("bold");
+    expect(container.querySelector("script")).toBeNull();
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByRole("link", { name: "tracker" })).toHaveAttribute("href", "http://example.com/pixel.png");
+    expect(container.querySelector("pre code")).toHaveTextContent("print('hi')");
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument(); // code block copy
+  });
+
+  it("switches between versions", () => {
+    const p = renderItem({ content: "v2", version: { index: 2, count: 3, ids: ["x", "a1", "z"] } });
+    expect(screen.getByText("2/3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Previous version" }));
+    expect(p.onSwitchVersion).toHaveBeenCalledWith("x");
+    fireEvent.click(screen.getByRole("button", { name: "Next version" }));
+    expect(p.onSwitchVersion).toHaveBeenCalledWith("z");
+  });
+
+  it("regenerates", () => {
+    const p = renderItem({ content: "answer" });
+    fireEvent.click(screen.getByRole("button", { name: "Regenerate" }));
+    expect(p.onRegenerate).toHaveBeenCalledWith("a1");
+  });
 });
 
-describe("MessageItem thinking state", () => {
-  it("shows Thinking while a reasoning model has not answered yet", () => {
-    render(
-      <MessageItem
-        message={{ ...base, status: "streaming", content: "" }}
-        busy
-        thinking
-        onStop={vi.fn()}
-        onRetry={vi.fn()}
-        onChooseModel={vi.fn()}
-      />,
-    );
-    expect(screen.getByText("Thinking…")).toBeInTheDocument();
+describe("user message", () => {
+  it("edits and resends", () => {
+    const p = renderItem({ id: "u2", role: "user", content: "old question" });
+    fireEvent.click(screen.getByRole("button", { name: "Edit and resend" }));
+    const box = screen.getByRole("textbox", { name: "Edit message" });
+    fireEvent.change(box, { target: { value: "new question" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save and send" }));
+    expect(p.onEdit).toHaveBeenCalledWith("u2", "new question");
+  });
+});
+
+describe("visibleMessages", () => {
+  const u1 = { ...base, id: "u1", role: "user" as const, parent_id: null };
+  const a1 = { ...base, id: "a1", parent_id: "u1" };
+  const u2 = { ...base, id: "u2", role: "user" as const, parent_id: "a1" };
+  const a2 = { ...base, id: "a2", parent_id: "u2" };
+
+  it("appends a new exchange", () => {
+    const nu = { ...u2, id: "u3", parent_id: "a2" };
+    const na = { ...a2, id: "a3", parent_id: "u3" };
+    expect(visibleMessages([u1, a1, u2, a2], nu, na).map((m) => m.id)).toEqual(["u1", "a1", "u2", "a2", "u3", "a3"]);
+  });
+
+  it("replaces the tail for an edited question", () => {
+    const edited = { ...u2, id: "u2b" };
+    const reply = { ...a2, id: "a2b", parent_id: "u2b" };
+    expect(visibleMessages([u1, a1, u2, a2], edited, reply).map((m) => m.id)).toEqual(["u1", "a1", "u2b", "a2b"]);
+  });
+
+  it("replaces the answer when regenerating", () => {
+    const again = { ...a2, id: "a2c" };
+    expect(visibleMessages([u1, a1, u2, a2], u2, again).map((m) => m.id)).toEqual(["u1", "a1", "u2", "a2c"]);
   });
 });

@@ -17,6 +17,7 @@ interface StreamState {
   controller: AbortController | null;
   send: (chatId: string, content: string) => Promise<void>;
   regenerate: (chatId: string, messageId: string) => Promise<void>;
+  edit: (chatId: string, messageId: string, content: string) => Promise<void>;
   stop: () => Promise<void>;
   clearError: () => void;
 }
@@ -65,6 +66,7 @@ export const useStream = create<StreamState>((set, get) => {
     controller: null,
     send: (chatId, content) => run(chatId, `/api/chats/${chatId}/messages`, { content }),
     regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
+    edit: (chatId, messageId, content) => run(chatId, `/api/messages/${messageId}/edit`, { content }),
     stop: async () => {
       const { assistant, controller } = get();
       if (assistant) {

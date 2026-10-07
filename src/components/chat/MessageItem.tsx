@@ -1,36 +1,125 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorText } from "@/api/client";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+import { CopyButton } from "./CopyButton";
 import { ErrorBanner } from "./ErrorBanner";
+import { Markdown } from "./Markdown";
 
 interface Props {
   message: Message;
   providerUrl?: string;
-  busy: boolean; // another reply is streaming
+  busy: boolean; // a reply is streaming somewhere
   thinking?: boolean; // the model is reasoning before it answers
   onStop: () => void;
-  onRetry: (messageId: string) => void;
+  onRegenerate: (messageId: string) => void;
+  onEdit: (messageId: string, content: string) => void;
+  onSwitchVersion: (messageId: string) => void;
   onChooseModel: () => void;
 }
 
-// Plain text for now; Markdown and code blocks arrive in Phase 1 step 4.
-export function MessageItem({ message: m, providerUrl, busy, thinking, onStop, onRetry, onChooseModel }: Props) {
-  const { t, i18n } = useTranslation();
-  if (m.role === "user") {
+/** ‹ 2/3 › switcher between versions of a message (regenerated replies or edited questions). */
+function VersionSwitcher({ m, busy, onSwitch }: { m: Message; busy: boolean; onSwitch: (id: string) => void }) {
+  const { t } = useTranslation();
+  const v = m.version;
+  if (!v || v.count < 2) return null;
+  const go = (delta: number) => onSwitch(v.ids[v.index - 1 + delta]);
+  return (
+    <span className="flex items-center gap-1 rounded-md border border-line px-1" role="group" aria-label={t("message.versions")}>
+      <button
+        type="button"
+        className="px-1 disabled:opacity-45"
+        aria-label={t("message.prevVersion")}
+        disabled={busy || v.index <= 1}
+        onClick={() => go(-1)}
+      >
+        ‹
+      </button>
+      <span>{t("message.versionOf", { index: v.index, count: v.count })}</span>
+      <button
+        type="button"
+        className="px-1 disabled:opacity-45"
+        aria-label={t("message.nextVersion")}
+        disabled={busy || v.index >= v.count}
+        onClick={() => go(1)}
+      >
+        ›
+      </button>
+    </span>
+  );
+}
+
+function UserMessage({ m, busy, onEdit, onSwitchVersion }: Pick<Props, "busy" | "onEdit" | "onSwitchVersion"> & { m: Message }) {
+  const { t } = useTranslation();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(m.content);
+  const submit = () => {
+    const text = draft.trim();
+    if (!text || busy) return;
+    setEditing(false);
+    onEdit(m.id, text);
+  };
+
+  if (editing) {
     return (
-      <div className="max-w-[760px] self-end rounded-[10px_10px_2px_10px] bg-me px-[13px] py-[9px] whitespace-pre-wrap wrap-anywhere">
-        {m.content}
+      <div className="grid w-full max-w-[760px] gap-2 self-end">
+        <Textarea
+          autoFocus
+          className="min-h-[80px] resize-y"
+          aria-label={t("message.editLabel")}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              submit();
+            } else if (e.key === "Escape") setEditing(false);
+          }}
+        />
+        <div className="flex justify-end gap-2">
+          <Button onClick={() => setEditing(false)}>{t("common.cancel")}</Button>
+          <Button variant="primary" onClick={submit} disabled={busy || !draft.trim()}>
+            {t("message.saveAndSend")}
+          </Button>
+        </div>
       </div>
     );
   }
 
+  return (
+    <div className="max-w-[760px] self-end rounded-[10px_10px_2px_10px] bg-me px-[13px] py-[9px]">
+      <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div>
+      <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 text-xs text-mute">
+        <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
+        <CopyButton text={m.content} />
+        <Button
+          size="sm"
+          disabled={busy}
+          onClick={() => {
+            setDraft(m.content);
+            setEditing(true);
+          }}
+        >
+          {t("message.editAndResend")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function MessageItem(props: Props) {
+  const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel } = props;
+  const { t, i18n } = useTranslation();
+  if (m.role === "user") return <UserMessage m={m} {...props} />;
+
   const streaming = m.status === "streaming";
   const params = { provider: m.provider ?? "", model: m.model ?? "", url: providerUrl ?? "" };
   const retry = (
-    <Button size="sm" onClick={() => onRetry(m.id)} disabled={busy}>
+    <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
       {t("common.retry")}
     </Button>
   );
@@ -41,7 +130,9 @@ export function MessageItem({ message: m, providerUrl, busy, thinking, onStop, o
       aria-live={streaming ? "polite" : undefined}
       aria-busy={streaming || undefined}
     >
-      {m.content && <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div>}
+      {m.content &&
+        // While streaming, plain text avoids re-parsing Markdown on every token.
+        (streaming ? <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div> : <Markdown text={m.content} />)}
       {streaming && (
         <span aria-hidden className="text-acc motion-safe:animate-pulse">
           ▮
@@ -79,6 +170,7 @@ export function MessageItem({ message: m, providerUrl, busy, thinking, onStop, o
           </>
         ) : (
           <>
+            <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
             {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
             {m.model && <span className="wrap-anywhere">{m.model}</span>}
             {m.duration_ms != null && (
@@ -88,6 +180,12 @@ export function MessageItem({ message: m, providerUrl, busy, thinking, onStop, o
               <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
             )}
             {m.status === "stopped" && <Pill>{t("message.stopped")}</Pill>}
+            {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} />}
+            {m.status !== "error" && m.status !== "interrupted" && (
+              <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
+                {t("message.regenerate")}
+              </Button>
+            )}
           </>
         )}
       </div>

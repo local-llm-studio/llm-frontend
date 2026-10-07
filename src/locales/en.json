@@ -8,7 +8,10 @@
     "dismiss": "Dismiss",
     "loading": "Loading…",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed"
   },
   "languages": {
     "en": "English",
@@ -64,7 +67,16 @@
     "chooseModel": "Choose model",
     "seconds": "{{value}} s",
     "tokensPerSec": "{{value}} tok/s",
-    "thinking": "Thinking…"
+    "thinking": "Thinking…",
+    "versions": "Versions",
+    "prevVersion": "Previous version",
+    "nextVersion": "Next version",
+    "versionOf": "{{index}}/{{count}}",
+    "editAndResend": "Edit and resend",
+    "editLabel": "Edit message",
+    "saveAndSend": "Save and send",
+    "regenerate": "Regenerate",
+    "copyMarkdown": "Copy as Markdown"
   },
   "panel": {
     "label": "Chat settings",
@@ -157,6 +169,7 @@
     "CANNOT_REGENERATE": "Only replies from the model can be regenerated.",
     "NOT_SUPPORTED": "{{provider}} does not support this action.",
     "STREAM_FAILED": "The reply could not be read. Try again.",
-    "INVALID_TAG": "A tag can be at most 40 characters."
+    "INVALID_TAG": "A tag can be at most 40 characters.",
+    "CANNOT_EDIT": "Only your own messages can be edited."
   }
 }

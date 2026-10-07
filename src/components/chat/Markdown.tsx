@@ -1,0 +1,70 @@
+// Renders model output as Markdown. Raw HTML in the text is never rendered (react-markdown
+// ignores it without rehype-raw), unsafe link schemes are dropped by its default urlTransform,
+// and images are shown as links so no remote request is made without the user clicking.
+import hljs from "highlight.js/lib/common";
+import "highlight.js/styles/github-dark.css";
+import { memo, type ReactNode } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { CopyButton } from "./CopyButton";
+
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  return "";
+}
+
+function CodeBlock({ language, code }: { language: string | null; code: string }) {
+  // highlight.js escapes the code it returns, so its HTML output is safe to insert.
+  const html =
+    language && hljs.getLanguage(language)
+      ? hljs.highlight(code, { language, ignoreIllegals: true }).value
+      : null;
+  return (
+    <div className="relative my-2">
+      <CopyButton text={code} variant="code" className="absolute top-1.5 right-1.5 px-2 py-0 text-[11px]" />
+      <pre className="overflow-auto rounded-md bg-code px-3 py-2.5 pr-16 font-mono text-[12.5px] leading-normal text-code-ink">
+        {html ? <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
+      </pre>
+    </div>
+  );
+}
+
+const components: Components = {
+  pre: ({ children }) => <>{children}</>,
+  code: ({ className, children }) => {
+    const match = /language-([\w+-]+)/.exec(className ?? "");
+    const code = textOf(children).replace(/\n$/, "");
+    const isBlock = !!match || code.includes("\n");
+    if (!isBlock) return <code className="rounded bg-acc-soft px-1 font-mono text-[0.92em]">{children}</code>;
+    return <CodeBlock language={match?.[1] ?? null} code={code} />;
+  },
+  a: ({ href, children }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-acc underline">
+      {children}
+    </a>
+  ),
+  img: ({ src, alt }) =>
+    typeof src === "string" && src ? (
+      <a href={src} target="_blank" rel="noopener noreferrer" className="text-acc underline">
+        {alt || src}
+      </a>
+    ) : null,
+  table: ({ children }) => (
+    <div className="my-2 overflow-auto">
+      <table className="border-collapse text-[13px] [&_td]:border [&_td]:border-line [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-line [&_th]:px-2 [&_th]:py-1">
+        {children}
+      </table>
+    </div>
+  ),
+};
+
+export const Markdown = memo(function Markdown({ text }: { text: string }) {
+  return (
+    <div className="prose-chat wrap-anywhere">
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {text}
+      </ReactMarkdown>
+    </div>
+  );
+});

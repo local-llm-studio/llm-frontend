@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useChat, useCreateChat, useProviders } from "@/api/chats";
+import { useActivateMessage, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { Message } from "@/api/types";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
@@ -13,12 +13,14 @@ import { useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
 
-/** Saved path plus the reply that is streaming right now (if it belongs to this chat). */
-function visibleMessages(saved: Message[], user: Message | null, assistant: Message | null): Message[] {
+/**
+ * Saved path plus the reply that is streaming right now. The new branch starts under the user
+ * message's parent, which covers a new message, a regenerated reply and an edited question.
+ */
+export function visibleMessages(saved: Message[], user: Message | null, assistant: Message | null): Message[] {
   if (!user || !assistant) return saved;
-  const cut = saved.findIndex((m) => m.id === user.id);
-  const base = cut >= 0 ? saved.slice(0, cut + 1) : [...saved, user];
-  return [...base, assistant];
+  const cut = user.parent_id ? saved.findIndex((m) => m.id === user.parent_id) : -1;
+  return [...saved.slice(0, cut + 1), user, assistant];
 }
 
 export function ChatPage() {
@@ -27,6 +29,7 @@ export function ChatPage() {
   const selectChat = useUi((s) => s.selectChat);
   const chat = useChat(chatId);
   const create = useCreateChat();
+  const activate = useActivateMessage();
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
@@ -97,7 +100,9 @@ export function ChatPage() {
             busy={busy}
             thinking={streamingHere && stream.thinking && m.id === stream.assistant?.id}
             onStop={() => void stream.stop()}
-            onRetry={(id) => chatId && void stream.regenerate(chatId, id)}
+            onRegenerate={(id) => void stream.regenerate(chatId, id)}
+            onEdit={(id, content) => void stream.edit(chatId, id, content)}
+            onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}
           />
         ))}

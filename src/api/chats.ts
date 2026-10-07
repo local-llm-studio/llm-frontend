@@ -103,3 +103,12 @@ export function useSetTags(id: string) {
     },
   });
 }
+
+/** Switch the chat to another version of a message (and that version's newest branch). */
+export function useActivateMessage() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (messageId: string) => api<ChatDetail>(`/api/messages/${messageId}/activate`, { method: "POST" }),
+    onSuccess: (chat) => qc.setQueryData(["chat", chat.id], chat),
+  });
+}

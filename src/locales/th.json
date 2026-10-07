@@ -8,7 +8,10 @@
     "dismiss": "ปิด",
     "loading": "กำลังโหลด…",
     "cancel": "ยกเลิก",
-    "save": "บันทึก"
+    "save": "บันทึก",
+    "copy": "คัดลอก",
+    "copied": "คัดลอกแล้ว",
+    "copyFailed": "คัดลอกไม่สำเร็จ"
   },
   "languages": {
     "en": "English",
@@ -63,7 +66,16 @@
     "chooseModel": "เลือกโมเดล",
     "seconds": "{{value}} วินาที",
     "tokensPerSec": "{{value}} tok/s",
-    "thinking": "กำลังคิด…"
+    "thinking": "กำลังคิด…",
+    "versions": "เวอร์ชัน",
+    "prevVersion": "เวอร์ชันก่อนหน้า",
+    "nextVersion": "เวอร์ชันถัดไป",
+    "versionOf": "{{index}}/{{count}}",
+    "editAndResend": "แก้ไขแล้วส่งใหม่",
+    "editLabel": "แก้ไขข้อความ",
+    "saveAndSend": "บันทึกแล้วส่ง",
+    "regenerate": "สร้างคำตอบใหม่",
+    "copyMarkdown": "คัดลอกเป็น Markdown"
   },
   "panel": {
     "label": "การตั้งค่าแชต",
@@ -156,6 +168,7 @@
     "CANNOT_REGENERATE": "สร้างคำตอบใหม่ได้เฉพาะข้อความที่โมเดลตอบเท่านั้น",
     "NOT_SUPPORTED": "{{provider}} ไม่รองรับการทำงานนี้",
     "STREAM_FAILED": "อ่านคำตอบไม่ได้ ลองอีกครั้ง",
-    "INVALID_TAG": "แท็กยาวได้ไม่เกิน 40 ตัวอักษร"
+    "INVALID_TAG": "แท็กยาวได้ไม่เกิน 40 ตัวอักษร",
+    "CANNOT_EDIT": "แก้ไขได้เฉพาะข้อความของคุณเท่านั้น"
   }
 }
