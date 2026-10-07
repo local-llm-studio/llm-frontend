@@ -1,8 +1,8 @@
 // Microphone, transcription and read-aloud state.
 //
 // Two mic modes:
-// - "press": click Speak, talk; recording stops by itself after 3 s of quiet (or on a second
-//   click), then the text is transcribed.
+// - "press": click Speak to start recording, click again to stop; then the text is transcribed
+//   (and sent when "Send after speaking" is on).
 // - "always": hands-free. The mic stays open; each time you stop talking for a moment the
 //   utterance is transcribed and handed over. Listening pauses while a reply is being written
 //   or read aloud, so the app never records its own voice.
@@ -15,9 +15,7 @@ import { SilenceDetector } from "@/lib/vad";
 export type MicMode = "press" | "always";
 export type MicState = "idle" | "listening" | "recording" | "transcribing";
 
-export const PRESS_SILENCE_MS = 3000;
 export const ALWAYS_SILENCE_MS = 1200;
-const PRESS_NO_SPEECH_MS = 15_000; // give up if nothing is said after pressing Speak
 const ALWAYS_MAX_IDLE_MS = 30_000; // restart an idle recording so it never grows large
 const POLL_MS = 300;
 
@@ -51,7 +49,6 @@ let detector: SilenceDetector | null = null;
 let recorder: MediaRecorder | null = null;
 let recorderStartedAt = 0;
 let poller: ReturnType<typeof setInterval> | null = null;
-let pressStoppedByUser = false;
 let session = 0; // bumps on stop, so late callbacks from an old session do nothing
 
 let player: HTMLAudioElement | null = null;
@@ -125,35 +122,13 @@ export const useVoice = create<VoiceState>((set, get) => {
     stream = null;
   }
 
-  async function startPress(opts: MicOptions, mySession: number) {
-    let spoke = false;
-    pressStoppedByUser = false;
-    const finish = () => {
-      const rec = recorder;
-      recorder = null;
-      if (rec && rec.state !== "inactive") rec.stop();
-    };
-    detector = new SilenceDetector(stream!, PRESS_SILENCE_MS, {
-      onSpeechStart: () => {
-        spoke = true;
-      },
-      onSilence: finish,
-    });
+  function startPress(opts: MicOptions, mySession: number) {
+    // Recording runs until the second click (see toggleMic), then it is transcribed.
     startRecorder(async (audio) => {
       closeSessionKeepCounter();
-      // A click on "Stop recording" always transcribes, even if the speech was quiet.
-      if (spoke || pressStoppedByUser) await handleAudio(audio, opts, mySession);
+      await handleAudio(audio, opts, mySession);
       if (mySession === session) set({ mic: "idle", mode: null });
     });
-    detector.start();
-    // Nothing said for a while: stop without sending anything.
-    poller = setInterval(() => {
-      if (!spoke && performance.now() - recorderStartedAt > PRESS_NO_SPEECH_MS) {
-        discardRecorder();
-        closeSession();
-        set({ mic: "idle", mode: null });
-      }
-    }, POLL_MS);
     set({ mic: "recording" });
   }
 
@@ -221,7 +196,6 @@ export const useVoice = create<VoiceState>((set, get) => {
       if (mic !== "idle") {
         // Press mode: a second click ends the utterance now. Always-on: a click stops listening.
         if (mode === "press" && mic === "recording" && recorder) {
-          pressStoppedByUser = true;
           const rec = recorder;
           recorder = null;
           rec.stop();
@@ -242,7 +216,7 @@ export const useVoice = create<VoiceState>((set, get) => {
       const mySession = ++session;
       set({ mode: opts.mode, error: null, handsFreeStopped: false });
       if (opts.mode === "always") startAlways(opts, mySession);
-      else await startPress(opts, mySession);
+      else startPress(opts, mySession);
     },
 
     stopMic: () => {

@@ -267,7 +267,7 @@
     "freeSpace": "{{free}} GB free.",
     "micMode": "Mic",
     "modes": {
-      "press": "Press to speak (sends after 3 s of quiet)",
+      "press": "Press to speak (click again to send)",
       "always": "Conversation (always listening)"
     },
     "startListening": "Start listening",

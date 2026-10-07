@@ -13,7 +13,7 @@ import { VoiceErrorText } from "./VoiceErrorText";
 const LANGS = ["auto", "lo", "th", "en"] as const;
 
 /**
- * Mic button. "press" mode: click, talk, and it stops by itself after 3 s of quiet.
+ * Mic button. "press" mode: click to start recording, click again to stop and send.
  * "always" mode: click once to keep listening; each pause sends what you said.
  * Ctrl+Space does the same as a click; Esc stops speech.
  */
