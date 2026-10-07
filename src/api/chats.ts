@@ -123,3 +123,15 @@ export function useSearch(q: string) {
     placeholderData: (prev) => prev,
   });
 }
+
+/** New chat with a copy of the conversation up to this message. */
+export function useBranch() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (messageId: string) => api<ChatDetail>(`/api/messages/${messageId}/branch`, { method: "POST" }),
+    onSuccess: (chat) => {
+      qc.setQueryData(["chat", chat.id], chat);
+      void qc.invalidateQueries({ queryKey: ["chats"] });
+    },
+  });
+}

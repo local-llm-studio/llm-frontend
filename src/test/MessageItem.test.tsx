@@ -33,6 +33,7 @@ function renderItem(m: Partial<Message>, opts: { busy?: boolean; thinking?: bool
     onChooseModel: vi.fn(),
     onRate: vi.fn(),
     onCorrect: vi.fn(() => Promise.resolve()),
+    onBranch: vi.fn(),
   };
   const { container } = render(
     <MessageItem
@@ -169,6 +170,24 @@ describe("rating and correcting", () => {
   it("does not offer rating on a failed or streaming reply", () => {
     renderItem({ status: "error", error_code: "PROVIDER_UNREACHABLE" });
     expect(screen.queryByRole("button", { name: "Good answer" })).toBeNull();
+  });
+});
+
+describe("branch", () => {
+  it("branches from an answer and from a question", () => {
+    const p = renderItem({ content: "answer" });
+    fireEvent.click(screen.getByRole("button", { name: "Branch" }));
+    expect(p.onBranch).toHaveBeenCalledWith("a1");
+    const q = renderItem({ id: "u9", role: "user", content: "question" });
+    fireEvent.click(screen.getAllByRole("button", { name: "Branch" })[1]);
+    expect(q.onBranch).toHaveBeenCalledWith("u9");
+  });
+
+  it("does not branch from a failed reply or while a reply streams", () => {
+    renderItem({ status: "error", error_code: "PROVIDER_UNREACHABLE" });
+    expect(screen.queryByRole("button", { name: "Branch" })).toBeNull();
+    renderItem({ id: "a2", content: "x" }, { busy: true });
+    expect(screen.getByRole("button", { name: "Branch" })).toBeDisabled();
   });
 });
 

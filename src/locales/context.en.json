@@ -4,6 +4,11 @@
     "element": "button",
     "maxLength": 26
   },
+  "chat.branchedFrom": {
+    "where": "Chat page, header and empty state",
+    "element": "label",
+    "maxLength": 40
+  },
   "chat.emptyBody": {
     "where": "Chat page, header and empty state",
     "element": "message",
@@ -309,6 +314,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.CANNOT_BRANCH": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.CANNOT_EDIT": {
     "where": "Error banners and messages",
     "element": "error",
@@ -588,6 +598,16 @@
     "where": "Language names (Settings, voice language)",
     "element": "option",
     "maxLength": 40
+  },
+  "message.branch": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.branchHint": {
+    "where": "Chat page, message and its buttons",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "message.chooseModel": {
     "where": "Chat page, message and its buttons",

@@ -42,12 +42,16 @@ export interface ChatSummary {
   pinned: boolean;
   /** Replies see corrected answers to similar questions (Review page). */
   use_corrections: boolean;
+  /** Set on a chat made with Branch. */
+  parent_chat_id: string | null;
+  branched_from_message_id: string | null;
   tags: string[];
   created_at: string;
   updated_at: string;
 }
 
 export interface ChatDetail extends ChatSummary {
+  parent_chat_title: string | null;
   messages: Message[];
 }
 

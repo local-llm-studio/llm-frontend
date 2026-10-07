@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useChat, useCreateChat, useProviders } from "@/api/chats";
+import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
@@ -38,6 +38,7 @@ export function ChatPage() {
   const activate = useActivateMessage();
   const rate = useRateMessage();
   const saveCorrection = useSaveCorrection();
+  const branch = useBranch();
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
@@ -111,7 +112,18 @@ export function ChatPage() {
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
-        <h2 className="min-w-0 flex-1 truncate text-base font-semibold">{data?.title || t("chat.untitled")}</h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-base font-semibold">{data?.title || t("chat.untitled")}</h2>
+          {data?.parent_chat_id && (
+            <button
+              type="button"
+              className="block max-w-full truncate text-xs text-acc underline"
+              onClick={() => selectChat(data.parent_chat_id, data.branched_from_message_id)}
+            >
+              {t("chat.branchedFrom", { title: data.parent_chat_title || t("chat.untitled") })}
+            </button>
+          )}
+        </div>
         {provider && (
           <Pill tone={provider.reachable ? "ok" : "default"}>
             {t(provider.reachable ? "chat.providerOk" : "chat.providerDown", {
@@ -127,6 +139,7 @@ export function ChatPage() {
 
       <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5">
         {chat.isError && <ErrorBanner>{errorMessage(t, chat.error)}</ErrorBanner>}
+        {branch.isError && <ErrorBanner>{errorMessage(t, branch.error)}</ErrorBanner>}
         {data && messages.length === 0 && (
           <div className="m-auto max-w-sm text-center text-mute wrap-anywhere">
             <p className="mb-1 font-semibold text-ink">{t("chat.emptyTitle")}</p>
@@ -152,6 +165,7 @@ export function ChatPage() {
             onReadAloud={(text) => void useVoice.getState().speak(text)}
             onRate={(id, rating) => rate.mutate({ id, rating })}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
+            onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
           />
           </div>
         ))}

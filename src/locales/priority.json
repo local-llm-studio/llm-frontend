@@ -1,5 +1,6 @@
 {
   "app.name": "P1",
+  "chat.branchedFrom": "P1",
   "chat.emptyBody": "P1",
   "chat.emptyTitle": "P1",
   "chatList.count": "P1",
@@ -61,6 +62,7 @@
   "dialogs.tagsTitle": "P2",
   "errors.AUDIO_EMPTY": "P1",
   "errors.AUDIO_TOO_LARGE": "P3",
+  "errors.CANNOT_BRANCH": "P3",
   "errors.CANNOT_EDIT": "P3",
   "errors.CANNOT_REGENERATE": "P3",
   "errors.CHAT_NOT_FOUND": "P1",
@@ -117,6 +119,8 @@
   "languages.en": "P3",
   "languages.lo": "P3",
   "languages.th": "P3",
+  "message.branch": "P1",
+  "message.branchHint": "P1",
   "message.chooseModel": "P1",
   "message.copyMarkdown": "P1",
   "message.editAndResend": "P1",

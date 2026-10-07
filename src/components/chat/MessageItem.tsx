@@ -26,6 +26,8 @@ interface Props {
   onRate?: (messageId: string, rating: -1 | 1 | null) => void;
   /** Save the right answer for this reply (Review page data). */
   onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
+  /** Copy the conversation up to this message into a new chat. */
+  onBranch?: (messageId: string) => void;
 }
 
 /** 👍 / 👎 and "Correct the answer" under a finished reply. */
@@ -100,7 +102,23 @@ function VersionSwitcher({ m, busy, onSwitch }: { m: Message; busy: boolean; onS
   );
 }
 
-function UserMessage({ m, busy, onEdit, onSwitchVersion }: Pick<Props, "busy" | "onEdit" | "onSwitchVersion"> & { m: Message }) {
+function BranchButton({ m, busy, onBranch }: { m: Message; busy: boolean; onBranch?: Props["onBranch"] }) {
+  const { t } = useTranslation();
+  if (!onBranch) return null;
+  return (
+    <Button size="sm" disabled={busy} title={t("message.branchHint")} onClick={() => onBranch(m.id)}>
+      {t("message.branch")}
+    </Button>
+  );
+}
+
+function UserMessage({
+  m,
+  busy,
+  onEdit,
+  onSwitchVersion,
+  onBranch,
+}: Pick<Props, "busy" | "onEdit" | "onSwitchVersion" | "onBranch"> & { m: Message }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(m.content);
@@ -143,6 +161,7 @@ function UserMessage({ m, busy, onEdit, onSwitchVersion }: Pick<Props, "busy" | 
       <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 text-xs text-mute">
         <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
         <CopyButton text={m.content} />
+        <BranchButton m={m} busy={busy} onBranch={onBranch} />
         <Button
           size="sm"
           disabled={busy}
@@ -250,6 +269,7 @@ export function MessageItem(props: Props) {
             )}
             {m.correction && <Pill tone="ok">{t("review.corrected")}</Pill>}
             {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} />}
+            {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
             {m.content && onReadAloud && (
               <Button size="sm" onClick={() => onReadAloud(m.content)}>
                 {t("voice.readAloudOne")}

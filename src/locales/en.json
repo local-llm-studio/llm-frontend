@@ -75,7 +75,8 @@
     "emptyTitle": "Start a conversation",
     "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer.",
     "providerOk": "{{provider}} connected",
-    "providerDown": "{{provider}} not reachable"
+    "providerDown": "{{provider}} not reachable",
+    "branchedFrom": "Branched from: {{title}}"
   },
   "composer": {
     "label": "Message",
@@ -98,7 +99,9 @@
     "editAndResend": "Edit and resend",
     "editLabel": "Edit message",
     "saveAndSend": "Save and send",
-    "copyMarkdown": "Copy as Markdown"
+    "copyMarkdown": "Copy as Markdown",
+    "branch": "Branch",
+    "branchHint": "Start a new chat from this point; this chat stays as it is."
   },
   "panel": {
     "label": "Chat settings",
@@ -441,6 +444,7 @@
     "QUESTION_REQUIRED": "Enter the question.",
     "INVALID_DATE_RANGE": "The start date is after the end date.",
     "PULL_FAILED": "{{provider}} could not download {{model}}. {{detail}}",
-    "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters)."
+    "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters).",
+    "CANNOT_BRANCH": "Wait for the reply to finish before branching."
   }
 }

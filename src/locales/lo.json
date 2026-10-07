@@ -72,7 +72,8 @@
     "emptyTitle": "ເລີ່ມການສົນທະນາ",
     "emptyBody": "ເລືອກຜູ້ໃຫ້ບໍລິການ ແລະ ໂມເດວທາງຂວາ ແລ້ວພິມຂໍ້ຄວາມ ທຸກແຊັດຈະຖືກບັນທຶກໄວ້ໃນເຄື່ອງນີ້",
     "providerOk": "ເຊື່ອມຕໍ່ {{provider}} ແລ້ວ",
-    "providerDown": "ເຊື່ອມຕໍ່ {{provider}} ບໍ່ໄດ້"
+    "providerDown": "ເຊື່ອມຕໍ່ {{provider}} ບໍ່ໄດ້",
+    "branchedFrom": "ແຍກມາຈາກ: {{title}}"
   },
   "composer": {
     "label": "ຂໍ້ຄວາມ",
@@ -95,7 +96,9 @@
     "editAndResend": "ແກ້ໄຂແລ້ວສົ່ງໃໝ່",
     "editLabel": "ແກ້ໄຂຂໍ້ຄວາມ",
     "saveAndSend": "ບັນທຶກແລ້ວສົ່ງ",
-    "copyMarkdown": "ສຳເນົາເປັນ Markdown"
+    "copyMarkdown": "ສຳເນົາເປັນ Markdown",
+    "branch": "ແຍກແຊັດ",
+    "branchHint": "ເລີ່ມແຊັດໃໝ່ຕໍ່ຈາກຈຸດນີ້, ແຊັດນີ້ຍັງຄືເກົ່າ."
   },
   "panel": {
     "label": "ການຕັ້ງຄ່າແຊັດ",
@@ -434,6 +437,7 @@
     "QUESTION_REQUIRED": "ກະລຸນາໃສ່ຄຳຖາມ.",
     "INVALID_DATE_RANGE": "ວັນທີເລີ່ມຢູ່ຫຼັງວັນທີສິ້ນສຸດ.",
     "PULL_FAILED": "{{provider}} ດາວໂຫຼດ {{model}} ບໍ່ສຳເລັດ. {{detail}}",
-    "INVALID_MODEL_NAME": "ກະລຸນາໃສ່ຊື່ໂມເດວທີ່ບໍ່ມີຍະຫວ່າງ (ບໍ່ເກີນ 300 ຕົວອັກສອນ)."
+    "INVALID_MODEL_NAME": "ກະລຸນາໃສ່ຊື່ໂມເດວທີ່ບໍ່ມີຍະຫວ່າງ (ບໍ່ເກີນ 300 ຕົວອັກສອນ).",
+    "CANNOT_BRANCH": "ລໍຖ້າໃຫ້ຄຳຕອບແລ້ວກ່ອນແຍກແຊັດ."
   }
 }

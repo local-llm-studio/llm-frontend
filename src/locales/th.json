@@ -72,7 +72,8 @@
     "emptyTitle": "เริ่มการสนทนา",
     "emptyBody": "เลือกผู้ให้บริการและโมเดลทางขวา แล้วพิมพ์ข้อความ ทุกแชตจะถูกบันทึกไว้ในเครื่องนี้",
     "providerOk": "เชื่อมต่อ {{provider}} แล้ว",
-    "providerDown": "เชื่อมต่อ {{provider}} ไม่ได้"
+    "providerDown": "เชื่อมต่อ {{provider}} ไม่ได้",
+    "branchedFrom": "แยกมาจาก: {{title}}"
   },
   "composer": {
     "label": "ข้อความ",
@@ -95,7 +96,9 @@
     "editAndResend": "แก้ไขแล้วส่งใหม่",
     "editLabel": "แก้ไขข้อความ",
     "saveAndSend": "บันทึกแล้วส่ง",
-    "copyMarkdown": "คัดลอกเป็น Markdown"
+    "copyMarkdown": "คัดลอกเป็น Markdown",
+    "branch": "แยกแชท",
+    "branchHint": "เริ่มแชทใหม่ต่อจากจุดนี้ แชทนี้ยังอยู่เหมือนเดิม"
   },
   "panel": {
     "label": "การตั้งค่าแชต",
@@ -434,6 +437,7 @@
     "QUESTION_REQUIRED": "กรุณาใส่คำถาม",
     "INVALID_DATE_RANGE": "วันที่เริ่มอยู่หลังวันที่สิ้นสุด",
     "PULL_FAILED": "{{provider}} ดาวน์โหลด {{model}} ไม่สำเร็จ {{detail}}",
-    "INVALID_MODEL_NAME": "กรุณาใส่ชื่อโมเดลที่ไม่มีช่องว่าง (ไม่เกิน 300 ตัวอักษร)"
+    "INVALID_MODEL_NAME": "กรุณาใส่ชื่อโมเดลที่ไม่มีช่องว่าง (ไม่เกิน 300 ตัวอักษร)",
+    "CANNOT_BRANCH": "รอให้คำตอบเสร็จก่อนแยกแชท"
   }
 }
