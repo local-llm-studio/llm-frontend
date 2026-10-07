@@ -118,7 +118,9 @@
     "contextUsed": "Context used",
     "contextLimitUnknown": "Limit not known. Set a context length to see how full the chat is.",
     "contextNear": "Nearing the limit. Start a new chat to keep answers accurate.",
-    "contextOver": "Over the limit. The model no longer sees the start of this chat."
+    "contextOver": "Over the limit. The model no longer sees the start of this chat.",
+    "unsaved": "Not saved yet (Ctrl+Enter or click outside)",
+    "systemHint": "Used for new messages in this chat; new chats start with it."
   },
   "dialogs": {
     "renameTitle": "Rename chat",

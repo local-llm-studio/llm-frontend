@@ -1,13 +1,13 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
-import { Select, Textarea } from "@/components/ui/input";
+import { Select } from "@/components/ui/input";
 import { MODEL_SELECT_ID } from "@/pages/ChatPage";
 import { ContextMeter } from "./ContextMeter";
 import { ParamFields } from "./ParamFields";
+import { SystemPromptField } from "./SystemPromptField";
 import { useUi } from "@/stores/ui";
 
 const label = "grid gap-[3px] text-[12.5px] text-mute";
@@ -35,7 +35,6 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
   const update = useUpdateChat(chat.id);
   const providers = useProviders();
   const models = useModels(chat.provider);
-  const [system, setSystem] = useState(chat.system_prompt);
   const names = models.data?.map((m) => m.name) ?? [];
   // Keep a saved model visible even if the provider no longer lists it.
   const options = chat.model && !names.includes(chat.model) ? [chat.model, ...names] : names;
@@ -93,15 +92,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
         )}
       </div>
 
-      <label className={label}>
-        {t("panel.systemPrompt")}
-        <Textarea
-          className="h-[92px] resize-y"
-          value={system}
-          onChange={(e) => setSystem(e.target.value)}
-          onBlur={() => system !== chat.system_prompt && update.mutate({ system_prompt: system })}
-        />
-      </label>
+      <SystemPromptField chatId={chat.id} value={chat.system_prompt} />
 
       <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
 
