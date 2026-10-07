@@ -17,6 +17,9 @@ class FakeAudioContext {
   createAnalyser() {
     return new FakeAnalyser();
   }
+  createBiquadFilter() {
+    return { type: "", frequency: { value: 0 }, connect: () => {} };
+  }
   close() {
     return Promise.resolve();
   }
@@ -120,5 +123,41 @@ describe("SilenceDetector", () => {
     vi.advanceTimersByTime(5100);
     expect(onSilence).toHaveBeenCalledOnce();
     d.stop();
+  });
+
+  it("a short click or tap does not count as speech", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSpeechStart = vi.fn();
+    const d = new SilenceDetector({} as MediaStream, 1200, { onSpeechStart, onSilence: vi.fn() });
+    level = 0.002;
+    d.start();
+    vi.advanceTimersByTime(1000);
+    level = 0.4; // keyboard tap, 100 ms
+    vi.advanceTimersByTime(100);
+    level = 0.002;
+    vi.advanceTimersByTime(1000);
+    expect(onSpeechStart).not.toHaveBeenCalled();
+    level = 0.2; // real speech
+    vi.advanceTimersByTime(400);
+    expect(onSpeechStart).toHaveBeenCalledOnce();
+    d.stop();
+  });
+
+  it("sensitivity decides whether soft sound counts", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const heard: Record<string, boolean> = {};
+    for (const s of ["low", "medium", "high"] as const) {
+      const d = new SilenceDetector({} as MediaStream, 1200, { onSilence: vi.fn() }, undefined, s);
+      level = 0.001;
+      d.start();
+      vi.advanceTimersByTime(1000);
+      level = 0.015; // soft voice far from the mic
+      vi.advanceTimersByTime(500);
+      heard[s] = d.heardSpeech;
+      d.stop();
+    }
+    expect(heard).toEqual({ low: false, medium: true, high: true });
   });
 });

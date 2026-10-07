@@ -7,6 +7,9 @@
 //   only has to fall back near the floor to count as quiet. So a pause is detected even when
 //   the room is never silent.
 // - An utterance is cut after `maxUtteranceMs` in any case, so noise can never keep it open.
+// - Only the speech band (about 150-4000 Hz) is measured: fan rumble and hiss are filtered out.
+// - Sound must stay above the threshold for a moment (`START_HOLD_MS`) to count, so clicks,
+//   taps and short bumps do not start a recording.
 // Whisper's own VAD trims the silence from each recording afterwards.
 
 export interface VadEvents {
@@ -14,16 +17,25 @@ export interface VadEvents {
   /** The browser keeps audio paused until the user clicks or presses a key on the page. */
   onNeedsGesture?: (waiting: boolean) => void;
   /** Called once per utterance after `silenceMs` of quiet (or when it gets too long). */
-  onSilence: () => void;
+  onSilence: (speechMs: number) => void;
   /** Current loudness and the threshold for speech, about 10 times a second (for a meter). */
   onLevel?: (level: number, threshold: number) => void;
 }
 
 const POLL_MS = 50;
 const FLOOR_WINDOW_MS = 4000;
-const MIN_START = 0.006; // never treat sound quieter than this as speech
-const START_FACTOR = 3; // speech starts at this many times the noise floor
-const END_FACTOR = 1.8; // and counts as quiet again below this
+const START_HOLD_MS = 250; // loud for this long before it counts as speech
+const END_FACTOR = 1.8; // speech counts as quiet again below this many times the noise floor
+const BAND_LOW_HZ = 150;
+const BAND_HIGH_HZ = 4000;
+
+export type Sensitivity = "low" | "medium" | "high";
+/** minStart: never treat quieter sound as speech; startFactor: times the noise floor. */
+export const SENSITIVITY: Record<Sensitivity, { minStart: number; startFactor: number }> = {
+  low: { minStart: 0.02, startFactor: 4 },
+  medium: { minStart: 0.012, startFactor: 3 },
+  high: { minStart: 0.006, startFactor: 2.5 },
+};
 const LEVEL_EVERY = 2; // report the level every 2 polls (~10 per second)
 export const MAX_UTTERANCE_MS = 20_000;
 
@@ -36,6 +48,9 @@ export class SilenceDetector {
   private polls = 0;
   private speechStartedAt = 0;
   private lastVoiceAt = 0;
+  private loudPolls = 0;
+  private minStart: number;
+  private startFactor: number;
   heardSpeech = false;
 
   constructor(
@@ -43,12 +58,22 @@ export class SilenceDetector {
     private silenceMs: number,
     private events: VadEvents,
     private maxUtteranceMs = MAX_UTTERANCE_MS,
+    sensitivity: Sensitivity = "medium",
   ) {
+    ({ minStart: this.minStart, startFactor: this.startFactor } = SENSITIVITY[sensitivity]);
     this.ctx = new AudioContext();
     const source = this.ctx.createMediaStreamSource(stream);
+    const highpass = this.ctx.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = BAND_LOW_HZ;
+    const lowpass = this.ctx.createBiquadFilter();
+    lowpass.type = "lowpass";
+    lowpass.frequency.value = BAND_HIGH_HZ;
     this.analyser = this.ctx.createAnalyser();
     this.analyser.fftSize = 2048;
-    source.connect(this.analyser);
+    source.connect(highpass);
+    highpass.connect(lowpass);
+    lowpass.connect(this.analyser);
     this.buf = new Float32Array(this.analyser.fftSize);
   }
 
@@ -79,6 +104,7 @@ export class SilenceDetector {
   reset() {
     this.heardSpeech = false;
     this.lastVoiceAt = 0;
+    this.loudPolls = 0;
   }
 
   private floor(): number {
@@ -87,7 +113,7 @@ export class SilenceDetector {
 
   /** Loudness above which sound starts to count as speech. */
   threshold(): number {
-    return Math.max(MIN_START, this.floor() * START_FACTOR);
+    return Math.max(this.minStart, this.floor() * this.startFactor);
   }
 
   private tick() {
@@ -98,20 +124,23 @@ export class SilenceDetector {
     if (++this.polls % LEVEL_EVERY === 0) this.events.onLevel?.(rms, this.threshold());
 
     if (!this.heardSpeech) {
-      if (rms > this.threshold()) {
+      this.loudPolls = rms > this.threshold() ? this.loudPolls + 1 : 0;
+      if (this.loudPolls * POLL_MS >= START_HOLD_MS) {
         this.heardSpeech = true;
-        this.speechStartedAt = this.lastVoiceAt = now;
+        this.loudPolls = 0;
+        this.speechStartedAt = now - START_HOLD_MS;
+        this.lastVoiceAt = now;
         this.events.onSpeechStart?.();
       }
       return;
     }
-    const endLevel = Math.max(MIN_START * 0.7, this.floor() * END_FACTOR);
+    const endLevel = Math.max(this.minStart * 0.7, this.floor() * END_FACTOR);
     if (rms > endLevel) this.lastVoiceAt = now;
     const quietLongEnough = now - this.lastVoiceAt >= this.silenceMs;
     const tooLong = now - this.speechStartedAt >= this.maxUtteranceMs;
     if (quietLongEnough || tooLong) {
       this.heardSpeech = false;
-      this.events.onSilence();
+      this.events.onSilence(this.lastVoiceAt - this.speechStartedAt);
     }
   }
 

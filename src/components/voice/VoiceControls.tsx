@@ -30,6 +30,7 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
     void toggleMic({
       mode,
       lang,
+      sensitivity: values?.["voice.mic_sensitivity"] ?? "medium",
       // Hands-free mode always sends; press mode follows "Send after speaking".
       onText: (text) => onTranscript(text, mode === "always" || autoSend),
       isBusy: () => useStream.getState().controller !== null,
@@ -176,6 +177,25 @@ export function VoiceOptions() {
           <option value="always">{t("voice.modes.always")}</option>
         </Select>
       </label>
+      {values["voice.mic_mode"] === "always" && (
+        <label className="flex items-center gap-1.5">
+          {t("voice.sensitivity")}
+          <Select
+            className="px-1.5 py-0.5"
+            value={values["voice.mic_sensitivity"] ?? "medium"}
+            onChange={(e) => {
+              // The detector reads the level when listening starts, so restart it.
+              useVoice.getState().stopMic();
+              useVoice.setState({ handsFreeStopped: false });
+              save({ "voice.mic_sensitivity": e.target.value as SettingsValues["voice.mic_sensitivity"] });
+            }}
+          >
+            <option value="low">{t("voice.sensitivities.low")}</option>
+            <option value="medium">{t("voice.sensitivities.medium")}</option>
+            <option value="high">{t("voice.sensitivities.high")}</option>
+          </Select>
+        </label>
+      )}
       {values["voice.mic_mode"] === "press" && (
         <label className="flex items-center gap-1.5">
           <input type="checkbox" checked={values["voice.auto_send"]} onChange={(e) => save({ "voice.auto_send": e.target.checked })} />

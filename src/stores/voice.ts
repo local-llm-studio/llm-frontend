@@ -10,18 +10,20 @@ import { create } from "zustand";
 import { ApiError } from "@/api/client";
 import { laoSpeech, transcribe } from "@/api/voice";
 import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
-import { SilenceDetector } from "@/lib/vad";
+import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
 export type MicMode = "press" | "always";
 export type MicState = "idle" | "listening" | "recording" | "transcribing";
 
 export const ALWAYS_SILENCE_MS = 1200;
+export const MIN_UTTERANCE_MS = 400;
 const ALWAYS_MAX_IDLE_MS = 30_000; // restart an idle recording so it never grows large
 const POLL_MS = 300;
 
 export interface MicOptions {
   mode: MicMode;
   lang: string;
+  sensitivity?: Sensitivity;
   onText: (text: string) => void;
   /** True while a reply is streaming; always-on listening waits until it is false. */
   isBusy: () => boolean;
@@ -197,12 +199,24 @@ export const useVoice = create<VoiceState>((set, get) => {
       });
       set({ mic: "listening" });
     };
-    detector = new SilenceDetector(stream!, ALWAYS_SILENCE_MS, {
+    detector = new SilenceDetector(
+      stream!,
+      ALWAYS_SILENCE_MS,
+      {
       onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
       onLevel: (level, threshold) => set({ micLevel: level, micThreshold: threshold }),
       onSpeechStart: () => recorder && set({ mic: "recording" }),
-      onSilence: () => cut(),
-    });
+      onSilence: (speechMs) => {
+        // Too short to be a sentence (a cough, a bump): drop it and keep listening.
+        if (speechMs < MIN_UTTERANCE_MS) {
+          discardRecorder();
+          set({ mic: "listening" });
+        } else cut();
+      },
+      },
+      undefined,
+      opts.sensitivity,
+    );
     detector.start();
     poller = setInterval(() => {
       if (mySession !== session) return;

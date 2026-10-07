@@ -279,7 +279,13 @@
     "pausedSpeaking": "Reading aloud… (Esc to skip)",
     "micLevel": "Microphone level",
     "micLevelHint": "Speech counts once the bar passes the mark. If it never does, raise the microphone level in Windows sound settings.",
-    "sendNow": "Click to send what you said now (Ctrl+Space)"
+    "sendNow": "Click to send what you said now (Ctrl+Space)",
+    "sensitivity": "Sensitivity",
+    "sensitivities": {
+      "low": "Low (noisy room)",
+      "medium": "Medium",
+      "high": "High (quiet room, soft voice)"
+    }
   },
   "dataFolder": {
     "change": "Change folder",
