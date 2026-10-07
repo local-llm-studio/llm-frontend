@@ -1,0 +1,9 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local env files
+.env
+.env.*
