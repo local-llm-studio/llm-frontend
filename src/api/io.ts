@@ -22,8 +22,12 @@ export const exportChat = (id: string, format: "json" | "md") =>
 
 export const exportAll = () => api<FilePayload>("/api/export/all");
 
-export const importChats = (text: string) =>
-  api<{ imported: number; skipped: number }>("/api/import", { method: "POST", body: text });
+/** JSON from this app or the old logger, or this app's Markdown / HTML (named by `filename`). */
+export const importChats = (text: string, filename = "") =>
+  api<{ imported: number; skipped: number }>(`/api/import?filename=${encodeURIComponent(filename)}`, {
+    method: "POST",
+    body: text,
+  });
 
 export const shareChat = (id: string, opts: ShareOptions) =>
   api<FilePayload>(`/api/chats/${id}/share`, { method: "POST", body: JSON.stringify(opts) });

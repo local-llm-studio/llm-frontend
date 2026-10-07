@@ -469,6 +469,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.IMPORT_NOT_A_CHAT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.IMPORT_TOO_LARGE": {
     "where": "Error banners and messages",
     "element": "error",

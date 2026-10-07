@@ -6,7 +6,7 @@ import { exportAll, exportChat, type FilePayload, importChats, saveFile } from "
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-/** Imports this app's JSON export or the old logger's JSON; chats already here are skipped. */
+/** Imports this app's JSON, Markdown or HTML files, or the old logger's JSON; chats already here are skipped. */
 export function ImportButton({ onResult }: { onResult: (text: string) => void }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
@@ -15,7 +15,7 @@ export function ImportButton({ onResult }: { onResult: (text: string) => void })
   const onFile = async (file: File | undefined) => {
     if (!file) return;
     try {
-      const r = await importChats(await file.text());
+      const r = await importChats(await file.text(), file.name);
       onResult(t("io.imported", { count: r.imported, skipped: r.skipped }));
       void qc.invalidateQueries({ queryKey: ["chats"] });
       void qc.invalidateQueries({ queryKey: ["tags"] });
@@ -34,7 +34,7 @@ export function ImportButton({ onResult }: { onResult: (text: string) => void })
       <input
         ref={input}
         type="file"
-        accept=".json,application/json"
+        accept=".json,.md,.markdown,.html,.htm,application/json,text/markdown,text/html"
         hidden
         aria-label={t("io.importLabel")}
         onChange={(e) => void onFile(e.target.files?.[0])}

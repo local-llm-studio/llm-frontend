@@ -93,6 +93,7 @@
   "errors.FORBIDDEN_ORIGIN": "P3",
   "errors.HOST_NOT_ALLOWED": "P1",
   "errors.IMPORT_INVALID": "P1",
+  "errors.IMPORT_NOT_A_CHAT": "P1",
   "errors.IMPORT_TOO_LARGE": "P3",
   "errors.INVALID_BASE_URL": "P1",
   "errors.INVALID_DATE_RANGE": "P3",

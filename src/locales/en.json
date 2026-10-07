@@ -64,7 +64,7 @@
     }
   },
   "io": {
-    "importLabel": "Import chats from a JSON file",
+    "importLabel": "Import chats from a JSON, Markdown or HTML file",
     "imported_one": "Imported {{count}} chat, skipped {{skipped}} already here.",
     "imported_other": "Imported {{count}} chats, skipped {{skipped}} already here.",
     "exportThisJson": "This chat (JSON)",
@@ -444,7 +444,7 @@
     "STREAM_FAILED": "The reply could not be read. Try again.",
     "INVALID_TAG": "A tag can be at most 40 characters.",
     "CANNOT_EDIT": "Only your own messages can be edited.",
-    "IMPORT_INVALID": "This file is not a chat export this app can read. Use a JSON file exported from this app or from the old logger.",
+    "IMPORT_INVALID": "This file is not a chat export this app can read. Use a JSON, Markdown (.md) or HTML file exported or shared from this app, or a JSON file from the old logger.",
     "IMPORT_TOO_LARGE": "This file is too large to import.",
     "NOTHING_SELECTED": "Select at least one message to share.",
     "INVALID_FORMAT": "This file format is not supported.",
@@ -475,6 +475,7 @@
     "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters).",
     "CANNOT_BRANCH": "Wait for the reply to finish before branching.",
     "NOTHING_TO_SUMMARIZE": "There is nothing new to summarize yet: the newest 6 messages are always sent in full.",
-    "SUMMARY_FAILED": "{{provider}} did not return a summary. Try again or choose another model."
+    "SUMMARY_FAILED": "{{provider}} did not return a summary. Try again or choose another model.",
+    "IMPORT_NOT_A_CHAT": "No chat messages were found in this file. Only Markdown and HTML files exported or shared from this app can be imported."
   }
 }
