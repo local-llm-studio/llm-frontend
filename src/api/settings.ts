@@ -18,6 +18,7 @@ export interface SettingsValues {
   "voice.language": "auto" | "lo" | "th" | "en";
   "voice.auto_send": boolean;
   "voice.read_aloud": boolean;
+  "voice.mic_mode": "press" | "always";
 }
 
 export interface SettingsResponse {

@@ -259,7 +259,16 @@
     "downloading": "ກຳລັງດາວໂຫຼດ{{name}}: {{done}} ຈາກ {{total}} GB",
     "downloaded": "ດາວໂຫຼດ{{name}}ແລ້ວ",
     "downloadHint": "ດາວໂຫຼດຈາກ Hugging Face ລົງໂຟນເດີຂໍ້ມູນຂອງແອັບ ບໍ່ສົ່ງຂໍ້ມູນອື່ນອອກໄປ",
-    "freeSpace": "ພື້ນທີ່ຫວ່າງ {{free}} GB"
+    "freeSpace": "ພື້ນທີ່ຫວ່າງ {{free}} GB",
+    "micMode": "ໄມ",
+    "modes": {
+      "press": "ກົດແລ້ວເວົ້າ (ສົ່ງເມື່ອງຽບ 3 ວິນາທີ)",
+      "always": "ເປີດໄມຄ້າງໄວ້ (ບໍ່ຕ້ອງກົດ)"
+    },
+    "startListening": "ເລີ່ມຟັງ",
+    "listening": "ກຳລັງຟັງ…",
+    "hearing": "ກຳລັງໄດ້ຍິນ…",
+    "stopListening": "ຄລິກເພື່ອຢຸດຟັງ (Ctrl+Space)"
   },
   "dataFolder": {
     "change": "ປ່ຽນໂຟນເດີ",

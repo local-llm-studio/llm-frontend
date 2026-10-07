@@ -5,21 +5,34 @@ import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { useVoice } from "@/stores/voice";
+import { useStream } from "@/stores/stream";
+import { type MicMode, useVoice } from "@/stores/voice";
 import { ModelDownload } from "./ModelDownload";
 import { VoiceErrorText } from "./VoiceErrorText";
 
 const LANGS = ["auto", "lo", "th", "en"] as const;
 
-/** Mic button with its three states (idle, recording, transcribing). Ctrl+Space toggles it. */
+/**
+ * Mic button. "press" mode: click, talk, and it stops by itself after 3 s of quiet.
+ * "always" mode: click once to keep listening; each pause sends what you said.
+ * Ctrl+Space does the same as a click; Esc stops speech.
+ */
 export function MicButton({ onTranscript }: { onTranscript: (text: string, autoSend: boolean) => void }) {
   const { t } = useTranslation();
-  const { mic, toggleMic } = useVoice();
+  const { mic, mode: activeMode, toggleMic, stopMic } = useVoice();
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
-  const autoSend = values?.["voice.auto_send"] ?? false;
+  const autoSend = values?.["voice.auto_send"] ?? true;
+  const mode: MicMode = values?.["voice.mic_mode"] ?? "press";
 
-  const toggle = () => void toggleMic(lang, (text) => onTranscript(text, autoSend));
+  const toggle = () =>
+    void toggleMic({
+      mode,
+      lang,
+      // Hands-free mode always sends; press mode follows "Send after speaking".
+      onText: (text) => onTranscript(text, mode === "always" || autoSend),
+      isBusy: () => useStream.getState().controller !== null,
+    });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -34,20 +47,38 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
     return () => document.removeEventListener("keydown", onKey);
   });
 
-  const label = mic === "recording" ? t("voice.stopRecording") : mic === "transcribing" ? t("voice.transcribing") : t("voice.speak");
+  // Leaving the chat page closes the microphone.
+  useEffect(() => () => stopMic(), [stopMic]);
+
+  const always = (activeMode ?? mode) === "always";
+  const label =
+    mic === "idle"
+      ? always
+        ? t("voice.startListening")
+        : t("voice.speak")
+      : mic === "listening"
+        ? t("voice.listening")
+        : mic === "recording"
+          ? always
+            ? t("voice.hearing")
+            : t("voice.stopRecording")
+          : t("voice.transcribing");
   return (
     <Button
       onClick={toggle}
-      disabled={mic === "transcribing"}
-      title={t("voice.shortcut")}
-      aria-pressed={mic === "recording"}
+      // In hands-free mode the button stays clickable so listening can always be stopped.
+      disabled={mic === "transcribing" && !always}
+      title={always && mic !== "idle" ? t("voice.stopListening") : t("voice.shortcut")}
+      aria-pressed={mic !== "idle"}
       data-state={mic}
       className={cn(
         "min-w-[104px] font-semibold",
         mic === "recording" && "border-rec bg-rec text-white",
+        mic === "listening" && "border-ok text-ok",
         mic === "transcribing" && "border-warn text-warn disabled:opacity-100",
       )}
     >
+      {mic === "listening" && <span aria-hidden className="mr-1 inline-block size-2 rounded-full bg-ok motion-safe:animate-pulse" />}
       {label}
     </Button>
   );
@@ -78,9 +109,25 @@ export function VoiceOptions() {
         </Select>
       </label>
       <label className="flex items-center gap-1.5">
-        <input type="checkbox" checked={values["voice.auto_send"]} onChange={(e) => save({ "voice.auto_send": e.target.checked })} />
-        {t("voice.autoSend")}
+        {t("voice.micMode")}
+        <Select
+          className="px-1.5 py-0.5"
+          value={values["voice.mic_mode"]}
+          onChange={(e) => {
+            useVoice.getState().stopMic();
+            save({ "voice.mic_mode": e.target.value as SettingsValues["voice.mic_mode"] });
+          }}
+        >
+          <option value="press">{t("voice.modes.press")}</option>
+          <option value="always">{t("voice.modes.always")}</option>
+        </Select>
       </label>
+      {values["voice.mic_mode"] === "press" && (
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={values["voice.auto_send"]} onChange={(e) => save({ "voice.auto_send": e.target.checked })} />
+          {t("voice.autoSend")}
+        </label>
+      )}
       <label className="flex items-center gap-1.5">
         <input
           type="checkbox"

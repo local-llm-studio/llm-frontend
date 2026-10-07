@@ -11,7 +11,7 @@ beforeAll(async () => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
-  act(() => useVoice.setState({ mic: "idle", error: null, recorder: null }));
+  act(() => useVoice.setState({ mic: "idle", mode: null, error: null }));
 });
 
 const voice = (lang: string, localService: boolean, name = lang) => ({ lang, localService, name }) as SpeechSynthesisVoice;
@@ -57,6 +57,16 @@ describe("mic button", () => {
     expect(screen.getByRole("button", { name: "Stop recording" })).toHaveAttribute("aria-pressed", "true");
     act(() => useVoice.setState({ mic: "transcribing" }));
     expect(screen.getByRole("button", { name: "Transcribing…" })).toBeDisabled();
+  });
+
+  it("shows the hands-free states and stays clickable while transcribing", () => {
+    renderMic();
+    act(() => useVoice.setState({ mic: "listening", mode: "always" }));
+    expect(screen.getByRole("button", { name: /Listening/ })).toHaveAttribute("data-state", "listening");
+    act(() => useVoice.setState({ mic: "recording", mode: "always" }));
+    expect(screen.getByRole("button", { name: "Hearing you…" })).toBeInTheDocument();
+    act(() => useVoice.setState({ mic: "transcribing", mode: "always" }));
+    expect(screen.getByRole("button", { name: "Transcribing…" })).toBeEnabled();
   });
 
   it("Ctrl+Space toggles recording, and a blocked mic gives MIC_DENIED", async () => {

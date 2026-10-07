@@ -1,0 +1,69 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { SilenceDetector } from "@/lib/vad";
+
+let level = 0;
+
+class FakeAnalyser {
+  fftSize = 2048;
+  getFloatTimeDomainData(buf: Float32Array) {
+    buf.fill(level);
+  }
+}
+
+class FakeAudioContext {
+  createMediaStreamSource() {
+    return { connect: () => {} };
+  }
+  createAnalyser() {
+    return new FakeAnalyser();
+  }
+  close() {
+    return Promise.resolve();
+  }
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+describe("SilenceDetector", () => {
+  it("reports speech, then silence after the configured pause, once per utterance", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSpeechStart = vi.fn();
+    const onSilence = vi.fn();
+    const d = new SilenceDetector({} as MediaStream, 3000, { onSpeechStart, onSilence });
+    level = 0.002; // background noise while calibrating
+    d.start();
+    vi.advanceTimersByTime(400);
+    expect(onSpeechStart).not.toHaveBeenCalled();
+
+    level = 0.2; // talking
+    vi.advanceTimersByTime(1000);
+    expect(onSpeechStart).toHaveBeenCalledOnce();
+    expect(d.heardSpeech).toBe(true);
+
+    level = 0.002; // quiet
+    vi.advanceTimersByTime(2900);
+    expect(onSilence).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(200);
+    expect(onSilence).toHaveBeenCalledOnce();
+    vi.advanceTimersByTime(5000);
+    expect(onSilence).toHaveBeenCalledOnce(); // not repeated without new speech
+    d.stop();
+  });
+
+  it("ignores quiet background noise", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("AudioContext", FakeAudioContext);
+    const onSilence = vi.fn();
+    const d = new SilenceDetector({} as MediaStream, 1200, { onSilence });
+    level = 0.01;
+    d.start();
+    vi.advanceTimersByTime(5000);
+    expect(d.heardSpeech).toBe(false);
+    expect(onSilence).not.toHaveBeenCalled();
+    d.stop();
+  });
+});

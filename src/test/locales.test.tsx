@@ -27,6 +27,7 @@ function settingsResponse(language: string) {
       "voice.language": "auto",
       "voice.auto_send": false,
       "voice.read_aloud": false,
+      "voice.mic_mode": "press",
     },
     data_dir: "C:\\data",
   };
