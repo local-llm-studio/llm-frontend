@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useChat, useModels, useProviders, useSummarize, useUpdateChat } from "@/api/chats";
+import { useKnowledgeStatus } from "@/api/knowledge";
 import { errorMessage } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -99,6 +100,8 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       <ContextMeter messages={chat.messages} limit={contextLimit} />
       <SummarizeButton chatId={chat.id} hasSummary={!!chat.summary} />
 
+      <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
+
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
           type="checkbox"
@@ -137,5 +140,36 @@ function SummarizeButton({ chatId, hasSummary }: { chatId: string; hasSummary: b
         </span>
       )}
     </div>
+  );
+}
+
+/** "Use my documents": off until the rag extra and an embedding model are set up. */
+function KnowledgeSwitch({ chatId, on }: { chatId: string; on: boolean }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chatId);
+  const status = useKnowledgeStatus().data;
+  const why = !status
+    ? null
+    : !status.installed
+      ? t("knowledge.switchNotInstalled")
+      : !status.embed_model
+        ? t("knowledge.chooseModelFirst")
+        : !status.documents
+          ? t("knowledge.switchNoDocuments")
+          : null;
+  return (
+    <label className="flex items-start gap-2 text-[12.5px]">
+      <input
+        type="checkbox"
+        className="mt-0.5"
+        checked={on}
+        disabled={!!why && !on}
+        onChange={(e) => update.mutate({ use_knowledge: e.target.checked })}
+      />
+      <span>
+        {t("knowledge.useInChat")}
+        <span className="block text-mute">{why ?? t("knowledge.useInChatHint")}</span>
+      </span>
+    </label>
   );
 }

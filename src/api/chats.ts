@@ -33,6 +33,7 @@ export interface ChatPatch {
   params?: ChatParams;
   pinned?: boolean;
   use_corrections?: boolean;
+  use_knowledge?: boolean;
   active_leaf_id?: string;
 }
 

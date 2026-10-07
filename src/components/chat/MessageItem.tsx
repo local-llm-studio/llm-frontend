@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
+import type { Sources } from "@/api/knowledge";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -285,6 +286,7 @@ export function MessageItem(props: Props) {
           </>
         )}
       </div>
+      {m.sources && <SourcesList sources={m.sources} />}
       {correcting && (
         <CorrectionEditor
           initial={{
@@ -302,5 +304,32 @@ export function MessageItem(props: Props) {
         />
       )}
     </div>
+  );
+}
+
+/** The document excerpts the model was given for this answer. */
+function SourcesList({ sources }: { sources: Sources }) {
+  const { t } = useTranslation();
+  if (!sources.items.length && !sources.error) return null;
+  return (
+    <details className="mt-2 text-[12.5px]">
+      <summary className="cursor-pointer text-mute">
+        {sources.items.length ? t("knowledge.sources", { count: sources.items.length }) : t("knowledge.noSources")}
+      </summary>
+      {sources.error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.error)}</p>}
+      <ol className="mt-1.5 grid gap-1.5">
+        {sources.items.map((s) => (
+          <li key={`${s.document_id}-${s.part}`} className="rounded-md border border-line px-2.5 py-1.5">
+            <div className="text-xs text-mute">
+              <span className="font-semibold text-ink">
+                [{s.n}] {s.name}
+              </span>{" "}
+              · {t("knowledge.part", { n: s.part })}
+            </div>
+            <div className="max-h-32 overflow-auto whitespace-pre-wrap wrap-anywhere">{s.text}</div>
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }

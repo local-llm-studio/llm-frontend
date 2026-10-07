@@ -15,6 +15,9 @@ export interface SettingsValues {
   "chat.last_model": string;
   "chat.auto_title": boolean;
   "chat.auto_summarize": boolean;
+  "rag.embed_provider": "ollama" | "lmstudio";
+  "rag.embed_model": string;
+  "rag.top_k": 2 | 4 | 6 | 8;
   "voice.whisper_model": "tiny" | "base" | "small" | "medium" | "large-v3";
   "voice.idle_unload_minutes": 0 | 5 | 15 | 60;
   "voice.language": "auto" | "lo" | "th" | "en";

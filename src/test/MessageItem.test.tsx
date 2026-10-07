@@ -173,6 +173,27 @@ describe("rating and correcting", () => {
   });
 });
 
+describe("sources", () => {
+  it("lists the document parts given to the model", () => {
+    renderItem({
+      content: "In October [1].",
+      sources: {
+        items: [{ n: 1, document_id: "d", name: "farm.pdf", part: 3, text: "Harvest in October.", score: 0.8 }],
+        error: null,
+      },
+    });
+    fireEvent.click(screen.getByText("1 source"));
+    expect(screen.getByText("[1] farm.pdf")).toBeInTheDocument();
+    expect(screen.getByText("Harvest in October.")).toBeInTheDocument();
+  });
+
+  it("explains why no parts were found", () => {
+    renderItem({ content: "x", sources: { items: [], error: "EMBED_MODEL_NOT_SET" } });
+    expect(screen.getByText("No document parts were used")).toBeInTheDocument();
+    expect(screen.getByText("Choose an embedding model on the Knowledge page.")).toBeInTheDocument();
+  });
+});
+
 describe("branch", () => {
   it("branches from an answer and from a question", () => {
     const p = renderItem({ content: "answer" });

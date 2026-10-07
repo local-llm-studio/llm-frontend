@@ -1,3 +1,5 @@
+import type { Sources } from "./knowledge";
+
 export type ProviderName = "ollama" | "lmstudio";
 export type MessageStatus = "streaming" | "complete" | "stopped" | "error" | "interrupted";
 
@@ -16,6 +18,8 @@ export interface Message {
   completion_tokens: number | null;
   rating: number | null;
   error_code: string | null;
+  /** Document excerpts given to the model for this reply ("Use my documents"). */
+  sources?: Sources | null;
   /** How many corrected answers were given to the model for this reply. */
   corrections_used: number | null;
   /** The user's corrected answer; set on assistant messages in a chat's detail. */
@@ -42,6 +46,8 @@ export interface ChatSummary {
   pinned: boolean;
   /** Replies see corrected answers to similar questions (Review page). */
   use_corrections: boolean;
+  /** Replies get excerpts from the Knowledge page documents. */
+  use_knowledge: boolean;
   /** Older messages folded into a summary for the model (long chats). */
   summary: string | null;
   summary_upto_id: string | null;

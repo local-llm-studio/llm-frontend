@@ -449,7 +449,42 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.DOCUMENT_EMPTY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DOCUMENT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.DOWNLOAD_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EMBED_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EMBED_MODEL_NOT_SET": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.FILE_TOO_LARGE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.FILE_TYPE_NOT_SUPPORTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.FILE_UNREADABLE": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -475,6 +510,16 @@
     "maxLength": 240
   },
   "errors.IMPORT_TOO_LARGE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INDEX_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INDEX_INTERRUPTED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -594,6 +639,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.RAG_EXTRA_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.STREAM_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -678,6 +728,206 @@
     "where": "Chat list, Import and Export",
     "element": "aria",
     "maxLength": 80
+  },
+  "knowledge.chooseModelFirst": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 52
+  },
+  "knowledge.documents": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.dropHint": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "knowledge.embedding": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 24
+  },
+  "knowledge.embedHint": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "tooltip",
+    "maxLength": 202
+  },
+  "knowledge.embedModel": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.indexing": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.indexingProgress": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 48
+  },
+  "knowledge.intro": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "message",
+    "maxLength": 436
+  },
+  "knowledge.kb": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.name": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.noEmbeddingModels": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "message",
+    "maxLength": 240
+  },
+  "knowledge.noHits": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 80
+  },
+  "knowledge.none": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 28
+  },
+  "knowledge.noSources": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 44
+  },
+  "knowledge.notInstalled": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 42
+  },
+  "knowledge.notInstalledBody": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "message",
+    "maxLength": 240
+  },
+  "knowledge.part": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.parts": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.ready": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.reindex": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.reindexAll": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 24
+  },
+  "knowledge.restartAfterInstall": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 77
+  },
+  "knowledge.score": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 24
+  },
+  "knowledge.searchButton": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.searchLabel": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "knowledge.searchPlaceholder": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "knowledge.searchTitle": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "knowledge.sources": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 28
+  },
+  "knowledge.stale": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "message",
+    "maxLength": 240
+  },
+  "knowledge.staleOne": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.status": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.switchNoDocuments": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 68
+  },
+  "knowledge.switchNotInstalled": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "label",
+    "maxLength": 79
+  },
+  "knowledge.title": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "knowledge.topK": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 29
+  },
+  "knowledge.upload": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 21
+  },
+  "knowledge.uploading": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 20
+  },
+  "knowledge.useInChat": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "button",
+    "maxLength": 26
+  },
+  "knowledge.useInChatHint": {
+    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "languages.en": {
     "where": "Language names (Settings, voice language)",
@@ -918,6 +1168,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 23
+  },
+  "nav.knowledge": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
   },
   "nav.main": {
     "where": "Left icon rail",
