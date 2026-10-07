@@ -1,0 +1,89 @@
+// Adds context.en.json and priority.json entries for keys that do not have one yet, using the
+// rules below; existing entries are never changed. Run after adding new UI strings, then
+// adjust the generated entries by hand where the rules guess wrong:
+//   pnpm i18n:meta
+import { isMain, loadAll, writeJson } from "./i18n-files.mjs";
+import { flatten, logicalKeys, textOf } from "./i18n-lib.mjs";
+
+const WHERE = {
+  app: "App name",
+  common: "Buttons and labels used everywhere",
+  languages: "Language names (Settings, voice language)",
+  nav: "Left icon rail",
+  chatList: "Chat list (left column)",
+  chatMenu: "Chat list, … menu of a chat",
+  search: "Chat list, search results",
+  io: "Chat list, Import and Export",
+  chat: "Chat page, header and empty state",
+  composer: "Chat page, message box",
+  message: "Chat page, message and its buttons",
+  voice: "Chat page voice controls / Settings > Voice",
+  panel: "Chat settings panel (right column)",
+  dialogs: "Dialogs: rename, tags, delete",
+  share: "Share dialog",
+  providers: "Provider names",
+  status: "Status bar (bottom)",
+  settings: "Settings page",
+  system: "Settings > System card",
+  dataFolder: "Settings > Data folder dialog",
+  errors: "Error banners and messages",
+};
+
+const P1_NAMESPACES = new Set(["app", "common", "nav", "chatList", "chat", "composer", "message", "status", "errors", "providers"]);
+const P3_NAMESPACES = new Set(["system", "dataFolder", "languages"]);
+// Voice controls on the chat screen are P1; the Voice card in Settings is P2.
+const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*)$/;
+// Errors that only show in rare situations.
+const P3_ERRORS = /^errors\.(DATA_DIR_.*|IMPORT_TOO_LARGE|UNKNOWN_SETTING|INVALID_SETTING|INVALID_PARAM|INVALID_FORMAT|INVALID_TAG|CANNOT_REGENERATE|CANNOT_EDIT|NOT_FOUND|AUDIO_TOO_LARGE|TTS_EMPTY|NOT_SUPPORTED|UNKNOWN_PROVIDER|FORBIDDEN_ORIGIN|DISK_SPACE_LOW|DOWNLOAD_FAILED|TTS_UROMAN_REQUIRED)$/;
+
+export function priorityFor(key) {
+  const ns = key.split(".")[0];
+  if (P3_ERRORS.test(key)) return "P3";
+  if (ns === "voice") return P1_VOICE.test(key) ? "P1" : "P2";
+  if (P1_NAMESPACES.has(ns)) return "P1";
+  if (P3_NAMESPACES.has(ns)) return "P3";
+  return "P2";
+}
+
+const DEFAULT_MAX = { button: 20, option: 40, label: 40, heading: 40, placeholder: 80, aria: 80, tooltip: 120, error: 240, banner: 240, message: 240 };
+
+export function elementFor(key, english) {
+  const last = key.split(".").pop();
+  if (key.startsWith("errors.")) return "error";
+  if (/hint|Hint/.test(last)) return "tooltip";
+  if (/placeholder|Placeholder/.test(last) || key === "chatList.search") return "placeholder";
+  if (/^(label|.*Label)$/.test(last) || key.startsWith("a11y.")) return "aria";
+  if (/title|Title/.test(last)) return "heading";
+  if (/\.(langs|modes|themes|sensitivities)\./.test(key) || key.startsWith("languages.")) return "option";
+  if (english.length > 70) return "message";
+  if (english.length <= 22) return "button";
+  return "label";
+}
+
+export function contextFor(key, english) {
+  const element = elementFor(key, english);
+  // Lao and Thai often need more characters than English; never hint below 1.6x English.
+  const maxLength = Math.max(DEFAULT_MAX[element], Math.ceil([...english].length * 1.6));
+  return { where: WHERE[key.split(".")[0]] ?? "Other", element, maxLength };
+}
+
+export function addMissing(en, context, priority) {
+  let added = 0;
+  for (const [key, entry] of logicalKeys(flatten(en))) {
+    if (!context[key]) {
+      context[key] = contextFor(key, textOf(entry));
+      added++;
+    }
+    priority[key] ??= priorityFor(key);
+  }
+  const sort = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+  return { context: sort(context), priority: sort(priority), added };
+}
+
+if (isMain(import.meta.url)) {
+  const { p, en, context, priority } = loadAll();
+  const out = addMissing(en, context, priority);
+  writeJson(p.context, out.context);
+  writeJson(p.priority, out.priority);
+  console.log(`Added context/priority for ${out.added} key(s). Review the new entries by hand.`);
+}

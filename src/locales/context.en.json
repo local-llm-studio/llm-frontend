@@ -1,0 +1,1412 @@
+{
+  "app.name": {
+    "where": "App name",
+    "element": "button",
+    "maxLength": 26
+  },
+  "chat.emptyBody": {
+    "where": "Chat page, header and empty state",
+    "element": "message",
+    "maxLength": 240
+  },
+  "chat.emptyTitle": {
+    "where": "Chat page, header and empty state",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "chatList.count": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "chatList.empty": {
+    "where": "Chat list (left column)",
+    "element": "label",
+    "maxLength": 61
+  },
+  "chatList.export": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.groups.older": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.groups.pinned": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.groups.thisWeek": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.groups.today": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.import": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.label": {
+    "where": "Chat list (left column)",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "chatList.newChat": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatList.search": {
+    "where": "Chat list (left column)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "chatMenu.delete": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatMenu.exportJson": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 23
+  },
+  "chatMenu.exportMd": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 29
+  },
+  "chatMenu.label": {
+    "where": "Chat list, … menu of a chat",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "chatMenu.pin": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatMenu.rename": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatMenu.share": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatMenu.tags": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chatMenu.unpin": {
+    "where": "Chat list, … menu of a chat",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chat.providerDown": {
+    "where": "Chat page, header and empty state",
+    "element": "label",
+    "maxLength": 42
+  },
+  "chat.providerOk": {
+    "where": "Chat page, header and empty state",
+    "element": "button",
+    "maxLength": 36
+  },
+  "chat.untitled": {
+    "where": "Chat page, header and empty state",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "common.cancel": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.copied": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.copy": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.copyFailed": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.dismiss": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.loading": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.notAvailable": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 21
+  },
+  "common.retry": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.save": {
+    "where": "Buttons and labels used everywhere",
+    "element": "button",
+    "maxLength": 20
+  },
+  "composer.label": {
+    "where": "Chat page, message box",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "composer.placeholder": {
+    "where": "Chat page, message box",
+    "element": "placeholder",
+    "maxLength": 93
+  },
+  "composer.send": {
+    "where": "Chat page, message box",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dataFolder.change": {
+    "where": "Settings > Data folder dialog",
+    "element": "button",
+    "maxLength": 21
+  },
+  "dataFolder.drive": {
+    "where": "Settings > Data folder dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dataFolder.driveOption": {
+    "where": "Settings > Data folder dialog",
+    "element": "label",
+    "maxLength": 69
+  },
+  "dataFolder.folder": {
+    "where": "Settings > Data folder dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dataFolder.fromEnv": {
+    "where": "Settings > Data folder dialog",
+    "element": "label",
+    "maxLength": 109
+  },
+  "dataFolder.move": {
+    "where": "Settings > Data folder dialog",
+    "element": "label",
+    "maxLength": 42
+  },
+  "dataFolder.moveHint": {
+    "where": "Settings > Data folder dialog",
+    "element": "tooltip",
+    "maxLength": 130
+  },
+  "dataFolder.restart": {
+    "where": "Settings > Data folder dialog",
+    "element": "label",
+    "maxLength": 64
+  },
+  "dataFolder.save": {
+    "where": "Settings > Data folder dialog",
+    "element": "button",
+    "maxLength": 24
+  },
+  "dataFolder.subtitle": {
+    "where": "Settings > Data folder dialog",
+    "element": "heading",
+    "maxLength": 108
+  },
+  "dataFolder.title": {
+    "where": "Settings > Data folder dialog",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "dialogs.deleteBody": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "message",
+    "maxLength": 240
+  },
+  "dialogs.deleteConfirm": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dialogs.deleteTitle": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "dialogs.renameLabel": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "dialogs.renameTitle": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "dialogs.tagRemove": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "button",
+    "maxLength": 29
+  },
+  "dialogs.tagsCurrent": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "button",
+    "maxLength": 28
+  },
+  "dialogs.tagsHint": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "dialogs.tagsNone": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dialogs.tagsPlaceholder": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "dialogs.tagsTitle": {
+    "where": "Dialogs: rename, tags, delete",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "errors.AUDIO_EMPTY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AUDIO_TOO_LARGE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CANNOT_EDIT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CANNOT_REGENERATE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CHAT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATA_DIR_FROM_ENV": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATA_DIR_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATA_DIR_NESTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATA_DIR_NOT_WRITABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATA_DIR_SAME": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DISK_SPACE_LOW": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DOWNLOAD_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.FORBIDDEN_ORIGIN": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 344
+  },
+  "errors.HOST_NOT_ALLOWED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMPORT_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMPORT_TOO_LARGE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_BASE_URL": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_FORMAT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_PARAM": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_SETTING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_TAG": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MESSAGE_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MIC_DENIED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MIC_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MIC_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MODEL_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NETWORK": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NO_MODEL_SELECTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOTHING_SELECTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOT_SUPPORTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROVIDER_HTTP_ERROR": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROVIDER_UNREACHABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.STREAM_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRANSCRIBE_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TTS_EMPTY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TTS_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TTS_NO_VOICE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TTS_UROMAN_REQUIRED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UNKNOWN": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UNKNOWN_PROVIDER": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UNKNOWN_SETTING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_EXTRA_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_MODEL_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "io.exportAll": {
+    "where": "Chat list, Import and Export",
+    "element": "button",
+    "maxLength": 26
+  },
+  "io.exportThisJson": {
+    "where": "Chat list, Import and Export",
+    "element": "button",
+    "maxLength": 26
+  },
+  "io.exportThisMd": {
+    "where": "Chat list, Import and Export",
+    "element": "button",
+    "maxLength": 32
+  },
+  "io.imported": {
+    "where": "Chat list, Import and Export",
+    "element": "label",
+    "maxLength": 95
+  },
+  "io.importLabel": {
+    "where": "Chat list, Import and Export",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "languages.en": {
+    "where": "Language names (Settings, voice language)",
+    "element": "option",
+    "maxLength": 40
+  },
+  "languages.lo": {
+    "where": "Language names (Settings, voice language)",
+    "element": "option",
+    "maxLength": 40
+  },
+  "languages.th": {
+    "where": "Language names (Settings, voice language)",
+    "element": "option",
+    "maxLength": 40
+  },
+  "message.chooseModel": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.copyMarkdown": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 26
+  },
+  "message.editAndResend": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 24
+  },
+  "message.editLabel": {
+    "where": "Chat page, message and its buttons",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "message.interrupted": {
+    "where": "Chat page, message and its buttons",
+    "element": "message",
+    "maxLength": 240
+  },
+  "message.nextVersion": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.prevVersion": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 26
+  },
+  "message.regenerate": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.saveAndSend": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 21
+  },
+  "message.seconds": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.stop": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.stopped": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.streaming": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.thinking": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "message.tokensPerSec": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 24
+  },
+  "message.versionOf": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 31
+  },
+  "message.versions": {
+    "where": "Chat page, message and its buttons",
+    "element": "button",
+    "maxLength": 20
+  },
+  "nav.chat": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
+  "nav.main": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 24
+  },
+  "nav.settings": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.contextLength": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "panel.contextLimitUnknown": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 106
+  },
+  "panel.contextNear": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 98
+  },
+  "panel.contextOver": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 103
+  },
+  "panel.contextSetOnLoad": {
+    "where": "Chat settings panel (right column)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "panel.contextUsed": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.default": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.empty": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 72
+  },
+  "panel.label": {
+    "where": "Chat settings panel (right column)",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "panel.maxTokens": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.model": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.noModels": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 100
+  },
+  "panel.provider": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.refreshModels": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "panel.selectModel": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "panel.systemHint": {
+    "where": "Chat settings panel (right column)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "panel.systemPrompt": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "panel.temperature": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "panel.title": {
+    "where": "Chat settings panel (right column)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "panel.unsaved": {
+    "where": "Chat settings panel (right column)",
+    "element": "label",
+    "maxLength": 69
+  },
+  "panel.useDefault": {
+    "where": "Chat settings panel (right column)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "providers.lmstudio": {
+    "where": "Provider names",
+    "element": "button",
+    "maxLength": 20
+  },
+  "providers.ollama": {
+    "where": "Provider names",
+    "element": "button",
+    "maxLength": 20
+  },
+  "search.count": {
+    "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 28
+  },
+  "search.inTitle": {
+    "where": "Chat list, search results",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "search.results": {
+    "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 23
+  },
+  "search.role.assistant": {
+    "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 20
+  },
+  "search.role.user": {
+    "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.data": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.draft": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 28
+  },
+  "settings.draftHint": {
+    "where": "Settings page",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "settings.folder": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.interface": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.language": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.lmstudioUrl": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 28
+  },
+  "settings.localOnly": {
+    "where": "Settings page",
+    "element": "label",
+    "maxLength": 55
+  },
+  "settings.ollamaUrl": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 23
+  },
+  "settings.providers": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.saved": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.saveToFiles": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 31
+  },
+  "settings.saveToFilesHint": {
+    "where": "Settings page",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "settings.theme": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.themes.dark": {
+    "where": "Settings page",
+    "element": "option",
+    "maxLength": 40
+  },
+  "settings.themes.light": {
+    "where": "Settings page",
+    "element": "option",
+    "maxLength": 40
+  },
+  "settings.themes.system": {
+    "where": "Settings page",
+    "element": "option",
+    "maxLength": 40
+  },
+  "settings.title": {
+    "where": "Settings page",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "share.copyMarkdown": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 26
+  },
+  "share.format": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "share.html": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 26
+  },
+  "share.htmlHint": {
+    "where": "Share dialog",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "share.include": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 24
+  },
+  "share.md": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 23
+  },
+  "share.meta": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 34
+  },
+  "share.pick": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 31
+  },
+  "share.pickHint": {
+    "where": "Share dialog",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "share.preview": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "share.redact": {
+    "where": "Share dialog",
+    "element": "label",
+    "maxLength": 85
+  },
+  "share.redactWarning": {
+    "where": "Share dialog",
+    "element": "message",
+    "maxLength": 240
+  },
+  "share.save": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "share.selected": {
+    "where": "Share dialog",
+    "element": "label",
+    "maxLength": 47
+  },
+  "share.subtitle": {
+    "where": "Share dialog",
+    "element": "heading",
+    "maxLength": 111
+  },
+  "share.system": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 21
+  },
+  "share.title": {
+    "where": "Share dialog",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "share.versions": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 34
+  },
+  "share.whole": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "status.autosaveDb": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "status.autosaveFiles": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 53
+  },
+  "status.backendDown": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "status.backendOk": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "status.checking": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "status.label": {
+    "where": "Status bar (bottom)",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "status.loaded": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 28
+  },
+  "status.loadedNone": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "status.loadedUnsupported": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 82
+  },
+  "status.ram": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "status.usedOf": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "status.voice": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 28
+  },
+  "status.vram": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.copySpecs": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.coresThreads": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 58
+  },
+  "system.cpu": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.disk.data": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 29
+  },
+  "system.diskFree": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 68
+  },
+  "system.disk.lmstudio": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 42
+  },
+  "system.disk.ollama": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 40
+  },
+  "system.graphics": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.hint": {
+    "where": "Settings > System card",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "system.inUse": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 31
+  },
+  "system.memory": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.reasons.NO_NVIDIA_GPU": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 47
+  },
+  "system.reasons.NOT_LOADED": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.reasons.NVML_ERROR": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 52
+  },
+  "system.reasons.NVML_MISSING": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 52
+  },
+  "system.reasons.READ_FAILED": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 28
+  },
+  "system.temperature": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "system.title": {
+    "where": "Settings > System card",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "system.unknownName": {
+    "where": "Settings > System card",
+    "element": "button",
+    "maxLength": 21
+  },
+  "system.usedOfGB": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 50
+  },
+  "system.vramOf": {
+    "where": "Settings > System card",
+    "element": "label",
+    "maxLength": 47
+  },
+  "voice.autoSend": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voice.clickToStart": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 53
+  },
+  "voice.cpu": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.download": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voice.downloaded": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 36
+  },
+  "voice.downloadHint": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "tooltip",
+    "maxLength": 124
+  },
+  "voice.downloading": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 74
+  },
+  "voice.escHint": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "voice.fallback.CUDA_FAILED": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voice.fallback.NO_NVIDIA_GPU": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 64
+  },
+  "voice.fallback.VRAM_LOW": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 103
+  },
+  "voice.freeSpace": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voice.gpu": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.hearing": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.idle": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voice.langs.auto": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.langs.en": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.langs.lo": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.langs.th": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.language": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voice.laoVoice": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.listening": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.micLevel": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 26
+  },
+  "voice.micLevelHint": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "tooltip",
+    "maxLength": 184
+  },
+  "voice.micMode": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.minutes": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voice.modes.always": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 50
+  },
+  "voice.modes.press": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 58
+  },
+  "voice.never": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.notLoaded": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.pausedReply": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 36
+  },
+  "voice.pausedSpeaking": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 45
+  },
+  "voice.readAloud": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 29
+  },
+  "voice.readAloudOne": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.runningOn": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.sendNow": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 71
+  },
+  "voice.sensitivities.high": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 47
+  },
+  "voice.sensitivities.low": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.sensitivities.medium": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "option",
+    "maxLength": 40
+  },
+  "voice.sensitivity": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.shortcut": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 58
+  },
+  "voice.size": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voice.speak": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.startListening": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voice.stopListening": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 58
+  },
+  "voice.stopRecording": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voice.title": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "voice.transcribing": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 21
+  },
+  "voice.ttsModel": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voice.vramUsed": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voice.whisperModel": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 34
+  }
+}
