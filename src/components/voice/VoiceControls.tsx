@@ -1,3 +1,4 @@
+import { LoaderCircle, Mic, Pause, Square } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
@@ -12,6 +13,14 @@ import { ModelDownload } from "./ModelDownload";
 import { VoiceErrorText } from "./VoiceErrorText";
 
 const LANGS = ["auto", "lo", "th", "en"] as const;
+
+function MicIcon({ state, paused }: { state: string; paused: boolean }) {
+  const cls = "size-[18px]";
+  if (state === "recording") return <Square aria-hidden className={cls} fill="currentColor" />;
+  if (state === "transcribing") return <LoaderCircle aria-hidden className={cn(cls, "motion-safe:animate-spin")} />;
+  if (state === "listening" && paused) return <Pause aria-hidden className={cls} />;
+  return <Mic aria-hidden className={cls} />;
+}
 
 /**
  * Mic button. "press" mode: click to start recording, click again to stop and send.
@@ -87,21 +96,25 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       onClick={toggle}
       // In hands-free mode the button stays clickable so listening can always be stopped.
       disabled={mic === "transcribing" && !always}
-      title={
+      // Icon only: the state and what a click does are in the accessible name and the tooltip.
+      aria-label={label}
+      title={`${label} · ${
         always && mic === "recording" ? t("voice.sendNow") : always && mic !== "idle" ? t("voice.stopListening") : t("voice.shortcut")
-      }
+      }`}
       aria-pressed={mic !== "idle"}
       data-state={mic}
       className={cn(
-        "h-9 min-w-[104px] font-semibold",
+        "relative size-9 p-0",
         mic === "recording" && "border-rec bg-rec text-white",
         mic === "listening" && !paused && "border-ok text-ok",
         mic === "listening" && paused && "border-line text-mute",
         mic === "transcribing" && "border-warn text-warn disabled:opacity-100",
       )}
     >
-      {mic === "listening" && !paused && <span aria-hidden className="mr-1 inline-block size-2 rounded-full bg-ok motion-safe:animate-pulse" />}
-      {label}
+      {mic === "listening" && !paused && (
+        <span aria-hidden className="absolute top-1 right-1 size-1.5 rounded-full bg-ok motion-safe:animate-pulse" />
+      )}
+      <MicIcon state={mic} paused={paused} />
     </Button>
     </>
   );

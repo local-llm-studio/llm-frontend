@@ -198,7 +198,9 @@ export function ChatPage() {
             </Button>
           )}
         </div>
-        <VoiceOptions />
+        <div className="pt-1.5">
+          <VoiceOptions />
+        </div>
       </div>
     </section>
   );
