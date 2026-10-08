@@ -1794,6 +1794,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TRANSLATE_EXTRA_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRANSLATE_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRANSLATE_MODEL_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TTS_EMPTY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1993,6 +2008,21 @@
     "where": "Evaluate models page (prompt sets, runs, results, ratings)",
     "element": "button",
     "maxLength": 20
+  },
+  "evals.pivot": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.pivotDirect": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.pivotHint": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "tooltip",
+    "maxLength": 138
   },
   "evals.progress": {
     "where": "Evaluate models page (prompt sets, runs, results, ratings)",
@@ -2888,6 +2918,76 @@
     "where": "Chat settings panel (right column)",
     "element": "button",
     "maxLength": 20
+  },
+  "pivot.download": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 50
+  },
+  "pivot.downloadFailed": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 50
+  },
+  "pivot.downloading": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 60
+  },
+  "pivot.downloadYes": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "button",
+    "maxLength": 26
+  },
+  "pivot.label": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "pivot.needsModel": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "message",
+    "maxLength": 240
+  },
+  "pivot.notInstalled": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 69
+  },
+  "pivot.off": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 55
+  },
+  "pivot.showLao": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "button",
+    "maxLength": 28
+  },
+  "pivot.showPivot": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 55
+  },
+  "pivot.translatingAnswer": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 48
+  },
+  "pivot.translatingQuestion": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "label",
+    "maxLength": 40
+  },
+  "pivot.via": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "button",
+    "maxLength": 26
+  },
+  "pivot.warning": {
+    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
+    "element": "message",
+    "maxLength": 242
   },
   "providers.lmstudio": {
     "where": "Provider names",

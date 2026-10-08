@@ -184,6 +184,11 @@ export function ChatPage() {
           {data?.summary && m.id === data.summary_upto_id && <SummaryDivider summary={data.summary} />}
           </div>
         ))}
+        {streamingHere && stream.translating && (
+          <Pill tone="warn" className="self-start" role="status">
+            {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
+          </Pill>
+        )}
         {streamingHere && stream.summarizing && (
           <Pill tone="warn" className="self-start" role="status">
             {t("chat.summarizing")}

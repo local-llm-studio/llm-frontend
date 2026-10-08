@@ -234,6 +234,7 @@ function RunPanel({ setId, onStarted }: { setId: string; onStarted: (id: string)
   const start = useStartRun();
   const [picked, setPicked] = useState<Target[]>([]);
   const [judge, setJudge] = useState("");
+  const [pivot, setPivot] = useState<"" | "en" | "th">("");
   const toggle = (x: Target) =>
     setPicked((ps) => (ps.some((p) => p.provider === x.provider && p.model === x.model) ? ps.filter((p) => p.provider !== x.provider || p.model !== x.model) : [...ps, x]));
   const judgeTarget = judge ? (JSON.parse(judge) as Target) : null;
@@ -259,12 +260,23 @@ function RunPanel({ setId, onStarted }: { setId: string; onStarted: (id: string)
         </Select>
         <span className="text-warn">{t("evals.judgeWarning")}</span>
       </label>
+      <label className="grid max-w-md gap-1">
+        {t("evals.pivot")}
+        <Select value={pivot} onChange={(e) => setPivot(e.target.value as "" | "en" | "th")}>
+          <option value="">{t("evals.pivotDirect")}</option>
+          <option value="en">{t("pivot.via", { lang: t("languages.en") })}</option>
+          <option value="th">{t("pivot.via", { lang: t("languages.th") })}</option>
+        </Select>
+        <span className="text-mute">{t("evals.pivotHint")}</span>
+      </label>
       {start.isError && <p role="alert" className="text-rec">{errorMessage(t, start.error)}</p>}
       <Button
         variant="primary"
         className="justify-self-start"
         disabled={!picked.length || start.isPending}
-        onClick={() => start.mutate({ set_id: setId, targets: picked, judge: judgeTarget }, { onSuccess: (r) => onStarted(r.id) })}
+        onClick={() =>
+          start.mutate({ set_id: setId, targets: picked, judge: judgeTarget, pivot_lang: pivot }, { onSuccess: (r) => onStarted(r.id) })
+        }
       >
         {t("evals.start", { count: picked.length })}
       </Button>

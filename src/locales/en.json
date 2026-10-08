@@ -817,7 +817,26 @@
     "compare": "Runs over time",
     "when": "When",
     "autoColumn": "Checks",
-    "judgeColumn": "Judge (hint)"
+    "judgeColumn": "Judge (hint)",
+    "pivot": "Lao prompts",
+    "pivotDirect": "Directly",
+    "pivotHint": "Run the same set once directly and once through a language, then compare the two runs."
+  },
+  "pivot": {
+    "label": "Lao through another language",
+    "off": "Off (the model reads Lao directly)",
+    "via": "Through {{lang}}",
+    "warning": "Lao questions are translated for the model and its answers back to Lao. Mistakes in each step add up: compare with direct answers on the Evaluate page.",
+    "notInstalled": "Translation is not installed. Install with:",
+    "needsModel": "Needs the MADLAD-400 translation model ({{size}} GB, license {{license}}), downloaded once from Hugging Face.",
+    "download": "Download the translation model…",
+    "downloadYes": "Yes, download it",
+    "downloadFailed": "The download failed. Try again.",
+    "downloading": "Downloading {{done}} of {{total}} GB…",
+    "translatingQuestion": "Translating the question…",
+    "translatingAnswer": "Translating the answer to Lao…",
+    "showPivot": "Show what the model saw ({{lang}})",
+    "showLao": "Show the Lao text"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
@@ -961,6 +980,9 @@
     "EVAL_SET_EMPTY": "Add at least one prompt to the set first.",
     "EVAL_RUN_NOT_FOUND": "Run not found.",
     "EVAL_RESULT_NOT_FOUND": "Result not found.",
-    "EVAL_FAILED": "The run failed: {{detail}}"
+    "EVAL_FAILED": "The run failed: {{detail}}",
+    "TRANSLATE_EXTRA_MISSING": "Translation is not installed. Run: {{command}}",
+    "TRANSLATE_MODEL_MISSING": "Download the translation model first (chat panel).",
+    "TRANSLATE_FAILED": "Translation failed: {{detail}}"
   }
 }

@@ -17,6 +17,8 @@ interface StreamState {
   thinking: boolean;
   /** Older messages are being summarized before the reply starts. */
   summarizing: boolean;
+  /** Lao pivot translation step in progress, if any. */
+  translating: "question" | "answer" | null;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
   startError: ApiError | null;
   /** Agent mode: whether this reply may use tools, and if not, why. */
@@ -52,6 +54,7 @@ export const useStream = create<StreamState>((set, get) => {
       assistant: null,
       thinking: false,
       summarizing: false,
+      translating: null,
       startError: null,
       agent: null,
       pending: [],
@@ -76,6 +79,7 @@ export const useStream = create<StreamState>((set, get) => {
           assistant: null,
           thinking: false,
           summarizing: false,
+          translating: null,
           agent: null,
           pending: [],
           controller: null,
@@ -87,7 +91,13 @@ export const useStream = create<StreamState>((set, get) => {
         body,
         {
           onStart: (d) =>
-            set({ userMessage: d.user_message, assistant: d.assistant_message, summarizing: false, agent: d.agent ?? null }),
+            set({
+              userMessage: d.user_message,
+              assistant: d.assistant_message,
+              summarizing: false,
+              translating: null,
+              agent: d.agent ?? null,
+            }),
           onToolPending: (call) => {
             putCall(call);
             set({ pending: [...get().pending.filter((p) => p.id !== call.id), call] });
@@ -104,6 +114,11 @@ export const useStream = create<StreamState>((set, get) => {
           onSummarizing: () => set({ summarizing: true }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),
+          onTranslating: (step) => set({ translating: step }),
+          onTranslated: () => {
+            set({ translating: null });
+            void refresh();
+          },
           onDone: (result) => {
             void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
@@ -128,6 +143,7 @@ export const useStream = create<StreamState>((set, get) => {
     assistant: null,
     thinking: false,
     summarizing: false,
+    translating: null,
     startError: null,
     agent: null,
     pending: [],

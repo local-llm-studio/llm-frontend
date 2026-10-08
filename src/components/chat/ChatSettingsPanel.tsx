@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { MODEL_SELECT_ID } from "@/pages/ChatPage";
 import { ContextMeter } from "./ContextMeter";
+import { PivotSetting } from "./PivotSetting";
 import { ParamFields } from "./ParamFields";
 import { SystemPromptField } from "./SystemPromptField";
 import { useUi } from "@/stores/ui";
@@ -118,6 +119,8 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
           <span className="block text-mute">{t("memory.useInChatHint")}</span>
         </span>
       </label>
+
+      <PivotSetting chat={chat} />
 
       <AgentSwitch chat={chat} />
 

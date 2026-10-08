@@ -67,6 +67,7 @@ describe("Evaluate page", () => {
       set_id: "s1",
       targets: [{ provider: "lmstudio", model: "gemma" }],
       judge: null,
+      pivot_lang: "",
     });
     expect(await screen.findByText("Judge (unreliable): 4/5")).toBeInTheDocument();
     expect(screen.getByText("Checks passed: 100%")).toBeInTheDocument();

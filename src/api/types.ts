@@ -28,6 +28,8 @@ export interface Message {
   attachments?: AttachmentInfo[];
   /** Facts the model suggested remembering; saved only if the user accepts. */
   memory_proposals?: string[];
+  /** Lao pivot translation: the question as sent to the model, or the model's answer before translation. */
+  pivot?: { lang: "en" | "th"; pivot?: string; original?: string } | null;
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */
@@ -62,6 +64,8 @@ export interface ChatSummary {
   agent_mode: boolean;
   /** Approved long-term memories go into this chat's system prompt. */
   use_memory: boolean;
+  /** Lao pivot translation: "" off, or the language the model works in. */
+  pivot_lang: "" | "en" | "th";
   /** "Allow for this chat" choices made in the confirmation dialog. */
   agent_grants: { tools: string[]; folders: string[] } | null;
   /** Older messages folded into a summary for the model (long chats). */

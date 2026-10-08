@@ -16,6 +16,10 @@ export interface StreamHandlers {
   onTitle?: (title: string) => void;
   /** After "done": facts the model suggested remembering (the saved answer no longer has the tags). */
   onMemory?: () => void;
+  /** Lao pivot translation in progress: the question, then the answer. */
+  onTranslating?: (step: "question" | "answer") => void;
+  /** The answer was translated back to Lao (saved). */
+  onTranslated?: () => void;
   /** Agent mode: a tool call waits for the user's decision. */
   onToolPending?: (call: PendingCall) => void;
   /** Agent mode: a call is running, or has an outcome (done, denied, failed…). */
@@ -75,6 +79,8 @@ function dispatch(block: string, h: StreamHandlers) {
   else if (event === "summarizing") h.onSummarizing?.();
   else if (event === "title") h.onTitle?.(payload.title);
   else if (event === "memory") h.onMemory?.();
+  else if (event === "translating") h.onTranslating?.(payload.step);
+  else if (event === "translated") h.onTranslated?.();
   else if (event === "tool_pending") h.onToolPending?.(payload);
   else if (event === "tool_running" || event === "tool_result") h.onToolUpdate?.(payload);
 }

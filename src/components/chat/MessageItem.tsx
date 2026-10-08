@@ -75,6 +75,17 @@ function ReviewActions({ m, onRate, onEdit }: { m: Message; onRate?: Props["onRa
 
 const streaming = (m: Message) => m.status === "streaming";
 
+/** Lao pivot translation: switch between the Lao text and what the model actually saw or wrote. */
+function PivotToggle({ lang, shown, onToggle }: { lang: string; shown: boolean; onToggle: () => void }) {
+  const { t } = useTranslation();
+  const name = t(`languages.${lang}`);
+  return (
+    <button type="button" className="mt-1 block text-xs text-acc underline" aria-pressed={shown} onClick={onToggle}>
+      {shown ? t("pivot.showLao") : t("pivot.showPivot", { lang: name })}
+    </button>
+  );
+}
+
 /** ‹ 2/3 › switcher between versions of a message (regenerated replies or edited questions). */
 function VersionSwitcher({ m, busy, onSwitch }: { m: Message; busy: boolean; onSwitch: (id: string) => void }) {
   const { t } = useTranslation();
@@ -126,6 +137,7 @@ function UserMessage({
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(m.content);
+  const [showPivot, setShowPivot] = useState(false);
   const submit = () => {
     const text = draft.trim();
     if (!text || busy) return;
@@ -162,7 +174,8 @@ function UserMessage({
   return (
     <div className="max-w-[760px] self-end rounded-[10px_10px_2px_10px] bg-me px-[13px] py-[9px]">
       {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
-      <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div>
+      <div className="whitespace-pre-wrap wrap-anywhere">{showPivot && m.pivot?.pivot ? m.pivot.pivot : m.content}</div>
+      {m.pivot?.pivot && <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />}
       <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 text-xs text-mute">
         <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
         <CopyButton text={m.content} />
@@ -188,7 +201,9 @@ export function MessageItem(props: Props) {
   const [correcting, setCorrecting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [showPivot, setShowPivot] = useState(false);
   if (m.role === "user") return <UserMessage m={m} {...props} />;
+  const shown = showPivot && m.pivot?.original ? m.pivot.original : m.content;
 
   const { onCorrect } = props;
   const saveCorrection = async (draft: CorrectionDraft) => {
@@ -232,8 +247,11 @@ export function MessageItem(props: Props) {
           // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
           <div className="whitespace-pre-wrap wrap-anywhere">{m.content.replace(/<remember>[\s\S]*?(<\/remember>|$)/gi, "")}</div>
         ) : (
-          <Markdown text={m.content} />
+          <Markdown text={shown} />
         ))}
+      {!isStreaming && m.pivot?.original && (
+        <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />
+      )}
       {isStreaming && (
         <span aria-hidden className="text-acc motion-safe:animate-pulse">
           ▮

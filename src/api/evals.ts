@@ -140,7 +140,7 @@ export function useDeleteEvalSet() {
 export function useStartRun() {
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: (body: { set_id: string; targets: Target[]; judge: Target | null }) =>
+    mutationFn: (body: { set_id: string; targets: Target[]; judge: Target | null; pivot_lang?: "" | "en" | "th" }) =>
       api<EvalRun>("/api/evals/runs", { method: "POST", body: JSON.stringify(body) }),
     onSuccess: refresh,
   });

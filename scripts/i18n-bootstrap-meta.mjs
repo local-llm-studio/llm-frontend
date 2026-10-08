@@ -34,6 +34,7 @@ const WHERE = {
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
   backup: "Settings > Backup card (backup, schedule, restore)",
+  pivot: "Chat panel: Lao pivot translation setting; toggle under translated messages",
   evals: "Evaluate models page (prompt sets, runs, results, ratings)",
   attach: "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
   memory: "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
