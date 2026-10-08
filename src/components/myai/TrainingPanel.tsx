@@ -17,6 +17,7 @@ import {
   useTraining,
 } from "@/api/myai";
 import { CopyButton } from "@/components/chat/CopyButton";
+import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -316,6 +317,7 @@ function RunsSection({ ai }: { ai: MyAI }) {
           {t("myai.runs.compareVersions")}
         </Button>
         {!ai.eval_set_id && <span className="text-mute wrap-anywhere">{t("myai.runs.needEvalSet")}</span>}
+        <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>

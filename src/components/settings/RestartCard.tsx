@@ -7,9 +7,22 @@ import { Card, CardTitle } from "@/components/ui/card";
 
 type Phase = "idle" | "confirm" | "restarting" | "failed";
 
-/** Restart the backend (after updating the code or installing an extra). The page waits for it
- * to answer again, then reloads. Not while training or a setup step runs: they would stop. */
+/** Settings > Updates and about: the restart, with what it is for. */
 export function RestartCard() {
+  const { t } = useTranslation();
+  return (
+    <Card className="grid gap-2 text-[12.5px]">
+      <CardTitle>{t("restart.title")}</CardTitle>
+      <p className="text-mute wrap-anywhere">{t("restart.hint")}</p>
+      <RestartControl />
+    </Card>
+  );
+}
+
+/** Restart the backend (after updating the code or installing an extra). The page waits for it
+ * to answer again, then reloads. Not while training or a setup step runs: they would stop.
+ * Also in My AI > Train next to the runs (`compact`). */
+export function RestartControl({ compact = false }: { compact?: boolean }) {
   const { t } = useTranslation();
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -47,12 +60,16 @@ export function RestartCard() {
   };
 
   return (
-    <Card className="grid gap-2 text-[12.5px]">
-      <CardTitle>{t("restart.title")}</CardTitle>
-      <p className="text-mute wrap-anywhere">{t("restart.hint")}</p>
-      {busy && <p className="text-warn wrap-anywhere">{t("restart.busy")}</p>}
+    <div className={compact ? "contents" : "grid gap-2"}>
+      {busy && !compact && <p className="text-warn wrap-anywhere">{t("restart.busy")}</p>}
       {phase === "idle" && (
-        <Button className="justify-self-start" disabled={busy} onClick={() => setPhase("confirm")}>
+        <Button
+          size={compact ? "sm" : undefined}
+          className="justify-self-start"
+          disabled={busy}
+          title={busy ? t("restart.busy") : undefined}
+          onClick={() => setPhase("confirm")}
+        >
           {t("restart.button")}
         </Button>
       )}
@@ -74,6 +91,6 @@ export function RestartCard() {
       )}
       {phase === "failed" && <p className="text-rec wrap-anywhere">{t("restart.failed")}</p>}
       {error && <p className="text-rec wrap-anywhere">{error}</p>}
-    </Card>
+    </div>
   );
 }
