@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { MyAI } from "@/api/myai";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { CreateAIWizard } from "@/components/myai/CreateAIWizard";
+import { TrainingPanel } from "@/components/myai/TrainingPanel";
 import i18n from "@/i18n";
 import { useUi } from "@/stores/ui";
 
@@ -111,5 +112,26 @@ describe("provider My AI in chat", () => {
     expect(await screen.findByText(/Its settings come from the AI/)).toBeInTheDocument();
     for (const box of screen.getAllByRole("textbox")) expect(box).toBeDisabled();
     expect(screen.getByRole("checkbox", { name: /Use memory/ })).toBeDisabled();
+  });
+});
+
+describe("Train panel", () => {
+  it("shows the commands for this AI's folder and registers an exported run", async () => {
+    const calls: { url: string; method: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, method: init?.method ?? "GET" });
+        if (url.endsWith("/exports"))
+          return new Response(JSON.stringify([{ run: "run-001", file: "x.gguf", bytes: 400 * 2 ** 20, base_model: "unsloth/Qwen2.5-0.5B-Instruct",
+            measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, ollama_model: "my-ai-x:run-001", registered: false }]));
+        return new Response(JSON.stringify(AI({ trained: true })));
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
+    expect(await screen.findByText(/10 min, peak VRAM 3 GB/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Register" }));
+    await waitFor(() => expect(calls).toContainEqual({ url: "/api/myai/a1/register", method: "POST" }));
   });
 });

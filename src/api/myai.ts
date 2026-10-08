@@ -131,3 +131,27 @@ export function useChatWithAI() {
     },
   });
 }
+
+/** A training run that training/export.py wrote to the AI's folder (versions/<run>/version.json). */
+export interface AIExport {
+  run: string;
+  file: string | null;
+  bytes: number | null;
+  base_model: string | null;
+  measured: { seconds?: number; vram_peak_bytes?: number; steps?: number } | null;
+  ollama_model: string | null;
+  registered: boolean;
+}
+
+export function useExports(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "exports"], queryFn: () => api<AIExport[]>(`/api/myai/${id}/exports`) });
+}
+
+/** Checks the file's SHA-256 and that Ollama has the model, then it is a trained version. */
+export function useRegisterExport(id: string) {
+  const done = useInvalidate();
+  return useMutation({
+    mutationFn: (run: string) => api<MyAI>(`/api/myai/${id}/register`, { method: "POST", body: JSON.stringify({ run }) }),
+    onSuccess: done,
+  });
+}

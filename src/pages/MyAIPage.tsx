@@ -19,6 +19,7 @@ import { useSettings, useUpdateSettings } from "@/api/settings";
 import { CopyButton } from "@/components/chat/CopyButton";
 import { BehaviorFields, ModelFields } from "@/components/myai/AIFields";
 import { CreateAIWizard } from "@/components/myai/CreateAIWizard";
+import { TrainingPanel } from "@/components/myai/TrainingPanel";
 import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -143,6 +144,7 @@ function AIRow({ ai }: { ai: MyAI }) {
   const selectChat = useUi((s) => s.selectChat);
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [training, setTraining] = useState(false);
   const error = chat.error ?? duplicate.error ?? status.error;
   const archived = ai.status === "archived";
   const base = ai.base_model ? `${t(`providers.${ai.base_provider}`)} · ${ai.base_model}` : null;
@@ -166,7 +168,7 @@ function AIRow({ ai }: { ai: MyAI }) {
           >
             {t("myai.openInChat")}
           </Button>
-          <Button size="sm" disabled title={t("myai.trainLater")}>
+          <Button size="sm" aria-expanded={training} onClick={() => setTraining(!training)}>
             {t("myai.train")}
           </Button>
           <Button size="sm" onClick={() => setEditing(!editing)}>
@@ -209,6 +211,7 @@ function AIRow({ ai }: { ai: MyAI }) {
         {ai.unusable_reason && <p className="text-mute wrap-anywhere">{t(`myai.unusable.${ai.unusable_reason}`)}</p>}
         {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
         {editing && <AIEditor ai={ai} onDone={() => setEditing(false)} />}
+        {training && <TrainingPanel ai={ai} />}
         {deleting && <DeleteAI ai={ai} onDone={() => setDeleting(false)} />}
       </Card>
     </li>

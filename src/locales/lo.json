@@ -1018,7 +1018,6 @@
     "trained": "ຝຶກແລ້ວ",
     "notTrained": "ຍັງບໍ່ຝຶກ",
     "train": "ຝຶກ",
-    "trainLater": "ຍັງບໍ່ມີການຝຶກ (Phase 9).",
     "edit": "ແກ້ໄຂ",
     "duplicate": "ສຳເນົາ",
     "markReady": "ຕັ້ງເປັນພ້ອມໃຊ້",
@@ -1034,7 +1033,23 @@
     "deleteChats": "ແຊັດທີ່ເຄີຍໃຊ້: {{count}}. ຈະຖືກເກັບໄວ້ພ້ອມຂໍ້ຄວາມ ແລະ ການຕັ້ງຄ່າ.",
     "deleteFiles": "ລຶບໂຟນເດີນຳ: {{count}} ໄຟລ໌, {{size}} GB ໃນ {{folder}}",
     "folderGone": "ບໍ່ມີໂຟນເດີຂອງມັນແລ້ວ.",
-    "deleteYes": "ລຶບ"
+    "deleteYes": "ລຶບ",
+    "trainTitle": "ຝຶກ AI ຕົວນີ້",
+    "trainIntro": "ການຝຶກໃຊ້ສະຄຣິບໃນ llm-backend\\training (QLoRA ດ້ວຍ Unsloth ແລະ TRL, ສົ່ງອອກເປັນ GGUF) ໃນ environment ແຍກ. ແລ່ນຄຳສັ່ງເຫຼົ່ານີ້ໃນໂຟນເດີ llm-backend. ຄູ່ມືເຕັມ: llm-backend\\docs\\TRAINING_EXPERIMENT.md.",
+    "trainSteps": {
+      "setup": "ຄັ້ງດຽວ: ສ້າງ environment ສຳລັບຝຶກ (ດາວໂຫຼດຫຼາຍ GB).",
+      "prepare": "ກຽມຂໍ້ມູນ: ທຳຄວາມສະອາດ, ລຶບຊ້ຳ, ແບ່ງ train / val / test; ບໍ່ເອົາຊຸດປະເມີນມາຝຶກ.",
+      "train": "ຝຶກ (ຂຽນ config.json ກ່ອນຕາມຄູ່ມື; unload ໂມເດວແຊັດກ່ອນ).",
+      "export": "ສົ່ງອອກເປັນ GGUF ແລ້ວສ້າງໂມເດວໃນ Ollama; LM Studio ຈະເຫັນໄຟລ໌ໃນໂຟນເດີນີ້."
+    },
+    "copyCommand": "ສຳເນົາຄຳສັ່ງ",
+    "trainNotes": "ອ່ານໃບອະນຸຍາດຂອງໂມເດວຕົ້ນແບບກ່ອນດາວໂຫຼດ. ໃຫ້ຄົນອ່ານລາວກວດຂໍ້ມູນພາສາລາວ. ປຽບທຽບໂມເດວທີ່ຝຶກກັບໂມເດວຕົ້ນແບບໃນໜ້າປະເມີນກ່ອນໃຊ້ງານແທ້.",
+    "exportsTitle": "ເວີຊັນທີ່ຝຶກແລ້ວໃນໂຟນເດີ",
+    "noExports": "ຍັງບໍ່ມີ. ຫຼັງຂັ້ນສົ່ງອອກແລ້ວກົດໂຫຼດໃໝ່.",
+    "measured": "{{minutes}} ນາທີ, VRAM ສູງສຸດ {{vram}} GB",
+    "registered": "ລົງທະບຽນແລ້ວ",
+    "register": "ລົງທະບຽນ",
+    "refreshExports": "ໂຫຼດໃໝ່"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",
@@ -1201,6 +1216,9 @@
     "PROFILE_PERMISSION_EXCEEDED": "AI ເປີດໂໝດ Agent ບໍ່ໄດ້ ຖ້າ Settings > Agent ບໍ່ອະນຸຍາດ.",
     "MYAI_FOLDER_INVALID": "ໃຊ້ໂຟນເດີ {{path}} ບໍ່ໄດ້.",
     "MYAI_PATH_OUTSIDE": "ພາດ {{path}} ຢູ່ນອກໂຟນເດີຂອງ AI.",
-    "MYAI_FOLDER_NOT_OWNED": "ໂຟນເດີ {{path}} ບໍ່ແມ່ນຂອງ AI ນີ້, ຈຶ່ງບໍ່ໄດ້ລຶບ."
+    "MYAI_FOLDER_NOT_OWNED": "ໂຟນເດີ {{path}} ບໍ່ແມ່ນຂອງ AI ນີ້, ຈຶ່ງບໍ່ໄດ້ລຶບ.",
+    "MYAI_VERSION_INVALID": "ບໍ່ພົບບັນທຶກການຝຶກ {{run}} ຫຼື ບໍ່ແມ່ນຂອງ AI ນີ້.",
+    "MYAI_HASH_MISMATCH": "ໄຟລ໌ໂມເດວຂອງ {{run}} ປ່ຽນຫຼັງສົ່ງອອກ (SHA-256 ບໍ່ກົງ). ສົ່ງອອກໃໝ່ອີກຄັ້ງ.",
+    "AI_DEPLOY_MISSING": "Ollama ຍັງບໍ່ມີ {{model}}. ແລ່ນຂັ້ນສົ່ງອອກພ້ອມ --ollama ແລ້ວລອງໃໝ່."
   }
 }

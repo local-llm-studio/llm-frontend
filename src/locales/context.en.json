@@ -1374,6 +1374,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.AI_DEPLOY_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.AI_LOCKED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1734,7 +1739,17 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MYAI_HASH_MISMATCH": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MYAI_PATH_OUTSIDE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MYAI_VERSION_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -3119,6 +3134,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.copyCommand": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
   "myai.copyPath": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
@@ -3199,6 +3219,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.exportsTitle": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 48
+  },
   "myai.folder": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
@@ -3274,6 +3299,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.measured": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 61
+  },
   "myai.methods.distill.hint": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "tooltip",
@@ -3319,6 +3349,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.noExports": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 76
+  },
   "myai.noInstalled": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "label",
@@ -3358,6 +3393,21 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
     "maxLength": 36
+  },
+  "myai.refreshExports": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.register": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.registered": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
   },
   "myai.scratchWarning": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
@@ -3414,10 +3464,40 @@
     "element": "button",
     "maxLength": 20
   },
-  "myai.trainLater": {
-    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+  "myai.trainIntro": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 354
+  },
+  "myai.trainNotes": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 282
+  },
+  "myai.trainSteps.export": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.trainSteps.prepare": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.trainSteps.setup": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "label",
-    "maxLength": 58
+    "maxLength": 98
+  },
+  "myai.trainSteps.train": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 111
+  },
+  "myai.trainTitle": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
   },
   "myai.unarchive": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",

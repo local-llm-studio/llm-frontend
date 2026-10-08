@@ -1027,7 +1027,6 @@
     "trained": "Trained",
     "notTrained": "Not trained",
     "train": "Train",
-    "trainLater": "Training is not built yet (Phase 9).",
     "edit": "Edit",
     "duplicate": "Duplicate",
     "markReady": "Mark ready",
@@ -1043,7 +1042,23 @@
     "deleteChats": "Chats that used it: {{count}}. They are kept with their messages and settings.",
     "deleteFiles": "Also delete its folder: {{count}} file(s), {{size}} GB in {{folder}}",
     "folderGone": "Its folder no longer exists.",
-    "deleteYes": "Delete"
+    "deleteYes": "Delete",
+    "trainTitle": "Train this AI",
+    "trainIntro": "Training runs with the scripts in llm-backend\\training (QLoRA with Unsloth and TRL, export to GGUF), in a separate environment. Run these in the llm-backend folder. The full guide: llm-backend\\docs\\TRAINING_EXPERIMENT.md.",
+    "trainSteps": {
+      "setup": "Once: create the training environment (downloads several GB).",
+      "prepare": "Prepare the data: clean, remove duplicates, split train / val / test; the evaluation set is kept out.",
+      "train": "Train (write config.json first, as in the guide; unload chat models).",
+      "export": "Export to GGUF and create the model in Ollama; LM Studio sees the file in this folder."
+    },
+    "copyCommand": "Copy command",
+    "trainNotes": "Read the base model's license before it is downloaded. Have a Lao reader check Lao data. Compare the trained model with the base model in Evaluate models before you rely on it.",
+    "exportsTitle": "Trained versions in its folder",
+    "noExports": "None yet. After the export step, press Refresh.",
+    "measured": "{{minutes}} min, peak VRAM {{vram}} GB",
+    "registered": "Registered",
+    "register": "Register",
+    "refreshExports": "Refresh"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
@@ -1210,6 +1225,9 @@
     "PROFILE_PERMISSION_EXCEEDED": "An AI cannot turn on Agent mode while Settings > Agent does not allow it.",
     "MYAI_FOLDER_INVALID": "Cannot use the folder {{path}}.",
     "MYAI_PATH_OUTSIDE": "The path {{path}} is outside the AI's folder.",
-    "MYAI_FOLDER_NOT_OWNED": "The folder {{path}} does not belong to this AI, so it was not deleted."
+    "MYAI_FOLDER_NOT_OWNED": "The folder {{path}} does not belong to this AI, so it was not deleted.",
+    "MYAI_VERSION_INVALID": "The training record for {{run}} is missing or does not belong to this AI.",
+    "MYAI_HASH_MISMATCH": "The model file of {{run}} changed after export (SHA-256 does not match). Export it again.",
+    "AI_DEPLOY_MISSING": "Ollama does not have {{model}} yet. Run the export step with --ollama, then try again."
   }
 }

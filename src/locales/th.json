@@ -1018,7 +1018,6 @@
     "trained": "เทรนแล้ว",
     "notTrained": "ยังไม่เทรน",
     "train": "เทรน",
-    "trainLater": "ยังไม่มีการเทรน (Phase 9)",
     "edit": "แก้ไข",
     "duplicate": "ทำสำเนา",
     "markReady": "ตั้งเป็นพร้อมใช้",
@@ -1034,7 +1033,23 @@
     "deleteChats": "แชตที่เคยใช้: {{count}} แชต จะถูกเก็บไว้พร้อมข้อความและการตั้งค่า",
     "deleteFiles": "ลบโฟลเดอร์ด้วย: {{count}} ไฟล์ {{size}} GB ใน {{folder}}",
     "folderGone": "ไม่มีโฟลเดอร์ของมันแล้ว",
-    "deleteYes": "ลบ"
+    "deleteYes": "ลบ",
+    "trainTitle": "เทรน AI ตัวนี้",
+    "trainIntro": "การเทรนใช้สคริปต์ใน llm-backend\\training (QLoRA ด้วย Unsloth และ TRL ส่งออกเป็น GGUF) ใน environment แยก รันคำสั่งเหล่านี้ในโฟลเดอร์ llm-backend คู่มือเต็ม: llm-backend\\docs\\TRAINING_EXPERIMENT.md",
+    "trainSteps": {
+      "setup": "ครั้งเดียว: สร้าง environment สำหรับเทรน (ดาวน์โหลดหลาย GB)",
+      "prepare": "เตรียมข้อมูล: ทำความสะอาด ลบซ้ำ แบ่ง train / val / test โดยไม่เอาชุดประเมินมาเทรน",
+      "train": "เทรน (เขียน config.json ก่อนตามคู่มือ และ unload โมเดลแชตก่อน)",
+      "export": "ส่งออกเป็น GGUF แล้วสร้างโมเดลใน Ollama ส่วน LM Studio จะเห็นไฟล์ในโฟลเดอร์นี้"
+    },
+    "copyCommand": "คัดลอกคำสั่ง",
+    "trainNotes": "อ่านใบอนุญาตของโมเดลต้นแบบก่อนดาวน์โหลด ให้คนอ่านลาวตรวจข้อมูลภาษาลาว และเทียบโมเดลที่เทรนกับโมเดลต้นแบบในหน้าประเมินก่อนใช้งานจริง",
+    "exportsTitle": "เวอร์ชันที่เทรนแล้วในโฟลเดอร์",
+    "noExports": "ยังไม่มี หลังขั้นส่งออกแล้วกดรีเฟรช",
+    "measured": "{{minutes}} นาที VRAM สูงสุด {{vram}} GB",
+    "registered": "ลงทะเบียนแล้ว",
+    "register": "ลงทะเบียน",
+    "refreshExports": "รีเฟรช"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",
@@ -1201,6 +1216,9 @@
     "PROFILE_PERMISSION_EXCEEDED": "AI เปิดโหมด Agent ไม่ได้ ถ้า Settings > Agent ไม่อนุญาต",
     "MYAI_FOLDER_INVALID": "ใช้โฟลเดอร์ {{path}} ไม่ได้",
     "MYAI_PATH_OUTSIDE": "พาธ {{path}} อยู่นอกโฟลเดอร์ของ AI",
-    "MYAI_FOLDER_NOT_OWNED": "โฟลเดอร์ {{path}} ไม่ใช่ของ AI นี้ จึงไม่ได้ลบ"
+    "MYAI_FOLDER_NOT_OWNED": "โฟลเดอร์ {{path}} ไม่ใช่ของ AI นี้ จึงไม่ได้ลบ",
+    "MYAI_VERSION_INVALID": "ไม่พบบันทึกการเทรน {{run}} หรือไม่ใช่ของ AI นี้",
+    "MYAI_HASH_MISMATCH": "ไฟล์โมเดลของ {{run}} เปลี่ยนหลังส่งออก (SHA-256 ไม่ตรง) ส่งออกใหม่อีกครั้ง",
+    "AI_DEPLOY_MISSING": "Ollama ยังไม่มี {{model}} รันขั้นส่งออกพร้อม --ollama แล้วลองใหม่"
   }
 }
