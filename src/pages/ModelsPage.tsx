@@ -6,6 +6,7 @@ import { type PullJob, useDeleteModel, usePulls, useRemovePull, useStartPull, us
 import { useSystem } from "@/api/system";
 import type { Capabilities, ModelInfo, ProviderName } from "@/api/types";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
+import { CatalogCard } from "@/components/models/CatalogCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -42,6 +43,7 @@ export function ModelsPage() {
             <ErrorBanner>{errorText(t, "PROVIDER_UNREACHABLE", { provider: name, url: provider.base_url })}</ErrorBanner>
           )}
           {provider?.capabilities.can_pull && <DownloadCard provider={name} caps={provider.capabilities} />}
+          {provider?.capabilities.can_pull && <CatalogCard provider={name} />}
           <InstalledCard provider={name} caps={provider?.capabilities} />
         </div>
       </div>

@@ -28,6 +28,7 @@ const WHERE = {
   dataFolder: "Settings > Data folder dialog",
   compare: "Compare page (one prompt, several models side by side)",
   knowledge: "Knowledge page (documents for answers), chat panel switch, sources under answers",
+  catalog: "Models page: recommended models to download, Hugging Face search, file size choice",
   models: "Models page (download, delete, unload models)",
   review: "Review answers page / rating and correction under a chat answer",
   agent: "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",

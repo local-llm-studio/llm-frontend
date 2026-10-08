@@ -910,6 +910,39 @@
     "install": "Back up and open the installer",
     "runYourself": "Run this file to update (back up first in Settings > Backup): {{path}}"
   },
+  "catalog": {
+    "title": "Models to download",
+    "intro": "Recommended models that fit a normal PC, checked on Hugging Face. Press Download and the model app fetches it into its own folder.",
+    "recommended": "Recommended models",
+    "started": "Download started: see its progress above.",
+    "license": "License: {{license}}",
+    "licenseSeeCard": "License: see the model page",
+    "tooBigForGpu": "Bigger than this PC's graphics memory: it will run partly on the CPU (slower).",
+    "noSpace": "Not enough free disk space.",
+    "search": "Search Hugging Face",
+    "searchPlaceholder": "Search other models, e.g. qwen3, llama, typhoon",
+    "searchButton": "Search",
+    "searchHint": "Searching sends only the words you type to huggingface.co, and only when you press Search.",
+    "results": "Search results",
+    "noResults": "No GGUF models found.",
+    "downloads_one": "{{value}} download",
+    "downloads_other": "{{value}} downloads",
+    "chooseFile": "Choose size…",
+    "hideFiles": "Close",
+    "file": "File (quantization)",
+    "noFiles": "This repository has no GGUF files.",
+    "quantHint": "Q4_K_M is a good default. Smaller files (Q3, IQ) are faster and lose quality; bigger ones (Q6, Q8) are slower and closer to the original.",
+    "tags": {
+      "embedding": "Embedding (Knowledge)",
+      "tools": "Tools (Agent mode)",
+      "vision": "Sees images",
+      "multilingual": "Many languages",
+      "th": "Strong Thai",
+      "sea": "Southeast Asian languages",
+      "small": "Small and fast",
+      "large": "Needs more memory"
+    }
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -1067,6 +1100,7 @@
     "UPDATE_CHECKSUM_MISMATCH": "The download does not match its checksum, so it was deleted.",
     "UPDATE_DOWNLOAD_FAILED": "The download failed. Try again.",
     "UPDATE_NOT_READY": "Download and check the update first.",
-    "UPDATE_OPEN_FAILED": "The installer could not be opened."
+    "UPDATE_OPEN_FAILED": "The installer could not be opened.",
+    "CATALOG_FAILED": "Could not reach Hugging Face: {{detail}}"
   }
 }
