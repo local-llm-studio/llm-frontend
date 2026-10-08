@@ -1158,17 +1158,22 @@
     "ggufHint": "แปลงโมเดลที่เทรนแล้วเป็นไฟล์ GGUF สำหรับ LM Studio / Ollama",
     "toMyAi": "ไปที่ AI ของฉัน",
     "confirmTitle": "ยืนยันการดาวน์โหลด",
-    "confirmEnv": "จะดาวน์โหลดหลาย GB จาก download.pytorch.org และ pypi.org ลงใน llm-backend\\.venv-train ทำต่อไหม",
-    "confirmGguf": "จะดาวน์โหลด llama.cpp จาก github.com ลงใน llm-backend\\.llama.cpp ทำต่อไหม",
+    "confirmEnv": "จะดาวน์โหลดหลาย GB จาก download.pytorch.org และ pypi.org ลงใน {{to}} โฟลเดอร์ .venv-train (ใช้ร่วมกันทั้งเว็บและแอป Desktop) ทำต่อไหม",
+    "confirmGguf": "จะดาวน์โหลด llama.cpp จาก github.com ลงใน {{to}} โฟลเดอร์ .llama.cpp ทำต่อไหม",
     "confirmYes": "ใช่ ดาวน์โหลด",
     "tasks": {
       "train_env": "Environment สำหรับเทรน",
-      "llama_cpp": "llama.cpp"
+      "llama_cpp": "llama.cpp",
+      "move_tools": "ย้ายไปโฟลเดอร์ข้อมูล"
     },
     "output": "ผลลัพธ์",
     "failed": "ทำไม่สำเร็จ อ่านบรรทัดท้ายด้านบน และดูวิธีแก้ที่พบบ่อยใน README > Troubleshooting",
     "pythonHow": "ติดตั้ง Python 3.11 จาก python.org (ตัวติดตั้ง Windows ติ๊ก \"py launcher\" ไว้) แล้วกดตรวจอีกครั้ง",
-    "recheck": "ตรวจอีกครั้ง"
+    "recheck": "ตรวจอีกครั้ง",
+    "legacy": "พบการติดตั้งเดิมที่อยู่ข้างโค้ด ({{from}}) ย้ายไปไว้ในโฟลเดอร์ข้อมูล ({{to}}) เพื่อให้เวอร์ชันเว็บและแอป Desktop ใช้ร่วมกัน โดยไม่ต้องดาวน์โหลดใหม่",
+    "move": "ย้ายไปโฟลเดอร์ข้อมูล",
+    "confirmMove": "ย้ายโฟลเดอร์ไปที่ {{to}} ไหม ถ้าเป็นคนละไดรฟ์จะคัดลอกหลาย GB และอาจใช้เวลาหลายนาที ไม่มีการดาวน์โหลด",
+    "confirmMoveYes": "ใช่ ย้าย"
   },
   "restart": {
     "title": "รีสตาร์ต backend",

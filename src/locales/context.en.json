@@ -5364,6 +5364,16 @@
     "element": "message",
     "maxLength": 240
   },
+  "trainSetup.confirmMove": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainSetup.confirmMoveYes": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
   "trainSetup.confirmTitle": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "heading",
@@ -5408,6 +5418,16 @@
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "label",
     "maxLength": 100
+  },
+  "trainSetup.legacy": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 268
+  },
+  "trainSetup.move": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
   },
   "trainSetup.needGit": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
@@ -5488,6 +5508,11 @@
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "button",
     "maxLength": 20
+  },
+  "trainSetup.tasks.move_tools": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
   },
   "trainSetup.tasks.train_env": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",

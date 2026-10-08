@@ -1158,17 +1158,22 @@
     "ggufHint": "ແປງໂມເດວທີ່ຝຶກແລ້ວເປັນໄຟລ໌ GGUF ສຳລັບ LM Studio / Ollama.",
     "toMyAi": "ໄປທີ່ AI ຂອງຂ້ອຍ",
     "confirmTitle": "ຢືນຢັນການດາວໂຫຼດ",
-    "confirmEnv": "ຈະດາວໂຫຼດຫຼາຍ GB ຈາກ download.pytorch.org ແລະ pypi.org ລົງໃນ llm-backend\\.venv-train. ເຮັດຕໍ່ບໍ?",
-    "confirmGguf": "ຈະດາວໂຫຼດ llama.cpp ຈາກ github.com ລົງໃນ llm-backend\\.llama.cpp. ເຮັດຕໍ່ບໍ?",
+    "confirmEnv": "ຈະດາວໂຫຼດຫຼາຍ GB ຈາກ download.pytorch.org ແລະ pypi.org ລົງໃນ {{to}} ໂຟນເດີ .venv-train (ໃຊ້ຮ່ວມກັນທັງເວັບ ແລະ ແອັບ Desktop). ເຮັດຕໍ່ບໍ?",
+    "confirmGguf": "ຈະດາວໂຫຼດ llama.cpp ຈາກ github.com ລົງໃນ {{to}} ໂຟນເດີ .llama.cpp. ເຮັດຕໍ່ບໍ?",
     "confirmYes": "ແມ່ນ, ດາວໂຫຼດ",
     "tasks": {
       "train_env": "Environment ສຳລັບຝຶກ",
-      "llama_cpp": "llama.cpp"
+      "llama_cpp": "llama.cpp",
+      "move_tools": "ຍ້າຍໄປໂຟນເດີຂໍ້ມູນ"
     },
     "output": "ຜົນລັບ",
     "failed": "ເຮັດບໍ່ສຳເລັດ. ອ່ານແຖວທ້າຍຂ້າງເທິງ; ເບິ່ງວິທີແກ້ທີ່ພົບເລື້ອຍໃນ README > Troubleshooting.",
     "pythonHow": "ຕິດຕັ້ງ Python 3.11 ຈາກ python.org (ຕົວຕິດຕັ້ງ Windows, ຕິກ \"py launcher\" ໄວ້) ແລ້ວກົດກວດອີກຄັ້ງ.",
-    "recheck": "ກວດອີກຄັ້ງ"
+    "recheck": "ກວດອີກຄັ້ງ",
+    "legacy": "ພົບການຕິດຕັ້ງເດີມທີ່ຢູ່ຂ້າງໂຄ້ດ ({{from}}). ຍ້າຍໄປໄວ້ໃນໂຟນເດີຂໍ້ມູນ ({{to}}) ເພື່ອໃຫ້ເວີຊັນເວັບ ແລະ ແອັບ Desktop ໃຊ້ຮ່ວມກັນ ໂດຍບໍ່ຕ້ອງດາວໂຫຼດໃໝ່.",
+    "move": "ຍ້າຍໄປໂຟນເດີຂໍ້ມູນ",
+    "confirmMove": "ຍ້າຍໂຟນເດີໄປທີ່ {{to}} ບໍ? ຖ້າເປັນຄົນລະໄດຣຟ໌ຈະສຳເນົາຫຼາຍ GB ແລະ ອາດໃຊ້ເວລາຫຼາຍນາທີ. ບໍ່ມີການດາວໂຫຼດ.",
+    "confirmMoveYes": "ແມ່ນ, ຍ້າຍ"
   },
   "restart": {
     "title": "ຣີສະຕາດ backend",

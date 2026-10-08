@@ -1167,17 +1167,22 @@
     "ggufHint": "Turns a trained model into a GGUF file for LM Studio / Ollama.",
     "toMyAi": "Go to My AI",
     "confirmTitle": "Confirm the download",
-    "confirmEnv": "This downloads several GB from download.pytorch.org and pypi.org into llm-backend\\.venv-train. Continue?",
-    "confirmGguf": "This downloads llama.cpp from github.com into llm-backend\\.llama.cpp. Continue?",
+    "confirmEnv": "This downloads several GB from download.pytorch.org and pypi.org into {{to}}, folder .venv-train (used by the web version and the desktop app). Continue?",
+    "confirmGguf": "This downloads llama.cpp from github.com into {{to}}, folder .llama.cpp. Continue?",
     "confirmYes": "Yes, download",
     "tasks": {
       "train_env": "Training environment",
-      "llama_cpp": "llama.cpp"
+      "llama_cpp": "llama.cpp",
+      "move_tools": "Move to the data folder"
     },
     "output": "Output",
     "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes.",
     "pythonHow": "Install Python 3.11 from python.org (Windows installer, keep \"py launcher\" ticked), then press Check again.",
-    "recheck": "Check again"
+    "recheck": "Check again",
+    "legacy": "Found an earlier install next to the code ({{from}}). Move it into the data folder ({{to}}) so the web version and the desktop app share it, without downloading again.",
+    "move": "Move to the data folder",
+    "confirmMove": "Move the folders into {{to}}? On another drive this copies several GB and can take minutes. Nothing is downloaded.",
+    "confirmMoveYes": "Yes, move"
   },
   "restart": {
     "title": "Restart the backend",

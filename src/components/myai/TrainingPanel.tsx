@@ -327,9 +327,12 @@ function RunsSection({ ai }: { ai: MyAI }) {
 /** The same steps by hand in PowerShell (docs/TRAINING_EXPERIMENT.md). */
 function ManualSteps({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
-  const py = ".venv-train\\Scripts\\python";
+  // the training environment's real Python (in the data folder, shared by web and desktop)
+  const python = useTraining().data?.python ?? "python";
+  const py = `"${python}"`;
+  const venv = python.replace(/[\\/]Scripts[\\/]python\.exe$/i, "");
   const steps = [
-    { title: t("myai.trainSteps.setup"), cmd: "powershell -ExecutionPolicy Bypass -File training\\setup_env.ps1" },
+    { title: t("myai.trainSteps.setup"), cmd: `powershell -ExecutionPolicy Bypass -File training\\setup_env.ps1 -Venv "${venv}"` },
     { title: t("myai.trainSteps.prepare"), cmd: `${py} -m training.prepare --ai "${ai.folder}" --input <dataset.jsonl> --exclude <eval.jsonl>` },
     { title: t("myai.trainSteps.train"), cmd: `${py} -m training.train_sft --config "${ai.folder}\\training\\run-001\\config.json"` },
     { title: t("myai.trainSteps.export"), cmd: `${py} -m training.export --ai "${ai.folder}" --run run-001` },

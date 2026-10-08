@@ -295,7 +295,7 @@ export function useRuns(id: string, refresh: unknown) {
 // --- Getting ready to train (first-time setup) --------------------------------------------
 
 export interface SetupTask {
-  task: "train_env" | "llama_cpp";
+  task: "train_env" | "llama_cpp" | "move_tools";
   status: "running" | "finished" | "failed" | "stopped";
   exit_code: number | null;
   output: string[];
@@ -308,6 +308,10 @@ export interface TrainingSetup {
   visual_cpp: boolean | null;
   /** a Python 3.10-3.12 that can make the training environment (e.g. "py -3.11"), or null */
   base_python: string | null;
+  /** where the training environment and llama.cpp go (the data folder; web and desktop alike) */
+  tools_folder: string;
+  /** installs from before, next to the code: offered to move into tools_folder */
+  legacy: string[];
   git: boolean;
   task: SetupTask | null;
 }
