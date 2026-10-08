@@ -17,6 +17,7 @@ import { EvalPage } from "@/pages/EvalPage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
 import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
+import { MyAIPage } from "@/pages/MyAIPage";
 import { OverviewPage } from "@/pages/OverviewPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
@@ -83,6 +84,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "memory") return <MemoryPage />;
   if (page === "evals") return <EvalPage />;
   if (page === "overview") return <OverviewPage />;
+  if (page === "myai") return <MyAIPage />;
   return <SettingsPage />;
 }
 

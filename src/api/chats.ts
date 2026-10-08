@@ -37,6 +37,8 @@ export interface ChatPatch {
   agent_mode?: boolean;
   use_memory?: boolean;
   pivot_lang?: "" | "en" | "th";
+  /** Use this AI (My AI); null goes back to a plain chat. */
+  ai_id?: string | null;
   active_leaf_id?: string;
 }
 

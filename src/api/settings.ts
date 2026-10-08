@@ -11,6 +11,8 @@ export interface SettingsValues {
   "ui.mode": Mode;
   "ui.page.chat": ChatPageName;
   "ui.page.studio": StudioPageName;
+  /** My AI folders ("" = LM Studio's models folder/my-ai, else DATA_DIR/ais). */
+  "myai.folder": string;
   "providers.ollama.base_url": string;
   "providers.lmstudio.base_url": string;
   "storage.save_to_files": boolean;

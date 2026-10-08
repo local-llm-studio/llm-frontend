@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useSummarize, useUpdateChat } from "@/api/chats";
 import { useKnowledgeStatus } from "@/api/knowledge";
+import { useMyAIs } from "@/api/myai";
 import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -45,24 +47,33 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
   const modelContext = models.data?.find((m) => m.name === chat.model)?.context_length ?? null;
   // Ollama: the chat's own setting. LM Studio: the value the model was loaded with.
   const contextLimit = provider?.capabilities.context_per_request ? (chat.params.num_ctx ?? null) : modelContext;
+  // "My AI" is a choice of its own: picked here, then an AI in the model list.
+  const [pickAI, setPickAI] = useState(false);
+  const usesAI = !!chat.ai_id || pickAI;
+  const locked = !!chat.ai_id;
+  const chooseProvider = (value: string) => {
+    if (value === "myai") return setPickAI(true);
+    setPickAI(false);
+    update.mutate({ ...(chat.ai_id ? { ai_id: null } : {}), provider: value as ProviderName, model: null });
+  };
 
   return (
     <>
       <label className={label}>
         {t("panel.provider")}
-        <Select
-          className="w-full"
-          value={chat.provider ?? "ollama"}
-          onChange={(e) => update.mutate({ provider: e.target.value as ProviderName, model: null })}
-        >
+        <Select className="w-full" value={usesAI ? "myai" : (chat.provider ?? "ollama")} onChange={(e) => chooseProvider(e.target.value)}>
           {(providers.data ?? []).map((p) => (
             <option key={p.name} value={p.name}>
               {t(`providers.${p.name}`)}
             </option>
           ))}
+          <option value="myai">{t("providers.myai")}</option>
         </Select>
       </label>
 
+      {usesAI ? (
+        <AIPicker chat={chat} onPicked={() => setPickAI(false)} />
+      ) : (
       <div className={label}>
         <label htmlFor={MODEL_SELECT_ID}>{t("panel.model")}</label>
         <div className="flex gap-1.5">
@@ -94,14 +105,18 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
           </span>
         )}
       </div>
+      )}
 
-      <SystemPromptField chatId={chat.id} value={chat.system_prompt} />
-
-      <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
+      {/* While an AI is set, its settings come from My AI (edit them there: a new version). */}
+      <fieldset disabled={locked} className="contents">
+        <SystemPromptField chatId={chat.id} value={chat.system_prompt} />
+        <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
+      </fieldset>
 
       <ContextMeter messages={chat.messages} limit={contextLimit} />
       <SummarizeButton chatId={chat.id} hasSummary={!!chat.summary} />
 
+      <fieldset disabled={locked} className="contents">
       <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
 
       <label className="flex items-start gap-2 text-[12.5px]">
@@ -118,8 +133,9 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       </label>
 
       <PivotSetting chat={chat} />
+      </fieldset>
 
-      <AgentSwitch chat={chat} />
+      <AgentSwitch chat={chat} locked={locked} />
 
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
@@ -195,7 +211,7 @@ function KnowledgeSwitch({ chatId, on }: { chatId: string; on: boolean }) {
 
 /** Agent mode for this chat: off by default; unavailable (with the reason) when the master switch
  * is off, the app runs as administrator, or the model cannot call tools. */
-function AgentSwitch({ chat }: { chat: ChatDetail }) {
+function AgentSwitch({ chat, locked }: { chat: ChatDetail; locked: boolean }) {
   const { t } = useTranslation();
   const update = useUpdateChat(chat.id);
   const state = useChatAgentState(chat.id, chat.model).data;
@@ -206,7 +222,8 @@ function AgentSwitch({ chat }: { chat: ChatDetail }) {
         type="checkbox"
         className="mt-0.5"
         checked={chat.agent_mode}
-        disabled={!!why && !chat.agent_mode}
+        // an AI decides Agent mode; turning it off is always possible
+        disabled={(!!why || locked) && !chat.agent_mode}
         onChange={(e) => update.mutate({ agent_mode: e.target.checked })}
       />
       <span>
@@ -218,5 +235,44 @@ function AgentSwitch({ chat }: { chat: ChatDetail }) {
         )}
       </span>
     </label>
+  );
+}
+
+/** Provider "My AI": the model list is the user's AIs. One that cannot chat yet (archived, or
+ * made from zero and not trained) is listed but cannot be picked. */
+function AIPicker({ chat, onPicked }: { chat: ChatDetail; onPicked: () => void }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const ais = useMyAIs();
+  const setPage = useUi((s) => s.setPage);
+  const items = (ais.data?.items ?? []).filter((a) => a.status !== "archived" || a.id === chat.ai_id);
+
+  return (
+    <div className={label}>
+      <label htmlFor={MODEL_SELECT_ID}>{t("panel.model")}</label>
+      <Select
+        id={MODEL_SELECT_ID}
+        className="w-full min-w-0"
+        value={chat.ai_id ?? ""}
+        onChange={(e) => e.target.value && update.mutate({ ai_id: e.target.value }, { onSuccess: onPicked })}
+      >
+        <option value="">{t("myai.pick")}</option>
+        {items.map((a) => (
+          <option key={a.id} value={a.id} disabled={!!a.unusable_reason && a.id !== chat.ai_id}>
+            {a.unusable_reason ? `${a.name} (${t(`myai.unusable.${a.unusable_reason}`)})` : `${a.name} · v${a.version}`}
+          </option>
+        ))}
+      </Select>
+      {ais.isSuccess && items.length === 0 && <span className="wrap-anywhere">{t("myai.noneYet")}</span>}
+      {chat.ai_id && (
+        <span className="wrap-anywhere">
+          {t("myai.lockedHint", { model: chat.model ?? "" })}{" "}
+          <button type="button" className="text-acc underline" onClick={() => setPage("myai")}>
+            {t("myai.openPage")}
+          </button>
+        </span>
+      )}
+      {update.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, update.error)}</span>}
+    </div>
   );
 }

@@ -42,8 +42,10 @@
       "overview": "Overview",
       "compare": "Compare",
       "evals": "Evaluate",
-      "stats": "Stats"
-    }
+      "stats": "Stats",
+      "myai": "My AI"
+    },
+    "myai": "My AI"
   },
   "chatList": {
     "label": "Chats",
@@ -192,7 +194,8 @@
   },
   "providers": {
     "ollama": "Ollama",
-    "lmstudio": "LM Studio"
+    "lmstudio": "LM Studio",
+    "myai": "My AI"
   },
   "status": {
     "label": "Status",
@@ -952,9 +955,96 @@
     "items": {
       "compare": "Send one prompt to several models and compare the answers.",
       "evals": "Run a test set on models and rate the answers.",
-      "stats": "Replies, tokens and speed per model, from your saved chats."
+      "stats": "Replies, tokens and speed per model, from your saved chats.",
+      "myai": "Your own models: create one, keep its data in its own folder, and train it later."
     },
     "notTraining": "Training is not built yet. The numbers below are read from this computer now; they are not training estimates."
+  },
+  "myai": {
+    "pick": "Choose one of your AIs",
+    "noneYet": "You have no AI yet. Create one in Create & Train > My AI.",
+    "lockedHint": "Runs on {{model}}. Its settings come from the AI; change them in My AI (a new version).",
+    "openPage": "Open My AI",
+    "unusable": {
+      "AI_NOT_TRAINED": "made from zero: not trained yet",
+      "AI_ARCHIVED": "archived",
+      "AI_NO_BASE_MODEL": "no base model"
+    },
+    "noTeacherAIs": "No other AI of yours can teach yet.",
+    "noInstalled": "No installed models found. Download one on the Models page.",
+    "scratchWarning": "From zero: a new model whose weights start random. On a normal PC this gives only a very small model for experiments and learning; it needs a lot of text and will not answer like an assistant. It cannot be used in chat until it is trained.",
+    "student": "Student model (it learns)",
+    "base": "Base model",
+    "teacher": "Teacher",
+    "teacherMissing": "missing (choose a new teacher)",
+    "teacherWarning": "The teacher helps make and check training data. Read its license and terms before using its answers to train. A model that is weak in Lao must not make or approve Lao data alone: a person who reads Lao checks it.",
+    "licenseNote": "License notes (your own notes)",
+    "licenseNotePlaceholder": "e.g. base model license, link, what you must mention",
+    "licenseHint": "The app does not know what a license allows; it only keeps your notes.",
+    "temperature": "Temperature",
+    "agentHint": "Agent mode is used only while it is allowed in Settings > Agent.",
+    "created": "AI created",
+    "createdFolder": "Its folder (data, and later its trained versions):",
+    "openInChat": "Open in chat",
+    "evaluate": "Evaluate",
+    "close": "Close",
+    "create": "Create AI",
+    "wizardTitle": "Create AI: step {{step}} of {{total}}",
+    "name": "Name",
+    "howMade": "How is it made?",
+    "methods": {
+      "finetune": {
+        "title": "Learn from a downloaded model",
+        "hint": "Start from a model you have in Ollama or LM Studio and teach it your data (fine-tuning). Works in chat right away with the base model."
+      },
+      "distill": {
+        "title": "Learn with a teacher AI",
+        "hint": "Another model, or one of your AIs, helps make and check the training data for a student model."
+      },
+      "scratch": {
+        "title": "From zero",
+        "hint": "A brand-new model. For experiments only on a normal PC; not usable in chat until trained."
+      }
+    },
+    "notTrainingYet": "Training is not built yet: this creates the AI and its folder. Data and training are added to the same AI later.",
+    "back": "Back",
+    "next": "Next",
+    "createButton": "Create",
+    "import": "Import",
+    "imported": "Imported {{imported}}, skipped {{skipped}}. Imported AIs start as drafts with Agent mode off.",
+    "export": "Export",
+    "intro": "Your own models. Each AI has its own folder for its data and, later, its trained versions. In chat, choose the provider My AI to use one.",
+    "empty": "No AI yet.",
+    "folderTitle": "Folder for new AIs",
+    "changeFolder": "Change folder",
+    "folderHint": "By default inside LM Studio's models folder, so a trained model appears there. AIs already made keep their folder.",
+    "folderPlaceholder": "Full path of an existing folder (empty = default)",
+    "status": {
+      "draft": "Draft",
+      "ready": "Ready",
+      "archived": "Archived"
+    },
+    "versionN": "v{{n}}",
+    "trained": "Trained",
+    "notTrained": "Not trained",
+    "train": "Train",
+    "trainLater": "Training is not built yet (Phase 9).",
+    "edit": "Edit",
+    "duplicate": "Duplicate",
+    "markReady": "Mark ready",
+    "markDraft": "Back to draft",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "delete": "Delete",
+    "folder": "Folder",
+    "copyPath": "Copy path",
+    "editTitle": "Edit AI",
+    "newVersionHint": "Saving makes a new version. Chats keep the version they started with.",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteChats": "Chats that used it: {{count}}. They are kept with their messages and settings.",
+    "deleteFiles": "Also delete its folder: {{count}} file(s), {{size}} GB in {{folder}}",
+    "folderGone": "Its folder no longer exists.",
+    "deleteYes": "Delete"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
@@ -1112,6 +1202,16 @@
     "UPDATE_DOWNLOAD_FAILED": "The download failed. Try again.",
     "UPDATE_NOT_READY": "Download and check the update first.",
     "UPDATE_OPEN_FAILED": "The installer could not be opened.",
-    "CATALOG_FAILED": "Could not reach Hugging Face: {{detail}}"
+    "CATALOG_FAILED": "Could not reach Hugging Face: {{detail}}",
+    "AI_NOT_FOUND": "This AI no longer exists.",
+    "AI_ARCHIVED": "\"{{name}}\" is archived. Restore it in My AI to use it.",
+    "AI_NOT_TRAINED": "\"{{name}}\" was made from zero and is not trained yet, so it cannot chat.",
+    "AI_NO_BASE_MODEL": "\"{{name}}\" has no base model. Choose one in My AI.",
+    "AI_LOCKED": "This chat uses one of your AIs: change its settings in My AI, or choose another provider.",
+    "PROFILE_INVALID": "This AI is not valid ({{field}}).",
+    "PROFILE_PERMISSION_EXCEEDED": "An AI cannot turn on Agent mode while Settings > Agent does not allow it.",
+    "MYAI_FOLDER_INVALID": "Cannot use the folder {{path}}.",
+    "MYAI_PATH_OUTSIDE": "The path {{path}} is outside the AI's folder.",
+    "MYAI_FOLDER_NOT_OWNED": "The folder {{path}} does not belong to this AI, so it was not deleted."
   }
 }

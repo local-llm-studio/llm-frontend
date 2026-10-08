@@ -1369,6 +1369,31 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.AI_ARCHIVED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_LOCKED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_NO_BASE_MODEL": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_NOT_TRAINED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.APP_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1704,6 +1729,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MYAI_FOLDER_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MYAI_FOLDER_NOT_OWNED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MYAI_PATH_OUTSIDE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NETWORK": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1760,6 +1800,16 @@
     "maxLength": 240
   },
   "errors.PERMISSION_DENIED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROFILE_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROFILE_PERMISSION_EXCEEDED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -3044,6 +3094,366 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.agentHint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.archive": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.back": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.base": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.changeFolder": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.close": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.copyPath": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.create": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.createButton": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.created": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.createdFolder": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 80
+  },
+  "myai.delete": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.deleteChats": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.deleteFiles": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 109
+  },
+  "myai.deleteTitle": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.deleteYes": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.duplicate": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.edit": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.editTitle": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.empty": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.evaluate": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.export": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.folder": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.folderGone": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 45
+  },
+  "myai.folderHint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 183
+  },
+  "myai.folderPlaceholder": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "myai.folderTitle": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.howMade": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 24
+  },
+  "myai.import": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.imported": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.intro": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.licenseHint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.licenseNote": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 48
+  },
+  "myai.licenseNotePlaceholder": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "placeholder",
+    "maxLength": 84
+  },
+  "myai.lockedHint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 140
+  },
+  "myai.markDraft": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.markReady": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.methods.distill.hint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 151
+  },
+  "myai.methods.distill.title": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.methods.finetune.hint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 215
+  },
+  "myai.methods.finetune.title": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 47
+  },
+  "myai.methods.scratch.hint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 143
+  },
+  "myai.methods.scratch.title": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.name": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.newVersionHint": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.next": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.noInstalled": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 95
+  },
+  "myai.noneYet": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 92
+  },
+  "myai.noTeacherAIs": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 56
+  },
+  "myai.notTrained": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.notTrainingYet": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.openInChat": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.openPage": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.pick": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 36
+  },
+  "myai.scratchWarning": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 383
+  },
+  "myai.status.archived": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.status.draft": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.status.ready": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.student": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 40
+  },
+  "myai.teacher": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.teacherMissing": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 48
+  },
+  "myai.teacherWarning": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "message",
+    "maxLength": 340
+  },
+  "myai.temperature": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.train": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.trained": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.trainLater": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 58
+  },
+  "myai.unarchive": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.unusable.AI_ARCHIVED": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.unusable.AI_NO_BASE_MODEL": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.unusable.AI_NOT_TRAINED": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "label",
+    "maxLength": 50
+  },
+  "myai.versionN": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.wizardTitle": {
+    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "heading",
+    "maxLength": 60
+  },
   "nav.activity": {
     "where": "Left icon rail",
     "element": "button",
@@ -3080,6 +3490,11 @@
     "maxLength": 20
   },
   "nav.models": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
+  "nav.myai": {
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 20
@@ -3129,6 +3544,11 @@
     "element": "label",
     "maxLength": 14
   },
+  "nav.short.myai": {
+    "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
+    "element": "label",
+    "maxLength": 14
+  },
   "nav.short.overview": {
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
     "element": "label",
@@ -3163,6 +3583,11 @@
     "where": "Create & Train mode: Overview page",
     "element": "label",
     "maxLength": 74
+  },
+  "overview.items.myai": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "overview.items.stats": {
     "where": "Create & Train mode: Overview page",
@@ -3375,6 +3800,11 @@
     "maxLength": 242
   },
   "providers.lmstudio": {
+    "where": "Provider names",
+    "element": "button",
+    "maxLength": 20
+  },
+  "providers.myai": {
     "where": "Provider names",
     "element": "button",
     "maxLength": 20

@@ -1,0 +1,162 @@
+import { useTranslation } from "react-i18next";
+import { useModels } from "@/api/chats";
+import { errorMessage } from "@/api/client";
+import { type AIDraft, type BaseProvider, type TeacherProvider, useMyAIs } from "@/api/myai";
+import { Input, Select, Textarea } from "@/components/ui/input";
+
+const label = "grid gap-1";
+
+type Props = { draft: AIDraft; setDraft: (d: AIDraft) => void; selfId?: string };
+
+/** A model picked from what is installed in Ollama or LM Studio (or, for a teacher, My AI). */
+function ModelPicker({
+  title,
+  provider,
+  model,
+  allowMyAI,
+  selfId,
+  onChange,
+}: {
+  title: string;
+  provider: TeacherProvider | null;
+  model: string | null;
+  allowMyAI?: boolean;
+  selfId?: string;
+  onChange: (provider: TeacherProvider, model: string | null) => void;
+}) {
+  const { t } = useTranslation();
+  const current = provider ?? "ollama";
+  const installed = useModels(current === "myai" ? null : current);
+  const ais = useMyAIs();
+  const names =
+    current === "myai"
+      ? (ais.data?.items ?? []).filter((a) => a.id !== selfId && !a.unusable_reason).map((a) => ({ value: a.id, text: a.name }))
+      : (installed.data ?? []).map((m) => ({ value: m.name, text: m.name }));
+  // a saved model that is not installed any more stays visible
+  const options = model && !names.some((n) => n.value === model) ? [{ value: model, text: model }, ...names] : names;
+
+  return (
+    <fieldset className="grid gap-1.5 rounded-md border border-line p-2.5">
+      <legend className="px-1 font-semibold">{title}</legend>
+      <div className="flex flex-wrap gap-3">
+        <label className={label}>
+          {t("panel.provider")}
+          <Select value={current} onChange={(e) => onChange(e.target.value as TeacherProvider, null)}>
+            <option value="ollama">{t("providers.ollama")}</option>
+            <option value="lmstudio">{t("providers.lmstudio")}</option>
+            {allowMyAI && <option value="myai">{t("providers.myai")}</option>}
+          </Select>
+        </label>
+        <label className={`${label} min-w-56 flex-1`}>
+          {t("panel.model")}
+          <Select value={model ?? ""} onChange={(e) => onChange(current, e.target.value || null)}>
+            <option value="">{t("panel.selectModel")}</option>
+            {options.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.text}
+              </option>
+            ))}
+          </Select>
+        </label>
+      </div>
+      {installed.isError && current !== "myai" && <span className="text-rec wrap-anywhere">{errorMessage(t, installed.error)}</span>}
+      {(current === "myai" ? ais.isSuccess : installed.isSuccess) && names.length === 0 && (
+        <span className="text-mute wrap-anywhere">{t(current === "myai" ? "myai.noTeacherAIs" : "myai.noInstalled")}</span>
+      )}
+    </fieldset>
+  );
+}
+
+/** Base model (fine-tune), teacher (distill), and the license note. */
+export function ModelFields({ draft, setDraft, selfId }: Props) {
+  const { t } = useTranslation();
+  return (
+    <div className="grid gap-2.5">
+      {draft.method === "scratch" ? (
+        <p className="rounded-md border border-warn p-2.5 wrap-anywhere">{t("myai.scratchWarning")}</p>
+      ) : (
+        <ModelPicker
+          title={t(draft.method === "distill" ? "myai.student" : "myai.base")}
+          provider={draft.base_provider}
+          model={draft.base_model}
+          onChange={(p, m) => setDraft({ ...draft, base_provider: p as BaseProvider, base_model: m })}
+        />
+      )}
+      {draft.method === "distill" && (
+        <>
+          <ModelPicker
+            title={t("myai.teacher")}
+            provider={draft.teacher_provider}
+            model={draft.teacher_model}
+            allowMyAI
+            selfId={selfId}
+            onChange={(p, m) => setDraft({ ...draft, teacher_provider: p, teacher_model: m })}
+          />
+          <p className="text-mute wrap-anywhere">{t("myai.teacherWarning")}</p>
+        </>
+      )}
+      <label className={label}>
+        {t("myai.licenseNote")}
+        <Textarea
+          className="h-16 resize-y"
+          value={draft.license_note}
+          placeholder={t("myai.licenseNotePlaceholder")}
+          onChange={(e) => setDraft({ ...draft, license_note: e.target.value })}
+        />
+        <span className="text-mute wrap-anywhere">{t("myai.licenseHint")}</span>
+      </label>
+    </div>
+  );
+}
+
+/** What the AI is told and what its chats use. */
+export function BehaviorFields({ draft, setDraft }: Props) {
+  const { t } = useTranslation();
+  const temperature = draft.params.temperature;
+  return (
+    <div className="grid gap-2.5">
+      <label className={label}>
+        {t("panel.systemPrompt")}
+        <Textarea
+          className="h-28 resize-y"
+          value={draft.system_prompt}
+          onChange={(e) => setDraft({ ...draft, system_prompt: e.target.value })}
+        />
+      </label>
+      <label className={`${label} w-36`}>
+        {t("myai.temperature")}
+        <Input
+          type="number"
+          min={0}
+          max={2}
+          step={0.1}
+          value={temperature ?? ""}
+          onChange={(e) => setDraft({ ...draft, params: e.target.value === "" ? {} : { ...draft.params, temperature: Number(e.target.value) } })}
+        />
+      </label>
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={draft.use_knowledge} onChange={(e) => setDraft({ ...draft, use_knowledge: e.target.checked })} />
+          {t("knowledge.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={draft.use_memory} onChange={(e) => setDraft({ ...draft, use_memory: e.target.checked })} />
+          {t("memory.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5" title={t("myai.agentHint")}>
+          <input type="checkbox" checked={draft.agent_mode} onChange={(e) => setDraft({ ...draft, agent_mode: e.target.checked })} />
+          {t("agent.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5">
+          {t("pivot.label")}
+          <Select value={draft.pivot_lang} onChange={(e) => setDraft({ ...draft, pivot_lang: e.target.value as AIDraft["pivot_lang"] })}>
+            <option value="">{t("pivot.off")}</option>
+            <option value="en">{t("pivot.via", { lang: t("languages.en") })}</option>
+            <option value="th">{t("pivot.via", { lang: t("languages.th") })}</option>
+          </Select>
+        </label>
+      </div>
+      {draft.agent_mode && <p className="text-warn wrap-anywhere">{t("myai.agentHint")}</p>}
+    </div>
+  );
+}

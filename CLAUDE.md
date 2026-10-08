@@ -76,6 +76,9 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
     Settings tab and the Agent sub-view; `modeOf(page)` decides the mode from `STUDIO_PAGES`.
     `shell/modeHooks.ts`: Alt+1 / Alt+2, and saving mode and last pages to settings `ui.*` (only
     what changed). Settings is one page with tabs.
+  - My AI: `pages/MyAIPage.tsx`, `components/myai/` (wizard and shared fields), `api/myai.ts`. In
+    `ChatSettingsPanel`, provider "myai" is a frontend choice: the model list is the user's AIs,
+    picking one PATCHes `ai_id`, and a `<fieldset disabled>` locks the AI's settings.
   - The list and panel show only on the Chat page and only at 900px or wider.
   - The grid uses `minmax(0,1fr)` so the status bar is never pushed off screen.
 - **Theme.**

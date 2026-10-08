@@ -68,6 +68,9 @@ export interface ChatSummary {
   pivot_lang: "" | "en" | "th";
   /** "Allow for this chat" choices made in the confirmation dialog. */
   agent_grants: { tools: string[]; folders: string[] } | null;
+  /** My AI: the AI and version this chat uses; while set, its settings are locked. */
+  ai_id: string | null;
+  ai_version_id: string | null;
   /** Older messages folded into a summary for the model (long chats). */
   summary: string | null;
   summary_upto_id: string | null;
