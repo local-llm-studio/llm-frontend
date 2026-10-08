@@ -69,7 +69,10 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
 - **Share preview.** It goes in `<iframe sandbox="" srcDoc>`. The file itself is built by the
   backend. Downloads go through `saveFile` in `api/io.ts`.
 - **Layout.**
-  - `App.tsx` is a grid: rail | chat list | main | per-chat panel, with the status bar below.
+  - `App.tsx` is a grid: header (`shell/Header.tsx`: Chat / AI Lab modes, Agent badge, theme,
+    Settings) | rail (pages of the current mode, grouped) | chat list | main | per-chat panel, with
+    the status bar below. `stores/ui.ts` keeps `mode`, the last page per mode, the Settings tab
+    and the Agent sub-view; `modeOf(page)` decides the mode. Settings is one page with tabs.
   - The list and panel show only on the Chat page and only at 900px or wider.
   - The grid uses `minmax(0,1fr)` so the status bar is never pushed off screen.
 - **Theme.**
