@@ -7,7 +7,6 @@ import {
   type TrainBody,
   trainingDoctor,
   deleteRunPreview,
-  useBaseModels,
   useDataset,
   useDeleteRun,
   useExports,
@@ -20,15 +19,14 @@ import {
   useTraining,
 } from "@/api/myai";
 import { CopyButton } from "@/components/chat/CopyButton";
+import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
-import { Input, Select } from "@/components/ui/input";
-import { useSystem } from "@/api/system";
+import { Input } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
-const DEFAULT_BASE = "unsloth/Qwen2.5-0.5B-Instruct"; // measured on a 4 GB GPU (docs/TRAINING_EXPERIMENT.md)
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 const section = "grid gap-2 rounded-md border border-line p-2.5";
 
@@ -40,7 +38,8 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
     <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
       <span className="font-semibold">{t("myai.trainTitle")}</span>
       <DataSection ai={ai} />
-      <TrainSection ai={ai} />
+      {/* keyed: a new base model in the AI's settings resets the form */}
+      <TrainSection key={trainBaseOf(ai)} ai={ai} />
       <RunsSection ai={ai} />
       <ManualSteps ai={ai} />
     </div>
@@ -104,7 +103,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
   const [doctorError, setDoctorError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [form, setForm] = useState<TrainBody>({
-    base_model: DEFAULT_BASE,
+    base_model: trainBaseOf(ai),
     max_steps: 60,
     epochs: 1,
     max_seq_length: 512,
@@ -155,6 +154,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
       {!busy && (
         <div className="grid gap-2">
           <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model })} />
+          <span className="text-mute wrap-anywhere">{t("trainBase.fromAi")}</span>
           <div className="flex flex-wrap gap-3">
             <label className="grid w-28 gap-1">
               {t("myai.job.steps")}
@@ -240,53 +240,6 @@ function TrainSection({ ai }: { ai: MyAI }) {
   );
 }
 
-const OTHER = "__other__";
-
-/** Pick a checked base model (size, license, how it fits this GPU) or type another repository. */
-function BaseModelPicker({ value, onChange }: { value: string; onChange: (repo: string) => void }) {
-  const { t } = useTranslation();
-  const models = useBaseModels().data ?? [];
-  const gpu = useSystem().data?.gpu;
-  const vramGb = gpu?.status === "ok" ? gpu.vram_total_bytes / 2 ** 30 : null;
-  const known = models.find((m) => m.repo === value);
-  const [other, setOther] = useState(false);
-  const typing = other || (!!value && models.length > 0 && !known);
-  // rough guide only: 0.5B used about 1.4 GB here; bigger models need more (measure)
-  const fit = (b: number) => (b <= 1.7 ? "small" : "large");
-
-  return (
-    <div className="grid gap-1">
-      <label className="grid gap-1">
-        {t("myai.job.baseModel")}
-        <Select
-          value={typing ? OTHER : value}
-          onChange={(e) => (e.target.value === OTHER ? setOther(true) : (setOther(false), onChange(e.target.value)))}
-        >
-          {models.map((m) => (
-            <option key={m.repo} value={m.repo}>
-              {m.repo} · {m.params_b}B · {m.license}
-            </option>
-          ))}
-          <option value={OTHER}>{t("trainBase.other")}</option>
-        </Select>
-      </label>
-      {typing && (
-        <Input aria-label={t("trainBase.otherRepo")} placeholder="owner/model" value={value} onChange={(e) => onChange(e.target.value.trim())} />
-      )}
-      {known && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Pill>{t("trainBase.license", { license: known.license })}</Pill>
-          {known.note === "measured" && <Pill tone="ok">{t("trainBase.measured")}</Pill>}
-          {known.note === "thai_untested" && <Pill tone="warn">{t("trainBase.thaiUntested")}</Pill>}
-          {vramGb !== null && vramGb < 6 && fit(known.params_b) === "large" && <Pill tone="warn">{t("trainBase.tooBig")}</Pill>}
-          {!known.answers_only && <Pill>{t("trainBase.wholeText")}</Pill>}
-        </div>
-      )}
-      <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
-    </div>
-  );
-}
-
 function RunsSection({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
   const job = useTraining().data?.job;
@@ -306,7 +259,10 @@ function RunsSection({ ai }: { ai: MyAI }) {
   const compareVersions = () => {
     if (!ai.eval_set_id) return;
     const targets = [
-      ...(ai.base_provider && ai.base_model ? [{ provider: ai.base_provider, model: ai.base_model }] : []),
+      // the base can be compared only when it is an installed chat model (not a Hugging Face repository)
+      ...(ai.base_model && (ai.base_provider === "lmstudio" || ai.base_provider === "ollama")
+        ? [{ provider: ai.base_provider, model: ai.base_model }]
+        : []),
       ...trained.slice(-3).map((v) => ({ provider: v.deploy_provider!, model: v.deploy_model! })),
     ];
     startEval.mutate({ set_id: ai.eval_set_id, targets, judge: null }, { onSuccess: (r) => openEval(ai.eval_set_id!, r.id) });
@@ -338,7 +294,7 @@ function RunsSection({ ai }: { ai: MyAI }) {
                 <Button
                   size="sm"
                   disabled={busy || start.isPending}
-                  onClick={() => start.mutate({ base_model: r.base_model ?? DEFAULT_BASE, max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
+                  onClick={() => start.mutate({ base_model: r.base_model ?? trainBaseOf(ai), max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
                 >
                   {t("myai.runs.resume")}
                 </Button>

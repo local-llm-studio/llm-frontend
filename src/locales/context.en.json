@@ -4309,6 +4309,11 @@
     "element": "message",
     "maxLength": 242
   },
+  "providers.huggingface": {
+    "where": "Provider names",
+    "element": "button",
+    "maxLength": 20
+  },
   "providers.lmstudio": {
     "where": "Provider names",
     "element": "button",
@@ -5374,6 +5379,11 @@
     "element": "label",
     "maxLength": 47
   },
+  "trainBase.fromAi": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
   "trainBase.license": {
     "where": "Other",
     "element": "label",
@@ -5383,6 +5393,11 @@
     "where": "Other",
     "element": "button",
     "maxLength": 36
+  },
+  "trainBase.oldBase": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "trainBase.other": {
     "where": "Other",

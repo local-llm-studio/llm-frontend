@@ -191,7 +191,8 @@
   "providers": {
     "ollama": "Ollama",
     "lmstudio": "LM Studio",
-    "myai": "My AI"
+    "myai": "My AI",
+    "huggingface": "Hugging Face"
   },
   "status": {
     "label": "Status",
@@ -1204,7 +1205,9 @@
     "measured": "Measured on a 4 GB GPU",
     "thaiUntested": "Thai model; not tried with these scripts yet",
     "tooBig": "Probably too big for this GPU's VRAM (not measured)",
-    "wholeText": "Learns the whole conversation, not only the answers"
+    "wholeText": "Learns the whole conversation, not only the answers",
+    "fromAi": "Taken from this AI's settings (Edit); a change here is for this run only.",
+    "oldBase": "Now: {{model}} (an installed chat model, which cannot be trained). Choose the model to train from:"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

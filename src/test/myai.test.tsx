@@ -35,6 +35,8 @@ function stub(chat: object, ais: MyAI[]) {
       if (url === "/api/myai") return json({ root: "E:/Models/my-ai", items: ais });
       if (url === "/api/providers")
         return json([{ name: "ollama", reachable: true, capabilities: { context_per_request: true, can_list_loaded: true } }]);
+      if (url === "/api/training/base-models")
+        return json([{ repo: "unsloth/Qwen2.5-0.5B-Instruct", params_b: 0.5, license: "apache-2.0", note: "measured", answers_only: true }]);
       if (url.endsWith("/models")) return json([{ name: "qwen3:4b" }, { name: "gemma3:4b" }]);
       if (url === "/api/chats/c1" && method === "PATCH") return json({ ...chat, ai_id: "a1", ai_version_id: "v1" });
       if (url === "/api/chats/c1") return json(chat);
@@ -65,18 +67,18 @@ describe("Create AI", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Mine" } });
     fireEvent.click(screen.getByRole("radio", { name: /Learn with a teacher AI/ }));
     fireEvent.click(next);
-    // distill needs a student and a teacher
+    // distill: the student is the model trained from (Hugging Face), the teacher an installed model
     const [student, teacher] = screen.getAllByRole("group").filter((g) => g.tagName === "FIELDSET");
-    await within(student).findByRole("option", { name: "qwen3:4b" });
-    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
-    fireEvent.change(within(student).getByRole("combobox", { name: "Model" }), { target: { value: "qwen3:4b" } });
+    await waitFor(() => expect(within(student).getByRole("combobox")).toHaveValue("unsloth/Qwen2.5-0.5B-Instruct"));
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled(); // no teacher yet
     await within(teacher).findByRole("option", { name: "gemma3:4b" });
     fireEvent.change(within(teacher).getByRole("combobox", { name: "Model" }), { target: { value: "gemma3:4b" } });
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(await screen.findByRole("button", { name: "Create" }));
     expect(await screen.findByText("E:/Models/my-ai/mine-new")).toBeInTheDocument();
     const post = calls.find((c) => c.url === "/api/myai" && c.method === "POST");
-    expect(post?.body).toMatchObject({ name: "Mine", method: "distill", base_model: "qwen3:4b", teacher_provider: "ollama", teacher_model: "gemma3:4b" });
+    expect(post?.body).toMatchObject({ name: "Mine", method: "distill", base_provider: "huggingface", base_model: "unsloth/Qwen2.5-0.5B-Instruct",
+      teacher_provider: "ollama", teacher_model: "gemma3:4b" });
   });
 
   it("from zero warns and needs no base model", () => {

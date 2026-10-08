@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
 import { useEvalSets } from "@/api/evals";
+import { BaseModelPicker } from "@/components/myai/BaseModelPicker";
 import { errorMessage } from "@/api/client";
-import { type AIDraft, type BaseProvider, type TeacherProvider, useMyAIs } from "@/api/myai";
+import { type AIDraft, type TeacherProvider, useMyAIs } from "@/api/myai";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
 const label = "grid gap-1";
@@ -76,12 +77,16 @@ export function ModelFields({ draft, setDraft, selfId }: Props) {
       {draft.method === "scratch" ? (
         <p className="rounded-md border border-warn p-2.5 wrap-anywhere">{t("myai.scratchWarning")}</p>
       ) : (
-        <ModelPicker
-          title={t(draft.method === "distill" ? "myai.student" : "myai.base")}
-          provider={draft.base_provider}
-          model={draft.base_model}
-          onChange={(p, m) => setDraft({ ...draft, base_provider: p as BaseProvider, base_model: m })}
-        />
+        <fieldset className="grid gap-1.5 rounded-md border border-line p-2.5">
+          <legend className="px-1 font-semibold">{t(draft.method === "distill" ? "myai.student" : "myai.base")}</legend>
+          {draft.base_provider !== "huggingface" && draft.base_model && (
+            <span className="text-warn wrap-anywhere">{t("trainBase.oldBase", { model: draft.base_model })}</span>
+          )}
+          <BaseModelPicker
+            value={draft.base_provider === "huggingface" ? (draft.base_model ?? "") : ""}
+            onChange={(repo) => setDraft({ ...draft, base_provider: "huggingface", base_model: repo || null })}
+          />
+        </fieldset>
       )}
       {draft.method === "distill" && (
         <>

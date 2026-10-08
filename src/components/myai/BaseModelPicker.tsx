@@ -1,0 +1,62 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useBaseModels } from "@/api/myai";
+import { useSystem } from "@/api/system";
+import { Pill } from "@/components/ui/card";
+import { Input, Select } from "@/components/ui/input";
+
+export const DEFAULT_BASE = "unsloth/Qwen2.5-0.5B-Instruct"; // measured on a 4 GB GPU (docs/TRAINING_EXPERIMENT.md)
+
+/** The model an AI is trained from: its base when that is a Hugging Face repository (older AIs
+ * name an installed chat model instead, which cannot be trained: then the default). */
+export function trainBaseOf(ai: { base_provider: string | null; base_model: string | null }): string {
+  return ai.base_provider === "huggingface" && ai.base_model ? ai.base_model : DEFAULT_BASE;
+}
+
+const OTHER = "__other__";
+
+/** Pick a checked base model (size, license, how it fits this GPU) or type another repository. */
+export function BaseModelPicker({ value, onChange }: { value: string; onChange: (repo: string) => void }) {
+  const { t } = useTranslation();
+  const data = useBaseModels().data;
+  const models = Array.isArray(data) ? data : [];
+  const gpu = useSystem().data?.gpu;
+  const vramGb = gpu?.status === "ok" ? gpu.vram_total_bytes / 2 ** 30 : null;
+  const known = models.find((m) => m.repo === value);
+  const [other, setOther] = useState(false);
+  const typing = other || (!!value && models.length > 0 && !known);
+  // rough guide only: 0.5B used about 1.4 GB here; bigger models need more (measure)
+  const fit = (b: number) => (b <= 1.7 ? "small" : "large");
+
+  return (
+    <div className="grid gap-1">
+      <label className="grid gap-1">
+        {t("myai.job.baseModel")}
+        <Select
+          value={typing ? OTHER : value}
+          onChange={(e) => (e.target.value === OTHER ? setOther(true) : (setOther(false), onChange(e.target.value)))}
+        >
+          {models.map((m) => (
+            <option key={m.repo} value={m.repo}>
+              {m.repo} · {m.params_b}B · {m.license}
+            </option>
+          ))}
+          <option value={OTHER}>{t("trainBase.other")}</option>
+        </Select>
+      </label>
+      {typing && (
+        <Input aria-label={t("trainBase.otherRepo")} placeholder="owner/model" value={value} onChange={(e) => onChange(e.target.value.trim())} />
+      )}
+      {known && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Pill>{t("trainBase.license", { license: known.license })}</Pill>
+          {known.note === "measured" && <Pill tone="ok">{t("trainBase.measured")}</Pill>}
+          {known.note === "thai_untested" && <Pill tone="warn">{t("trainBase.thaiUntested")}</Pill>}
+          {vramGb !== null && vramGb < 6 && fit(known.params_b) === "large" && <Pill tone="warn">{t("trainBase.tooBig")}</Pill>}
+          {!known.answers_only && <Pill>{t("trainBase.wholeText")}</Pill>}
+        </div>
+      )}
+      <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
+    </div>
+  );
+}

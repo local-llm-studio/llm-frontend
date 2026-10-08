@@ -6,8 +6,9 @@ import type { ChatDetail, ChatParams } from "./types";
 /** How the model is made: from zero, from a downloaded model, or taught by another AI. */
 export type AIMethod = "scratch" | "finetune" | "distill";
 export type AIStatus = "draft" | "ready" | "archived";
-export type BaseProvider = "ollama" | "lmstudio";
-export type TeacherProvider = BaseProvider | "myai";
+export type BaseProvider = "huggingface" | "ollama" | "lmstudio";
+/** a teacher must run here: an installed model, or one of the user's AIs */
+export type TeacherProvider = "ollama" | "lmstudio" | "myai";
 
 export interface AIDraft {
   name: string;
@@ -53,8 +54,8 @@ export interface MyAI extends AIDraft {
 export const BLANK_AI: AIDraft = {
   name: "",
   method: "finetune",
-  base_provider: null,
-  base_model: null,
+  base_provider: "huggingface",
+  base_model: "unsloth/Qwen2.5-0.5B-Instruct", // the measured default (BaseModelPicker.DEFAULT_BASE)
   teacher_provider: null,
   teacher_model: null,
   system_prompt: "",
