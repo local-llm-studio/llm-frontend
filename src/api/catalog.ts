@@ -4,7 +4,12 @@ import type { PullJob } from "./models";
 import type { ProviderName } from "./types";
 
 export interface CatalogModel {
-  repo: string;
+  /** Hugging Face repository (LM Studio list, Ollama hf.co entries use `model`). */
+  repo?: string;
+  /** Ollama: the name to pull (official library name or hf.co/...). */
+  model?: string;
+  /** A model with this name is already on the PC (best effort). */
+  installed: boolean;
   name: string;
   kind: "chat" | "embedding";
   /** The Q4_K_M file, in bytes. */
@@ -29,8 +34,12 @@ export interface RepoFiles {
   default: string | null;
 }
 
-export function useRecommended() {
-  return useQuery({ queryKey: ["catalog"], queryFn: () => api<{ models: CatalogModel[]; quantization: string }>("/api/catalog") });
+export function useRecommended(provider: ProviderName) {
+  return useQuery({
+    queryKey: ["catalog", provider],
+    queryFn: () =>
+      api<{ models: CatalogModel[]; quantization: string; reachable: boolean }>(`/api/catalog?provider=${provider}`),
+  });
 }
 
 /** Only runs for a query the user submitted (it asks huggingface.co). */
@@ -57,8 +66,10 @@ export function useRepoFiles(repo: string | null) {
 export function useCatalogDownload() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: { provider: ProviderName; repo: string; quantization?: string }) =>
+    mutationFn: (body: { provider: ProviderName; repo?: string; model?: string; quantization?: string }) =>
       api<PullJob>("/api/catalog/download", { method: "POST", body: JSON.stringify(body) }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["pulls"] }),
   });
 }
+
+export const catalogKey = (m: CatalogModel) => m.model ?? m.repo ?? "";

@@ -12,12 +12,14 @@ function stub() {
       const method = init?.method ?? "GET";
       calls.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null });
       const json = (d: unknown) => new Response(JSON.stringify(d));
-      if (url === "/api/catalog")
+      if (url === "/api/catalog?provider=lmstudio")
         return json({
+          reachable: true,
           quantization: "Q4_K_M",
           models: [
-            { repo: "Qwen/Qwen3-4B-GGUF", name: "Qwen3 4B", kind: "chat", size: 2_497_280_256, license: "apache-2.0", tags: ["tools"] },
-            { repo: "aisingapore/SEA-8B", name: "SEA-LION 8B", kind: "chat", size: 4_920_735_840, license: "llama3.1", tags: ["sea", "large"] },
+            { repo: "Qwen/Qwen3-4B-GGUF", name: "Qwen3 4B", kind: "chat", size: 2_497_280_256, license: "apache-2.0", tags: ["tools"], installed: false },
+            { repo: "unsloth/gemma-4-E2B-it-GGUF", name: "Gemma 4 E2B", kind: "chat", size: 3e9, license: "apache-2.0", tags: [], installed: true },
+            { repo: "aisingapore/SEA-8B", name: "SEA-LION 8B", kind: "chat", size: 4_920_735_840, license: "llama3.1", tags: ["sea", "large"], installed: false },
           ],
         });
       if (url === "/api/system")
@@ -48,6 +50,9 @@ describe("model catalog", () => {
     );
     const qwen = (await screen.findByText("Qwen3 4B")).closest("li")!;
     expect(within(qwen).getByText("Tools (Agent mode)")).toBeInTheDocument();
+    const gemma = screen.getByText("Gemma 4 E2B").closest("li")!;
+    expect(within(gemma).getByText("Installed")).toBeInTheDocument();
+    expect(within(gemma).queryByRole("button", { name: "Download" })).toBeNull();
     const sea = screen.getByText("SEA-LION 8B").closest("li")!;
     expect(await within(sea).findByText(/run partly on the CPU/)).toBeInTheDocument();
     expect(calls.some((c) => c.url.startsWith("/api/catalog/search"))).toBe(false); // nothing sent until Search

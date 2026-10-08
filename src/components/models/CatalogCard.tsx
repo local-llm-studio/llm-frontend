@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type CatalogModel, useCatalogDownload, useCatalogSearch, useRecommended, useRepoFiles } from "@/api/catalog";
+import { type CatalogModel, catalogKey, useCatalogDownload, useCatalogSearch, useRecommended, useRepoFiles } from "@/api/catalog";
 import { errorMessage } from "@/api/client";
 import { useSystem } from "@/api/system";
 import type { ProviderName } from "@/api/types";
@@ -14,7 +14,7 @@ const TAG_TONE: Record<string, "ok" | "warn" | "default"> = { th: "ok", sea: "ok
 /** Models you can download with one click (a checked list), or found by searching Hugging Face. */
 export function CatalogCard({ provider }: { provider: ProviderName }) {
   const { t, i18n } = useTranslation();
-  const recommended = useRecommended();
+  const recommended = useRecommended(provider);
   const download = useCatalogDownload();
   const system = useSystem().data;
   const gpu = system?.gpu;
@@ -25,6 +25,8 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
   const [query, setQuery] = useState("");
   const gb = (b: number) => formatGB(b, i18n.language);
   const get = (repo: string, quantization?: string) => download.mutate({ provider, repo, quantization });
+  const getEntry = (m: CatalogModel) =>
+    m.model ? download.mutate({ provider, model: m.model }) : get(m.repo ?? "");
 
   return (
     <Card className="grid gap-3 text-[12.5px]">
@@ -35,7 +37,7 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
 
       <ul className="grid gap-2 md:grid-cols-2" aria-label={t("catalog.recommended")}>
         {(recommended.data?.models ?? []).map((m) => (
-          <RecommendedRow key={m.repo} m={m} vram={vram} free={free} gb={gb} busy={download.isPending} onDownload={() => get(m.repo)} />
+          <RecommendedRow key={catalogKey(m)} m={m} vram={vram} free={free} gb={gb} busy={download.isPending} onDownload={() => getEntry(m)} />
         ))}
       </ul>
 
@@ -57,7 +59,10 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
           {t("catalog.searchButton")}
         </Button>
       </form>
-      <p className="text-mute">{t("catalog.searchHint")}</p>
+      <p className="text-mute">
+        {t("catalog.searchHint")}
+        {provider === "ollama" && ` ${t("catalog.ollamaHfNote")}`}
+      </p>
       {query && <SearchResults query={query} free={free} gb={gb} onDownload={get} busy={download.isPending} />}
     </Card>
   );
@@ -87,9 +92,13 @@ function RecommendedRow({
         <span className="text-[13px] font-semibold">{m.name}</span>
         <span className="text-mute">{t("models.gb", { value: gb(m.size) })}</span>
         <span className="flex-1" />
-        <Button size="sm" variant="primary" disabled={busy || noSpace} onClick={onDownload}>
-          {t("models.downloadButton")}
-        </Button>
+        {m.installed ? (
+          <Pill tone="ok">{t("catalog.installed")}</Pill>
+        ) : (
+          <Button size="sm" variant="primary" disabled={busy || noSpace} onClick={onDownload}>
+            {t("models.downloadButton")}
+          </Button>
+        )}
       </div>
       <div className="flex flex-wrap gap-1">
         {m.kind === "embedding" && <Pill>{t("catalog.tags.embedding")}</Pill>}
@@ -100,7 +109,7 @@ function RecommendedRow({
         ))}
       </div>
       <span className="text-mute wrap-anywhere">
-        {m.repo} · {m.license ? t("catalog.license", { license: m.license }) : t("catalog.licenseSeeCard")}
+        {catalogKey(m)} · {m.license ? t("catalog.license", { license: m.license }) : t("catalog.licenseSeeCard")}
       </span>
       {tooBigForGpu && <span className="text-warn">{t("catalog.tooBigForGpu")}</span>}
       {noSpace && <span className="text-rec">{t("catalog.noSpace")}</span>}

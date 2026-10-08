@@ -426,7 +426,9 @@
     "loaded": "Loaded",
     "unload": "Unload",
     "delete": "Delete",
-    "confirmDelete": "Delete for good"
+    "confirmDelete": "Delete for good",
+    "downloads": "Downloads",
+    "byName": "Download by exact name…"
   },
   "compare": {
     "title": "Compare models",
@@ -941,7 +943,9 @@
       "sea": "Southeast Asian languages",
       "small": "Small and fast",
       "large": "Needs more memory"
-    }
+    },
+    "installed": "Installed",
+    "ollamaHfNote": "In Ollama, image support of models from Hugging Face may not work; the recommended list uses Ollama's own library where possible."
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

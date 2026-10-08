@@ -42,8 +42,13 @@ export function ModelsPage() {
           {provider && !provider.reachable && (
             <ErrorBanner>{errorText(t, "PROVIDER_UNREACHABLE", { provider: name, url: provider.base_url })}</ErrorBanner>
           )}
-          {provider?.capabilities.can_pull && <DownloadCard provider={name} caps={provider.capabilities} />}
-          {provider?.capabilities.can_pull && <CatalogCard provider={name} />}
+          {/* Downloads only while the provider runs: otherwise every button would fail. */}
+          {provider?.reachable && provider.capabilities.can_pull && (
+            <>
+              <CatalogCard provider={name} />
+              <DownloadCard provider={name} caps={provider.capabilities} />
+            </>
+          )}
           <InstalledCard provider={name} caps={provider?.capabilities} />
         </div>
       </div>
@@ -81,7 +86,9 @@ function DownloadCard({ provider, caps }: { provider: ProviderName; caps: Capabi
 
   return (
     <Card className="grid gap-2.5">
-      <CardTitle>{t("models.download")}</CardTitle>
+      <CardTitle>{t("models.downloads")}</CardTitle>
+      <details>
+        <summary className="cursor-pointer text-[12.5px] text-mute">{t("models.byName")}</summary>
       <form
         className="flex flex-wrap gap-2"
         onSubmit={(e) => {
@@ -100,6 +107,7 @@ function DownloadCard({ provider, caps }: { provider: ProviderName; caps: Capabi
           {t("models.downloadButton")}
         </Button>
       </form>
+      </details>
       <p className="text-[12.5px] text-mute wrap-anywhere">
         {t(provider === "ollama" ? "models.hintOllama" : "models.hintLmstudio")}
         {disk && ` ${t("models.folder", { path: disk.path })}`}

@@ -779,6 +779,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "catalog.installed": {
+    "where": "Models page: recommended models to download, Hugging Face search, file size choice",
+    "element": "button",
+    "maxLength": 20
+  },
   "catalog.intro": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "message",
@@ -808,6 +813,11 @@
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "label",
     "maxLength": 44
+  },
+  "catalog.ollamaHfNote": {
+    "where": "Models page: recommended models to download, Hugging Face search, file size choice",
+    "element": "message",
+    "maxLength": 240
   },
   "catalog.quantHint": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
@@ -2869,6 +2879,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "models.byName": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "label",
+    "maxLength": 40
+  },
   "models.cancelInProvider": {
     "where": "Models page (download, delete, unload models)",
     "element": "label",
@@ -2900,6 +2915,11 @@
     "maxLength": 26
   },
   "models.downloadButton": {
+    "where": "Models page (download, delete, unload models)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "models.downloads": {
     "where": "Models page (download, delete, unload models)",
     "element": "button",
     "maxLength": 20
