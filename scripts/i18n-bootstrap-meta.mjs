@@ -34,6 +34,7 @@ const WHERE = {
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
   backup: "Settings > Backup card (backup, schedule, restore)",
+  templates: "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
   errors: "Error banners and messages",
 };
 

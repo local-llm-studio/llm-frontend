@@ -1649,6 +1649,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TEMPLATE_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TOOL_CALLING_UNSUPPORTED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1660,6 +1665,11 @@
     "maxLength": 240
   },
   "errors.TOO_MANY_ITEMS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TOO_MANY_TEMPLATES": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -2218,6 +2228,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 20
+  },
+  "nav.templates": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 23
   },
   "panel.contextLength": {
     "where": "Chat settings panel (right column)",
@@ -3128,6 +3143,166 @@
     "where": "Settings > System card",
     "element": "label",
     "maxLength": 47
+  },
+  "templates.delete": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.deleteYes": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.edit": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.editTitle": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "templates.empty": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 21
+  },
+  "templates.export": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.import": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.imported": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "label",
+    "maxLength": 106
+  },
+  "templates.intro": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "templates.keepChatModel": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 34
+  },
+  "templates.manage": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 28
+  },
+  "templates.name": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.new": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.newChatFrom": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "label",
+    "maxLength": 40
+  },
+  "templates.newTitle": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "templates.savedFromChat": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "label",
+    "maxLength": 45
+  },
+  "templates.saveFromChat": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 26
+  },
+  "templates.search": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 26
+  },
+  "templates.starters.laoWriter.name": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 29
+  },
+  "templates.starters.laoWriter.prompt": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "message",
+    "maxLength": 348
+  },
+  "templates.starters.reviewer.name": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 21
+  },
+  "templates.starters.reviewer.prompt": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "message",
+    "maxLength": 416
+  },
+  "templates.starters.summarizer.name": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.starters.summarizer.prompt": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "message",
+    "maxLength": 332
+  },
+  "templates.starters.translator.name": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 34
+  },
+  "templates.starters.translator.prompt": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "message",
+    "maxLength": 405
+  },
+  "templates.starterTag": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.tags": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.tagsPlaceholder": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "templates.temperature": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "templates.title": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "templates.useInNewChat": {
+    "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
   },
   "voice.autoSend": {
     "where": "Chat page voice controls / Settings > Voice",

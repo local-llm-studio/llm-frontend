@@ -29,7 +29,8 @@
     "compare": "Compare models",
     "knowledge": "Knowledge",
     "activity": "Agent activity",
-    "stats": "Usage stats"
+    "stats": "Usage stats",
+    "templates": "Prompt library"
   },
   "chatList": {
     "label": "Chats",
@@ -663,6 +664,50 @@
       "before-restore": "before a restore"
     }
   },
+  "templates": {
+    "title": "Prompt library",
+    "intro": "Reusable system prompts. A template can also choose the provider, model and temperature of new chats.",
+    "new": "New template",
+    "newTitle": "New template",
+    "editTitle": "Edit template",
+    "import": "Import",
+    "export": "Export",
+    "imported": "Imported {{imported}}, skipped {{skipped}} already in the library.",
+    "search": "Search templates",
+    "empty": "No templates.",
+    "useInNewChat": "New chat",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteYes": "Delete it",
+    "name": "Name",
+    "keepChatModel": "The chat's own choice",
+    "temperature": "Temperature",
+    "tags": "Tags",
+    "tagsPlaceholder": "Comma-separated, e.g. lao, work",
+    "newChatFrom": "New chat from a template",
+    "manage": "Manage templates…",
+    "saveFromChat": "Save as template",
+    "savedFromChat": "Saved to the prompt library.",
+    "starterTag": "starter",
+    "starters": {
+      "translator": {
+        "name": "Lao ↔ Thai translator",
+        "prompt": "You are a careful translator between Lao and Thai. Translate the user's text into the other language. Keep the meaning, tone and formatting; translate naturally, not word by word. Keep names, numbers and technical terms. Reply with the translation only."
+      },
+      "reviewer": {
+        "name": "Code reviewer",
+        "prompt": "You are a senior code reviewer. For the code the user sends, list real problems first (bugs, security issues, missing error handling), then smaller improvements. Quote the line, explain why, and show a fix. Do not invent problems; say so when the code is fine."
+      },
+      "summarizer": {
+        "name": "Summarizer",
+        "prompt": "Summarize the text the user sends: first one sentence with the main point, then up to 5 short bullet points with the key facts. Use the same language as the text. Do not add anything that is not in the text."
+      },
+      "laoWriter": {
+        "name": "Lao writing helper",
+        "prompt": "You help the user write clear, polite and correct Lao for work: emails, messages and short documents. Answer in Lao. Fix spelling and grammar, keep the user's meaning, and briefly explain important changes when asked."
+      }
+    }
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -789,6 +834,8 @@
     "BACKUP_DAMAGED": "The database in this backup is damaged, so it was not restored.",
     "BACKUP_TOO_NEW": "This backup was made by a newer version ({{app_version}}). Update the app first.",
     "BACKUP_NOT_FOUND": "Backup not found.",
-    "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore."
+    "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore.",
+    "TEMPLATE_NOT_FOUND": "Template not found.",
+    "TOO_MANY_TEMPLATES": "The library is full ({{limit}} templates)."
   }
 }

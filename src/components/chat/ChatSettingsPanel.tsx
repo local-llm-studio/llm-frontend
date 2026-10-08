@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { useChatAgentState } from "@/api/agent";
+import { useSaveTemplate } from "@/api/templates";
+import { useState } from "react";
 import { useChat, useModels, useProviders, useSummarize, useUpdateChat } from "@/api/chats";
 import { useKnowledgeStatus } from "@/api/knowledge";
 import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
-import { Select } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { MODEL_SELECT_ID } from "@/pages/ChatPage";
 import { ContextMeter } from "./ContextMeter";
 import { ParamFields } from "./ParamFields";
@@ -95,6 +97,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       </div>
 
       <SystemPromptField chatId={chat.id} value={chat.system_prompt} />
+      <SaveAsTemplate chat={chat} />
 
       <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
 
@@ -202,5 +205,56 @@ function AgentSwitch({ chat }: { chat: ChatDetail }) {
         )}
       </span>
     </label>
+  );
+}
+
+/** Keep this chat's system prompt, model and settings in the prompt library. */
+function SaveAsTemplate({ chat }: { chat: ChatDetail }) {
+  const { t } = useTranslation();
+  const save = useSaveTemplate();
+  const [name, setName] = useState<string | null>(null);
+  if (name === null)
+    return (
+      <div className="grid gap-1 text-[12.5px]">
+        <Button size="sm" className="justify-self-start" disabled={!chat.system_prompt.trim()} onClick={() => setName(chat.title)}>
+          {t("templates.saveFromChat")}
+        </Button>
+        {save.isSuccess && <span className="text-ok">{t("templates.savedFromChat")}</span>}
+      </div>
+    );
+  return (
+    <form
+      className="grid gap-1.5 text-[12.5px]"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save.mutate(
+          {
+            draft: {
+              name: name.trim(),
+              system_prompt: chat.system_prompt,
+              provider: chat.provider,
+              model: chat.model,
+              params: chat.params,
+              tags: [],
+            },
+          },
+          { onSuccess: () => setName(null) },
+        );
+      }}
+    >
+      <label className="grid gap-1 text-mute">
+        {t("templates.name")}
+        <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />
+      </label>
+      {save.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, save.error)}</span>}
+      <div className="flex gap-1.5">
+        <Button size="sm" type="submit" variant="primary" disabled={!name.trim() || save.isPending}>
+          {t("common.save")}
+        </Button>
+        <Button size="sm" type="button" onClick={() => setName(null)}>
+          {t("common.cancel")}
+        </Button>
+      </div>
+    </form>
   );
 }
