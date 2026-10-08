@@ -18,6 +18,7 @@ export interface SettingsValues {
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;
+  "memory.propose": boolean;
   "backup.folder": string;
   "backup.schedule": "off" | "daily" | "weekly";
   "backup.keep": 3 | 7 | 14 | 30;

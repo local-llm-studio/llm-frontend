@@ -34,6 +34,7 @@ const WHERE = {
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
   backup: "Settings > Backup card (backup, schedule, restore)",
+  memory: "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
   templates: "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
   errors: "Error banners and messages",
 };
@@ -55,6 +56,8 @@ export function priorityFor(key) {
   if (ns === "voice") return P1_VOICE.test(key) ? "P1" : "P2";
   if (ns === "review") return P1_REVIEW.test(key) ? "P1" : "P2";
   if (ns === "agent") return P1_AGENT.test(key) ? "P1" : "P2";
+  // The proposal card under an answer and the chat switch are part of chatting.
+  if (ns === "memory") return /^memory\.(rememberThis|proposalLabel|accept|reject|edit|fact|saveAnyway|secretWarning|secretReasons\..*|useInChat|useInChatHint)$/.test(key) ? "P1" : "P2";
   if (P1_NAMESPACES.has(ns)) return "P1";
   if (P3_NAMESPACES.has(ns)) return "P3";
   return "P2";

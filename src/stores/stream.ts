@@ -103,6 +103,7 @@ export const useStream = create<StreamState>((set, get) => {
           onThinking: () => set({ thinking: true }),
           onSummarizing: () => set({ summarizing: true }),
           onTitle: () => void refresh(),
+          onMemory: () => void refresh(),
           onDone: (result) => {
             void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);

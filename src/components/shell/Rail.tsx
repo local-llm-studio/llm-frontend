@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, BookOpen, Boxes, ClipboardCheck, Columns3, MessageSquare, ScrollText, Settings } from "lucide-react";
+import { BarChart3, BookMarked, BookOpen, Brain, Boxes, ClipboardCheck, Columns3, MessageSquare, ScrollText, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type Page, useUi } from "@/stores/ui";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ const ITEMS: { page: Page; icon: typeof MessageSquare; label: string }[] = [
   { page: "templates", icon: BookMarked, label: "nav.templates" },
   { page: "models", icon: Boxes, label: "nav.models" },
   { page: "knowledge", icon: BookOpen, label: "nav.knowledge" },
+  { page: "memory", icon: Brain, label: "nav.memory" },
   { page: "review", icon: ClipboardCheck, label: "nav.review" },
   { page: "activity", icon: ScrollText, label: "nav.activity" },
   { page: "stats", icon: BarChart3, label: "nav.stats" },

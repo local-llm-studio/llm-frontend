@@ -14,6 +14,8 @@ export interface StreamHandlers {
   onSummarizing?: () => void;
   /** Sent after "done" when the model named a new chat. */
   onTitle?: (title: string) => void;
+  /** After "done": facts the model suggested remembering (the saved answer no longer has the tags). */
+  onMemory?: () => void;
   /** Agent mode: a tool call waits for the user's decision. */
   onToolPending?: (call: PendingCall) => void;
   /** Agent mode: a call is running, or has an outcome (done, denied, failed…). */
@@ -72,6 +74,7 @@ function dispatch(block: string, h: StreamHandlers) {
   else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
   else if (event === "summarizing") h.onSummarizing?.();
   else if (event === "title") h.onTitle?.(payload.title);
+  else if (event === "memory") h.onMemory?.();
   else if (event === "tool_pending") h.onToolPending?.(payload);
   else if (event === "tool_running" || event === "tool_result") h.onToolUpdate?.(payload);
 }

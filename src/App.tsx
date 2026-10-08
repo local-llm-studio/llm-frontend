@@ -12,6 +12,7 @@ import { ActivityPage } from "@/pages/ActivityPage";
 import { ChatPage } from "@/pages/ChatPage";
 import { ComparePage } from "@/pages/ComparePage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
+import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
@@ -73,5 +74,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "activity") return <ActivityPage />;
   if (page === "stats") return <StatsPage />;
   if (page === "templates") return <TemplatesPage />;
+  if (page === "memory") return <MemoryPage />;
   return <SettingsPage />;
 }

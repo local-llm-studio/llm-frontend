@@ -1379,6 +1379,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MEMORY_LOOKS_SECRET": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MEMORY_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MESSAGE_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1969,6 +1979,146 @@
     "element": "option",
     "maxLength": 40
   },
+  "memory.accept": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.add": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.addLabel": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "memory.addPlaceholder": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "memory.delete": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.deleteYes": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.edit": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.empty": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 21
+  },
+  "memory.enabled": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 21
+  },
+  "memory.enabledHint": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "memory.fact": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.intro": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "message",
+    "maxLength": 327
+  },
+  "memory.proposalLabel": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "memory.propose": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "label",
+    "maxLength": 58
+  },
+  "memory.proposeHint": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "tooltip",
+    "maxLength": 122
+  },
+  "memory.reject": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.rememberThis": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 23
+  },
+  "memory.saveAnyway": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.search": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 21
+  },
+  "memory.secretReasons.card_number": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 21
+  },
+  "memory.secretReasons.email_password": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.secretReasons.id_number": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 34
+  },
+  "memory.secretReasons.key": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 23
+  },
+  "memory.secretReasons.password": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.secretWarning": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "message",
+    "maxLength": 240
+  },
+  "memory.title": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "memory.useInChat": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "memory.useInChatHint": {
+    "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
+    "element": "tooltip",
+    "maxLength": 120
+  },
   "message.branch": {
     "where": "Chat page, message and its buttons",
     "element": "button",
@@ -2208,6 +2358,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 24
+  },
+  "nav.memory": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
   },
   "nav.models": {
     "where": "Left icon rail",

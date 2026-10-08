@@ -30,7 +30,8 @@
     "knowledge": "Knowledge",
     "activity": "Agent activity",
     "stats": "Usage stats",
-    "templates": "Prompt library"
+    "templates": "Prompt library",
+    "memory": "Memory"
   },
   "chatList": {
     "label": "Chats",
@@ -708,6 +709,38 @@
       }
     }
   },
+  "memory": {
+    "title": "Long-term memory",
+    "intro": "Facts about you that chats can use. Nothing is saved without your OK: add facts here, or accept the ones a model suggests under an answer. Enabled facts go into the system prompt of chats that use memory.",
+    "propose": "Let models suggest facts to remember",
+    "proposeHint": "A suggestion appears under the answer; it is saved only if you press Accept.",
+    "addLabel": "New fact",
+    "addPlaceholder": "e.g. I work in Vientiane and prefer answers in Lao",
+    "add": "Add",
+    "search": "Search memory",
+    "empty": "No facts yet.",
+    "fact": "Fact",
+    "enabled": "Used in chats",
+    "enabledHint": "Off: kept, but not given to the model",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteYes": "Delete it",
+    "rememberThis": "Remember this?",
+    "proposalLabel": "Fact suggested by the model",
+    "accept": "Accept",
+    "reject": "Reject",
+    "saveAnyway": "Save anyway",
+    "secretWarning": "This looks like a secret ({{reasons}}). Memories are stored as plain text and sent to the model. Save it only if you are sure.",
+    "secretReasons": {
+      "password": "a password",
+      "key": "a key or token",
+      "card_number": "a card number",
+      "id_number": "an ID or phone number",
+      "email_password": "a login"
+    },
+    "useInChat": "Use memory",
+    "useInChatHint": "Approved facts from the Memory page go into this chat's prompt."
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -836,6 +869,8 @@
     "BACKUP_NOT_FOUND": "Backup not found.",
     "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore.",
     "TEMPLATE_NOT_FOUND": "Template not found.",
-    "TOO_MANY_TEMPLATES": "The library is full ({{limit}} templates)."
+    "TOO_MANY_TEMPLATES": "The library is full ({{limit}} templates).",
+    "MEMORY_LOOKS_SECRET": "This looks like a secret, so it was not saved.",
+    "MEMORY_NOT_FOUND": "Memory not found."
   }
 }

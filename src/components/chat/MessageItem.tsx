@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { formatNumber } from "@/lib/format";
 import { CopyButton } from "./CopyButton";
+import { MemoryProposals } from "./MemoryProposals";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { Markdown } from "./Markdown";
@@ -225,7 +226,12 @@ export function MessageItem(props: Props) {
       )}
       {m.content &&
         // While streaming, plain text avoids re-parsing Markdown on every token.
-        (isStreaming ? <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div> : <Markdown text={m.content} />)}
+        (isStreaming ? (
+          // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
+          <div className="whitespace-pre-wrap wrap-anywhere">{m.content.replace(/<remember>[\s\S]*?(<\/remember>|$)/gi, "")}</div>
+        ) : (
+          <Markdown text={m.content} />
+        ))}
       {isStreaming && (
         <span aria-hidden className="text-acc motion-safe:animate-pulse">
           ▮
@@ -295,6 +301,9 @@ export function MessageItem(props: Props) {
         )}
       </div>
       {m.sources && <SourcesList sources={m.sources} />}
+      {!isStreaming && !!m.memory_proposals?.length && (
+        <MemoryProposals messageId={m.id} chatId={m.chat_id} proposals={m.memory_proposals} />
+      )}
       {correcting && (
         <CorrectionEditor
           initial={{

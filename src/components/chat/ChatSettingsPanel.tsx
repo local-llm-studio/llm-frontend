@@ -106,6 +106,19 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
 
+      <label className="flex items-start gap-2 text-[12.5px]">
+        <input
+          type="checkbox"
+          className="mt-0.5"
+          checked={chat.use_memory}
+          onChange={(e) => update.mutate({ use_memory: e.target.checked })}
+        />
+        <span>
+          {t("memory.useInChat")}
+          <span className="block text-mute">{t("memory.useInChatHint")}</span>
+        </span>
+      </label>
+
       <AgentSwitch chat={chat} />
 
       <label className="flex items-start gap-2 text-[12.5px]">

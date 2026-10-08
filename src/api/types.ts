@@ -23,6 +23,8 @@ export interface Message {
   sources?: Sources | null;
   /** Agent mode: the tool calls the model proposed in this reply, in order. */
   tool_calls?: ToolCallRecord[];
+  /** Facts the model suggested remembering; saved only if the user accepts. */
+  memory_proposals?: string[];
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */
@@ -55,6 +57,8 @@ export interface ChatSummary {
   use_knowledge: boolean;
   /** Agent mode: the model may propose tool calls (off by default). */
   agent_mode: boolean;
+  /** Approved long-term memories go into this chat's system prompt. */
+  use_memory: boolean;
   /** "Allow for this chat" choices made in the confirmation dialog. */
   agent_grants: { tools: string[]; folders: string[] } | null;
   /** Older messages folded into a summary for the model (long chats). */
