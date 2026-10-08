@@ -126,7 +126,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-warn wrap-anywhere">{t("myai.job.noEnv", { path: status.python })}</span>
           <Button size="sm" variant="primary" onClick={() => useUi.getState().setPage("overview")}>
-            {t("setup.open")}
+            {t("trainSetup.open")}
           </Button>
         </div>
       )}

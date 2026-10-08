@@ -13,8 +13,8 @@ const CUDA_TAGS = ["cu126", "cu128"];
 
 function Mark({ ok }: { ok: boolean | null }) {
   const { t } = useTranslation();
-  if (ok === null) return <Pill>{t("setup.unknown")}</Pill>;
-  return <Pill tone={ok ? "ok" : "warn"}>{ok ? t("setup.done") : t("setup.todo")}</Pill>;
+  if (ok === null) return <Pill>{t("trainSetup.unknown")}</Pill>;
+  return <Pill tone={ok ? "ok" : "warn"}>{ok ? t("trainSetup.done") : t("trainSetup.todo")}</Pill>;
 }
 
 /** First-time setup for training, step by step. Each step shows what this PC has now and runs
@@ -61,11 +61,11 @@ export function GetReady() {
           </Button>
           {gpu && (
             <span className="wrap-anywhere">
-              {t("setup.gpu", { name: gpu.name, vram: formatGB(gpu.vram_total_bytes, i18n.language, 0), cc: gpu.capability?.join(".") ?? "?" })}
+              {t("trainSetup.gpu", { name: gpu.name, vram: formatGB(gpu.vram_total_bytes, i18n.language, 0), cc: gpu.capability?.join(".") ?? "?" })}
             </span>
           )}
-          {report && !gpu && <span className="text-rec">{t("setup.noGpu")}</span>}
-          {gpuOk && gpu && gpu.vram_total_bytes < 6 * 2 ** 30 && <span className="text-mute wrap-anywhere">{t("setup.smallGpu")}</span>}
+          {report && !gpu && <span className="text-rec">{t("trainSetup.noGpu")}</span>}
+          {gpuOk && gpu && gpu.vram_total_bytes < 6 * 2 ** 30 && <span className="text-mute wrap-anywhere">{t("trainSetup.smallGpu")}</span>}
           {checkError && <span className="text-rec wrap-anywhere">{checkError}</span>}
         </>
       ),
@@ -73,7 +73,7 @@ export function GetReady() {
     {
       key: "vs",
       ok: s?.visual_cpp ?? null,
-      body: !s?.visual_cpp && <span className="text-mute wrap-anywhere">{t("setup.vsHow")}</span>,
+      body: !s?.visual_cpp && <span className="text-mute wrap-anywhere">{t("trainSetup.vsHow")}</span>,
     },
     {
       key: "env",
@@ -89,9 +89,9 @@ export function GetReady() {
             </Select>
           </label>
           <Button size="sm" variant={s?.python_found ? "default" : "primary"} disabled={running} onClick={() => setConfirm("train_env")}>
-            {s?.python_found ? t("setup.reinstall") : t("setup.install")}
+            {s?.python_found ? t("trainSetup.reinstall") : t("trainSetup.install")}
           </Button>
-          <span className="text-mute wrap-anywhere">{t("setup.envHint")}</span>
+          <span className="text-mute wrap-anywhere">{t("trainSetup.envHint")}</span>
         </>
       ),
     },
@@ -101,10 +101,10 @@ export function GetReady() {
       body: (
         <>
           <Button size="sm" disabled={running || !s?.git} onClick={() => setConfirm("llama_cpp")}>
-            {t("setup.setUp")}
+            {t("trainSetup.setUp")}
           </Button>
-          {s && !s.git && <span className="text-warn wrap-anywhere">{t("setup.needGit")}</span>}
-          <span className="text-mute wrap-anywhere">{t("setup.ggufHint")}</span>
+          {s && !s.git && <span className="text-warn wrap-anywhere">{t("trainSetup.needGit")}</span>}
+          <span className="text-mute wrap-anywhere">{t("trainSetup.ggufHint")}</span>
         </>
       ),
     },
@@ -113,7 +113,7 @@ export function GetReady() {
       ok: s ? s.python_found && s.llama_cpp : null,
       body: (
         <Button size="sm" variant="primary" onClick={() => setPage("myai")}>
-          {t("setup.toMyAi")}
+          {t("trainSetup.toMyAi")}
         </Button>
       ),
     },
@@ -121,14 +121,14 @@ export function GetReady() {
 
   return (
     <Card className="grid gap-3">
-      <CardTitle>{t("setup.title")}</CardTitle>
-      <p className="text-mute wrap-anywhere">{t("setup.intro")}</p>
+      <CardTitle>{t("trainSetup.title")}</CardTitle>
+      <p className="text-mute wrap-anywhere">{t("trainSetup.intro")}</p>
       <ol className="grid gap-2.5">
         {steps.map((step, i) => (
           <li key={step.key} className="grid gap-1.5 rounded-md border border-line p-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">
-                {i + 1}. {t(`setup.steps.${step.key}`)}
+                {i + 1}. {t(`trainSetup.steps.${step.key}`)}
               </span>
               <Mark ok={step.ok} />
             </div>
@@ -138,11 +138,11 @@ export function GetReady() {
       </ol>
 
       {confirm && (
-        <div role="alertdialog" aria-label={t("setup.confirmTitle")} className="grid gap-2 rounded-md border border-warn p-2.5">
+        <div role="alertdialog" aria-label={t("trainSetup.confirmTitle")} className="grid gap-2 rounded-md border border-warn p-2.5">
           <span className="wrap-anywhere">{t(confirm === "train_env" ? "setup.confirmEnv" : "setup.confirmGguf")}</span>
           <div className="flex gap-2">
             <Button size="sm" variant="primary" onClick={() => start(confirm)}>
-              {t("setup.confirmYes")}
+              {t("trainSetup.confirmYes")}
             </Button>
             <Button size="sm" onClick={() => setConfirm(null)}>
               {t("common.cancel")}
@@ -166,7 +166,7 @@ function Terminal({ task, onStop }: { task: SetupTask; onStop: () => void }) {
   return (
     <div className="grid gap-1.5" role="status">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-semibold">{t(`setup.tasks.${task.task}`)}</span>
+        <span className="font-semibold">{t(`trainSetup.tasks.${task.task}`)}</span>
         <Pill tone={task.status === "finished" ? "ok" : task.status === "running" ? "warn" : "default"}>{t(`myai.jobStatus.${task.status}`)}</Pill>
         {task.status === "running" && (
           <Button size="sm" variant="danger" onClick={onStop}>
@@ -176,12 +176,12 @@ function Terminal({ task, onStop }: { task: SetupTask; onStop: () => void }) {
       </div>
       <pre
         ref={box}
-        aria-label={t("setup.output")}
+        aria-label={t("trainSetup.output")}
         className={cn("max-h-72 overflow-auto rounded bg-code p-2 text-[11px] whitespace-pre-wrap text-code-ink", "wrap-anywhere")}
       >
         {task.output.join("\n")}
       </pre>
-      {task.status === "failed" && <span className="text-rec wrap-anywhere">{t("setup.failed")}</span>}
+      {task.status === "failed" && <span className="text-rec wrap-anywhere">{t("trainSetup.failed")}</span>}
     </div>
   );
 }
