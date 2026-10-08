@@ -1116,7 +1116,10 @@
       "none": "No training yet.",
       "resume": "Resume",
       "compareVersions": "Compare versions (Evaluate)",
-      "needEvalSet": "Choose an evaluation set in Edit first."
+      "needEvalSet": "Choose an evaluation set in Edit first.",
+      "deleteRun": "Delete {{run}}",
+      "deleteWhat": "Delete this run? Frees {{size}} GB: its GGUF (it leaves LM Studio's list), checkpoints and trained version.",
+      "deleteChats": "{{count}} chat(s) use it: they move to the newest trained version left."
     },
     "runStatus": {
       "finished": "Finished",
@@ -1380,6 +1383,7 @@
     "NO_CHECKPOINT": "This run has no checkpoint to resume from.",
     "RESTART_BUSY": "Training or a setup step is running; restart after it ends.",
     "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat.",
-    "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org."
+    "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org.",
+    "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again."
   }
 }

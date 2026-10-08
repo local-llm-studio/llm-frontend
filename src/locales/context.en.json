@@ -1774,6 +1774,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MYAI_FILE_IN_USE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MYAI_FOLDER_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3773,6 +3778,21 @@
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
     "element": "label",
     "maxLength": 44
+  },
+  "myai.runs.deleteChats": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.runs.deleteRun": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.runs.deleteWhat": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
   },
   "myai.runs.needEvalSet": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",

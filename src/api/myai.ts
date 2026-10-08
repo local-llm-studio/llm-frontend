@@ -340,3 +340,19 @@ export function useStopSetup() {
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
   });
 }
+
+export const deleteRunPreview = (id: string, run: string) =>
+  api<{ bytes: number; gguf: string | null; registered: boolean; chats: number }>(`/api/myai/${id}/runs/${run}/delete-preview`);
+
+/** Delete a run: its GGUF (gone from LM Studio), checkpoints and trained version. */
+export function useDeleteRun(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (run: string) =>
+      api<{ deleted: string; bytes: number; chats_moved: number }>(`/api/myai/${id}/runs/${run}`, { method: "DELETE" }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: KEY });
+      void qc.invalidateQueries({ queryKey: ["chat"] });
+    },
+  });
+}

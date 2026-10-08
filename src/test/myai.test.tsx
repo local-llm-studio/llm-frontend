@@ -130,6 +130,8 @@ describe("Train panel", () => {
           return json([{ run: "run-001", status: "finished", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 2,
             measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, metrics: { eval_loss: 1 }, exported: true, error: null }]);
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
+        if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
+        if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
         if (url.endsWith("/train")) return json({ status: "running" });
         return json(AI({ trained: true }));
       }),
@@ -151,6 +153,12 @@ describe("Train panel", () => {
     expect(await screen.findByText(/10 min, peak VRAM 3 GB/)).toBeInTheDocument();
     fireEvent.click(await screen.findByRole("button", { name: "Register" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/myai/a1/register" && c.method === "POST")).toBe(true));
+    // delete a run: says what goes first
+    fireEvent.click(screen.getByRole("button", { name: "Delete run-001" }));
+    expect(await screen.findByText(/Frees 1.5 GB/)).toHaveTextContent(/2 chat\(s\) use it/);
+    expect(calls.some((c) => c.method === "DELETE")).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/myai/a1/runs/run-001" && c.method === "DELETE")).toBe(true));
     // the same steps by hand, with this AI's folder
     expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
   });

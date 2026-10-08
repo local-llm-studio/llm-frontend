@@ -6,7 +6,9 @@ import {
   type MyAI,
   type TrainBody,
   trainingDoctor,
+  deleteRunPreview,
   useDataset,
+  useDeleteRun,
   useExports,
   useImportReview,
   useRegisterExport,
@@ -304,6 +306,7 @@ function RunsSection({ ai }: { ai: MyAI }) {
                     {t("myai.register")}
                   </Button>
                 ))}
+              <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
             </li>
           );
         })}
@@ -321,6 +324,44 @@ function RunsSection({ ai }: { ai: MyAI }) {
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>
+  );
+}
+
+/** Delete a run (its GGUF, checkpoints and trained version), after showing what goes. */
+function DeleteRun({ aiId, run, disabled }: { aiId: string; run: string; disabled: boolean }) {
+  const { t, i18n } = useTranslation();
+  const del = useDeleteRun(aiId);
+  const [preview, setPreview] = useState<Awaited<ReturnType<typeof deleteRunPreview>> | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  if (!preview)
+    return (
+      <>
+        <Button
+          size="sm"
+          variant="danger"
+          disabled={disabled}
+          aria-label={t("myai.runs.deleteRun", { run })}
+          onClick={() => (setError(null), deleteRunPreview(aiId, run).then(setPreview, (e) => setError(errorMessage(t, e))))}
+        >
+          {t("myai.delete")}
+        </Button>
+        {error && <span className="w-full text-rec wrap-anywhere">{error}</span>}
+      </>
+    );
+  return (
+    <div role="alertdialog" aria-label={t("myai.runs.deleteRun", { run })} className="flex w-full flex-wrap items-center gap-2 rounded-md border border-rec p-2">
+      <span className="wrap-anywhere">
+        {t("myai.runs.deleteWhat", { size: formatGB(preview.bytes, i18n.language, 2) })}
+        {preview.chats > 0 && ` ${t("myai.runs.deleteChats", { count: preview.chats })}`}
+      </span>
+      <Button size="sm" variant="danger" disabled={del.isPending} onClick={() => del.mutate(run, { onSuccess: () => setPreview(null) })}>
+        {t("myai.deleteYes")}
+      </Button>
+      <Button size="sm" onClick={() => setPreview(null)}>
+        {t("common.cancel")}
+      </Button>
+      {del.isError && <span className="w-full text-rec wrap-anywhere">{errorMessage(t, del.error)}</span>}
+    </div>
   );
 }
 

@@ -1107,7 +1107,10 @@
       "none": "ຍັງບໍ່ເຄີຍຝຶກ.",
       "resume": "ຝຶກຕໍ່",
       "compareVersions": "ປຽບທຽບເວີຊັນ (ປະເມີນ)",
-      "needEvalSet": "ເລືອກຊຸດປະເມີນໃນໜ້າແກ້ໄຂກ່ອນ."
+      "needEvalSet": "ເລືອກຊຸດປະເມີນໃນໜ້າແກ້ໄຂກ່ອນ.",
+      "deleteRun": "ລຶບ {{run}}",
+      "deleteWhat": "ລຶບຮອບນີ້ບໍ? ຄືນພື້ນທີ່ {{size}} GB: ໄຟລ໌ GGUF (ຈະຫາຍຈາກລາຍການຂອງ LM Studio), checkpoint ແລະ ເວີຊັນທີ່ຝຶກ.",
+      "deleteChats": "ມີ {{count}} ແຊັດທີ່ໃຊ້ຢູ່: ຈະຍ້າຍໄປໃຊ້ເວີຊັນທີ່ຝຶກລ່າສຸດທີ່ເຫຼືອ."
     },
     "runStatus": {
       "finished": "ສຳເລັດ",
@@ -1371,6 +1374,7 @@
     "NO_CHECKPOINT": "ຮອບນີ້ບໍ່ມີ checkpoint ໃຫ້ຝຶກຕໍ່.",
     "RESTART_BUSY": "ມີການຝຶກ ຫຼື ການຕິດຕັ້ງກຳລັງແລ່ນຢູ່; ຣີສະຕາດຫຼັງສຳເລັດ.",
     "RESTART_UNAVAILABLE": "backend ນີ້ເປີດດ້ວຍວິທີທີ່ຣີສະຕາດຕົວເອງບໍ່ໄດ້. ໃຫ້ປິດແລ້ວແລ່ນ start.bat.",
-    "PYTHON_FOR_TRAINING_MISSING": "ບໍ່ພົບ Python 3.10-3.12 ສຳລັບສ້າງ environment ຝຶກ. ຕິດຕັ້ງ Python 3.11 ຈາກ python.org."
+    "PYTHON_FOR_TRAINING_MISSING": "ບໍ່ພົບ Python 3.10-3.12 ສຳລັບສ້າງ environment ຝຶກ. ຕິດຕັ້ງ Python 3.11 ຈາກ python.org.",
+    "MYAI_FILE_IN_USE": "{{path}} ກຳລັງຖືກໃຊ້ຢູ່ (ໂຫຼດຢູ່ໃນ LM Studio?). ໃຫ້ Eject ໃນ LM Studio ແລ້ວລອງໃໝ່."
   }
 }
