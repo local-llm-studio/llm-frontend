@@ -1039,6 +1039,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.FILE_NOT_TEXT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.FILE_TOO_LARGE": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1164,6 +1169,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NOT_A_FILE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOT_A_FOLDER": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NOT_AN_ANSWER": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1234,6 +1249,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.credentials": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.device": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1259,6 +1279,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.local": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.name_only": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.network": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1279,6 +1309,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.not_in_list": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.outside_roots": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1290,6 +1325,11 @@
     "maxLength": 240
   },
   "errors.reasons.protected": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.scheme": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1365,6 +1405,11 @@
     "maxLength": 240
   },
   "errors.UNKNOWN_SETTING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.URL_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240

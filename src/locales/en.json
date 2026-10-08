@@ -688,7 +688,16 @@
       "protected": "It is a protected folder (system, programs, AppData, keys or this app's data).",
       "drive_root": "A whole drive cannot be allowed; choose a folder.",
       "contains_app_data": "This folder holds this app's own data or program.",
-      "not_exe": "Choose an existing .exe file on a local drive."
-    }
+      "not_exe": "Choose an existing .exe file on a local drive.",
+      "scheme": "Only http and https pages can be opened.",
+      "credentials": "Addresses with a user name or password are not allowed.",
+      "local": "Pages on this PC or the local network are not allowed.",
+      "not_in_list": "It is not in your app list (Settings → Agent mode).",
+      "name_only": "Give only part of a name, not a path."
+    },
+    "NOT_A_FOLDER": "This is not a folder: {{path}}",
+    "NOT_A_FILE": "This is not a file: {{path}}",
+    "FILE_NOT_TEXT": "This file is not text, so it cannot be read: {{path}}",
+    "URL_NOT_ALLOWED": "This web address is not allowed: {{url}}. {{reasonText}}"
   }
 }
