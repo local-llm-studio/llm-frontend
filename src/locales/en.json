@@ -847,13 +847,13 @@
     "shortcutConflict": "This combination is already used by Windows or another program. Choose another one."
   },
   "setup": {
-    "title": "Welcome to Local LLM Studio",
-    "intro": "What was found on this PC, and the optional parts you can add.",
+    "title": "Get ready to train",
+    "intro": "Do these once on each PC, in order. Each button runs a prepared command; nothing else can be run from here.",
     "providers": "Model apps",
     "found": "Found",
     "notFound": "Not running",
     "noProvider": "Neither Ollama nor LM Studio is running. Install one of them (ollama.com or lmstudio.ai), start it, and download a model.",
-    "gpu": "Graphics card",
+    "gpu": "{{name}}, {{vram}} GB VRAM, compute {{cc}}",
     "gpuFound": "{{name}}: models and voice can run on the GPU.",
     "gpuNone": "No NVIDIA GPU found: everything runs on the CPU (slower).",
     "extras": "Optional parts",
@@ -869,7 +869,7 @@
       "translate": "The translation model (about 3 GB) downloads separately in the chat panel."
     },
     "installed": "Installed",
-    "install": "Install…",
+    "install": "Install",
     "confirm": "Download about {{mb}} MB from PyPI?",
     "installYes": "Yes, install",
     "job": {
@@ -878,7 +878,36 @@
       "error": "The installation failed; see the messages below."
     },
     "later": "You can do all of this later in Settings.",
-    "done": "Start"
+    "done": "Done",
+    "open": "Set up training",
+    "unknown": "Not checked",
+    "todo": "To do",
+    "steps": {
+      "check": "Check the GPU",
+      "vs": "Visual Studio C++ tools",
+      "env": "Install the training environment",
+      "gguf": "Tools to export to GGUF (llama.cpp)",
+      "next": "Create an AI and train it"
+    },
+    "noGpu": "No NVIDIA GPU found: training needs one.",
+    "smallGpu": "Less than 6 GB VRAM: train small models (0.5B-1.5B).",
+    "vsHow": "Install it yourself (needs administrator rights): Visual Studio Installer > Modify > tick \"Desktop development with C++\" > Install. Free download: visualstudio.microsoft.com/downloads (Build Tools is enough).",
+    "reinstall": "Install again / update",
+    "envHint": "A separate Python environment (.venv-train) with PyTorch for CUDA and Unsloth. Several GB; takes a while.",
+    "setUp": "Set up",
+    "needGit": "Needs git: git-scm.com/download/win",
+    "ggufHint": "Turns a trained model into a GGUF file for LM Studio / Ollama.",
+    "toMyAi": "Go to My AI",
+    "confirmTitle": "Confirm the download",
+    "confirmEnv": "This downloads several GB from download.pytorch.org and pypi.org into llm-backend\\.venv-train. Continue?",
+    "confirmGguf": "This downloads llama.cpp from github.com into llm-backend\\.llama.cpp. Continue?",
+    "confirmYes": "Yes, download",
+    "tasks": {
+      "train_env": "Training environment",
+      "llama_cpp": "llama.cpp"
+    },
+    "output": "Output",
+    "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes."
   },
   "updates": {
     "title": "Updates",
@@ -959,7 +988,7 @@
       "stats": "Replies, tokens and speed per model, from your saved chats.",
       "myai": "Your own models: create one, keep its data in its own folder, and train it later."
     },
-    "notTraining": "Training is not built yet. The numbers below are read from this computer now; they are not training estimates."
+    "notTraining": "Train your own models on this PC: get it ready below (once), then use My AI > Train. The numbers below are read from this PC now."
   },
   "myai": {
     "pick": "Choose one of your AIs",
@@ -1073,7 +1102,7 @@
     },
     "job": {
       "title": "2. Train",
-      "noEnv": "The training environment is not set up ({{path}}). See README: Set up a new PC, step 8.",
+      "noEnv": "The training environment is not set up yet ({{path}}).",
       "check": "Check this PC",
       "checking": "Checking…",
       "ready": "Ready: {{gpu}}",

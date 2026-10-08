@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { GetReady } from "@/components/myai/GetReady";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -6,8 +7,8 @@ import { type StudioPageName, useUi } from "@/stores/ui";
 
 const AVAILABLE: StudioPageName[] = ["myai", "compare", "evals", "stats"];
 
-/** Landing page of Create & Train: what exists now, and this computer as the backend reads it.
- * No estimates: training is not built, and the readout is live (it differs per machine). */
+/** Landing page of Create & Train: what exists, getting this PC ready to train (first-time
+ * users start here), and this computer as the backend reads it (live; it differs per machine). */
 export function OverviewPage() {
   const { t } = useTranslation();
   const setPage = useUi((s) => s.setPage);
@@ -36,6 +37,7 @@ export function OverviewPage() {
           <p role="note" className="wrap-anywhere">
             {t("overview.notTraining")}
           </p>
+          <GetReady />
           <SystemCard />
         </div>
       </div>

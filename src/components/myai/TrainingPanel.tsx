@@ -122,7 +122,14 @@ function TrainSection({ ai }: { ai: MyAI }) {
   return (
     <section className={section} aria-label={t("myai.job.title")}>
       <span className="font-semibold">{t("myai.job.title")}</span>
-      {status && !status.python_found && <p className="text-warn wrap-anywhere">{t("myai.job.noEnv", { path: status.python })}</p>}
+      {status && !status.python_found && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-warn wrap-anywhere">{t("myai.job.noEnv", { path: status.python })}</span>
+          <Button size="sm" variant="primary" onClick={() => useUi.getState().setPage("overview")}>
+            {t("setup.open")}
+          </Button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" disabled={checking || !status?.python_found} onClick={check}>
           {checking ? t("myai.job.checking") : t("myai.job.check")}

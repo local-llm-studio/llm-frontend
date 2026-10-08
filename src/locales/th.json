@@ -838,13 +838,13 @@
     "shortcutConflict": "ปุ่มลัดนี้ถูกใช้โดย Windows หรือโปรแกรมอื่นอยู่แล้ว เลือกปุ่มอื่น"
   },
   "setup": {
-    "title": "ยินดีต้อนรับสู่ Local LLM Studio",
-    "intro": "สิ่งที่พบในเครื่องนี้ และส่วนเสริมที่เพิ่มได้",
+    "title": "เตรียมเครื่องสำหรับเทรน",
+    "intro": "ทำครั้งเดียวต่อเครื่อง ตามลำดับ แต่ละปุ่มรันคำสั่งที่เตรียมไว้ จากตรงนี้รันคำสั่งอื่นไม่ได้",
     "providers": "แอปโมเดล",
     "found": "พบ",
     "notFound": "ไม่ได้เปิด",
     "noProvider": "ไม่พบ Ollama หรือ LM Studio ทำงานอยู่ ติดตั้งอย่างใดอย่างหนึ่ง (ollama.com หรือ lmstudio.ai) เปิดใช้งาน แล้วดาวน์โหลดโมเดล",
-    "gpu": "การ์ดจอ",
+    "gpu": "{{name}} VRAM {{vram}} GB compute {{cc}}",
     "gpuFound": "{{name}}: โมเดลและเสียงทำงานบน GPU ได้",
     "gpuNone": "ไม่พบ GPU NVIDIA: ทุกอย่างทำงานบน CPU (ช้ากว่า)",
     "extras": "ส่วนเสริม",
@@ -860,7 +860,7 @@
       "translate": "โมเดลแปล (ประมาณ 3 GB) ดาวน์โหลดแยกที่แผงด้านขวาของแชต"
     },
     "installed": "ติดตั้งแล้ว",
-    "install": "ติดตั้ง…",
+    "install": "ติดตั้ง",
     "confirm": "ดาวน์โหลดประมาณ {{mb}} MB จาก PyPI ไหม?",
     "installYes": "ใช่ ติดตั้ง",
     "job": {
@@ -869,7 +869,36 @@
       "error": "การติดตั้งล้มเหลว ดูข้อความด้านล่าง"
     },
     "later": "ทำทั้งหมดนี้ภายหลังได้ที่การตั้งค่า",
-    "done": "เริ่มใช้งาน"
+    "done": "เรียบร้อย",
+    "open": "ตั้งค่าการเทรน",
+    "unknown": "ยังไม่ได้ตรวจ",
+    "todo": "ต้องทำ",
+    "steps": {
+      "check": "ตรวจ GPU",
+      "vs": "เครื่องมือ C++ ของ Visual Studio",
+      "env": "ติดตั้ง environment สำหรับเทรน",
+      "gguf": "เครื่องมือส่งออกเป็น GGUF (llama.cpp)",
+      "next": "สร้าง AI แล้วเทรน"
+    },
+    "noGpu": "ไม่พบ GPU NVIDIA: การเทรนต้องใช้",
+    "smallGpu": "VRAM น้อยกว่า 6 GB: เทรนโมเดลเล็ก (0.5B-1.5B)",
+    "vsHow": "ติดตั้งเอง (ต้องใช้สิทธิ์ผู้ดูแลระบบ): Visual Studio Installer > Modify > ติ๊ก \"Desktop development with C++\" > Install ดาวน์โหลดฟรี: visualstudio.microsoft.com/downloads (ใช้ Build Tools ก็พอ)",
+    "reinstall": "ติดตั้งใหม่ / อัปเดต",
+    "envHint": "Python environment แยก (.venv-train) พร้อม PyTorch แบบ CUDA และ Unsloth ขนาดหลาย GB ใช้เวลาสักพัก",
+    "setUp": "ตั้งค่า",
+    "needGit": "ต้องมี git: git-scm.com/download/win",
+    "ggufHint": "แปลงโมเดลที่เทรนแล้วเป็นไฟล์ GGUF สำหรับ LM Studio / Ollama",
+    "toMyAi": "ไปที่ AI ของฉัน",
+    "confirmTitle": "ยืนยันการดาวน์โหลด",
+    "confirmEnv": "จะดาวน์โหลดหลาย GB จาก download.pytorch.org และ pypi.org ลงใน llm-backend\\.venv-train ทำต่อไหม",
+    "confirmGguf": "จะดาวน์โหลด llama.cpp จาก github.com ลงใน llm-backend\\.llama.cpp ทำต่อไหม",
+    "confirmYes": "ใช่ ดาวน์โหลด",
+    "tasks": {
+      "train_env": "Environment สำหรับเทรน",
+      "llama_cpp": "llama.cpp"
+    },
+    "output": "ผลลัพธ์",
+    "failed": "ทำไม่สำเร็จ อ่านบรรทัดท้ายด้านบน และดูวิธีแก้ที่พบบ่อยใน README > Troubleshooting"
   },
   "updates": {
     "title": "อัปเดต",
@@ -950,7 +979,7 @@
       "stats": "จำนวนคำตอบ token และความเร็วต่อโมเดล จากแชตที่บันทึกไว้",
       "myai": "โมเดลของคุณเอง: สร้าง เก็บข้อมูลในโฟลเดอร์ของมัน แล้วเทรนภายหลัง"
     },
-    "notTraining": "แอปนี้ยังไม่มีการเทรน ตัวเลขด้านล่างอ่านจากเครื่องนี้ตอนนี้ ไม่ใช่ตัวเลขประมาณสำหรับการเทรน"
+    "notTraining": "เทรนโมเดลของคุณบนเครื่องนี้: เตรียมเครื่องด้านล่าง (ครั้งเดียว) แล้วไปที่ AI ของฉัน > เทรน ตัวเลขด้านล่างอ่านจากเครื่องนี้ตอนนี้"
   },
   "myai": {
     "pick": "เลือก AI ของคุณ",
@@ -1064,7 +1093,7 @@
     },
     "job": {
       "title": "2. เทรน",
-      "noEnv": "ยังไม่ได้ติดตั้ง environment สำหรับเทรน ({{path}}) ดู README หัวข้อตั้งเครื่องใหม่ ขั้นที่ 8",
+      "noEnv": "ยังไม่ได้ติดตั้ง environment สำหรับเทรน ({{path}})",
       "check": "ตรวจเครื่องนี้",
       "checking": "กำลังตรวจ…",
       "ready": "พร้อม: {{gpu}}",

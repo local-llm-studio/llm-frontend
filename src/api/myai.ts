@@ -267,11 +267,15 @@ export function useStopTraining() {
   });
 }
 
-export const trainingDoctor = () =>
-  api<{ ready: boolean; issues: { level: "fail" | "warn"; code: string; library?: string }[]; torch_gpu: { name?: string } | null }>(
-    "/api/training/doctor",
-    { method: "POST" },
-  );
+export interface DoctorReport {
+  ready: boolean;
+  issues: { level: "fail" | "warn"; code: string; library?: string }[];
+  torch_gpu: { name?: string; cuda_available?: boolean } | null;
+  nvidia_smi: { name: string; vram_total_bytes: number; driver: string; capability: number[] | null } | null;
+  disk_free_bytes: number | null;
+}
+
+export const trainingDoctor = () => api<DoctorReport>("/api/training/doctor", { method: "POST" });
 
 export interface TrainRun {
   run: string;
@@ -286,4 +290,47 @@ export interface TrainRun {
 
 export function useRuns(id: string, refresh: unknown) {
   return useQuery({ queryKey: [...KEY, id, "runs", refresh], queryFn: () => api<TrainRun[]>(`/api/myai/${id}/runs`) });
+}
+
+// --- Getting ready to train (first-time setup) --------------------------------------------
+
+export interface SetupTask {
+  task: "train_env" | "llama_cpp";
+  status: "running" | "finished" | "failed" | "stopped";
+  exit_code: number | null;
+  output: string[];
+}
+
+export interface TrainingSetup {
+  python: string;
+  python_found: boolean;
+  llama_cpp: boolean;
+  visual_cpp: boolean | null;
+  git: boolean;
+  task: SetupTask | null;
+}
+
+export function useTrainingSetup() {
+  return useQuery({
+    queryKey: ["training", "setup"],
+    queryFn: () => api<TrainingSetup>("/api/training/setup"),
+    refetchInterval: (q) => (q.state.data?.task?.status === "running" ? 1500 : 15_000),
+  });
+}
+
+export function useRunSetup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ task, cuda }: { task: SetupTask["task"]; cuda?: string }) =>
+      api<SetupTask>(`/api/training/setup/${task}`, { method: "POST", body: JSON.stringify({ cuda: cuda ?? "cu126" }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
+export function useStopSetup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ task: SetupTask | null }>("/api/training/setup-stop", { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
 }

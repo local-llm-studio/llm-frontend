@@ -838,13 +838,13 @@
     "shortcutConflict": "ປຸ່ມລັດນີ້ຖືກໃຊ້ໂດຍ Windows ຫຼື ໂປຣແກຣມອື່ນຢູ່ແລ້ວ ເລືອກປຸ່ມອື່ນ"
   },
   "setup": {
-    "title": "ຍິນດີຕ້ອນຮັບສູ່ Local LLM Studio",
-    "intro": "ສິ່ງທີ່ພົບໃນເຄື່ອງນີ້ ແລະ ສ່ວນເສີມທີ່ເພີ່ມໄດ້",
+    "title": "ກຽມເຄື່ອງສຳລັບຝຶກ",
+    "intro": "ເຮັດຄັ້ງດຽວຕໍ່ເຄື່ອງ ຕາມລຳດັບ. ແຕ່ລະປຸ່ມແລ່ນຄຳສັ່ງທີ່ກຽມໄວ້; ຈາກບ່ອນນີ້ແລ່ນຄຳສັ່ງອື່ນບໍ່ໄດ້.",
     "providers": "ແອັບໂມເດວ",
     "found": "ພົບ",
     "notFound": "ບໍ່ໄດ້ເປີດ",
     "noProvider": "ບໍ່ພົບ Ollama ຫຼື LM Studio ເຮັດວຽກຢູ່ ຕິດຕັ້ງອັນໃດອັນໜຶ່ງ (ollama.com ຫຼື lmstudio.ai) ເປີດໃຊ້ງານ ແລ້ວດາວໂຫຼດໂມເດວ",
-    "gpu": "ກາດຈໍ",
+    "gpu": "{{name}}, VRAM {{vram}} GB, compute {{cc}}",
     "gpuFound": "{{name}}: ໂມເດວ ແລະ ສຽງເຮັດວຽກເທິງ GPU ໄດ້",
     "gpuNone": "ບໍ່ພົບ GPU NVIDIA: ທຸກຢ່າງເຮັດວຽກເທິງ CPU (ຊ້າກວ່າ)",
     "extras": "ສ່ວນເສີມ",
@@ -860,7 +860,7 @@
       "translate": "ໂມເດວແປ (ປະມານ 3 GB) ດາວໂຫຼດແຍກທີ່ແຜງດ້ານຂວາຂອງແຊັດ"
     },
     "installed": "ຕິດຕັ້ງແລ້ວ",
-    "install": "ຕິດຕັ້ງ…",
+    "install": "ຕິດຕັ້ງ",
     "confirm": "ດາວໂຫຼດປະມານ {{mb}} MB ຈາກ PyPI ບໍ?",
     "installYes": "ແມ່ນ ຕິດຕັ້ງ",
     "job": {
@@ -869,7 +869,36 @@
       "error": "ການຕິດຕັ້ງລົ້ມເຫຼວ ເບິ່ງຂໍ້ຄວາມດ້ານລຸ່ມ"
     },
     "later": "ເຮັດທັງໝົດນີ້ພາຍຫຼັງໄດ້ທີ່ການຕັ້ງຄ່າ",
-    "done": "ເລີ່ມໃຊ້ງານ"
+    "done": "ຮຽບຮ້ອຍ",
+    "open": "ຕັ້ງຄ່າການຝຶກ",
+    "unknown": "ຍັງບໍ່ໄດ້ກວດ",
+    "todo": "ຕ້ອງເຮັດ",
+    "steps": {
+      "check": "ກວດ GPU",
+      "vs": "ເຄື່ອງມື C++ ຂອງ Visual Studio",
+      "env": "ຕິດຕັ້ງ environment ສຳລັບຝຶກ",
+      "gguf": "ເຄື່ອງມືສົ່ງອອກເປັນ GGUF (llama.cpp)",
+      "next": "ສ້າງ AI ແລ້ວຝຶກ"
+    },
+    "noGpu": "ບໍ່ພົບ GPU NVIDIA: ການຝຶກຕ້ອງໃຊ້.",
+    "smallGpu": "VRAM ໜ້ອຍກວ່າ 6 GB: ຝຶກໂມເດວນ້ອຍ (0.5B-1.5B).",
+    "vsHow": "ຕິດຕັ້ງເອງ (ຕ້ອງໃຊ້ສິດຜູ້ດູແລລະບົບ): Visual Studio Installer > Modify > ຕິກ \"Desktop development with C++\" > Install. ດາວໂຫຼດຟຣີ: visualstudio.microsoft.com/downloads (ໃຊ້ Build Tools ກໍພໍ).",
+    "reinstall": "ຕິດຕັ້ງໃໝ່ / ອັບເດດ",
+    "envHint": "Python environment ແຍກ (.venv-train) ພ້ອມ PyTorch ແບບ CUDA ແລະ Unsloth. ຂະໜາດຫຼາຍ GB; ໃຊ້ເວລາຈັກໜ່ອຍ.",
+    "setUp": "ຕັ້ງຄ່າ",
+    "needGit": "ຕ້ອງມີ git: git-scm.com/download/win",
+    "ggufHint": "ແປງໂມເດວທີ່ຝຶກແລ້ວເປັນໄຟລ໌ GGUF ສຳລັບ LM Studio / Ollama.",
+    "toMyAi": "ໄປທີ່ AI ຂອງຂ້ອຍ",
+    "confirmTitle": "ຢືນຢັນການດາວໂຫຼດ",
+    "confirmEnv": "ຈະດາວໂຫຼດຫຼາຍ GB ຈາກ download.pytorch.org ແລະ pypi.org ລົງໃນ llm-backend\\.venv-train. ເຮັດຕໍ່ບໍ?",
+    "confirmGguf": "ຈະດາວໂຫຼດ llama.cpp ຈາກ github.com ລົງໃນ llm-backend\\.llama.cpp. ເຮັດຕໍ່ບໍ?",
+    "confirmYes": "ແມ່ນ, ດາວໂຫຼດ",
+    "tasks": {
+      "train_env": "Environment ສຳລັບຝຶກ",
+      "llama_cpp": "llama.cpp"
+    },
+    "output": "ຜົນລັບ",
+    "failed": "ເຮັດບໍ່ສຳເລັດ. ອ່ານແຖວທ້າຍຂ້າງເທິງ; ເບິ່ງວິທີແກ້ທີ່ພົບເລື້ອຍໃນ README > Troubleshooting."
   },
   "updates": {
     "title": "ອັບເດດ",
@@ -950,7 +979,7 @@
       "stats": "ຈຳນວນຄຳຕອບ, token ແລະ ຄວາມໄວຕໍ່ໂມເດວ ຈາກແຊັດທີ່ບັນທຶກໄວ້.",
       "myai": "ໂມເດວຂອງທ່ານເອງ: ສ້າງ, ເກັບຂໍ້ມູນໃນໂຟນເດີຂອງມັນ ແລ້ວຝຶກພາຍຫຼັງ."
     },
-    "notTraining": "ແອັບນີ້ຍັງບໍ່ມີການຝຶກ. ຕົວເລກຂ້າງລຸ່ມອ່ານຈາກເຄື່ອງນີ້ຕອນນີ້, ບໍ່ແມ່ນຕົວເລກຄາດຄະເນສຳລັບການຝຶກ."
+    "notTraining": "ຝຶກໂມເດວຂອງທ່ານເທິງເຄື່ອງນີ້: ກຽມເຄື່ອງຂ້າງລຸ່ມ (ຄັ້ງດຽວ) ແລ້ວໄປທີ່ AI ຂອງຂ້ອຍ > ຝຶກ. ຕົວເລກຂ້າງລຸ່ມອ່ານຈາກເຄື່ອງນີ້ຕອນນີ້."
   },
   "myai": {
     "pick": "ເລືອກ AI ຂອງທ່ານ",
@@ -1064,7 +1093,7 @@
     },
     "job": {
       "title": "2. ຝຶກ",
-      "noEnv": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງ environment ສຳລັບຝຶກ ({{path}}). ເບິ່ງ README ຫົວຂໍ້ຕັ້ງເຄື່ອງໃໝ່ ຂັ້ນທີ 8.",
+      "noEnv": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງ environment ສຳລັບຝຶກ ({{path}}).",
       "check": "ກວດເຄື່ອງນີ້",
       "checking": "ກຳລັງກວດ…",
       "ready": "ພ້ອມ: {{gpu}}",

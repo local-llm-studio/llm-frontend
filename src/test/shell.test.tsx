@@ -123,20 +123,52 @@ describe("mode shortcuts and memory", () => {
 });
 
 describe("Overview", () => {
-  it("lists what exists, says training is not built, and shows this computer", async () => {
+  const SYSTEM = { cpu: { status: "unavailable", reason: "READ_FAILED" }, ram: { status: "ok", total_bytes: 16 * 1024 ** 3, used_bytes: 8 * 1024 ** 3 }, gpu: { status: "ok", name: "Test GPU", vram_total_bytes: 4 * 1024 ** 3, vram_used_bytes: 1024 ** 3, utilization_percent: null, temperature_c: null }, disks: [], voice: { status: "unavailable", reason: "NOT_LOADED" } };
+
+  function stubOverview(setup: object) {
+    const calls: { url: string; method: string; body: unknown }[] = [];
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string) =>
-        url === "/api/system"
-          ? new Response(JSON.stringify({ cpu: { status: "unavailable", reason: "READ_FAILED" }, ram: { status: "ok", total_bytes: 16 * 1024 ** 3, used_bytes: 8 * 1024 ** 3 }, gpu: { status: "ok", name: "Test GPU", vram_total_bytes: 4 * 1024 ** 3, vram_used_bytes: 1024 ** 3, utilization_percent: null, temperature_c: null }, disks: [], voice: { status: "unavailable", reason: "NOT_LOADED" } }))
-          : new Response("{}"),
-      ),
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : null });
+        const json = (d: unknown) => new Response(JSON.stringify(d));
+        if (url === "/api/system") return json(SYSTEM);
+        if (url === "/api/training/setup") return json(setup);
+        if (url === "/api/training/doctor")
+          return json({ ready: false, issues: [], torch_gpu: null, disk_free_bytes: null,
+            nvidia_smi: { name: "GeForce GTX 1650 Ti", vram_total_bytes: 4 * 2 ** 30, driver: "610", capability: [7, 5] } });
+        if (url.startsWith("/api/training/setup/")) return json({ task: "train_env", status: "running", exit_code: null, output: [] });
+        return json({});
+      }),
     );
+    return calls;
+  }
+
+  it("lists what exists, links to it, and shows this computer", async () => {
+    stubOverview({ python: "x", python_found: true, llama_cpp: true, visual_cpp: true, git: true, task: null });
     renderShell(<OverviewPage />);
-    expect(screen.getByText(/Training is not built yet/)).toBeInTheDocument();
+    expect(screen.getByText(/get it ready below/)).toBeInTheDocument();
     expect(await screen.findByText(/Test GPU/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open: Evaluate models" }));
     expect(useUi.getState()).toMatchObject({ mode: "studio", page: "evals" });
+  });
+
+  it("guides a first-time user: check the GPU, then install only after confirming", async () => {
+    const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true,
+      task: { task: "llama_cpp", status: "failed", exit_code: 2, output: ["Cloning ...", "ERROR: boom"] } });
+    renderShell(<OverviewPage />);
+    expect(await screen.findByText(/Desktop development with C\+\+/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Check this PC" }));
+    expect(await screen.findByText(/GeForce GTX 1650 Ti, 4 GB VRAM, compute 7.5/)).toBeInTheDocument();
+    expect(screen.getByText(/Less than 6 GB VRAM/)).toBeInTheDocument();
+    // the last task's output is shown read-only, like a terminal
+    expect(screen.getByLabelText("Output")).toHaveTextContent("ERROR: boom");
+    fireEvent.click(screen.getByRole("button", { name: "Install" }));
+    expect(calls.some((c) => c.url.startsWith("/api/training/setup/train_env"))).toBe(false); // asks first
+    fireEvent.click(screen.getByRole("button", { name: "Yes, download" }));
+    await vi.waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/training/setup/train_env")?.body).toEqual({ cuda: "cu126" }),
+    );
   });
 });
 
