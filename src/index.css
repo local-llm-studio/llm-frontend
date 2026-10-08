@@ -12,7 +12,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Colour tokens from ui-mockup.html (light, then dark). */
+/* Colour tokens (light, then dark); first taken from the original ui-mockup.html. */
 :root {
   --bg: #eef1f4;
   --panel: #ffffff;

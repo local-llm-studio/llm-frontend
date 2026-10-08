@@ -3,8 +3,8 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Frontend of **Local LLM Studio**: a private, local-only chat app for Ollama and LM Studio. The full
-specification is `../PROMPT.md`; `../ui-mockup.html` is the visual reference. Rebuild its layout and
-color tokens with React, Tailwind and shadcn/ui; do not copy its HTML or CSS. The backend is
+specification is `../PROMPT.md`, with `../TASK_MODE_SPLIT.md` and `../INFORMATION_ARCHITECTURE.md`
+for the layout. The color tokens are in `src/index.css` (the original HTML mockup was removed). The backend is
 `../llm-backend` (its own CLAUDE.md). In production the backend serves `dist/` at
 http://127.0.0.1:8765.
 
@@ -133,5 +133,4 @@ TypeScript stays on `~6.0` because typescript-eslint does not support TS 7 yet.
   when the user asks:
   `git subtree split --prefix=llm-frontend -b split/frontend && git push frontend split/frontend:main`
 - Never add `Co-Authored-By: Claude` or any Claude attribution to commits or PRs.
-- After UI work, compare the running app with `../ui-mockup.html`, list the differences, and tell
-  the user what to check by hand in Lao and Thai.
+- After UI work, tell the user what to check by hand in Lao and Thai (and in light and dark).
