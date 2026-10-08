@@ -174,6 +174,15 @@ export function AgentCard() {
         </div>
       </Row>
 
+      {!data.extra.installed && (
+        <Row label={t("agent.tools.delete")}>
+          <div className="grid gap-1 text-[12.5px]">
+            <span className="text-warn">{t("agent.extraMissing")}</span>
+            <code className="text-xs select-all wrap-anywhere">{data.extra.install_command}</code>
+          </div>
+        </Row>
+      )}
+
       <Row label={t("agent.protected")}>
         <details className="text-[12.5px]">
           <summary className="cursor-pointer text-mute">{t("agent.protectedHint", { count: data.protected.length })}</summary>

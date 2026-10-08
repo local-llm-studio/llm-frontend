@@ -48,10 +48,12 @@ function value(v: unknown): string {
 /** What the backend will do (or did): resolved paths, URL, command, diff. Labels for known keys. */
 export function PreviewList({ preview, className }: { preview: Record<string, unknown> | null; className?: string }) {
   const { t } = useTranslation();
-  if (!preview || !Object.keys(preview).length) return null;
+  // sha256 only lets the backend notice a change after approval; it means nothing to the user.
+  const shown = Object.entries(preview ?? {}).filter(([k, v]) => k !== "sha256" && v !== null);
+  if (!shown.length) return null;
   return (
     <dl className={cn("grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1", className)}>
-      {Object.entries(preview).map(([k, v]) =>
+      {shown.map(([k, v]) =>
         k === "diff" ? (
           <div key={k} className="col-span-full">
             <dt className="text-mute">{t("agent.preview.diff")}</dt>

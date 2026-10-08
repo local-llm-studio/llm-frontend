@@ -62,6 +62,8 @@ export interface AgentStatus {
   protected: string[];
   approval_seconds: number;
   tools: { name: string; tier: Tier; enabled: boolean }[];
+  /** The `agent` extra (send2trash), needed for delete only. */
+  extra: { installed: boolean; install_command: string };
 }
 
 /** Whether this chat's next reply can use tools, and if not, why (an error code). */

@@ -77,6 +77,7 @@ function mockFetch(language: string) {
           protected: ["C:\\Windows"],
           approval_seconds: 120,
           tools: [],
+          extra: { installed: false, install_command: "pip install send2trash" },
         },
         "/api/providers": [
           {

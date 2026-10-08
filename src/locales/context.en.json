@@ -149,6 +149,11 @@
     "element": "button",
     "maxLength": 31
   },
+  "agent.extraMissing": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
+  },
   "agent.fromVoice": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -909,6 +914,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.AGENT_EXTRA_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.AGENT_REPEATED_CALL": {
     "where": "Error banners and messages",
     "element": "error",
@@ -965,6 +975,11 @@
     "maxLength": 240
   },
   "errors.CANNOT_REGENERATE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CHANGED_SINCE_APPROVAL": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1039,6 +1054,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.FILE_EXISTS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.FILE_NOT_TEXT": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1055,6 +1075,11 @@
     "maxLength": 240
   },
   "errors.FILE_UNREADABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.FOLDER_HAS_LINKS": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1274,7 +1299,17 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.into_itself": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.invalid": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.is_root": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1365,6 +1400,11 @@
     "maxLength": 240
   },
   "errors.TOOL_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TOO_MANY_ITEMS": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240

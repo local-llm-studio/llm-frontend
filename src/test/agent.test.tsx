@@ -210,6 +210,7 @@ const status = (o: Partial<AgentStatus> = {}): AgentStatus => ({
   protected: ["C:\\Windows"],
   approval_seconds: 120,
   tools: [{ name: "list_dir", tier: "T0", enabled: true }],
+  extra: { installed: true, install_command: "pip install send2trash" },
   ...o,
 });
 
