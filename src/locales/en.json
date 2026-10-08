@@ -1120,7 +1120,9 @@
       "needEvalSet": "Choose an evaluation set in Edit first.",
       "deleteRun": "Delete {{run}}",
       "deleteWhat": "Delete this run? Frees {{size}} GB: its GGUF (it leaves LM Studio's list), checkpoints and trained version.",
-      "deleteChats": "{{count}} chat(s) use it: they move to the newest trained version left."
+      "deleteChats": "{{count}} chat(s) use it: they move to the newest trained version left.",
+      "duplicate": "Same file as {{run}}",
+      "duplicateHint": "This run gave exactly the same model as that one (same base model, data, settings and seed). It adds nothing: delete it."
     },
     "runStatus": {
       "finished": "Finished",
@@ -1396,6 +1398,7 @@
     "RESTART_BUSY": "Training or a setup step is running; restart after it ends.",
     "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat.",
     "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org.",
-    "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again."
+    "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again.",
+    "MYAI_DUPLICATE_RUN": "{{run}} is the same model file as {{same_as}}: nothing new to register."
   }
 }

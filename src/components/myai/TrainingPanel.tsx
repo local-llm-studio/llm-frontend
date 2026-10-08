@@ -302,6 +302,10 @@ function RunsSection({ ai }: { ai: MyAI }) {
               {exp &&
                 (exp.registered ? (
                   <Pill tone="ok">{t("myai.registered")}</Pill>
+                ) : exp.duplicate_of ? (
+                  <Pill tone="warn" title={t("myai.runs.duplicateHint")}>
+                    {t("myai.runs.duplicate", { run: exp.duplicate_of })}
+                  </Pill>
                 ) : (
                   <Button size="sm" variant="primary" disabled={register.isPending} onClick={() => register.mutate(r.run)}>
                     {t("myai.register")}

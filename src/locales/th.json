@@ -1111,7 +1111,9 @@
       "needEvalSet": "เลือกชุดประเมินในหน้าแก้ไขก่อน",
       "deleteRun": "ลบ {{run}}",
       "deleteWhat": "ลบรอบนี้ไหม คืนพื้นที่ {{size}} GB: ไฟล์ GGUF (จะหายจากรายการของ LM Studio), checkpoint และเวอร์ชันที่เทรน",
-      "deleteChats": "มี {{count}} แชตที่ใช้อยู่ จะย้ายไปใช้เวอร์ชันที่เทรนล่าสุดที่เหลือ"
+      "deleteChats": "มี {{count}} แชตที่ใช้อยู่ จะย้ายไปใช้เวอร์ชันที่เทรนล่าสุดที่เหลือ",
+      "duplicate": "ไฟล์เดียวกับ {{run}}",
+      "duplicateHint": "รอบนี้ได้โมเดลเหมือนรอบนั้นทุก byte (โมเดลต้นแบบ ข้อมูล การตั้งค่า และ seed เดียวกัน) ไม่มีประโยชน์เพิ่ม ลบได้"
     },
     "runStatus": {
       "finished": "เสร็จ",
@@ -1387,6 +1389,7 @@
     "RESTART_BUSY": "มีการเทรนหรือการติดตั้งกำลังรันอยู่ รีสตาร์ตหลังเสร็จ",
     "RESTART_UNAVAILABLE": "backend นี้เปิดด้วยวิธีที่รีสตาร์ตตัวเองไม่ได้ ให้ปิดแล้วรัน start.bat",
     "PYTHON_FOR_TRAINING_MISSING": "ไม่พบ Python 3.10-3.12 สำหรับสร้าง environment เทรน ติดตั้ง Python 3.11 จาก python.org",
-    "MYAI_FILE_IN_USE": "{{path}} กำลังถูกใช้อยู่ (โหลดอยู่ใน LM Studio?) ให้ Eject ใน LM Studio แล้วลองใหม่"
+    "MYAI_FILE_IN_USE": "{{path}} กำลังถูกใช้อยู่ (โหลดอยู่ใน LM Studio?) ให้ Eject ใน LM Studio แล้วลองใหม่",
+    "MYAI_DUPLICATE_RUN": "{{run}} เป็นไฟล์โมเดลเดียวกับ {{same_as}} ไม่มีอะไรใหม่ให้ลงทะเบียน"
   }
 }

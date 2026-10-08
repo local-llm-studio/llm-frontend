@@ -1774,6 +1774,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MYAI_DUPLICATE_RUN": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MYAI_FILE_IN_USE": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3793,6 +3798,16 @@
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "message",
     "maxLength": 240
+  },
+  "myai.runs.duplicate": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 32
+  },
+  "myai.runs.duplicateHint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 192
   },
   "myai.runs.needEvalSet": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",

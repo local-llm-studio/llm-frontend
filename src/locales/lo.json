@@ -1111,7 +1111,9 @@
       "needEvalSet": "ເລືອກຊຸດປະເມີນໃນໜ້າແກ້ໄຂກ່ອນ.",
       "deleteRun": "ລຶບ {{run}}",
       "deleteWhat": "ລຶບຮອບນີ້ບໍ? ຄືນພື້ນທີ່ {{size}} GB: ໄຟລ໌ GGUF (ຈະຫາຍຈາກລາຍການຂອງ LM Studio), checkpoint ແລະ ເວີຊັນທີ່ຝຶກ.",
-      "deleteChats": "ມີ {{count}} ແຊັດທີ່ໃຊ້ຢູ່: ຈະຍ້າຍໄປໃຊ້ເວີຊັນທີ່ຝຶກລ່າສຸດທີ່ເຫຼືອ."
+      "deleteChats": "ມີ {{count}} ແຊັດທີ່ໃຊ້ຢູ່: ຈະຍ້າຍໄປໃຊ້ເວີຊັນທີ່ຝຶກລ່າສຸດທີ່ເຫຼືອ.",
+      "duplicate": "ໄຟລ໌ດຽວກັນກັບ {{run}}",
+      "duplicateHint": "ຮອບນີ້ໄດ້ໂມເດວຄືກັບຮອບນັ້ນທຸກ byte (ໂມເດວຕົ້ນແບບ, ຂໍ້ມູນ, ການຕັ້ງຄ່າ ແລະ seed ດຽວກັນ). ບໍ່ມີປະໂຫຍດເພີ່ມ: ລຶບໄດ້."
     },
     "runStatus": {
       "finished": "ສຳເລັດ",
@@ -1387,6 +1389,7 @@
     "RESTART_BUSY": "ມີການຝຶກ ຫຼື ການຕິດຕັ້ງກຳລັງແລ່ນຢູ່; ຣີສະຕາດຫຼັງສຳເລັດ.",
     "RESTART_UNAVAILABLE": "backend ນີ້ເປີດດ້ວຍວິທີທີ່ຣີສະຕາດຕົວເອງບໍ່ໄດ້. ໃຫ້ປິດແລ້ວແລ່ນ start.bat.",
     "PYTHON_FOR_TRAINING_MISSING": "ບໍ່ພົບ Python 3.10-3.12 ສຳລັບສ້າງ environment ຝຶກ. ຕິດຕັ້ງ Python 3.11 ຈາກ python.org.",
-    "MYAI_FILE_IN_USE": "{{path}} ກຳລັງຖືກໃຊ້ຢູ່ (ໂຫຼດຢູ່ໃນ LM Studio?). ໃຫ້ Eject ໃນ LM Studio ແລ້ວລອງໃໝ່."
+    "MYAI_FILE_IN_USE": "{{path}} ກຳລັງຖືກໃຊ້ຢູ່ (ໂຫຼດຢູ່ໃນ LM Studio?). ໃຫ້ Eject ໃນ LM Studio ແລ້ວລອງໃໝ່.",
+    "MYAI_DUPLICATE_RUN": "{{run}} ແມ່ນໄຟລ໌ໂມເດວດຽວກັນກັບ {{same_as}}: ບໍ່ມີຫຍັງໃໝ່ໃຫ້ລົງທະບຽນ."
   }
 }

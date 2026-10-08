@@ -154,6 +154,8 @@ export interface AIExport {
   measured: { seconds?: number; vram_peak_bytes?: number; steps?: number } | null;
   ollama_model: string | null;
   registered: boolean;
+  /** the very same model file as this registered run (same base, data, settings and seed) */
+  duplicate_of: string | null;
 }
 
 export function useExports(id: string) {
