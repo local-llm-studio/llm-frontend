@@ -71,11 +71,11 @@ function mockFetch(language: string) {
           voice: { status: "unavailable", reason: "NOT_LOADED" },
         },
         "/api/backup": {
-          folder: "C:\data\backups",
+          folder: "C:/data/backups",
           backups: [
             {
               name: "local-llm-studio-backup-1-manual.zip",
-              path: "C:\data\backups\local-llm-studio-backup-1-manual.zip",
+              path: "C:/data/backups/local-llm-studio-backup-1-manual.zip",
               size_bytes: 2048,
               manifest: { format: "local-llm-studio-backup", app_version: "0.1.0", revision: "0006", created_at: "2026-10-08T03:00:00Z", reason: "scheduled", counts: { chats: 2 }, includes: [] },
             },

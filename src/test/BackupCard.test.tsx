@@ -32,9 +32,9 @@ function stub() {
             "backup.include_knowledge": false,
             "backup.include_attachments": true,
           },
-          data_dir: "C:\data",
+          data_dir: "C:/data",
         });
-      if (url === "/api/backup") return json({ folder: "C:\data\backups", backups: [] });
+      if (url === "/api/backup") return json({ folder: "C:/data/backups", backups: [] });
       if (url === "/api/backup/upload") return json({ name: "incoming-restore.zip", manifest });
       if (url === "/api/backup/restore") return json({ restored: manifest, before: {}, replaced: [] });
       return json({});
