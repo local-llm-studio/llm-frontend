@@ -31,7 +31,8 @@
     "activity": "Agent activity",
     "stats": "Usage stats",
     "templates": "Prompt library",
-    "memory": "Memory"
+    "memory": "Memory",
+    "evals": "Evaluate models"
   },
   "chatList": {
     "label": "Chats",
@@ -757,6 +758,67 @@
     "kb": "{{value}} KB",
     "noVision": "{{model}} cannot see images. Remove the image, or choose a model that supports images (vision)."
   },
+  "evals": {
+    "title": "Evaluate models",
+    "intro": "Run a set of your own prompts against several models, one at a time, and rate the answers yourself. Your rating is the score that counts; automatic checks and the judge are only hints.",
+    "set": "Evaluation set",
+    "setOption": "{{name}} ({{count}} prompts)",
+    "newSet": "New set",
+    "editSet": "Edit set",
+    "setName": "Name",
+    "itemN": "Prompt {{n}}",
+    "language": "Language",
+    "removeItem": "Remove",
+    "prompt": "Prompt",
+    "reference": "Reference answer",
+    "referencePlaceholder": "Reference answer (optional)",
+    "checkType": "Check",
+    "checkValue": "Text or pattern",
+    "checks": {
+      "contains": "contains",
+      "regex": "matches pattern (regex)",
+      "exact": "is exactly"
+    },
+    "addCheck": "Add automatic check",
+    "addItem": "Add prompt",
+    "deleteSet": "Delete set",
+    "deleteSetYes": "Delete the set and its runs",
+    "run": "Run",
+    "oneAtATime": "Models run one after another; each is unloaded before the next (to free VRAM).",
+    "judge": "LLM judge (optional)",
+    "noJudge": "No judge",
+    "judgeWarning": "A model grading answers is unreliable: use its 1–5 score only as a hint.",
+    "start": "Start with {{count}} models",
+    "runs": "Runs",
+    "status": {
+      "running": "Running",
+      "done": "Done",
+      "cancelled": "Cancelled",
+      "error": "Error",
+      "interrupted": "Interrupted"
+    },
+    "progress": "{{done}}/{{total}} · {{model}}",
+    "open": "Open",
+    "cancel": "Cancel",
+    "export": "Export CSV",
+    "deleteRun": "Delete",
+    "results": "Results",
+    "ratingIsMain": "Rate each answer: your rating is the main score.",
+    "yourRating": "Your rating",
+    "ratings": {
+      "good": "Good",
+      "ok": "OK",
+      "bad": "Bad"
+    },
+    "notes": "Notes",
+    "auto": "Checks passed: {{value}}%",
+    "autoHint": "Automatic checks are a hint, not the truth.",
+    "judgeScore": "Judge (unreliable): {{value}}/5",
+    "compare": "Runs over time",
+    "when": "When",
+    "autoColumn": "Checks",
+    "judgeColumn": "Judge (hint)"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -866,7 +928,10 @@
       "unsafe_name": "It contains files that a backup from this app never has.",
       "too_large": "It is too large, or expands too much.",
       "no_manifest": "It has no backup description (manifest.json).",
-      "format": "It was not made by this app."
+      "format": "It was not made by this app.",
+      "length": "It must have 1 to 200 characters.",
+      "slow_pattern": "This pattern can take forever on some text (nested repeats like (a+)+).",
+      "regex": "The pattern is not a valid regular expression."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -890,6 +955,12 @@
     "MEMORY_NOT_FOUND": "Memory not found.",
     "ATTACHMENT_NOT_FOUND": "That file is no longer available.",
     "TOO_MANY_ATTACHMENTS": "At most {{limit}} files per message.",
-    "VISION_UNSUPPORTED": "This model cannot see images."
+    "VISION_UNSUPPORTED": "This model cannot see images.",
+    "INVALID_CHECK": "An automatic check is not valid. {{reasonText}}",
+    "EVAL_SET_NOT_FOUND": "Evaluation set not found.",
+    "EVAL_SET_EMPTY": "Add at least one prompt to the set first.",
+    "EVAL_RUN_NOT_FOUND": "Run not found.",
+    "EVAL_RESULT_NOT_FOUND": "Result not found.",
+    "EVAL_FAILED": "The run failed: {{detail}}"
   }
 }

@@ -1329,6 +1329,31 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.EVAL_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_RESULT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_RUN_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_SET_EMPTY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_SET_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.FILE_EXISTS": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1395,6 +1420,11 @@
     "maxLength": 240
   },
   "errors.INVALID_BASE_URL": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INVALID_CHECK": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1609,6 +1639,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.length": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.local": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1669,7 +1704,17 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.regex": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.scheme": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.slow_pattern": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1803,6 +1848,271 @@
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
+  },
+  "evals.addCheck": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 31
+  },
+  "evals.addItem": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.auto": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "evals.autoColumn": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.autoHint": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "evals.cancel": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.checks.contains": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.checks.exact": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.checks.regex": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "evals.checkType": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.checkValue": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "evals.compare": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "evals.deleteRun": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.deleteSet": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.deleteSetYes": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 44
+  },
+  "evals.editSet": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.export": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.intro": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "message",
+    "maxLength": 295
+  },
+  "evals.itemN": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.judge": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "evals.judgeColumn": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.judgeScore": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 50
+  },
+  "evals.judgeWarning": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "evals.language": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.newSet": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.noJudge": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.notes": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.oneAtATime": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "evals.open": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.progress": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 48
+  },
+  "evals.prompt": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.ratingIsMain": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 77
+  },
+  "evals.ratings.bad": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.ratings.good": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.ratings.ok": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.reference": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "evals.referencePlaceholder": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "evals.removeItem": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.results": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.run": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.runs": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.set": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "evals.setName": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.setOption": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "evals.start": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "label",
+    "maxLength": 44
+  },
+  "evals.status.cancelled": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.status.done": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.status.error": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.status.interrupted": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.status.running": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.title": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "evals.when": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals.yourRating": {
+    "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
   },
   "io.exportAll": {
     "where": "Chat list, Import and Export",
@@ -2413,6 +2723,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 23
+  },
+  "nav.evals": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 24
   },
   "nav.knowledge": {
     "where": "Left icon rail",

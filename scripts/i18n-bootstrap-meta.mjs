@@ -34,6 +34,7 @@ const WHERE = {
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
   backup: "Settings > Backup card (backup, schedule, restore)",
+  evals: "Evaluate models page (prompt sets, runs, results, ratings)",
   attach: "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
   memory: "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
   templates: "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",

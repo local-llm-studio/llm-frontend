@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ActivityPage } from "@/pages/ActivityPage";
 import { ChatPage } from "@/pages/ChatPage";
 import { ComparePage } from "@/pages/ComparePage";
+import { EvalPage } from "@/pages/EvalPage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
 import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
@@ -75,5 +76,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "stats") return <StatsPage />;
   if (page === "templates") return <TemplatesPage />;
   if (page === "memory") return <MemoryPage />;
+  if (page === "evals") return <EvalPage />;
   return <SettingsPage />;
 }
