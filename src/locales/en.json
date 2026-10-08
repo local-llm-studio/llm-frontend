@@ -963,12 +963,11 @@
   "myai": {
     "pick": "Choose one of your AIs",
     "noneYet": "You have no AI yet. Create one in Create & Train > My AI.",
-    "lockedHint": "Runs on {{model}}. Its settings come from the AI; change them in My AI (a new version).",
+    "lockedHint": "Answers with its trained model {{model}}. Its settings come from the AI; change them in My AI.",
     "openPage": "Open My AI",
     "unusable": {
-      "AI_NOT_TRAINED": "made from zero: not trained yet",
-      "AI_ARCHIVED": "archived",
-      "AI_NO_BASE_MODEL": "no base model"
+      "AI_NOT_TRAINED": "not trained yet",
+      "AI_ARCHIVED": "archived"
     },
     "noTeacherAIs": "No other AI of yours can teach yet.",
     "noInstalled": "No installed models found. Download one on the Models page.",
@@ -995,25 +994,25 @@
     "methods": {
       "finetune": {
         "title": "Learn from a downloaded model",
-        "hint": "Start from a model you have in Ollama or LM Studio and teach it your data (fine-tuning). Works in chat right away with the base model."
+        "hint": "Start from a model you have in Ollama or LM Studio and teach it your data (fine-tuning). The result is your own model; the base model never answers for it."
       },
       "distill": {
         "title": "Learn with a teacher AI",
-        "hint": "Another model, or one of your AIs, helps make and check the training data for a student model."
+        "hint": "Another model, or one of your AIs, helps make and check the training data for a student model. The teacher only helps training; it never answers for your AI."
       },
       "scratch": {
         "title": "From zero",
-        "hint": "A brand-new model. For experiments only on a normal PC; not usable in chat until trained."
+        "hint": "A brand-new model. On a normal PC, for experiments only."
       }
     },
-    "notTrainingYet": "Training is not built yet: this creates the AI and its folder. Data and training are added to the same AI later.",
+    "notTrainingYet": "This creates the AI and its folder. It can chat only after it is trained: the base model and the teacher help training, they never answer in its place. Training is not built yet.",
     "back": "Back",
     "next": "Next",
     "createButton": "Create",
     "import": "Import",
     "imported": "Imported {{imported}}, skipped {{skipped}}. Imported AIs start as drafts with Agent mode off.",
     "export": "Export",
-    "intro": "Your own models. Each AI has its own folder for its data and, later, its trained versions. In chat, choose the provider My AI to use one.",
+    "intro": "Your own models. Each AI has its own folder for its data and its trained versions. After training, choose the provider My AI in chat to use it.",
     "empty": "No AI yet.",
     "folderTitle": "Folder for new AIs",
     "changeFolder": "Change folder",
@@ -1039,7 +1038,7 @@
     "folder": "Folder",
     "copyPath": "Copy path",
     "editTitle": "Edit AI",
-    "newVersionHint": "Saving makes a new version. Chats keep the version they started with.",
+    "newVersionHint": "Saving makes a new version. New chats use the new settings; chats keep what they started with.",
     "deleteTitle": "Delete \"{{name}}\"?",
     "deleteChats": "Chats that used it: {{count}}. They are kept with their messages and settings.",
     "deleteFiles": "Also delete its folder: {{count}} file(s), {{size}} GB in {{folder}}",
@@ -1205,8 +1204,7 @@
     "CATALOG_FAILED": "Could not reach Hugging Face: {{detail}}",
     "AI_NOT_FOUND": "This AI no longer exists.",
     "AI_ARCHIVED": "\"{{name}}\" is archived. Restore it in My AI to use it.",
-    "AI_NOT_TRAINED": "\"{{name}}\" was made from zero and is not trained yet, so it cannot chat.",
-    "AI_NO_BASE_MODEL": "\"{{name}}\" has no base model. Choose one in My AI.",
+    "AI_NOT_TRAINED": "\"{{name}}\" is not trained yet, so it cannot answer. Its base model does not answer in its place.",
     "AI_LOCKED": "This chat uses one of your AIs: change its settings in My AI, or choose another provider.",
     "PROFILE_INVALID": "This AI is not valid ({{field}}).",
     "PROFILE_PERMISSION_EXCEEDED": "An AI cannot turn on Agent mode while Settings > Agent does not allow it.",

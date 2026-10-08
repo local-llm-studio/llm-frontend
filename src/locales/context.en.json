@@ -1379,11 +1379,6 @@
     "element": "error",
     "maxLength": 240
   },
-  "errors.AI_NO_BASE_MODEL": {
-    "where": "Error banners and messages",
-    "element": "error",
-    "maxLength": 240
-  },
   "errors.AI_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3433,11 +3428,6 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
     "maxLength": 20
-  },
-  "myai.unusable.AI_NO_BASE_MODEL": {
-    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
-    "element": "button",
-    "maxLength": 21
   },
   "myai.unusable.AI_NOT_TRAINED": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",

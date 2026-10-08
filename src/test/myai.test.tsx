@@ -98,7 +98,7 @@ describe("provider My AI in chat", () => {
     fireEvent.change(provider, { target: { value: "myai" } });
     const model = screen.getByRole("combobox", { name: "Model" });
     expect(await within(model).findByRole("option", { name: "Lao helper · v1" })).toBeEnabled();
-    expect(within(model).getByRole("option", { name: /Tiny \(made from zero/ })).toBeDisabled();
+    expect(within(model).getByRole("option", { name: /Tiny \(not trained yet/ })).toBeDisabled();
     fireEvent.change(model, { target: { value: "a1" } });
     await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ ai_id: "a1" }));
   });
