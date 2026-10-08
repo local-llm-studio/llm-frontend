@@ -1094,6 +1094,51 @@
     "element": "heading",
     "maxLength": 40
   },
+  "desktop.closeToTray": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "desktop.closeToTrayHint": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "tooltip",
+    "maxLength": 128
+  },
+  "desktop.micShortcut": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "desktop.micShortcutHint": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "tooltip",
+    "maxLength": 244
+  },
+  "desktop.shortcutConflict": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "desktop.shortcutOff": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "desktop.startWithWindows": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "desktop.startWithWindowsHint": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "desktop.title": {
+    "where": "Settings > Desktop app card (only in the installed app)",
+    "element": "heading",
+    "maxLength": 40
+  },
   "dialogs.deleteBody": {
     "where": "Dialogs: rename, tags, delete",
     "element": "message",
@@ -1415,6 +1460,11 @@
     "maxLength": 240
   },
   "errors.INDEX_INTERRUPTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.INSTALL_BUSY": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1830,6 +1880,11 @@
     "maxLength": 240
   },
   "errors.UNKNOWN": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UNKNOWN_EXTRA": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -3408,6 +3463,136 @@
     "where": "Settings page",
     "element": "heading",
     "maxLength": 40
+  },
+  "setup.confirm": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 56
+  },
+  "setup.done": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.extraHint.rag": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 88
+  },
+  "setup.extraHint.translate": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "setup.extraHint.voice": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "setup.extra.rag": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 63
+  },
+  "setup.extras": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "setup.extrasHint": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "tooltip",
+    "maxLength": 141
+  },
+  "setup.extra.translate": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "setup.extra.voice": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 61
+  },
+  "setup.found": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.gpu": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "setup.gpuFound": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 74
+  },
+  "setup.gpuNone": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 92
+  },
+  "setup.install": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.installed": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.installYes": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.intro": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 100
+  },
+  "setup.job.done": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 108
+  },
+  "setup.job.error": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 77
+  },
+  "setup.job.running": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.later": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "label",
+    "maxLength": 66
+  },
+  "setup.noProvider": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "setup.notFound": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.providers": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "setup.title": {
+    "where": "First-run setup dialog (found model apps, GPU, optional parts)",
+    "element": "heading",
+    "maxLength": 44
   },
   "share.copyMarkdown": {
     "where": "Share dialog",

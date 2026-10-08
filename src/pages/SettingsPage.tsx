@@ -6,6 +6,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { AgentCard } from "@/components/settings/AgentCard";
 import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
+import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Input, Select } from "@/components/ui/input";
@@ -126,6 +127,8 @@ export function SettingsPage() {
         <AgentCard />
 
         <BackupCard />
+
+        <DesktopCard />
 
         <SystemCard />
 

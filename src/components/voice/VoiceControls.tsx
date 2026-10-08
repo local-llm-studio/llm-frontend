@@ -47,6 +47,9 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       bargeIn: values?.["voice.barge_in"] ?? false,
     });
 
+  // Desktop app: the global mic shortcut (Settings > Desktop) works like a click.
+  useEffect(() => window.desktop?.onMicToggle(() => toggle()));
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.code === "Space") {

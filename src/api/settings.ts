@@ -19,6 +19,10 @@ export interface SettingsValues {
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;
   "memory.propose": boolean;
+  "desktop.close_to_tray": boolean;
+  "desktop.start_with_windows": boolean;
+  "desktop.mic_shortcut": string;
+  "app.setup_done": boolean;
   "backup.folder": string;
   "backup.schedule": "off" | "daily" | "weekly";
   "backup.keep": 3 | 7 | 14 | 30;

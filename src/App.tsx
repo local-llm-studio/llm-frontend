@@ -4,6 +4,7 @@ import { useSettings } from "@/api/settings";
 import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
+import { SetupWizard } from "@/components/dialogs/SetupWizard";
 import { ChatList } from "@/components/shell/ChatList";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
@@ -63,6 +64,7 @@ export function App() {
       <StatusBar />
       <ChatDialogs />
       <ApprovalDialog />
+      <SetupWizard />
     </div>
   );
 }

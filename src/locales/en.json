@@ -846,6 +846,51 @@
     "showPivot": "Show what the model saw ({{lang}})",
     "showLao": "Show the Lao text"
   },
+  "desktop": {
+    "title": "Desktop app",
+    "closeToTray": "Close to tray",
+    "closeToTrayHint": "Closing the window keeps the app running in the tray (Quit is in the tray menu).",
+    "startWithWindows": "Start with Windows",
+    "startWithWindowsHint": "Starts in the tray when you sign in.",
+    "micShortcut": "Mic shortcut",
+    "micShortcutHint": "Works even when the window is in the background. Alt+Shift, Win+Space and the ~ key often switch between Lao, Thai and English keyboards, so avoid them.",
+    "shortcutOff": "Turn off",
+    "shortcutConflict": "This combination is already used by Windows or another program. Choose another one."
+  },
+  "setup": {
+    "title": "Welcome to Local LLM Studio",
+    "intro": "What was found on this PC, and the optional parts you can add.",
+    "providers": "Model apps",
+    "found": "Found",
+    "notFound": "Not running",
+    "noProvider": "Neither Ollama nor LM Studio is running. Install one of them (ollama.com or lmstudio.ai), start it, and download a model.",
+    "gpu": "Graphics card",
+    "gpuFound": "{{name}}: models and voice can run on the GPU.",
+    "gpuNone": "No NVIDIA GPU found: everything runs on the CPU (slower).",
+    "extras": "Optional parts",
+    "extrasHint": "Each one is downloaded from the Python package index (PyPI) only when you press Install.",
+    "extra": {
+      "voice": "Voice (speech to text, Lao read-aloud)",
+      "rag": "Knowledge (answers from your documents)",
+      "translate": "Lao pivot translation"
+    },
+    "extraHint": {
+      "voice": "Large: includes PyTorch. Voice models download separately in Settings > Voice.",
+      "rag": "Small. Needs an embedding model in Ollama or LM Studio.",
+      "translate": "The translation model (about 3 GB) downloads separately in the chat panel."
+    },
+    "installed": "Installed",
+    "install": "Install…",
+    "confirm": "Download about {{mb}} MB from PyPI?",
+    "installYes": "Yes, install",
+    "job": {
+      "running": "Installing…",
+      "done": "Installed. Restart the app if the feature still says it is missing.",
+      "error": "The installation failed; see the messages below."
+    },
+    "later": "You can do all of this later in Settings.",
+    "done": "Start"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -991,6 +1036,8 @@
     "EVAL_FAILED": "The run failed: {{detail}}",
     "TRANSLATE_EXTRA_MISSING": "Translation is not installed. Run: {{command}}",
     "TRANSLATE_MODEL_MISSING": "Download the translation model first (chat panel).",
-    "TRANSLATE_FAILED": "Translation failed: {{detail}}"
+    "TRANSLATE_FAILED": "Translation failed: {{detail}}",
+    "UNKNOWN_EXTRA": "Unknown optional part.",
+    "INSTALL_BUSY": "Another installation is still running."
   }
 }
