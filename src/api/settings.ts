@@ -33,6 +33,8 @@ export interface SettingsValues {
   "voice.read_aloud": boolean;
   "voice.mic_mode": "press" | "always";
   "voice.mic_sensitivity": "low" | "medium" | "high";
+  "voice.handsfree_idle_minutes": 0 | 5 | 10 | 30;
+  "voice.barge_in": boolean;
 }
 
 export interface SettingsResponse {

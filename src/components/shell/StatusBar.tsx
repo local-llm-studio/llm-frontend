@@ -4,6 +4,7 @@ import { useHealth, useSettings } from "@/api/settings";
 import { cn } from "@/lib/utils";
 import { ResourceReadouts } from "./ResourceReadouts";
 import { useUi } from "@/stores/ui";
+import { useVoice } from "@/stores/voice";
 
 function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
   return (
@@ -14,6 +15,20 @@ function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
         tone === "ok" ? "bg-status-dot" : tone === "down" ? "bg-rec" : "bg-rail-ink",
       )}
     />
+  );
+}
+
+/** Always visible while the microphone is open (privacy: you can see when it listens). */
+function MicIndicator() {
+  const { t } = useTranslation();
+  const mic = useVoice((s) => s.mic);
+  const mode = useVoice((s) => s.mode);
+  if (mic === "idle") return null;
+  return (
+    <span role="status" className="flex items-center gap-1.5 font-semibold text-white">
+      <i aria-hidden className="inline-block size-2 rounded-full bg-rec motion-safe:animate-pulse" />
+      {t(mode === "always" ? "status.micHandsFree" : "status.micOn")}
+    </span>
   );
 }
 
@@ -58,6 +73,7 @@ export function StatusBar() {
             : t(provider.reachable ? "chat.providerOk" : "chat.providerDown", { provider: displayName })}
         </span>
       )}
+      <MicIndicator />
       {chat.data?.agent_mode && (
         <span
           className="rounded-sm bg-warn px-1.5 font-semibold tracking-wide text-black"

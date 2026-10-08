@@ -45,7 +45,7 @@ const WHERE = {
 const P1_NAMESPACES = new Set(["app", "common", "nav", "chatList", "chat", "composer", "message", "status", "errors", "providers", "attach"]);
 const P3_NAMESPACES = new Set(["system", "dataFolder", "languages"]);
 // Voice controls on the chat screen are P1; the Voice card in Settings is P2.
-const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*)$/;
+const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*|idleOff|idleMinutes|idleNever|bargeIn|bargeInHint|idleStopped)$/;
 // Rating and correcting happen under each chat answer, so those strings are P1; the Review page is P2.
 const P1_REVIEW = /^review\.(rating|good|bad|correct|editCorrection|corrected|used|usedHint|correctAnswer|kind|kinds\..*|note|notePlaceholder|editorHint|saveCorrection|useInChat|useInChatHint)$/;
 // The confirmation dialog, tool cards and chat switch are part of chatting: P1. Agent settings: P2.

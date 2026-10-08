@@ -198,7 +198,9 @@
     "usedOf": "{{used}} / {{total}} GB",
     "voice": "Voice: {{device}}",
     "agent": "AGENT",
-    "agentHint": "Agent mode is on for this chat: the model can propose actions on this PC."
+    "agentHint": "Agent mode is on for this chat: the model can propose actions on this PC.",
+    "micOn": "Mic on",
+    "micHandsFree": "Mic on (hands-free)"
   },
   "settings": {
     "title": "Settings",
@@ -314,7 +316,13 @@
       "low": "Low (noisy room)",
       "medium": "Medium",
       "high": "High (quiet room, soft voice)"
-    }
+    },
+    "idleOff": "Turn off after",
+    "idleMinutes": "{{count}} min of silence",
+    "idleNever": "never",
+    "bargeIn": "Talk over replies",
+    "bargeInHint": "Speaking while a reply is read aloud stops the reading and starts listening. With speakers (no headset) the reply's own sound may trigger it.",
+    "idleStopped": "Hands-free listening turned itself off after {{count}} minutes of silence."
   },
   "dataFolder": {
     "change": "Change folder",

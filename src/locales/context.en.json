@@ -3674,6 +3674,16 @@
     "element": "label",
     "maxLength": 82
   },
+  "status.micHandsFree": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 31
+  },
+  "status.micOn": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 20
+  },
   "status.ram": {
     "where": "Status bar (bottom)",
     "element": "button",
@@ -3964,6 +3974,16 @@
     "element": "button",
     "maxLength": 31
   },
+  "voice.bargeIn": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voice.bargeInHint": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "tooltip",
+    "maxLength": 226
+  },
   "voice.clickToStart": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "label",
@@ -4033,6 +4053,26 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 28
+  },
+  "voice.idleMinutes": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voice.idleNever": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.idleOff": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voice.idleStopped": {
+    "where": "Chat page voice controls / Settings > Voice",
+    "element": "message",
+    "maxLength": 240
   },
   "voice.langs.auto": {
     "where": "Chat page voice controls / Settings > Voice",

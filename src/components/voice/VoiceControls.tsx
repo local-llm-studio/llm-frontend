@@ -43,6 +43,8 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
       // Hands-free mode always sends; press mode follows "Send after speaking".
       onText: (text) => onTranscript(text, mode === "always" || autoSend),
       isBusy: () => useStream.getState().controller !== null,
+      idleMinutes: values?.["voice.handsfree_idle_minutes"] ?? 10,
+      bargeIn: values?.["voice.barge_in"] ?? false,
     });
 
   useEffect(() => {
@@ -209,6 +211,30 @@ export function VoiceOptions() {
           </Select>
         </label>
       )}
+      {values["voice.mic_mode"] === "always" && (
+        <>
+          <label className="flex items-center gap-1.5">
+            {t("voice.idleOff")}
+            <Select
+              className="px-1.5 py-0.5"
+              value={values["voice.handsfree_idle_minutes"] ?? 10}
+              onChange={(e) =>
+                save({ "voice.handsfree_idle_minutes": Number(e.target.value) as SettingsValues["voice.handsfree_idle_minutes"] })
+              }
+            >
+              {[5, 10, 30, 0].map((m) => (
+                <option key={m} value={m}>
+                  {m ? t("voice.idleMinutes", { count: m }) : t("voice.idleNever")}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="flex items-center gap-1.5" title={t("voice.bargeInHint")}>
+            <input type="checkbox" checked={values["voice.barge_in"] ?? false} onChange={(e) => save({ "voice.barge_in": e.target.checked })} />
+            {t("voice.bargeIn")}
+          </label>
+        </>
+      )}
       {values["voice.mic_mode"] === "press" && (
         <label className="flex items-center gap-1.5">
           <input type="checkbox" checked={values["voice.auto_send"]} onChange={(e) => save({ "voice.auto_send": e.target.checked })} />
@@ -239,7 +265,20 @@ export function VoiceOptions() {
 /** Voice errors above the composer, each with a fix where there is one. */
 export function VoiceBanner() {
   const { t } = useTranslation();
-  const { error, clearError } = useVoice();
+  const { error, clearError, idleStopped } = useVoice();
+  if (!error && idleStopped)
+    return (
+      <ErrorBanner
+        tone="info"
+        actions={
+          <Button size="sm" onClick={() => useVoice.setState({ idleStopped: null })}>
+            {t("common.dismiss")}
+          </Button>
+        }
+      >
+        {t("voice.idleStopped", { count: idleStopped })}
+      </ErrorBanner>
+    );
   if (!error) return null;
   const dismiss = (
     <Button size="sm" onClick={clearError}>

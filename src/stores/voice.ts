@@ -27,6 +27,10 @@ export interface MicOptions {
   onText: (text: string) => void;
   /** True while a reply is streaming; always-on listening waits until it is false. */
   isBusy: () => boolean;
+  /** Hands-free turns itself off after this many minutes without speech (0 = never). */
+  idleMinutes?: number;
+  /** Hands-free: speaking while a reply is read aloud stops the reading (barge-in). */
+  bargeIn?: boolean;
 }
 
 interface VoiceState {
@@ -41,6 +45,8 @@ interface VoiceState {
   micThreshold: number;
   /** The user stopped hands-free listening; do not start it again by itself. */
   handsFreeStopped: boolean;
+  /** Hands-free turned itself off after this many idle minutes (shown once). */
+  idleStopped: number | null;
   error: ApiError | null;
   speaking: boolean;
   toggleMic: (opts: MicOptions) => Promise<void>;
@@ -180,6 +186,10 @@ export const useVoice = create<VoiceState>((set, get) => {
 
   function startAlways(opts: MicOptions, mySession: number) {
     let cutting = false;
+    // Privacy: hands-free does not stay on forever. Speech, a reply being written and a reply
+    // being read aloud all count as activity.
+    let lastActivity = performance.now();
+    const idleMs = (opts.idleMinutes ?? 10) * 60_000;
     const cut = () => {
       if (!recorder || cutting) return;
       cutting = true;
@@ -205,7 +215,15 @@ export const useVoice = create<VoiceState>((set, get) => {
       {
       onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
       onLevel: (level, threshold) => set({ micLevel: level, micThreshold: threshold }),
-      onSpeechStart: () => recorder && set({ mic: "recording" }),
+      onSpeechStart: () => {
+        lastActivity = performance.now();
+        // Barge-in: talking over the reply stops the reading and starts a new utterance.
+        if (opts.bargeIn && get().speaking) {
+          get().stopSpeech();
+          listen();
+        }
+        if (recorder) set({ mic: "recording" });
+      },
       onSilence: (speechMs) => {
         // Too short to be a sentence (a cough, a bump): drop it and keep listening.
         if (speechMs < MIN_UTTERANCE_MS) {
@@ -222,6 +240,12 @@ export const useVoice = create<VoiceState>((set, get) => {
       if (mySession !== session) return;
       const busy = opts.isBusy() || get().speaking || get().mic === "transcribing" || cutting;
       if (busy !== get().paused) set({ paused: busy });
+      if (busy || detector?.heardSpeech) lastActivity = performance.now();
+      if (idleMs > 0 && performance.now() - lastActivity > idleMs) {
+        get().stopMic();
+        set({ handsFreeStopped: true, idleStopped: opts.idleMinutes ?? 10 });
+        return;
+      }
       if (busy) {
         // Do not record the reply being read aloud; keep an utterance already in progress.
         if (recorder && !detector?.heardSpeech) discardRecorder();
@@ -244,6 +268,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     micLevel: 0,
     micThreshold: 0,
     handsFreeStopped: false,
+    idleStopped: null,
     error: null,
     speaking: false,
 
@@ -277,7 +302,7 @@ export const useVoice = create<VoiceState>((set, get) => {
         return;
       }
       const mySession = ++session;
-      set({ mode: opts.mode, error: null, handsFreeStopped: false });
+      set({ mode: opts.mode, error: null, handsFreeStopped: false, idleStopped: null });
       if (opts.mode === "always") startAlways(opts, mySession);
       else startPress(opts, mySession);
     },
