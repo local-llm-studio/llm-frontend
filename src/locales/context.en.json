@@ -5374,6 +5374,41 @@
     "element": "label",
     "maxLength": 47
   },
+  "trainBase.license": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 58
+  },
+  "trainBase.measured": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 36
+  },
+  "trainBase.other": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 61
+  },
+  "trainBase.otherRepo": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainBase.thaiUntested": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 71
+  },
+  "trainBase.tooBig": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 82
+  },
+  "trainBase.wholeText": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 82
+  },
   "trainSetup.confirmEnv": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",

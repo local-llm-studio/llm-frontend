@@ -7,6 +7,7 @@ import {
   type TrainBody,
   trainingDoctor,
   deleteRunPreview,
+  useBaseModels,
   useDataset,
   useDeleteRun,
   useExports,
@@ -22,7 +23,8 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
+import { useSystem } from "@/api/system";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
@@ -152,11 +154,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
 
       {!busy && (
         <div className="grid gap-2">
-          <label className="grid gap-1">
-            {t("myai.job.baseModel")}
-            <Input value={form.base_model} onChange={(e) => setForm({ ...form, base_model: e.target.value.trim() })} />
-            <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
-          </label>
+          <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model })} />
           <div className="flex flex-wrap gap-3">
             <label className="grid w-28 gap-1">
               {t("myai.job.steps")}
@@ -239,6 +237,53 @@ function TrainSection({ ai }: { ai: MyAI }) {
         </div>
       )}
     </section>
+  );
+}
+
+const OTHER = "__other__";
+
+/** Pick a checked base model (size, license, how it fits this GPU) or type another repository. */
+function BaseModelPicker({ value, onChange }: { value: string; onChange: (repo: string) => void }) {
+  const { t } = useTranslation();
+  const models = useBaseModels().data ?? [];
+  const gpu = useSystem().data?.gpu;
+  const vramGb = gpu?.status === "ok" ? gpu.vram_total_bytes / 2 ** 30 : null;
+  const known = models.find((m) => m.repo === value);
+  const [other, setOther] = useState(false);
+  const typing = other || (!!value && models.length > 0 && !known);
+  // rough guide only: 0.5B used about 1.4 GB here; bigger models need more (measure)
+  const fit = (b: number) => (b <= 1.7 ? "small" : "large");
+
+  return (
+    <div className="grid gap-1">
+      <label className="grid gap-1">
+        {t("myai.job.baseModel")}
+        <Select
+          value={typing ? OTHER : value}
+          onChange={(e) => (e.target.value === OTHER ? setOther(true) : (setOther(false), onChange(e.target.value)))}
+        >
+          {models.map((m) => (
+            <option key={m.repo} value={m.repo}>
+              {m.repo} · {m.params_b}B · {m.license}
+            </option>
+          ))}
+          <option value={OTHER}>{t("trainBase.other")}</option>
+        </Select>
+      </label>
+      {typing && (
+        <Input aria-label={t("trainBase.otherRepo")} placeholder="owner/model" value={value} onChange={(e) => onChange(e.target.value.trim())} />
+      )}
+      {known && (
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Pill>{t("trainBase.license", { license: known.license })}</Pill>
+          {known.note === "measured" && <Pill tone="ok">{t("trainBase.measured")}</Pill>}
+          {known.note === "thai_untested" && <Pill tone="warn">{t("trainBase.thaiUntested")}</Pill>}
+          {vramGb !== null && vramGb < 6 && fit(known.params_b) === "large" && <Pill tone="warn">{t("trainBase.tooBig")}</Pill>}
+          {!known.answers_only && <Pill>{t("trainBase.wholeText")}</Pill>}
+        </div>
+      )}
+      <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
+    </div>
   );
 }
 

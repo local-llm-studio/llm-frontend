@@ -1188,6 +1188,15 @@
     "waiting": "ກຳລັງຣີສະຕາດ… ໜ້າເວັບຈະໂຫຼດໃໝ່ເອງເມື່ອ backend ກັບມາ.",
     "failed": "backend ບໍ່ກັບມາພາຍໃນ 1 ນາທີ. ໃຫ້ເປີດດ້ວຍ start.bat."
   },
+  "trainBase": {
+    "other": "ອື່ນໆ (ພິມຊື່ repo ເທິງ Hugging Face)",
+    "otherRepo": "repo ເທິງ Hugging Face",
+    "license": "ໃບອະນຸຍາດ: {{license}} (ອ່ານກ່ອນໃຊ້)",
+    "measured": "ວັດຜົນແທ້ເທິງ GPU 4 GB ແລ້ວ",
+    "thaiUntested": "ໂມເດວພາສາໄທ; ຍັງບໍ່ເຄີຍລອງກັບສະຄຣິບນີ້",
+    "tooBig": "ອາດໃຫຍ່ເກີນ VRAM ຂອງ GPU ນີ້ (ຍັງບໍ່ໄດ້ວັດ)",
+    "wholeText": "ຮຽນທັງບົດສົນທະນາ, ບໍ່ແມ່ນສະເພາະຄຳຕອບ"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "ແອັບບໍ່ພົບສິ່ງທີ່ຮ້ອງຂໍ",

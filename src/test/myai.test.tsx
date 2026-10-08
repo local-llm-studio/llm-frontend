@@ -126,6 +126,12 @@ describe("Train panel", () => {
         if (url.endsWith("/dataset") || url.endsWith("/from-review"))
           return json({ files: [{ name: "collected.jsonl", records: 12, bytes: 4096 }], records: 12, card: { counts: { train: 10, val: 1, test: 1 } } });
         if (url === "/api/training") return json({ job, python: "D:/x/python.exe", python_found: true, llama_cpp: true });
+        if (url === "/api/training/base-models")
+          return json([
+            { repo: "unsloth/Qwen2.5-0.5B-Instruct", params_b: 0.5, license: "apache-2.0", note: "measured", answers_only: true },
+            { repo: "unsloth/Qwen3-4B", params_b: 4, license: "apache-2.0", note: null, answers_only: true },
+          ]);
+        if (url === "/api/system") return json({ gpu: { status: "ok", name: "GTX", vram_total_bytes: 4 * 2 ** 30, vram_used_bytes: 0 }, disks: [] });
         if (url.endsWith("/runs"))
           return json([{ run: "run-001", status: "finished", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 2,
             measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, metrics: { eval_loss: 1 }, exported: true, error: null }]);
@@ -145,6 +151,12 @@ describe("Train panel", () => {
     expect(await screen.findByText("12 conversations")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Add from Review answers" }));
     await waitFor(() => expect(calls.find((c) => c.url.endsWith("/from-review"))?.body).toEqual({ sources: ["corrections", "thumbs_up"] }));
+    // checked base models with their license; a big one is flagged on this 4 GB GPU
+    const base = await screen.findByRole("combobox", { name: "Base model to train (Hugging Face)" });
+    expect(await screen.findByText("Measured on a 4 GB GPU")).toBeInTheDocument();
+    fireEvent.change(base, { target: { value: "unsloth/Qwen3-4B" } });
+    expect(await screen.findByText(/Probably too big/)).toBeInTheDocument();
+    fireEvent.change(base, { target: { value: "unsloth/Qwen2.5-0.5B-Instruct" } });
     fireEvent.change(screen.getByRole("spinbutton", { name: "Steps" }), { target: { value: "30" } });
     fireEvent.click(await screen.findByRole("button", { name: "Start training" }));
     await waitFor(() =>

@@ -1197,6 +1197,15 @@
     "waiting": "Restarting… the page reloads by itself when the backend is back.",
     "failed": "The backend did not come back within a minute. Start it with start.bat."
   },
+  "trainBase": {
+    "other": "Other (type a Hugging Face repository)",
+    "otherRepo": "Hugging Face repository",
+    "license": "License: {{license}} (read it first)",
+    "measured": "Measured on a 4 GB GPU",
+    "thaiUntested": "Thai model; not tried with these scripts yet",
+    "tooBig": "Probably too big for this GPU's VRAM (not measured)",
+    "wholeText": "Learns the whole conversation, not only the answers"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",

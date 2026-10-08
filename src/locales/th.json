@@ -1188,6 +1188,15 @@
     "waiting": "กำลังรีสตาร์ต… หน้าเว็บจะโหลดใหม่เองเมื่อ backend กลับมา",
     "failed": "backend ไม่กลับมาภายใน 1 นาที ให้เปิดด้วย start.bat"
   },
+  "trainBase": {
+    "other": "อื่น ๆ (พิมพ์ชื่อ repo บน Hugging Face)",
+    "otherRepo": "repo บน Hugging Face",
+    "license": "ใบอนุญาต: {{license}} (อ่านก่อนใช้)",
+    "measured": "วัดผลจริงบน GPU 4 GB แล้ว",
+    "thaiUntested": "โมเดลภาษาไทย ยังไม่เคยลองกับสคริปต์นี้",
+    "tooBig": "น่าจะใหญ่เกิน VRAM ของ GPU นี้ (ยังไม่ได้วัด)",
+    "wholeText": "เรียนทั้งบทสนทนา ไม่ใช่เฉพาะคำตอบ"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "แอปไม่พบสิ่งที่ร้องขอ",

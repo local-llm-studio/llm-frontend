@@ -356,3 +356,16 @@ export function useDeleteRun(id: string) {
     },
   });
 }
+
+/** Base models to train from (checked on Hugging Face; the license is the user's to read). */
+export interface BaseModel {
+  repo: string;
+  params_b: number;
+  license: string;
+  note: "measured" | "thai_untested" | null;
+  answers_only: boolean;
+}
+
+export function useBaseModels() {
+  return useQuery({ queryKey: ["training", "base-models"], queryFn: () => api<BaseModel[]>("/api/training/base-models"), staleTime: Infinity });
+}
