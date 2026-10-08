@@ -1899,6 +1899,56 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.UPDATE_BAD_SOURCE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_CHECK_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_CHECKSUM_MISMATCH": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_DOWNLOAD_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_NO_CHECKSUM": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_NOT_CHECKED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_NOT_NEWER": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_NOT_READY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATE_OPEN_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.UPDATES_DISABLED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.URL_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -4153,6 +4203,91 @@
     "where": "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
     "element": "button",
     "maxLength": 20
+  },
+  "updates.available": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 52
+  },
+  "updates.check": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "updates.download": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 36
+  },
+  "updates.downloading": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 60
+  },
+  "updates.enable": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 36
+  },
+  "updates.enableHint": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "tooltip",
+    "maxLength": 196
+  },
+  "updates.feed": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "updates.install": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 48
+  },
+  "updates.lastCheck": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "updates.noChecksum": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "updates.openPage": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "updates.runYourself": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 112
+  },
+  "updates.title": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "updates.unsigned": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "updates.upToDate": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "updates.verified": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 66
+  },
+  "updates.version": {
+    "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
+    "element": "label",
+    "maxLength": 44
   },
   "voice.autoSend": {
     "where": "Chat page voice controls / Settings > Voice",

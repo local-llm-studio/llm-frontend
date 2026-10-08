@@ -2,6 +2,7 @@
 interface DesktopBridge {
   onMicToggle(callback: () => void): () => void;
   applySettings(): Promise<{ shortcut: string | null; shortcutOk: boolean }>;
+  openInstaller(): Promise<{ opened: boolean; error?: string }>;
 }
 
 interface Window {

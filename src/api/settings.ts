@@ -23,6 +23,9 @@ export interface SettingsValues {
   "desktop.start_with_windows": boolean;
   "desktop.mic_shortcut": string;
   "app.setup_done": boolean;
+  "updates.enabled": boolean;
+  "updates.feed_url": string;
+  "updates.last_check": string;
   "backup.folder": string;
   "backup.schedule": "off" | "daily" | "weekly";
   "backup.keep": 3 | 7 | 14 | 30;

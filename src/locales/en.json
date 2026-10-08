@@ -891,6 +891,25 @@
     "later": "You can do all of this later in Settings.",
     "done": "Start"
   },
+  "updates": {
+    "title": "Updates",
+    "enable": "Check for new versions",
+    "enableHint": "Off by default. When on, the app asks the release page below for the newest version and sends only its own version number.",
+    "feed": "Release feed (https)",
+    "check": "Check now",
+    "version": "This is version {{version}}",
+    "lastCheck": "last checked {{date}}",
+    "upToDate": "You have the newest version.",
+    "available": "Version {{version}} is available",
+    "unsigned": "The installer is not code-signed, so it is never installed by itself. Windows SmartScreen may warn: choose More info, then Run anyway.",
+    "openPage": "Open the release page",
+    "noChecksum": "This release has no SHA256SUMS file, so it cannot be checked here: download it from the release page.",
+    "download": "Download ({{size}} GB)",
+    "downloading": "Downloading {{done}} of {{total}} GB…",
+    "verified": "Downloaded and checked (SHA-256 matches).",
+    "install": "Back up and open the installer",
+    "runYourself": "Run this file to update (back up first in Settings > Backup): {{path}}"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -1038,6 +1057,16 @@
     "TRANSLATE_MODEL_MISSING": "Download the translation model first (chat panel).",
     "TRANSLATE_FAILED": "Translation failed: {{detail}}",
     "UNKNOWN_EXTRA": "Unknown optional part.",
-    "INSTALL_BUSY": "Another installation is still running."
+    "INSTALL_BUSY": "Another installation is still running.",
+    "UPDATES_DISABLED": "Update checks are off. Turn them on in Settings > Updates.",
+    "UPDATE_CHECK_FAILED": "Could not check for updates: {{detail}}",
+    "UPDATE_NOT_CHECKED": "Check for updates first.",
+    "UPDATE_NOT_NEWER": "This is already the newest version.",
+    "UPDATE_NO_CHECKSUM": "The release has no checksum file, so it cannot be verified.",
+    "UPDATE_BAD_SOURCE": "The update would come from an unexpected place, so it was refused.",
+    "UPDATE_CHECKSUM_MISMATCH": "The download does not match its checksum, so it was deleted.",
+    "UPDATE_DOWNLOAD_FAILED": "The download failed. Try again.",
+    "UPDATE_NOT_READY": "Download and check the update first.",
+    "UPDATE_OPEN_FAILED": "The installer could not be opened."
   }
 }

@@ -7,6 +7,7 @@ import { AgentCard } from "@/components/settings/AgentCard";
 import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
+import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Input, Select } from "@/components/ui/input";
@@ -129,6 +130,8 @@ export function SettingsPage() {
         <BackupCard />
 
         <DesktopCard />
+
+        <UpdatesCard />
 
         <SystemCard />
 

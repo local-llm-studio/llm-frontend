@@ -34,6 +34,7 @@ const WHERE = {
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
   backup: "Settings > Backup card (backup, schedule, restore)",
+  updates: "Settings > Updates card (off by default; check, download, verify, open installer)",
   desktop: "Settings > Desktop app card (only in the installed app)",
   setup: "First-run setup dialog (found model apps, GPU, optional parts)",
   pivot: "Chat panel: Lao pivot translation setting; toggle under translated messages",

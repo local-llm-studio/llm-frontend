@@ -76,7 +76,7 @@ describe("Desktop card", () => {
     expect(screen.queryByText("Desktop app")).toBeNull();
     unmount();
     const applySettings = vi.fn(async () => ({ shortcut: "Ctrl+Alt+K", shortcutOk: false }));
-    window.desktop = { onMicToggle: () => () => {}, applySettings };
+    window.desktop = { onMicToggle: () => () => {}, applySettings, openInstaller: vi.fn() };
     wrap(<DesktopCard />);
     fireEvent.change(await screen.findByLabelText("Mic shortcut"), { target: { value: "Ctrl+Alt+K" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
