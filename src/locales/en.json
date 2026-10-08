@@ -529,7 +529,8 @@
       "overwrite": "Replaces an existing file",
       "items": "Items inside",
       "size_bytes": "Size (bytes)",
-      "diff": "Changes"
+      "diff": "Changes",
+      "timeout_seconds": "Time limit (seconds)"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -574,7 +575,10 @@
     "maxStepsHint": "The reply stops after this many actions.",
     "protected": "Always off limits",
     "protectedHint": "{{count}} folders no tool may touch",
-    "extraMissing": "Delete needs one small extra package (it sends files to the Recycle Bin). Install it with:"
+    "extraMissing": "Delete needs one small extra package (it sends files to the Recycle Bin). Install it with:",
+    "runCommand": "Run commands",
+    "runCommandWarning": "A command can do almost anything your Windows account can. Turn this on only if you will read every command before allowing it.",
+    "runCommandHint": "Every command asks you first, runs without a shell inside an allowed folder, and stops after its time limit (at most 2 minutes)."
   },
   "activity": {
     "title": "Agent activity",
@@ -706,6 +710,8 @@
     "CHANGED_SINCE_APPROVAL": "It changed after you allowed it, so nothing was done.",
     "FOLDER_HAS_LINKS": "This folder holds a link or junction, so it cannot be copied or deleted by the agent: {{path}}",
     "TOO_MANY_ITEMS": "Too many items (more than {{limit}}) in {{path}}.",
-    "AGENT_EXTRA_MISSING": "Delete is not installed. Install it with: {{command}}"
+    "AGENT_EXTRA_MISSING": "Delete is not installed. Install it with: {{command}}",
+    "COMMAND_DENIED": "Blocked: this command looks dangerous ({{reason}}). The app never runs it, even if allowed.",
+    "PROGRAM_NOT_FOUND": "Program not found: {{program}}"
   }
 }

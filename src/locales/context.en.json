@@ -269,6 +269,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.timeout_seconds": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 32
+  },
   "agent.preview.url": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -318,6 +323,21 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "tooltip",
     "maxLength": 191
+  },
+  "agent.runCommand": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 20
+  },
+  "agent.runCommandHint": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "tooltip",
+    "maxLength": 205
+  },
+  "agent.runCommandWarning": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "message",
+    "maxLength": 240
   },
   "agent.settingsIntro": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -989,6 +1009,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.COMMAND_DENIED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.COMMAND_TIMEOUT": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1240,6 +1265,11 @@
     "maxLength": 240
   },
   "errors.PERMISSION_DENIED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROGRAM_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240

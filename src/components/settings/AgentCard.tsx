@@ -174,6 +174,22 @@ export function AgentCard() {
         </div>
       </Row>
 
+      <Row label={t("agent.runCommand")} htmlFor="ag-cmd">
+        <label className="flex items-start gap-1.5">
+          <input
+            id="ag-cmd"
+            type="checkbox"
+            className="mt-0.5"
+            checked={s.run_command}
+            onChange={(e) => save({ run_command: e.target.checked })}
+          />
+          <span className="text-[12.5px] wrap-anywhere">
+            <span className="block text-warn">{t("agent.runCommandWarning")}</span>
+            <span className="block text-mute">{t("agent.runCommandHint")}</span>
+          </span>
+        </label>
+      </Row>
+
       {!data.extra.installed && (
         <Row label={t("agent.tools.delete")}>
           <div className="grid gap-1 text-[12.5px]">
