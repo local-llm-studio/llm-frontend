@@ -1989,6 +1989,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "nav.stats": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
   "panel.contextLength": {
     "where": "Chat settings panel (right column)",
     "element": "button",
@@ -2621,6 +2626,101 @@
   },
   "share.whole": {
     "where": "Share dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.clear": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.clearConfirm": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "stats.clearYes": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.completionTokens": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.dayLine": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "label",
+    "maxLength": 63
+  },
+  "stats.duration": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.empty": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "label",
+    "maxLength": 42
+  },
+  "stats.errors": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.export": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.intro": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "stats.model": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.perDay": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.perModel": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.promptTokens": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "stats.replies": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.title": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "stats.tokensPerSec": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.total": {
+    "where": "Usage stats page (per model and per day)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "stats.unknownModel": {
+    "where": "Usage stats page (per model and per day)",
     "element": "button",
     "maxLength": 20
   },

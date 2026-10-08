@@ -28,7 +28,8 @@
     "models": "โมเดล",
     "compare": "เปรียบเทียบโมเดล",
     "knowledge": "ความรู้",
-    "activity": "กิจกรรมของ Agent"
+    "activity": "กิจกรรมของ Agent",
+    "stats": "สถิติการใช้งาน"
   },
   "chatList": {
     "label": "รายการแชต",
@@ -586,6 +587,27 @@
     "all": "ทั้งหมด",
     "empty": "ยังไม่มีการทำงาน",
     "showing": "แสดงล่าสุด {{shown}} จาก {{total}} รายการ"
+  },
+  "stats": {
+    "title": "สถิติการใช้งาน",
+    "intro": "นับจากคำตอบที่บันทึกไว้ในแชตอยู่แล้ว ไม่มีการบันทึกเพิ่มและไม่มีข้อมูลออกจากเครื่องนี้",
+    "export": "ส่งออก CSV",
+    "clear": "ล้างสถิติ",
+    "clearConfirm": "ลบเวลาและจำนวน token ทั้งหมดไหม? แชตยังอยู่ แต่ตัววัด context จะกลับไปใช้ค่าประมาณ",
+    "clearYes": "ล้าง",
+    "empty": "ไม่มีคำตอบในช่วงนี้",
+    "perModel": "ตามโมเดล",
+    "perDay": "ตามวัน",
+    "model": "โมเดล",
+    "unknownModel": "(ไม่ทราบ)",
+    "total": "รวม",
+    "replies": "คำตอบ",
+    "promptTokens": "token ขาเข้า",
+    "completionTokens": "token คำตอบ",
+    "tokensPerSec": "tok/s เฉลี่ย",
+    "duration": "เวลาเฉลี่ย",
+    "errors": "ข้อผิดพลาด",
+    "dayLine": "{{replies}} คำตอบ · {{tokens}} token"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",

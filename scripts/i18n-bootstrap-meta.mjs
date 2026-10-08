@@ -32,6 +32,7 @@ const WHERE = {
   review: "Review answers page / rating and correction under a chat answer",
   agent: "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
   activity: "Agent activity page (log of every tool call)",
+  stats: "Usage stats page (per model and per day)",
   errors: "Error banners and messages",
 };
 

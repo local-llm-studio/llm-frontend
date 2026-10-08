@@ -28,7 +28,8 @@
     "models": "ໂມເດວ",
     "compare": "ປຽບທຽບໂມເດວ",
     "knowledge": "ຄວາມຮູ້",
-    "activity": "ກິດຈະກຳຂອງ Agent"
+    "activity": "ກິດຈະກຳຂອງ Agent",
+    "stats": "ສະຖິຕິການນຳໃຊ້"
   },
   "chatList": {
     "label": "ລາຍການແຊັດ",
@@ -586,6 +587,27 @@
     "all": "ທັງໝົດ",
     "empty": "ຍັງບໍ່ມີການເຮັດວຽກ",
     "showing": "ສະແດງຫຼ້າສຸດ {{shown}} ຈາກ {{total}} ລາຍການ"
+  },
+  "stats": {
+    "title": "ສະຖິຕິການນຳໃຊ້",
+    "intro": "ນັບຈາກຄຳຕອບທີ່ບັນທຶກໄວ້ໃນແຊັດຢູ່ແລ້ວ ບໍ່ມີການບັນທຶກເພີ່ມ ແລະ ບໍ່ມີຂໍ້ມູນອອກຈາກເຄື່ອງນີ້",
+    "export": "ສົ່ງອອກ CSV",
+    "clear": "ລຶບສະຖິຕິ",
+    "clearConfirm": "ລຶບເວລາ ແລະ ຈຳນວນ token ທັງໝົດບໍ? ແຊັດຍັງຢູ່ ແຕ່ຕົວວັດ context ຈະກັບໄປໃຊ້ຄ່າປະມານ",
+    "clearYes": "ລຶບ",
+    "empty": "ບໍ່ມີຄຳຕອບໃນຊ່ວງນີ້",
+    "perModel": "ຕາມໂມເດວ",
+    "perDay": "ຕາມມື້",
+    "model": "ໂມເດວ",
+    "unknownModel": "(ບໍ່ຮູ້)",
+    "total": "ລວມ",
+    "replies": "ຄຳຕອບ",
+    "promptTokens": "token ຂາເຂົ້າ",
+    "completionTokens": "token ຄຳຕອບ",
+    "tokensPerSec": "tok/s ສະເລ່ຍ",
+    "duration": "ເວລາສະເລ່ຍ",
+    "errors": "ຂໍ້ຜິດພາດ",
+    "dayLine": "{{replies}} ຄຳຕອບ · {{tokens}} token"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",

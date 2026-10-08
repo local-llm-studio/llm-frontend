@@ -28,7 +28,8 @@
     "models": "Models",
     "compare": "Compare models",
     "knowledge": "Knowledge",
-    "activity": "Agent activity"
+    "activity": "Agent activity",
+    "stats": "Usage stats"
   },
   "chatList": {
     "label": "Chats",
@@ -595,6 +596,27 @@
     "all": "All",
     "empty": "No actions yet.",
     "showing": "Showing the newest {{shown}} of {{total}}."
+  },
+  "stats": {
+    "title": "Usage stats",
+    "intro": "Counted from the replies already saved in your chats. Nothing extra is recorded and nothing leaves this PC.",
+    "export": "Export CSV",
+    "clear": "Clear stats",
+    "clearConfirm": "Forget all times and token counts? Your chats stay, but the context meter will estimate again.",
+    "clearYes": "Clear",
+    "empty": "No replies in this period.",
+    "perModel": "Per model",
+    "perDay": "Per day",
+    "model": "Model",
+    "unknownModel": "(unknown)",
+    "total": "Total",
+    "replies": "Replies",
+    "promptTokens": "Prompt tokens",
+    "completionTokens": "Reply tokens",
+    "tokensPerSec": "Avg tok/s",
+    "duration": "Avg time",
+    "errors": "Errors",
+    "dayLine": "{{replies}} replies · {{tokens}} tokens"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

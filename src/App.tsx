@@ -15,6 +15,7 @@ import { KnowledgePage } from "@/pages/KnowledgePage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { StatsPage } from "@/pages/StatsPage";
 import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
@@ -69,5 +70,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "knowledge") return <KnowledgePage />;
   if (page === "review") return <ReviewPage />;
   if (page === "activity") return <ActivityPage />;
+  if (page === "stats") return <StatsPage />;
   return <SettingsPage />;
 }
