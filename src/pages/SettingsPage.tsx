@@ -68,19 +68,13 @@ export function SettingsPage() {
           ))}
         </div>
       </header>
-      {tab === "agent" && agentView === "activity" ? (
-        <div className="flex min-h-0 flex-1 flex-col">
-          <SubTabs />
-          <ActivityPage />
+      {/* One layout for every tab, so the Agent sub-tabs stay in the same place in both views. */}
+      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+        <div className="mx-auto grid max-w-[1000px] gap-4">
+          {tab === "agent" && <SubTabs />}
+          {tab === "agent" && agentView === "activity" ? <ActivityPage /> : <TabContent tab={tab} v={v} />}
         </div>
-      ) : (
-        <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-          <div className="mx-auto grid max-w-[1000px] gap-4">
-            {tab === "agent" && <SubTabs />}
-            <TabContent tab={tab} v={v} />
-          </div>
-        </div>
-      )}
+      </div>
     </section>
   );
 }
@@ -90,7 +84,7 @@ function SubTabs() {
   const { t } = useTranslation();
   const view = useUi((s) => s.agentView);
   return (
-    <div role="tablist" aria-label={t("settings.tabs.agent")} className="flex gap-1 px-1 pt-1">
+    <div role="tablist" aria-label={t("settings.tabs.agent")} className="flex gap-1">
       {(["settings", "activity"] as const).map((id) => (
         <button
           key={id}
@@ -112,7 +106,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
   const update = useUpdateSettings();
   const version = useHealth().data?.version;
   const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
-  const check = (id: string, key: "chat.auto_title" | "chat.auto_summarize" | "storage.save_to_files", hint: string) => (
+  const check = (id: string, key: "chat.auto_title" | "storage.save_to_files", hint: string) => (
     <label className="flex items-center gap-1.5">
       <input id={id} type="checkbox" checked={v[key]} onChange={(e) => save({ [key]: e.target.checked })} />
       <span className="wrap-anywhere">{t(hint)}</span>
@@ -152,9 +146,6 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             </Row>
             <Row label={t("settings.autoTitle")} htmlFor="s-title">
               {check("s-title", "chat.auto_title", "settings.autoTitleHint")}
-            </Row>
-            <Row label={t("settings.autoSummarize")} htmlFor="s-summary">
-              {check("s-summary", "chat.auto_summarize", "settings.autoSummarizeHint")}
             </Row>
           </Card>
           <DesktopCard />

@@ -27,9 +27,9 @@ export function ActivityPage() {
   const items = calls.data?.items ?? [];
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
-        <h2 className="flex-1 text-base font-semibold">{t("activity.title")}</h2>
+    <div className="grid gap-3">
+      <div className="flex flex-wrap items-center gap-2.5">
+        <p className="min-w-0 flex-1 text-[12.5px] text-mute wrap-anywhere">{t("activity.intro")}</p>
         <Button
           disabled={!items.length}
           onClick={() => {
@@ -56,11 +56,7 @@ export function ActivityPage() {
             {t("activity.clear")}
           </Button>
         )}
-      </header>
-
-      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] gap-3">
-          <p className="text-[12.5px] text-mute wrap-anywhere">{t("activity.intro")}</p>
+      </div>
           <Card className="flex flex-wrap items-end gap-3 text-[12.5px]">
             <label className="grid gap-1">
               {t("activity.tool")}
@@ -131,8 +127,6 @@ export function ActivityPage() {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

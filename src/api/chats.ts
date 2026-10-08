@@ -142,11 +142,3 @@ export function useBranch() {
   });
 }
 
-/** Fold older messages into the chat's summary now. */
-export function useSummarize(id: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: () => api<ChatDetail>(`/api/chats/${id}/summarize`, { method: "POST" }),
-    onSuccess: (chat) => qc.setQueryData(["chat", chat.id], chat),
-  });
-}

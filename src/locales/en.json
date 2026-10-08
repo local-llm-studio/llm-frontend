@@ -142,16 +142,12 @@
     "noModels": "No models found in {{provider}}. Download a model there first.",
     "default": "Default",
     "useDefault": "Use default",
-    "contextSetOnLoad": "{{provider}} sets this when the model is loaded. Change it in {{provider}}.",
     "contextUsed": "Context used",
     "contextLimitUnknown": "Limit not known. Set a context length to see how full the chat is.",
     "contextNear": "Nearing the limit. Start a new chat to keep answers accurate.",
     "contextOver": "Over the limit. The model no longer sees the start of this chat.",
     "unsaved": "Not saved yet (Ctrl+Enter or click outside)",
-    "systemHint": "Used for new messages in this chat; new chats start with it.",
-    "summarize": "Summarize older messages",
-    "summarizeHint": "Frees context: all but the newest 6 messages go to the model as a summary.",
-    "summarizeAgainHint": "This chat already has a summary; this adds newer messages to it."
+    "systemHint": "Used for new messages in this chat; new chats start with it."
   },
   "dialogs": {
     "renameTitle": "Rename chat",
@@ -243,8 +239,6 @@
     "chats": "Chats",
     "autoTitle": "Name new chats",
     "autoTitleHint": "After the first reply, the model gives the chat a short title. A name you set yourself is never changed.",
-    "autoSummarize": "Summarize long chats",
-    "autoSummarizeHint": "When a chat fills 75% of the context, older messages are summarized so the model still sees them. Needs a known context length.",
     "sections": "Settings sections",
     "tabs": {
       "general": "General",

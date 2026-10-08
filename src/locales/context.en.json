@@ -3699,11 +3699,6 @@
     "element": "label",
     "maxLength": 103
   },
-  "panel.contextSetOnLoad": {
-    "where": "Chat settings panel (right column)",
-    "element": "message",
-    "maxLength": 240
-  },
   "panel.contextUsed": {
     "where": "Chat settings panel (right column)",
     "element": "button",
@@ -3753,21 +3748,6 @@
     "where": "Chat settings panel (right column)",
     "element": "button",
     "maxLength": 23
-  },
-  "panel.summarize": {
-    "where": "Chat settings panel (right column)",
-    "element": "label",
-    "maxLength": 40
-  },
-  "panel.summarizeAgainHint": {
-    "where": "Chat settings panel (right column)",
-    "element": "tooltip",
-    "maxLength": 120
-  },
-  "panel.summarizeHint": {
-    "where": "Chat settings panel (right column)",
-    "element": "tooltip",
-    "maxLength": 120
   },
   "panel.systemHint": {
     "where": "Chat settings panel (right column)",
@@ -4193,16 +4173,6 @@
     "where": "Settings page",
     "element": "button",
     "maxLength": 20
-  },
-  "settings.autoSummarize": {
-    "where": "Settings page",
-    "element": "button",
-    "maxLength": 32
-  },
-  "settings.autoSummarizeHint": {
-    "where": "Settings page",
-    "element": "tooltip",
-    "maxLength": 204
   },
   "settings.autoTitle": {
     "where": "Settings page",

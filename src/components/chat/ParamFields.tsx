@@ -94,15 +94,9 @@ export function ParamFields({ chat, contextPerRequest, modelContext }: Props) {
                 : t("common.notAvailable")
           }
           value={contextPerRequest ? numCtx : ""}
-          aria-describedby={contextPerRequest ? undefined : "p-ctx-hint"}
           onChange={(e) => setNumCtx(e.target.value)}
           onBlur={() => toInt(numCtx) !== p.num_ctx && save({ num_ctx: toInt(numCtx) })}
         />
-        {!contextPerRequest && (
-          <span id="p-ctx-hint" className="wrap-anywhere">
-            {t("panel.contextSetOnLoad", { provider: t(`providers.${chat.provider ?? "lmstudio"}`) })}
-          </span>
-        )}
       </label>
     </>
   );
