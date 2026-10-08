@@ -306,6 +306,8 @@ export interface TrainingSetup {
   python_found: boolean;
   llama_cpp: boolean;
   visual_cpp: boolean | null;
+  /** a Python 3.10-3.12 that can make the training environment (e.g. "py -3.11"), or null */
+  base_python: string | null;
   git: boolean;
   task: SetupTask | null;
 }

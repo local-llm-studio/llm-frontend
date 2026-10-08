@@ -1909,6 +1909,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PYTHON_FOR_TRAINING_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.QUESTION_REQUIRED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -5424,6 +5429,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "trainSetup.pythonHow": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainSetup.recheck": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
   "trainSetup.reinstall": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "button",
@@ -5458,6 +5473,11 @@
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "label",
     "maxLength": 40
+  },
+  "trainSetup.steps.python": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 26
   },
   "trainSetup.steps.vs": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",

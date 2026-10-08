@@ -154,7 +154,7 @@ describe("Overview", () => {
   });
 
   it("guides a first-time user: check the GPU, then install only after confirming", async () => {
-    const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true,
+    const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true, base_python: "py -3.11",
       task: { task: "llama_cpp", status: "failed", exit_code: 2, output: ["Cloning ...", "ERROR: boom"] } });
     renderShell(<OverviewPage />);
     expect(await screen.findByText(/Desktop development with C\+\+/)).toBeInTheDocument();

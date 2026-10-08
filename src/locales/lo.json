@@ -1143,7 +1143,8 @@
       "vs": "ເຄື່ອງມື C++ ຂອງ Visual Studio",
       "env": "ຕິດຕັ້ງ environment ສຳລັບຝຶກ",
       "gguf": "ເຄື່ອງມືສົ່ງອອກເປັນ GGUF (llama.cpp)",
-      "next": "ສ້າງ AI ແລ້ວຝຶກ"
+      "next": "ສ້າງ AI ແລ້ວຝຶກ",
+      "python": "Python 3.10-3.12"
     },
     "gpu": "{{name}}, VRAM {{vram}} GB, compute {{cc}}",
     "noGpu": "ບໍ່ພົບ GPU NVIDIA: ການຝຶກຕ້ອງໃຊ້.",
@@ -1165,7 +1166,9 @@
       "llama_cpp": "llama.cpp"
     },
     "output": "ຜົນລັບ",
-    "failed": "ເຮັດບໍ່ສຳເລັດ. ອ່ານແຖວທ້າຍຂ້າງເທິງ; ເບິ່ງວິທີແກ້ທີ່ພົບເລື້ອຍໃນ README > Troubleshooting."
+    "failed": "ເຮັດບໍ່ສຳເລັດ. ອ່ານແຖວທ້າຍຂ້າງເທິງ; ເບິ່ງວິທີແກ້ທີ່ພົບເລື້ອຍໃນ README > Troubleshooting.",
+    "pythonHow": "ຕິດຕັ້ງ Python 3.11 ຈາກ python.org (ຕົວຕິດຕັ້ງ Windows, ຕິກ \"py launcher\" ໄວ້) ແລ້ວກົດກວດອີກຄັ້ງ.",
+    "recheck": "ກວດອີກຄັ້ງ"
   },
   "restart": {
     "title": "ຣີສະຕາດ backend",
@@ -1362,6 +1365,7 @@
     "EXPORT_FAILED": "ການສົ່ງອອກ GGUF ລົ້ມເຫຼວ. ເບິ່ງ log.",
     "NO_CHECKPOINT": "ຮອບນີ້ບໍ່ມີ checkpoint ໃຫ້ຝຶກຕໍ່.",
     "RESTART_BUSY": "ມີການຝຶກ ຫຼື ການຕິດຕັ້ງກຳລັງແລ່ນຢູ່; ຣີສະຕາດຫຼັງສຳເລັດ.",
-    "RESTART_UNAVAILABLE": "backend ນີ້ເປີດດ້ວຍວິທີທີ່ຣີສະຕາດຕົວເອງບໍ່ໄດ້. ໃຫ້ປິດແລ້ວແລ່ນ start.bat."
+    "RESTART_UNAVAILABLE": "backend ນີ້ເປີດດ້ວຍວິທີທີ່ຣີສະຕາດຕົວເອງບໍ່ໄດ້. ໃຫ້ປິດແລ້ວແລ່ນ start.bat.",
+    "PYTHON_FOR_TRAINING_MISSING": "ບໍ່ພົບ Python 3.10-3.12 ສຳລັບສ້າງ environment ຝຶກ. ຕິດຕັ້ງ Python 3.11 ຈາກ python.org."
   }
 }

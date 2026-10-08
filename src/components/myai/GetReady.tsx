@@ -76,6 +76,20 @@ export function GetReady() {
       body: !s?.visual_cpp && <span className="text-mute wrap-anywhere">{t("trainSetup.vsHow")}</span>,
     },
     {
+      key: "python",
+      ok: s ? s.python_found || !!s.base_python : null,
+      body: s?.base_python ? (
+        <code className="wrap-anywhere">{s.base_python}</code>
+      ) : (
+        <>
+          <span className="text-mute wrap-anywhere">{t("trainSetup.pythonHow")}</span>
+          <Button size="sm" onClick={() => void refetch()}>
+            {t("trainSetup.recheck")}
+          </Button>
+        </>
+      ),
+    },
+    {
       key: "env",
       ok: s ? s.python_found : null,
       body: (
@@ -88,7 +102,12 @@ export function GetReady() {
               ))}
             </Select>
           </label>
-          <Button size="sm" variant={s?.python_found ? "default" : "primary"} disabled={running} onClick={() => setConfirm("train_env")}>
+          <Button
+            size="sm"
+            variant={s?.python_found ? "default" : "primary"}
+            disabled={running || !s?.base_python}
+            onClick={() => setConfirm("train_env")}
+          >
             {s?.python_found ? t("trainSetup.reinstall") : t("trainSetup.install")}
           </Button>
           <span className="text-mute wrap-anywhere">{t("trainSetup.envHint")}</span>

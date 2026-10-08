@@ -1143,7 +1143,8 @@
       "vs": "เครื่องมือ C++ ของ Visual Studio",
       "env": "ติดตั้ง environment สำหรับเทรน",
       "gguf": "เครื่องมือส่งออกเป็น GGUF (llama.cpp)",
-      "next": "สร้าง AI แล้วเทรน"
+      "next": "สร้าง AI แล้วเทรน",
+      "python": "Python 3.10-3.12"
     },
     "gpu": "{{name}} VRAM {{vram}} GB compute {{cc}}",
     "noGpu": "ไม่พบ GPU NVIDIA: การเทรนต้องใช้",
@@ -1165,7 +1166,9 @@
       "llama_cpp": "llama.cpp"
     },
     "output": "ผลลัพธ์",
-    "failed": "ทำไม่สำเร็จ อ่านบรรทัดท้ายด้านบน และดูวิธีแก้ที่พบบ่อยใน README > Troubleshooting"
+    "failed": "ทำไม่สำเร็จ อ่านบรรทัดท้ายด้านบน และดูวิธีแก้ที่พบบ่อยใน README > Troubleshooting",
+    "pythonHow": "ติดตั้ง Python 3.11 จาก python.org (ตัวติดตั้ง Windows ติ๊ก \"py launcher\" ไว้) แล้วกดตรวจอีกครั้ง",
+    "recheck": "ตรวจอีกครั้ง"
   },
   "restart": {
     "title": "รีสตาร์ต backend",
@@ -1362,6 +1365,7 @@
     "EXPORT_FAILED": "การส่งออก GGUF ล้มเหลว ดู log",
     "NO_CHECKPOINT": "รอบนี้ไม่มี checkpoint ให้เทรนต่อ",
     "RESTART_BUSY": "มีการเทรนหรือการติดตั้งกำลังรันอยู่ รีสตาร์ตหลังเสร็จ",
-    "RESTART_UNAVAILABLE": "backend นี้เปิดด้วยวิธีที่รีสตาร์ตตัวเองไม่ได้ ให้ปิดแล้วรัน start.bat"
+    "RESTART_UNAVAILABLE": "backend นี้เปิดด้วยวิธีที่รีสตาร์ตตัวเองไม่ได้ ให้ปิดแล้วรัน start.bat",
+    "PYTHON_FOR_TRAINING_MISSING": "ไม่พบ Python 3.10-3.12 สำหรับสร้าง environment เทรน ติดตั้ง Python 3.11 จาก python.org"
   }
 }

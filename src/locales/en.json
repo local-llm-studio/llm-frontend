@@ -1152,7 +1152,8 @@
       "vs": "Visual Studio C++ tools",
       "env": "Install the training environment",
       "gguf": "Tools to export to GGUF (llama.cpp)",
-      "next": "Create an AI and train it"
+      "next": "Create an AI and train it",
+      "python": "Python 3.10-3.12"
     },
     "gpu": "{{name}}, {{vram}} GB VRAM, compute {{cc}}",
     "noGpu": "No NVIDIA GPU found: training needs one.",
@@ -1174,7 +1175,9 @@
       "llama_cpp": "llama.cpp"
     },
     "output": "Output",
-    "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes."
+    "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes.",
+    "pythonHow": "Install Python 3.11 from python.org (Windows installer, keep \"py launcher\" ticked), then press Check again.",
+    "recheck": "Check again"
   },
   "restart": {
     "title": "Restart the backend",
@@ -1371,6 +1374,7 @@
     "EXPORT_FAILED": "The GGUF export failed. See the log.",
     "NO_CHECKPOINT": "This run has no checkpoint to resume from.",
     "RESTART_BUSY": "Training or a setup step is running; restart after it ends.",
-    "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat."
+    "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat.",
+    "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org."
   }
 }
