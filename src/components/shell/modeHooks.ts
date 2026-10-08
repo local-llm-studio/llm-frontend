@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
-import { type ChatPageName, MODES, type StudioPageName, useUi } from "@/stores/ui";
+import { CHAT_PAGES, type ChatPageName, MODES, type Page, STUDIO_PAGES, type StudioPageName, useUi } from "@/stores/ui";
 
 type Saved = Pick<SettingsValues, "ui.mode" | "ui.page.chat" | "ui.page.studio">;
 
@@ -15,9 +15,11 @@ export function useRememberMode() {
   useEffect(() => {
     if (!values || saved.current) return;
     const { page, mode: current, lastPage: last } = useUi.getState();
+    // A saved page that no longer exists (e.g. a removed page) falls back to the default.
+    const pick = (saved: Page | undefined, list: Page[], fallback: Page) => (saved && list.includes(saved) ? saved : fallback);
     const pages = {
-      chat: values["ui.page.chat"] ?? last.chat,
-      studio: values["ui.page.studio"] ?? last.studio,
+      chat: pick(values["ui.page.chat"], CHAT_PAGES, last.chat),
+      studio: pick(values["ui.page.studio"], STUDIO_PAGES, last.studio),
     };
     const savedMode = values["ui.mode"] && MODES.includes(values["ui.mode"]) ? values["ui.mode"] : "chat";
     saved.current = { "ui.mode": savedMode, "ui.page.chat": pages.chat as ChatPageName, "ui.page.studio": pages.studio as StudioPageName };

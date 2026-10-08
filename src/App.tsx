@@ -21,7 +21,6 @@ import { OverviewPage } from "@/pages/OverviewPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { StatsPage } from "@/pages/StatsPage";
-import { TemplatesPage } from "@/pages/TemplatesPage";
 import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
@@ -81,7 +80,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "knowledge") return <KnowledgePage />;
   if (page === "review") return <ReviewPage />;
   if (page === "stats") return <StatsPage />;
-  if (page === "templates") return <TemplatesPage />;
   if (page === "memory") return <MemoryPage />;
   if (page === "evals") return <EvalPage />;
   if (page === "overview") return <OverviewPage />;

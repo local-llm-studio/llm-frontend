@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { type StudioPageName, useUi } from "@/stores/ui";
 
-const AVAILABLE: StudioPageName[] = ["templates", "compare", "evals", "stats"];
+const AVAILABLE: StudioPageName[] = ["compare", "evals", "stats"];
 
 /** Landing page of Create & Train: what exists now, and this computer as the backend reads it.
  * No estimates: training is not built, and the readout is live (it differs per machine). */

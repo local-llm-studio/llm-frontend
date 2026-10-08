@@ -17,7 +17,7 @@ import { Input, Select } from "@/components/ui/input";
 import { formatDateTime, formatNumber } from "@/lib/format";
 
 const PARTS = ["chat_logs", "knowledge", "attachments"] as const;
-const COUNTS = ["chats", "messages", "corrections", "documents", "tool_calls", "prompt_templates", "memories"];
+const COUNTS = ["chats", "messages", "corrections", "documents", "tool_calls", "memories"];
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
   return (

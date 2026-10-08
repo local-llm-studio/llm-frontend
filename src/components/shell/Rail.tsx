@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, BookOpen, Brain, Boxes, ClipboardCheck, Columns3, FlaskConical, LayoutDashboard, MessageSquare } from "lucide-react";
+import { BarChart3, BookOpen, Brain, Boxes, ClipboardCheck, Columns3, FlaskConical, LayoutDashboard, MessageSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -19,10 +19,9 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "models", icon: Boxes, label: "models" },
     ],
   ],
-  // building an AI, then testing it
+  // building and testing AIs (My AI and training come back in Phase 9)
   studio: [
     [{ page: "overview", icon: LayoutDashboard, label: "overview" }],
-    [{ page: "templates", icon: BookMarked, label: "templates" }],
     [
       { page: "compare", icon: Columns3, label: "compare" },
       { page: "evals", icon: FlaskConical, label: "evals" },

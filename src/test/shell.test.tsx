@@ -46,7 +46,7 @@ describe("modes", () => {
     const nav = screen.getByRole("navigation");
     // Chat holds chatting and what chats use; each icon has a visible label
     expect(within(nav).getByRole("button", { name: "Documents" })).toHaveAttribute("title", "Knowledge");
-    expect(within(nav).queryByRole("button", { name: "My AI" })).toBeNull();
+    expect(within(nav).queryByRole("button", { name: "Compare" })).toBeNull();
     expect(within(nav).queryByRole("button", { name: "Evaluate" })).toBeNull();
     fireEvent.click(within(nav).getByRole("button", { name: "Memory" }));
 
@@ -54,7 +54,7 @@ describe("modes", () => {
     fireEvent.click(switcher);
     fireEvent.click(screen.getByRole("menuitemradio", { name: /Create & Train/ }));
     expect(useUi.getState()).toMatchObject({ mode: "studio", page: "overview" });
-    expect(within(nav).getByRole("button", { name: "My AI" })).toBeInTheDocument();
+    expect(within(nav).getByRole("button", { name: "Compare" })).toBeInTheDocument();
     expect(within(nav).getByRole("button", { name: "Evaluate" })).toBeInTheDocument();
     expect(within(nav).queryByRole("button", { name: "Documents" })).toBeNull();
 

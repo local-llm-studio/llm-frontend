@@ -5,13 +5,13 @@ import { create } from "zustand";
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
 export type ChatPageName = "chat" | "memory" | "knowledge" | "review" | "models";
-export type StudioPageName = "overview" | "templates" | "compare" | "evals" | "stats";
+export type StudioPageName = "overview" | "compare" | "evals" | "stats";
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
 export const CHAT_PAGES: Page[] = ["chat", "memory", "knowledge", "review", "models"];
-export const STUDIO_PAGES: Page[] = ["overview", "templates", "compare", "evals", "stats"];
+export const STUDIO_PAGES: Page[] = ["overview", "compare", "evals", "stats"];
 export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 
 interface UiState {

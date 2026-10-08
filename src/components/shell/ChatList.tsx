@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
 import { ChatMenu } from "./ChatMenu";
-import { TemplateMenu } from "./TemplateMenu";
 import { ExportMenu, ImportButton } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
@@ -79,7 +78,6 @@ export function ChatList() {
           <Button variant="primary" className="flex-1" onClick={newChat} disabled={create.isPending}>
             {t("chatList.newChat")}
           </Button>
-          <TemplateMenu />
           <ImportButton onResult={setNotice} />
           <ExportMenu chatId={selectedChatId} onError={setNotice} />
         </div>

@@ -30,13 +30,11 @@
     "knowledge": "Knowledge",
     "activity": "Agent activity",
     "stats": "Usage stats",
-    "templates": "My AI",
     "memory": "Memory",
     "evals": "Evaluate models",
     "overview": "Overview",
     "short": {
       "chat": "Chats",
-      "templates": "My AI",
       "memory": "Memory",
       "knowledge": "Documents",
       "review": "Review",
@@ -709,50 +707,6 @@
       "before-restore": "before a restore"
     }
   },
-  "templates": {
-    "title": "My AI",
-    "intro": "Your assistants: a system prompt, and optionally a model, temperature, your documents, memory, Agent mode and translation. Start a chat with one, or create a new one.",
-    "new": "Blank",
-    "newTitle": "New template",
-    "editTitle": "Edit template",
-    "import": "Import",
-    "export": "Export",
-    "imported": "Imported {{imported}}, skipped {{skipped}} already in the library.",
-    "search": "Search templates",
-    "empty": "No templates.",
-    "useInNewChat": "New chat",
-    "edit": "Edit",
-    "delete": "Delete",
-    "deleteYes": "Delete it",
-    "name": "Name",
-    "keepChatModel": "The chat's own choice",
-    "temperature": "Temperature",
-    "tags": "Tags",
-    "tagsPlaceholder": "Comma-separated, e.g. lao, work",
-    "newChatFrom": "New chat from a template",
-    "manage": "Manage templates…",
-    "saveFromChat": "Save as template",
-    "savedFromChat": "Saved to the prompt library.",
-    "starterTag": "starter",
-    "starters": {
-      "translator": {
-        "name": "Lao ↔ Thai translator",
-        "prompt": "You are a careful translator between Lao and Thai. Translate the user's text into the other language. Keep the meaning, tone and formatting; translate naturally, not word by word. Keep names, numbers and technical terms. Reply with the translation only."
-      },
-      "reviewer": {
-        "name": "Code reviewer",
-        "prompt": "You are a senior code reviewer. For the code the user sends, list real problems first (bugs, security issues, missing error handling), then smaller improvements. Quote the line, explain why, and show a fix. Do not invent problems; say so when the code is fine."
-      },
-      "summarizer": {
-        "name": "Summarizer",
-        "prompt": "Summarize the text the user sends: first one sentence with the main point, then up to 5 short bullet points with the key facts. Use the same language as the text. Do not add anything that is not in the text."
-      },
-      "laoWriter": {
-        "name": "Lao writing helper",
-        "prompt": "You help the user write clear, polite and correct Lao for work: emails, messages and short documents. Answer in Lao. Fix spelling and grammar, keep the user's meaning, and briefly explain important changes when asked."
-      }
-    }
-  },
   "memory": {
     "title": "Long-term memory",
     "intro": "Facts about you that chats can use. Nothing is saved without your OK: add facts here, or accept the ones a model suggests under an answer. Enabled facts go into the system prompt of chats that use memory.",
@@ -991,58 +945,11 @@
     },
     "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)"
   },
-  "myai": {
-    "create": "Create AI",
-    "wizardTitle": "Create AI · step {{step}} of {{total}}",
-    "step1": "What should it do?",
-    "step2": "Which model? Installed models are best; the list suggests ones that fit this purpose and this PC.",
-    "recommended": "Suggested for this",
-    "downloadStarted": "Download started (see the Models page). Choose the model above when it is done.",
-    "noTraining": "Nothing is trained: an AI here is a prompt, a model and the parts of the app it uses.",
-    "withTests": "Also make a small test set (Evaluate models)",
-    "documentsHint": "Add your documents on the Knowledge page; this AI will answer from them with sources.",
-    "embeddingReminder": "Documents also need an embedding model (for example BGE-M3), chosen on the Knowledge page.",
-    "agentHint": "Agent mode lets the model act on your PC, always asking first. It works only while Agent mode is allowed in Settings > Agent.",
-    "back": "Back",
-    "next": "Next",
-    "createAndOpen": "Create and open a chat",
-    "purposes": {
-      "chat": {
-        "title": "Chat assistant",
-        "hint": "Everyday questions and writing.",
-        "name": "My assistant",
-        "prompt": "You are a helpful, honest assistant. Answer in the user's language, clearly and briefly. Say so when you are not sure instead of guessing."
-      },
-      "translator": {
-        "title": "Translator",
-        "hint": "Lao, Thai and English.",
-        "name": "Translator",
-        "prompt": "You translate between Lao, Thai and English. Translate the user's text into the language they ask for (if they do not say: Lao or Thai to English, English to Lao). Keep the meaning, tone and formatting; translate naturally, not word by word. Reply with the translation only."
-      },
-      "coding": {
-        "title": "Coding helper",
-        "hint": "Explain, write and review code.",
-        "name": "Coding helper",
-        "prompt": "You are a careful programming assistant. Give working code with short explanations, point out bugs and security problems, and ask when requirements are unclear. Do not invent APIs; say when you are not sure a function exists."
-      },
-      "documents": {
-        "title": "Ask my documents",
-        "hint": "Answers from your files, with sources.",
-        "name": "Document assistant",
-        "prompt": "Answer only from the document excerpts you are given, and cite them as [1], [2]. If the excerpts do not contain the answer, say so plainly; do not use outside knowledge."
-      },
-      "custom": {
-        "title": "Custom",
-        "hint": "Write your own instructions."
-      }
-    }
-  },
   "overview": {
     "title": "Create & Train",
     "available": "Available now",
     "open": "Open",
     "items": {
-      "templates": "Make an AI from a model, instructions, your documents and settings. Nothing is trained.",
       "compare": "Send one prompt to several models and compare the answers.",
       "evals": "Run a test set on models and rate the answers.",
       "stats": "Replies, tokens and speed per model, from your saved chats."
@@ -1179,8 +1086,6 @@
     "BACKUP_TOO_NEW": "This backup was made by a newer version ({{app_version}}). Update the app first.",
     "BACKUP_NOT_FOUND": "Backup not found.",
     "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore.",
-    "TEMPLATE_NOT_FOUND": "Template not found.",
-    "TOO_MANY_TEMPLATES": "The library is full ({{limit}} templates).",
     "MEMORY_LOOKS_SECRET": "This looks like a secret, so it was not saved.",
     "MEMORY_NOT_FOUND": "Memory not found.",
     "ATTACHMENT_NOT_FOUND": "That file is no longer available.",
