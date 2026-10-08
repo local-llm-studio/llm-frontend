@@ -10,6 +10,7 @@ const WHERE = {
   common: "Buttons and labels used everywhere",
   languages: "Language names (Settings, voice language)",
   nav: "Left icon rail",
+  header: "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
   chatList: "Chat list (left column)",
   chatMenu: "Chat list, … menu of a chat",
   search: "Chat list, search results",
@@ -46,7 +47,7 @@ const WHERE = {
   errors: "Error banners and messages",
 };
 
-const P1_NAMESPACES = new Set(["app", "common", "nav", "chatList", "chat", "composer", "message", "status", "errors", "providers", "attach"]);
+const P1_NAMESPACES = new Set(["app", "common", "nav", "header", "chatList", "chat", "composer", "message", "status", "errors", "providers", "attach"]);
 const P3_NAMESPACES = new Set(["system", "dataFolder", "languages"]);
 // Voice controls on the chat screen are P1; the Voice card in Settings is P2.
 const P1_VOICE = /^voice\.(speak|stopRecording|transcribing|listening|hearing|startListening|stopListening|sendNow|pausedReply|pausedSpeaking|clickToStart|language|langs\..*|autoSend|readAloud|readAloudOne|escHint|micMode|modes\..*|micLevel|micLevelHint|sensitivity|sensitivities\..*|idleOff|idleMinutes|idleNever|bargeIn|bargeInHint|idleStopped)$/;

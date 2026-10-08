@@ -68,7 +68,6 @@ export function ChatPage() {
   const messages = data
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
-  const provider = providers.data?.find((p) => p.name === data?.provider);
   const lastText = messages.at(-1)?.content;
 
   const focusId = useUi((s) => s.focusMessageId);
@@ -138,14 +137,6 @@ export function ChatPage() {
             </button>
           )}
         </div>
-        {provider && (
-          <Pill tone={provider.reachable ? "ok" : "default"}>
-            {t(provider.reachable ? "chat.providerOk" : "chat.providerDown", {
-              provider: t(`providers.${provider.name}`),
-            })}
-          </Pill>
-        )}
-        {data?.model && <Pill className="max-w-60 truncate">{data.model}</Pill>}
         <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>

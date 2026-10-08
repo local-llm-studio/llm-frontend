@@ -1,29 +1,58 @@
 import { create } from "zustand";
 
-// Only pages that exist in the current phase are listed; later phases add theirs.
-export type Page = "chat" | "compare" | "knowledge" | "models" | "review" | "activity" | "stats" | "templates" | "memory" | "evals" | "settings";
+// Pages by mode (INFORMATION_ARCHITECTURE.md). Only pages that exist are listed; later phases
+// add theirs (Benchmark in AI Lab, Tasks in Chat, a Train mode).
+export type Mode = "chat" | "lab";
+export type ChatPageName = "chat" | "templates" | "memory" | "knowledge" | "review" | "models";
+export type LabPageName = "compare" | "evals" | "stats";
+export type Page = ChatPageName | LabPageName | "settings";
+export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
+
+const LAB_PAGES: Page[] = ["compare", "evals", "stats"];
+export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : LAB_PAGES.includes(page) ? "lab" : "chat");
 
 interface UiState {
   page: Page;
+  /** The mode shown in the switcher; Settings keeps the mode you came from. */
+  mode: Mode;
+  /** The last page used in each mode, so switching back returns there. */
+  lastPage: Record<Mode, Page>;
+  settingsTab: SettingsTab;
+  /** Settings > Agent: the settings or the Activity log. */
+  agentView: "settings" | "activity";
   selectedChatId: string | null;
   /** Open dialog for a chat from the chat menu, if any. */
   dialog: { kind: ChatDialog; chatId: string } | null;
   /** Message to scroll to after opening a chat from search. */
   focusMessageId: string | null;
   setPage: (page: Page) => void;
+  setMode: (mode: Mode) => void;
+  openSettings: (tab?: SettingsTab, agentView?: "settings" | "activity") => void;
   selectChat: (id: string | null, focusMessageId?: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
   closeDialog: () => void;
 }
 
-export const useUi = create<UiState>((set) => ({
+export const useUi = create<UiState>((set, get) => ({
   page: "chat",
+  mode: "chat",
+  lastPage: { chat: "chat", lab: "compare" },
+  settingsTab: "general",
+  agentView: "settings",
   selectedChatId: null,
   dialog: null,
   focusMessageId: null,
-  setPage: (page) => set({ page }),
-  selectChat: (selectedChatId, focusMessageId = null) => set({ selectedChatId, focusMessageId, page: "chat" }),
+  setPage: (page) => {
+    const mode = modeOf(page);
+    if (mode) set({ page, mode, lastPage: { ...get().lastPage, [mode]: page } });
+    else set({ page });
+  },
+  setMode: (mode) => set({ mode, page: get().lastPage[mode] }),
+  openSettings: (tab, agentView) =>
+    set({ page: "settings", settingsTab: tab ?? get().settingsTab, agentView: agentView ?? "settings" }),
+  selectChat: (selectedChatId, focusMessageId = null) =>
+    set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" } }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),
   closeDialog: () => set({ dialog: null }),
 }));

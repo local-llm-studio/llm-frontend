@@ -6,10 +6,10 @@ import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { SetupWizard } from "@/components/dialogs/SetupWizard";
 import { ChatList } from "@/components/shell/ChatList";
+import { Header } from "@/components/shell/Header";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
-import { ActivityPage } from "@/pages/ActivityPage";
 import { ChatPage } from "@/pages/ChatPage";
 import { ComparePage } from "@/pages/ComparePage";
 import { EvalPage } from "@/pages/EvalPage";
@@ -23,7 +23,8 @@ import { TemplatesPage } from "@/pages/TemplatesPage";
 import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
-// Layout from the mockup: icon rail | chat list | main area | per-chat panel, status bar below.
+// Header (mode switcher, Settings) on top; then icon rail | chat list | main area | per-chat panel;
+// status bar below.
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
 export function App() {
   const { i18n } = useTranslation();
@@ -43,12 +44,13 @@ export function App() {
     <div
       className={cn(
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
-        "grid h-dvh grid-rows-[minmax(0,1fr)_30px] overflow-hidden",
+        "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
         isChat
           ? "grid-cols-[60px_1fr] min-[900px]:grid-cols-[60px_272px_1fr_284px]"
           : "grid-cols-[60px_1fr]",
       )}
     >
+      <Header />
       <Rail />
       {isChat && (
         <div className="hidden min-h-0 min-[900px]:contents">
@@ -74,7 +76,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "models") return <ModelsPage />;
   if (page === "knowledge") return <KnowledgePage />;
   if (page === "review") return <ReviewPage />;
-  if (page === "activity") return <ActivityPage />;
   if (page === "stats") return <StatsPage />;
   if (page === "templates") return <TemplatesPage />;
   if (page === "memory") return <MemoryPage />;

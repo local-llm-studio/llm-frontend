@@ -2404,6 +2404,36 @@
     "element": "button",
     "maxLength": 20
   },
+  "header.agent": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "button",
+    "maxLength": 20
+  },
+  "header.agentHint": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "header.mode.chat": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "button",
+    "maxLength": 20
+  },
+  "header.mode.lab": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "button",
+    "maxLength": 20
+  },
+  "header.modes": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "button",
+    "maxLength": 20
+  },
+  "header.theme": {
+    "where": "Top bar: mode switcher (Chat / AI Lab), Agent badge, theme, Settings",
+    "element": "label",
+    "maxLength": 55
+  },
   "io.exportAll": {
     "where": "Chat list, Import and Export",
     "element": "button",
@@ -3564,6 +3594,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "settings.about": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.aboutText": {
+    "where": "Settings page",
+    "element": "message",
+    "maxLength": 253
+  },
+  "settings.agentSettings": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
   "settings.autoSummarize": {
     "where": "Settings page",
     "element": "button",
@@ -3653,6 +3698,46 @@
     "where": "Settings page",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "settings.sections": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 28
+  },
+  "settings.tabs.agent": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.data": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 24
+  },
+  "settings.tabs.general": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.providers": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.system": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.updates": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 28
+  },
+  "settings.tabs.voice": {
+    "where": "Settings page",
+    "element": "button",
+    "maxLength": 20
   },
   "settings.theme": {
     "where": "Settings page",
@@ -4053,6 +4138,16 @@
     "where": "Status bar (bottom)",
     "element": "button",
     "maxLength": 20
+  },
+  "status.downloading": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "status.evaluating": {
+    "where": "Status bar (bottom)",
+    "element": "button",
+    "maxLength": 32
   },
   "status.label": {
     "where": "Status bar (bottom)",

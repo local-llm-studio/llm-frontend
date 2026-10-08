@@ -200,7 +200,9 @@
     "agent": "AGENT",
     "agentHint": "Agent mode is on for this chat: the model can propose actions on this PC.",
     "micOn": "Mic on",
-    "micHandsFree": "Mic on (hands-free)"
+    "micHandsFree": "Mic on (hands-free)",
+    "downloading": "Downloading {{count}}",
+    "evaluating": "Evaluating {{count}}"
   },
   "settings": {
     "title": "Settings",
@@ -227,7 +229,20 @@
     "autoTitle": "Name new chats",
     "autoTitleHint": "After the first reply, the model gives the chat a short title. A name you set yourself is never changed.",
     "autoSummarize": "Summarize long chats",
-    "autoSummarizeHint": "When a chat fills 75% of the context, older messages are summarized so the model still sees them. Needs a known context length."
+    "autoSummarizeHint": "When a chat fills 75% of the context, older messages are summarized so the model still sees them. Needs a known context length.",
+    "sections": "Settings sections",
+    "tabs": {
+      "general": "General",
+      "providers": "Providers",
+      "voice": "Voice",
+      "system": "System",
+      "agent": "Agent",
+      "data": "Data and backup",
+      "updates": "Updates and about"
+    },
+    "agentSettings": "Settings",
+    "about": "About",
+    "aboutText": "Local LLM Studio {{version}}. Everything runs on this PC; nothing is sent elsewhere except what you start yourself (model downloads, searches, update checks)."
   },
   "system": {
     "title": "System",
@@ -946,6 +961,16 @@
     },
     "installed": "Installed",
     "ollamaHfNote": "In Ollama, image support of models from Hugging Face may not work; the recommended list uses Ollama's own library where possible."
+  },
+  "header": {
+    "modes": "Modes",
+    "mode": {
+      "chat": "Chat",
+      "lab": "AI Lab"
+    },
+    "agent": "Agent on",
+    "agentHint": "Agent mode is allowed. Open its settings and the log of every action.",
+    "theme": "Theme: {{theme}} (click to change)"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

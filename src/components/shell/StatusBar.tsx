@@ -1,4 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { api } from "@/api/client";
+import { usePulls } from "@/api/models";
 import { useChat, useLoadedModels, useProviders } from "@/api/chats";
 import { useHealth, useSettings } from "@/api/settings";
 import { cn } from "@/lib/utils";
@@ -15,6 +18,25 @@ function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
         tone === "ok" ? "bg-status-dot" : tone === "down" ? "bg-rec" : "bg-rail-ink",
       )}
     />
+  );
+}
+
+/** Running downloads and evaluations stay visible in every mode (so leaving a page hides nothing). */
+function WorkChips() {
+  const { t } = useTranslation();
+  const pulls = usePulls().data ?? [];
+  const runs = useQuery({
+    queryKey: ["evals", "runs", "all"],
+    queryFn: () => api<{ status: string }[]>("/api/evals/runs"),
+    refetchInterval: 10_000,
+  }).data;
+  const downloading = pulls.filter((j) => j.status === "running").length;
+  const evaluating = (runs ?? []).filter((r) => r.status === "running").length;
+  return (
+    <>
+      {downloading > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.downloading", { count: downloading })}</span>}
+      {evaluating > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.evaluating", { count: evaluating })}</span>}
+    </>
   );
 }
 
@@ -74,6 +96,7 @@ export function StatusBar() {
         </span>
       )}
       <MicIndicator />
+      <WorkChips />
       {chat.data?.agent_mode && (
         <span
           className="rounded-sm bg-warn px-1.5 font-semibold tracking-wide text-black"

@@ -1,20 +1,24 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { type Language, type SettingsValues, type Theme, useSettings, useUpdateSettings } from "@/api/settings";
-import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { type Language, type SettingsValues, type Theme, useHealth, useSettings, useUpdateSettings } from "@/api/settings";
 import { AgentCard } from "@/components/settings/AgentCard";
 import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
-import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
+import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { LANGUAGES } from "@/i18n";
+import { cn } from "@/lib/utils";
 import { isDraftLanguage } from "@/lib/translationStatus";
+import { ActivityPage } from "@/pages/ActivityPage";
+import { type SettingsTab, useUi } from "@/stores/ui";
 
 const THEMES: Theme[] = ["system", "light", "dark"];
+const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "data", "updates"];
 type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
@@ -30,12 +34,12 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
 
 const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
 
+/** One Settings page for every mode, in sections (INFORMATION_ARCHITECTURE.md §5). */
 export function SettingsPage() {
   const { t } = useTranslation();
   const settings = useSettings();
-  const update = useUpdateSettings();
-  const data = settings.data;
-  const v = data?.values;
+  const { settingsTab: tab, agentView } = useUi();
+  const v = settings.data?.values;
 
   if (!v) {
     return (
@@ -45,50 +49,119 @@ export function SettingsPage() {
     );
   }
 
-  const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
-
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
-        <h2 className="flex-1 text-base font-semibold">{t("settings.title")}</h2>
+      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2">
+        <h2 className="text-base font-semibold">{t("settings.title")}</h2>
+        <div role="tablist" aria-label={t("settings.sections")} className="flex flex-wrap gap-1">
+          {TABS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => useUi.setState({ settingsTab: id, agentView: "settings" })}
+              className={cn("rounded-md px-2.5 py-1 text-[12.5px]", tab === id ? "bg-acc font-semibold text-acc-ink" : "text-mute hover:bg-acc-soft")}
+            >
+              {t(`settings.tabs.${id}`)}
+            </button>
+          ))}
+        </div>
       </header>
-      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        {/* One column up to ~1500px wide; beyond that, two newspaper-style columns: each card
-            sits right under the previous one, with no gaps from rows of unequal height. */}
-        <div className="mx-auto max-w-[1100px] gap-4 min-[1500px]:max-w-[1800px] min-[1500px]:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
-        <Card className={formGrid}>
-          <CardTitle className="col-span-full">{t("settings.interface")}</CardTitle>
-          <Row label={t("settings.language")} htmlFor="s-lang">
-            <div className="flex flex-wrap items-center gap-2">
-              <Select
-                id="s-lang"
-                value={v["ui.language"]}
-                onChange={(e) => save({ "ui.language": e.target.value as Language })}
-              >
-                {LANGUAGES.map((l) => (
-                  <option key={l} value={l}>
-                    {isDraftLanguage(l) ? `${t(`languages.${l}`)} · ${t("settings.draft")}` : t(`languages.${l}`)}
+      {tab === "agent" && agentView === "activity" ? (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <SubTabs />
+          <ActivityPage />
+        </div>
+      ) : (
+        <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+          <div className="mx-auto grid max-w-[1000px] gap-4">
+            {tab === "agent" && <SubTabs />}
+            <TabContent tab={tab} v={v} />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Settings > Agent: the settings, or the log of every action. */
+function SubTabs() {
+  const { t } = useTranslation();
+  const view = useUi((s) => s.agentView);
+  return (
+    <div role="tablist" aria-label={t("settings.tabs.agent")} className="flex gap-1 px-1 pt-1">
+      {(["settings", "activity"] as const).map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          aria-selected={view === id}
+          onClick={() => useUi.setState({ agentView: id })}
+          className={cn("rounded-md border px-2.5 py-1 text-[12.5px]", view === id ? "border-acc text-ink" : "border-line text-mute")}
+        >
+          {t(id === "settings" ? "settings.agentSettings" : "nav.activity")}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
+  const { t } = useTranslation();
+  const update = useUpdateSettings();
+  const version = useHealth().data?.version;
+  const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
+  const check = (id: string, key: "chat.auto_title" | "chat.auto_summarize" | "storage.save_to_files", hint: string) => (
+    <label className="flex items-center gap-1.5">
+      <input id={id} type="checkbox" checked={v[key]} onChange={(e) => save({ [key]: e.target.checked })} />
+      <span className="wrap-anywhere">{t(hint)}</span>
+    </label>
+  );
+
+  switch (tab) {
+    case "general":
+      return (
+        <>
+          <Card className={formGrid}>
+            <CardTitle className="col-span-full">{t("settings.interface")}</CardTitle>
+            <Row label={t("settings.language")} htmlFor="s-lang">
+              <div className="flex flex-wrap items-center gap-2">
+                <Select id="s-lang" value={v["ui.language"]} onChange={(e) => save({ "ui.language": e.target.value as Language })}>
+                  {LANGUAGES.map((l) => (
+                    <option key={l} value={l}>
+                      {isDraftLanguage(l) ? `${t(`languages.${l}`)} · ${t("settings.draft")}` : t(`languages.${l}`)}
+                    </option>
+                  ))}
+                </Select>
+                {isDraftLanguage(v["ui.language"]) && (
+                  <Pill tone="warn" title={t("settings.draftHint")}>
+                    {t("settings.draft")}
+                  </Pill>
+                )}
+              </div>
+            </Row>
+            <Row label={t("settings.theme")} htmlFor="s-theme">
+              <Select id="s-theme" value={v["ui.theme"]} onChange={(e) => save({ "ui.theme": e.target.value as Theme })}>
+                {THEMES.map((th) => (
+                  <option key={th} value={th}>
+                    {t(`settings.themes.${th}`)}
                   </option>
                 ))}
               </Select>
-              {isDraftLanguage(v["ui.language"]) && (
-                <Pill tone="warn" title={t("settings.draftHint")}>
-                  {t("settings.draft")}
-                </Pill>
-              )}
-            </div>
-          </Row>
-          <Row label={t("settings.theme")} htmlFor="s-theme">
-            <Select id="s-theme" value={v["ui.theme"]} onChange={(e) => save({ "ui.theme": e.target.value as Theme })}>
-              {THEMES.map((th) => (
-                <option key={th} value={th}>
-                  {t(`settings.themes.${th}`)}
-                </option>
-              ))}
-            </Select>
-          </Row>
-        </Card>
-
+            </Row>
+            <Row label={t("settings.autoTitle")} htmlFor="s-title">
+              {check("s-title", "chat.auto_title", "settings.autoTitleHint")}
+            </Row>
+            <Row label={t("settings.autoSummarize")} htmlFor="s-summary">
+              {check("s-summary", "chat.auto_summarize", "settings.autoSummarizeHint")}
+            </Row>
+          </Card>
+          <DesktopCard />
+        </>
+      );
+    case "providers":
+      return (
         <Card className={formGrid}>
           <CardTitle className="col-span-full">{t("settings.providers")}</CardTitle>
           <UrlField id="s-ollama" label={t("settings.ollamaUrl")} settingKey="providers.ollama.base_url" value={v["providers.ollama.base_url"]} />
@@ -96,66 +169,39 @@ export function SettingsPage() {
           <span />
           <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
         </Card>
-
-        <Card className={formGrid}>
-          <CardTitle className="col-span-full">{t("settings.chats")}</CardTitle>
-          <Row label={t("settings.autoTitle")} htmlFor="s-title">
-            <label className="flex items-center gap-1.5">
-              <input
-                id="s-title"
-                type="checkbox"
-                checked={v["chat.auto_title"]}
-                onChange={(e) => save({ "chat.auto_title": e.target.checked })}
-              />
-              <span className="wrap-anywhere">{t("settings.autoTitleHint")}</span>
-            </label>
-          </Row>
-          <Row label={t("settings.autoSummarize")} htmlFor="s-summary">
-            <label className="flex items-center gap-1.5">
-              <input
-                id="s-summary"
-                type="checkbox"
-                checked={v["chat.auto_summarize"]}
-                onChange={(e) => save({ "chat.auto_summarize": e.target.checked })}
-              />
-              <span className="wrap-anywhere">{t("settings.autoSummarizeHint")}</span>
-            </label>
-          </Row>
-        </Card>
-
-        <VoiceCard />
-
-        <AgentCard />
-
-        <BackupCard />
-
-        <DesktopCard />
-
-        <UpdatesCard />
-
-        <SystemCard />
-
-        <Card className={formGrid}>
-          <CardTitle className="col-span-full">{t("settings.data")}</CardTitle>
-          <Row label={t("settings.folder")}>
-            <DataFolder />
-          </Row>
-          <Row label={t("settings.saveToFiles")} htmlFor="s-files">
-            <label className="flex items-center gap-1.5">
-              <input
-                id="s-files"
-                type="checkbox"
-                checked={v["storage.save_to_files"]}
-                onChange={(e) => save({ "storage.save_to_files": e.target.checked })}
-              />
-              <span className="wrap-anywhere">{t("settings.saveToFilesHint")}</span>
-            </label>
-          </Row>
-        </Card>
-        </div>
-      </div>
-    </section>
-  );
+      );
+    case "voice":
+      return <VoiceCard />;
+    case "system":
+      return <SystemCard />;
+    case "agent":
+      return <AgentCard />;
+    case "data":
+      return (
+        <>
+          <Card className={formGrid}>
+            <CardTitle className="col-span-full">{t("settings.data")}</CardTitle>
+            <Row label={t("settings.folder")}>
+              <DataFolder />
+            </Row>
+            <Row label={t("settings.saveToFiles")} htmlFor="s-files">
+              {check("s-files", "storage.save_to_files", "settings.saveToFilesHint")}
+            </Row>
+          </Card>
+          <BackupCard />
+        </>
+      );
+    case "updates":
+      return (
+        <>
+          <UpdatesCard />
+          <Card className="text-[12.5px]">
+            <CardTitle>{t("settings.about")}</CardTitle>
+            <p>{t("settings.aboutText", { version: version ?? "?" })}</p>
+          </Card>
+        </>
+      );
+  }
 }
 
 // Saves on blur; shows the backend's validation error (translated) under the field.
