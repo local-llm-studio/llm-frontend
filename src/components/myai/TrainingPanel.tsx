@@ -17,7 +17,7 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
     { title: t("myai.trainSteps.setup"), cmd: "powershell -ExecutionPolicy Bypass -File training\\setup_env.ps1" },
     { title: t("myai.trainSteps.prepare"), cmd: `${py} -m training.prepare --ai "${ai.folder}" --input <dataset.jsonl> --exclude <eval.jsonl>` },
     { title: t("myai.trainSteps.train"), cmd: `${py} -m training.train_sft --config "${ai.folder}\\training\\run-001\\config.json"` },
-    { title: t("myai.trainSteps.export"), cmd: `${py} -m training.export --ai "${ai.folder}" --run run-001 --ollama` },
+    { title: t("myai.trainSteps.export"), cmd: `${py} -m training.export --ai "${ai.folder}" --run run-001` },
   ];
 
   return (

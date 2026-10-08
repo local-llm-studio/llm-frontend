@@ -1043,7 +1043,7 @@
       "setup": "Once: create the training environment (downloads several GB).",
       "prepare": "Prepare the data: clean, remove duplicates, split train / val / test; the evaluation set is kept out.",
       "train": "Train (write config.json first, as in the guide; unload chat models).",
-      "export": "Export to GGUF and create the model in Ollama; LM Studio sees the file in this folder."
+      "export": "Export to GGUF into this folder: LM Studio lists it (under my-ai). Add --ollama to also create it in Ollama."
     },
     "copyCommand": "Copy command",
     "trainNotes": "Read the base model's license before it is downloaded. Have a Lao reader check Lao data. Compare the trained model with the base model in Evaluate models before you rely on it.",
@@ -1222,6 +1222,6 @@
     "MYAI_FOLDER_NOT_OWNED": "The folder {{path}} does not belong to this AI, so it was not deleted.",
     "MYAI_VERSION_INVALID": "The training record for {{run}} is missing or does not belong to this AI.",
     "MYAI_HASH_MISMATCH": "The model file of {{run}} changed after export (SHA-256 does not match). Export it again.",
-    "AI_DEPLOY_MISSING": "Ollama does not have {{model}} yet. Run the export step with --ollama, then try again."
+    "AI_DEPLOY_MISSING": "LM Studio and Ollama do not list {{model}} yet. Open LM Studio (My Models) so it finds the file, then try again."
   }
 }
