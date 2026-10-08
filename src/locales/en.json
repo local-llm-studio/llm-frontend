@@ -213,7 +213,9 @@
     "micHandsFree": "Mic on (hands-free)",
     "downloading": "Downloading {{count}}",
     "evaluating": "Evaluating {{count}}",
-    "gpu": "GPU: {{name}}"
+    "gpu": "GPU: {{name}}",
+    "training": "Training {{name}}: {{stage}}",
+    "trainingStep": "Training {{name}}: {{step}}/{{total}}"
   },
   "settings": {
     "title": "Settings",
@@ -468,7 +470,12 @@
     "waiting": "Waiting",
     "continue": "Continue as chat",
     "recent": "Recent comparisons",
-    "deleteRun": "Delete comparison: {{title}}"
+    "deleteRun": "Delete comparison: {{title}}",
+    "toTraining": "Use as training data",
+    "toTrainingDone": "Added to the AI's training data",
+    "toTrainingAi": "For which AI",
+    "toTrainingAnswer": "Answer to learn (edit it if needed)",
+    "toTrainingHint": "Saved as written by {{model}}: check that its terms allow training on its answers."
   },
   "knowledge": {
     "title": "Knowledge",
@@ -1052,7 +1059,86 @@
     "measured": "{{minutes}} min, peak VRAM {{vram}} GB",
     "registered": "Registered",
     "register": "Register",
-    "refreshExports": "Refresh"
+    "refreshExports": "Refresh",
+    "trainManual": "Run the steps by hand (PowerShell)",
+    "data": {
+      "title": "1. Training data",
+      "hint": "Conversations with good answers, checked by you. Lao must be checked by a person who reads Lao.",
+      "total": "{{count}} conversations",
+      "records": "{{count}} records",
+      "remove": "Remove {{name}}",
+      "lastSplit": "Last split: train {{train}}, val {{val}}, test {{test}}",
+      "fromReview": "Add from Review answers",
+      "compareHint": "In Compare, \"Use as training data\" under an answer adds it here."
+    },
+    "job": {
+      "title": "2. Train",
+      "noEnv": "The training environment is not set up ({{path}}). See README: Set up a new PC, step 8.",
+      "check": "Check this PC",
+      "checking": "Checking…",
+      "ready": "Ready: {{gpu}}",
+      "notReady": "Not ready",
+      "baseModel": "Base model to train (Hugging Face)",
+      "baseModelHint": "Downloaded on the first training. Read its license first. On 4 GB VRAM keep to 0.5B-1.5B.",
+      "steps": "Steps",
+      "epochs": "Epochs",
+      "seqLength": "Max length",
+      "loraR": "LoRA r",
+      "stepsHint": "Steps -1 trains the full epochs; a small number is a quick test.",
+      "unload": "Unload chat models first (frees VRAM)",
+      "licenseReminder": "Answers written by other models: check that their terms allow training.",
+      "start": "Start training",
+      "otherRunning": "\"{{name}}\" is training now; one job at a time.",
+      "progress": "Training progress",
+      "stepOf": "Step {{step}} of {{total}}",
+      "registered": "Done: this AI can now answer in chat with this version.",
+      "notRegistered": "Exported, but not registered yet ({{code}}). Open LM Studio, then press Register below.",
+      "stop": "Stop",
+      "stopping": "Stopping (saving a checkpoint)…",
+      "log": "Log"
+    },
+    "stages": {
+      "doctor": "Check",
+      "prepare": "Prepare data",
+      "train": "Train",
+      "export": "Export GGUF",
+      "register": "Register"
+    },
+    "jobStatus": {
+      "running": "Running",
+      "stopping": "Stopping",
+      "finished": "Finished",
+      "failed": "Failed",
+      "stopped": "Stopped"
+    },
+    "runs": {
+      "title": "3. Runs and versions",
+      "none": "No training yet.",
+      "resume": "Resume",
+      "compareVersions": "Compare versions (Evaluate)",
+      "needEvalSet": "Choose an evaluation set in Edit first."
+    },
+    "runStatus": {
+      "finished": "Finished",
+      "stopped": "Stopped",
+      "failed": "Failed",
+      "interrupted": "Interrupted",
+      "empty": "Not started"
+    },
+    "issues": {
+      "PYTHON_VERSION": "Python version not supported",
+      "NO_NVIDIA_GPU": "No NVIDIA GPU",
+      "GPU_TOO_OLD": "GPU too old",
+      "TORCH_MISSING": "PyTorch missing",
+      "TORCH_CPU_ONLY": "PyTorch without CUDA",
+      "LIBRARY_MISSING": "Missing: {{library}}",
+      "NO_BF16": "fp16 (no bf16)",
+      "LOW_VRAM": "Low VRAM: small models only",
+      "LOW_DISK": "Low disk space"
+    },
+    "evalSet": "Evaluation set",
+    "evalSetNone": "None",
+    "evalSetHint": "Never trained on; used to compare the base model and each trained version."
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
@@ -1222,6 +1308,21 @@
     "MYAI_FOLDER_NOT_OWNED": "The folder {{path}} does not belong to this AI, so it was not deleted.",
     "MYAI_VERSION_INVALID": "The training record for {{run}} is missing or does not belong to this AI.",
     "MYAI_HASH_MISMATCH": "The model file of {{run}} changed after export (SHA-256 does not match). Export it again.",
-    "AI_DEPLOY_MISSING": "LM Studio and Ollama do not list {{model}} yet. Open LM Studio (My Models) so it finds the file, then try again."
+    "AI_DEPLOY_MISSING": "LM Studio and Ollama do not list {{model}} yet. Open LM Studio (My Models) so it finds the file, then try again.",
+    "TRAINING_BUSY": "Another AI is training. One job at a time.",
+    "TRAINING_ENV_MISSING": "The training environment was not found ({{path}}).",
+    "TRAINING_INVALID": "A training setting is not valid ({{field}}).",
+    "DATASET_EMPTY": "This AI has no training data yet.",
+    "DATASET_INVALID": "A training record needs a question and a final answer.",
+    "TRAINING_PREFLIGHT_FAILED": "This PC is not ready to train (see Check this PC).",
+    "TRAINING_STEP_FAILED": "The step \"{{step}}\" failed (exit code {{exit_code}}). See the log.",
+    "TRAINING_STOPPED": "Training was stopped.",
+    "TRAINING_FAILED": "Training failed: {{detail}}",
+    "OUT_OF_MEMORY": "Out of GPU memory. Unload chat models, or lower Max length or LoRA r.",
+    "NO_TRAINING_RECORDS": "No usable training records after preparing the data.",
+    "NO_CUDA": "The GPU is not available to PyTorch.",
+    "LLAMA_CPP_MISSING": "llama.cpp for the GGUF step was not found ({{path}}).",
+    "EXPORT_FAILED": "The GGUF export failed. See the log.",
+    "NO_CHECKPOINT": "This run has no checkpoint to resume from."
   }
 }

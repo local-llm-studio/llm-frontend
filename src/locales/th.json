@@ -209,7 +209,9 @@
     "micHandsFree": "ไมค์เปิด (ฟังอัตโนมัติ)",
     "downloading": "กำลังดาวน์โหลด {{count}}",
     "evaluating": "กำลังประเมิน {{count}}",
-    "gpu": "GPU: {{name}}"
+    "gpu": "GPU: {{name}}",
+    "training": "กำลังเทรน {{name}}: {{stage}}",
+    "trainingStep": "กำลังเทรน {{name}}: {{step}}/{{total}}"
   },
   "settings": {
     "title": "การตั้งค่า",
@@ -461,7 +463,12 @@
     "waiting": "รอคิว",
     "continue": "คุยต่อเป็นแชท",
     "recent": "การเปรียบเทียบล่าสุด",
-    "deleteRun": "ลบการเปรียบเทียบ: {{title}}"
+    "deleteRun": "ลบการเปรียบเทียบ: {{title}}",
+    "toTraining": "ใช้เป็นข้อมูลเทรน",
+    "toTrainingDone": "เพิ่มลงข้อมูลเทรนของ AI แล้ว",
+    "toTrainingAi": "สำหรับ AI ตัวไหน",
+    "toTrainingAnswer": "คำตอบที่จะให้เรียน (แก้ได้)",
+    "toTrainingHint": "บันทึกว่าเขียนโดย {{model}} ตรวจว่าเงื่อนไขของโมเดลนี้อนุญาตให้นำคำตอบไปเทรน"
   },
   "knowledge": {
     "title": "ความรู้",
@@ -1043,7 +1050,86 @@
     "measured": "{{minutes}} นาที VRAM สูงสุด {{vram}} GB",
     "registered": "ลงทะเบียนแล้ว",
     "register": "ลงทะเบียน",
-    "refreshExports": "รีเฟรช"
+    "refreshExports": "รีเฟรช",
+    "trainManual": "รันทีละขั้นเอง (PowerShell)",
+    "data": {
+      "title": "1. ข้อมูลเทรน",
+      "hint": "บทสนทนาที่มีคำตอบดีและคุณตรวจแล้ว ภาษาลาวต้องมีคนอ่านลาวตรวจ",
+      "total": "{{count}} บทสนทนา",
+      "records": "{{count}} รายการ",
+      "remove": "ลบ {{name}}",
+      "lastSplit": "แบ่งล่าสุด: train {{train}} val {{val}} test {{test}}",
+      "fromReview": "เพิ่มจากหน้าตรวจคำตอบ",
+      "compareHint": "ในหน้าเปรียบเทียบ ปุ่ม \"ใช้เป็นข้อมูลเทรน\" ใต้คำตอบจะเพิ่มมาที่นี่"
+    },
+    "job": {
+      "title": "2. เทรน",
+      "noEnv": "ยังไม่ได้ติดตั้ง environment สำหรับเทรน ({{path}}) ดู README หัวข้อตั้งเครื่องใหม่ ขั้นที่ 8",
+      "check": "ตรวจเครื่องนี้",
+      "checking": "กำลังตรวจ…",
+      "ready": "พร้อม: {{gpu}}",
+      "notReady": "ยังไม่พร้อม",
+      "baseModel": "โมเดลต้นแบบที่จะเทรน (Hugging Face)",
+      "baseModelHint": "จะดาวน์โหลดตอนเทรนครั้งแรก อ่านใบอนุญาตก่อน VRAM 4 GB ควรใช้ขนาด 0.5B-1.5B",
+      "steps": "จำนวน step",
+      "epochs": "Epochs",
+      "seqLength": "ความยาวสูงสุด",
+      "loraR": "LoRA r",
+      "stepsHint": "Steps -1 คือเทรนครบตาม epochs ใส่ตัวเลขน้อยเพื่อทดสอบเร็ว",
+      "unload": "Unload โมเดลแชตก่อน (คืน VRAM)",
+      "licenseReminder": "คำตอบที่โมเดลอื่นเขียน: ตรวจว่าเงื่อนไขของโมเดลนั้นอนุญาตให้นำไปเทรน",
+      "start": "เริ่มเทรน",
+      "otherRunning": "\"{{name}}\" กำลังเทรนอยู่ เทรนได้ทีละงาน",
+      "progress": "ความคืบหน้าการเทรน",
+      "stepOf": "Step {{step}} จาก {{total}}",
+      "registered": "เสร็จแล้ว: AI นี้ตอบในแชตด้วยเวอร์ชันนี้ได้แล้ว",
+      "notRegistered": "ส่งออกแล้วแต่ยังไม่ได้ลงทะเบียน ({{code}}) เปิด LM Studio แล้วกดลงทะเบียนด้านล่าง",
+      "stop": "หยุด",
+      "stopping": "กำลังหยุด (บันทึก checkpoint)…",
+      "log": "Log"
+    },
+    "stages": {
+      "doctor": "ตรวจ",
+      "prepare": "เตรียมข้อมูล",
+      "train": "เทรน",
+      "export": "ส่งออก GGUF",
+      "register": "ลงทะเบียน"
+    },
+    "jobStatus": {
+      "running": "กำลังทำงาน",
+      "stopping": "กำลังหยุด",
+      "finished": "เสร็จแล้ว",
+      "failed": "ล้มเหลว",
+      "stopped": "หยุดแล้ว"
+    },
+    "runs": {
+      "title": "3. รอบการเทรนและเวอร์ชัน",
+      "none": "ยังไม่เคยเทรน",
+      "resume": "เทรนต่อ",
+      "compareVersions": "เทียบเวอร์ชัน (ประเมิน)",
+      "needEvalSet": "เลือกชุดประเมินในหน้าแก้ไขก่อน"
+    },
+    "runStatus": {
+      "finished": "เสร็จ",
+      "stopped": "หยุด",
+      "failed": "ล้มเหลว",
+      "interrupted": "ถูกขัดจังหวะ",
+      "empty": "ยังไม่เริ่ม"
+    },
+    "issues": {
+      "PYTHON_VERSION": "เวอร์ชัน Python ไม่รองรับ",
+      "NO_NVIDIA_GPU": "ไม่พบ GPU NVIDIA",
+      "GPU_TOO_OLD": "GPU เก่าเกินไป",
+      "TORCH_MISSING": "ไม่มี PyTorch",
+      "TORCH_CPU_ONLY": "PyTorch ไม่มี CUDA",
+      "LIBRARY_MISSING": "ไม่มี: {{library}}",
+      "NO_BF16": "fp16 (ไม่มี bf16)",
+      "LOW_VRAM": "VRAM น้อย: โมเดลเล็กเท่านั้น",
+      "LOW_DISK": "พื้นที่ดิสก์เหลือน้อย"
+    },
+    "evalSet": "ชุดประเมิน",
+    "evalSetNone": "ไม่มี",
+    "evalSetHint": "ไม่นำไปเทรน ใช้เทียบโมเดลต้นแบบกับแต่ละเวอร์ชันที่เทรน"
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",
@@ -1213,6 +1299,21 @@
     "MYAI_FOLDER_NOT_OWNED": "โฟลเดอร์ {{path}} ไม่ใช่ของ AI นี้ จึงไม่ได้ลบ",
     "MYAI_VERSION_INVALID": "ไม่พบบันทึกการเทรน {{run}} หรือไม่ใช่ของ AI นี้",
     "MYAI_HASH_MISMATCH": "ไฟล์โมเดลของ {{run}} เปลี่ยนหลังส่งออก (SHA-256 ไม่ตรง) ส่งออกใหม่อีกครั้ง",
-    "AI_DEPLOY_MISSING": "LM Studio และ Ollama ยังไม่เห็น {{model}} เปิด LM Studio (หน้า My Models) ให้มันเจอไฟล์ก่อน แล้วลองใหม่"
+    "AI_DEPLOY_MISSING": "LM Studio และ Ollama ยังไม่เห็น {{model}} เปิด LM Studio (หน้า My Models) ให้มันเจอไฟล์ก่อน แล้วลองใหม่",
+    "TRAINING_BUSY": "AI ตัวอื่นกำลังเทรนอยู่ เทรนได้ทีละงาน",
+    "TRAINING_ENV_MISSING": "ไม่พบ environment สำหรับเทรน ({{path}})",
+    "TRAINING_INVALID": "การตั้งค่าการเทรนไม่ถูกต้อง ({{field}})",
+    "DATASET_EMPTY": "AI นี้ยังไม่มีข้อมูลเทรน",
+    "DATASET_INVALID": "ข้อมูลเทรนต้องมีคำถามและคำตอบปิดท้าย",
+    "TRAINING_PREFLIGHT_FAILED": "เครื่องนี้ยังไม่พร้อมเทรน (ดูที่ตรวจเครื่องนี้)",
+    "TRAINING_STEP_FAILED": "ขั้น \"{{step}}\" ล้มเหลว (exit code {{exit_code}}) ดู log",
+    "TRAINING_STOPPED": "หยุดการเทรนแล้ว",
+    "TRAINING_FAILED": "การเทรนล้มเหลว: {{detail}}",
+    "OUT_OF_MEMORY": "หน่วยความจำ GPU ไม่พอ ให้ unload โมเดลแชต หรือลดความยาวสูงสุดหรือ LoRA r",
+    "NO_TRAINING_RECORDS": "หลังเตรียมข้อมูลแล้วไม่มีรายการที่ใช้เทรนได้",
+    "NO_CUDA": "PyTorch ใช้ GPU ไม่ได้",
+    "LLAMA_CPP_MISSING": "ไม่พบ llama.cpp สำหรับขั้นสร้าง GGUF ({{path}})",
+    "EXPORT_FAILED": "การส่งออก GGUF ล้มเหลว ดู log",
+    "NO_CHECKPOINT": "รอบนี้ไม่มี checkpoint ให้เทรนต่อ"
   }
 }

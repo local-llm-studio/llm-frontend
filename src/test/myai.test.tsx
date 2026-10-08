@@ -12,7 +12,7 @@ const AI = (over: Partial<MyAI>): MyAI => ({
   id: "a1", slug: "lao-a1", name: "Lao helper", method: "finetune", base_provider: "ollama", base_model: "qwen3:4b",
   teacher_provider: null, teacher_model: null, system_prompt: "Answer in Lao.", params: {}, use_knowledge: false,
   use_memory: true, agent_mode: false, pivot_lang: "", license_note: "", status: "draft", folder: "E:/Models/my-ai/lao-a1",
-  version: 1, trained: false, unusable_reason: null, created_at: "", updated_at: "", ...over,
+  version: 1, trained: false, unusable_reason: null, created_at: "", updated_at: "", eval_set_id: null, ...over,
 });
 
 const CHAT = {
@@ -116,22 +116,53 @@ describe("provider My AI in chat", () => {
 });
 
 describe("Train panel", () => {
-  it("shows the commands for this AI's folder and registers an exported run", async () => {
-    const calls: { url: string; method: string }[] = [];
+  function stubPanel(job: object | null = null) {
+    const calls: { url: string; method: string; body: unknown }[] = [];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
-        calls.push({ url, method: init?.method ?? "GET" });
-        if (url.endsWith("/exports"))
-          return new Response(JSON.stringify([{ run: "run-001", file: "x.gguf", bytes: 400 * 2 ** 20, base_model: "unsloth/Qwen2.5-0.5B-Instruct",
-            measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, ollama_model: "my-ai-x:run-001", registered: false }]));
-        return new Response(JSON.stringify(AI({ trained: true })));
+        calls.push({ url, method: init?.method ?? "GET", body: init?.body ? JSON.parse(String(init.body)) : null });
+        const json = (d: unknown) => new Response(JSON.stringify(d));
+        if (url.endsWith("/dataset") || url.endsWith("/from-review"))
+          return json({ files: [{ name: "collected.jsonl", records: 12, bytes: 4096 }], records: 12, card: { counts: { train: 10, val: 1, test: 1 } } });
+        if (url === "/api/training") return json({ job, python: "D:/x/python.exe", python_found: true, llama_cpp: true });
+        if (url.endsWith("/runs"))
+          return json([{ run: "run-001", status: "finished", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 2,
+            measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, metrics: { eval_loss: 1 }, exported: true, error: null }]);
+        if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
+        if (url.endsWith("/train")) return json({ status: "running" });
+        return json(AI({ trained: true }));
       }),
     );
+    return calls;
+  }
+
+  it("shows the data, starts a job with the chosen settings, and registers a finished run", async () => {
+    const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
-    expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
+    expect(await screen.findByText("12 conversations")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add from Review answers" }));
+    await waitFor(() => expect(calls.find((c) => c.url.endsWith("/from-review"))?.body).toEqual({ sources: ["corrections", "thumbs_up"] }));
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Steps" }), { target: { value: "30" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Start training" }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ base_model: "unsloth/Qwen2.5-0.5B-Instruct", max_steps: 30, unload_models: true }),
+    );
     expect(await screen.findByText(/10 min, peak VRAM 3 GB/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Register" }));
-    await waitFor(() => expect(calls).toContainEqual({ url: "/api/myai/a1/register", method: "POST" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Register" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/myai/a1/register" && c.method === "POST")).toBe(true));
+    // the same steps by hand, with this AI's folder
+    expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
+  });
+
+  it("follows a running job and can stop it", async () => {
+    const job = { ai_id: "a1", ai_name: "Lao helper", run: "run-002", stage: "train", status: "running", step: 12, max_steps: 60,
+      loss: 1.234, eval_loss: null, vram_peak_bytes: 2 ** 30, elapsed: 30, registered: false, warning: null, error: null, log: ["Unsloth: x"] };
+    const calls = stubPanel(job);
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText(/Step 12 of 60 · loss 1.234/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start training" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/training/stop")).toBe(true));
   });
 });

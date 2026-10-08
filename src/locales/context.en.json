@@ -1164,6 +1164,31 @@
     "element": "heading",
     "maxLength": 40
   },
+  "compare.toTraining": {
+    "where": "Compare page: under an answer, Use as training data",
+    "element": "button",
+    "maxLength": 32
+  },
+  "compare.toTrainingAi": {
+    "where": "Compare page: under an answer, Use as training data",
+    "element": "button",
+    "maxLength": 20
+  },
+  "compare.toTrainingAnswer": {
+    "where": "Compare page: under an answer, Use as training data",
+    "element": "label",
+    "maxLength": 56
+  },
+  "compare.toTrainingDone": {
+    "where": "Compare page: under an answer, Use as training data",
+    "element": "label",
+    "maxLength": 50
+  },
+  "compare.toTrainingHint": {
+    "where": "Compare page: under an answer, Use as training data",
+    "element": "tooltip",
+    "maxLength": 132
+  },
   "compare.vramWarning": {
     "where": "Compare page (one prompt, several models side by side)",
     "element": "message",
@@ -1524,6 +1549,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.DATASET_EMPTY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DATASET_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.DISK_SPACE_LOW": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1575,6 +1610,11 @@
     "maxLength": 240
   },
   "errors.EVAL_SET_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EXPORT_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1694,6 +1734,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.LLAMA_CPP_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MEMORY_LOOKS_SECRET": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1759,6 +1804,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NO_CHECKPOINT": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NO_CUDA": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NO_MODEL_SELECTED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1794,7 +1849,17 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NO_TRAINING_RECORDS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NOT_SUPPORTED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.OUT_OF_MEMORY": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -2040,6 +2105,41 @@
     "maxLength": 240
   },
   "errors.TOO_MANY_ITEMS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_BUSY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_ENV_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_PREFLIGHT_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_STEP_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_STOPPED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -3164,6 +3264,46 @@
     "element": "label",
     "maxLength": 80
   },
+  "myai.data.compareHint": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.data.fromReview": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "myai.data.hint": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "tooltip",
+    "maxLength": 152
+  },
+  "myai.data.lastSplit": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 88
+  },
+  "myai.data.records": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 28
+  },
+  "myai.data.remove": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "myai.data.title": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.data.total": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 40
+  },
   "myai.delete": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
@@ -3206,6 +3346,21 @@
   },
   "myai.empty": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.evalSet": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.evalSetHint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.evalSetNone": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
     "maxLength": 20
   },
@@ -3268,6 +3423,196 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "message",
     "maxLength": 240
+  },
+  "myai.issues.GPU_TOO_OLD": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.issues.LIBRARY_MISSING": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "myai.issues.LOW_DISK": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.issues.LOW_VRAM": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 44
+  },
+  "myai.issues.NO_BF16": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.issues.NO_NVIDIA_GPU": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.issues.PYTHON_VERSION": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "myai.issues.TORCH_CPU_ONLY": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "myai.issues.TORCH_MISSING": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "myai.job.baseModel": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 55
+  },
+  "myai.job.baseModelHint": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "tooltip",
+    "maxLength": 143
+  },
+  "myai.job.check": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.job.checking": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.epochs": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.licenseReminder": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.job.log": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.loraR": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.noEnv": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.job.notReady": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.notRegistered": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.job.otherRunning": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 74
+  },
+  "myai.job.progress": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 28
+  },
+  "myai.job.ready": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.job.registered": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 88
+  },
+  "myai.job.seqLength": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.start": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "myai.jobStatus.failed": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.jobStatus.finished": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.jobStatus.running": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.jobStatus.stopped": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.jobStatus.stopping": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.stepOf": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 42
+  },
+  "myai.job.steps": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.stepsHint": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.job.stop": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.job.stopping": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 50
+  },
+  "myai.job.title": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.job.unload": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 60
   },
   "myai.licenseHint": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
@@ -3409,10 +3754,85 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.runs.compareVersions": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 44
+  },
+  "myai.runs.needEvalSet": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "label",
+    "maxLength": 63
+  },
+  "myai.runs.none": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "myai.runs.resume": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runStatus.empty": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runStatus.failed": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runStatus.finished": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runStatus.interrupted": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runStatus.stopped": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.runs.title": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "heading",
+    "maxLength": 40
+  },
   "myai.scratchWarning": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "message",
     "maxLength": 383
+  },
+  "myai.stages.doctor": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.stages.export": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.stages.prepare": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.stages.register": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.stages.train": {
+    "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
+    "element": "button",
+    "maxLength": 20
   },
   "myai.status.archived": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
@@ -3468,6 +3888,11 @@
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "message",
     "maxLength": 354
+  },
+  "myai.trainManual": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 55
   },
   "myai.trainNotes": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
@@ -4743,6 +5168,16 @@
     "where": "Status bar (bottom)",
     "element": "button",
     "maxLength": 20
+  },
+  "status.training": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "status.trainingStep": {
+    "where": "Status bar (bottom)",
+    "element": "label",
+    "maxLength": 60
   },
   "status.usedOf": {
     "where": "Status bar (bottom)",

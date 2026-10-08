@@ -209,7 +209,9 @@
     "micHandsFree": "ໄມເປີດ (ຟັງອັດຕະໂນມັດ)",
     "downloading": "ກຳລັງດາວໂຫຼດ {{count}}",
     "evaluating": "ກຳລັງປະເມີນ {{count}}",
-    "gpu": "GPU: {{name}}"
+    "gpu": "GPU: {{name}}",
+    "training": "ກຳລັງຝຶກ {{name}}: {{stage}}",
+    "trainingStep": "ກຳລັງຝຶກ {{name}}: {{step}}/{{total}}"
   },
   "settings": {
     "title": "ການຕັ້ງຄ່າ",
@@ -461,7 +463,12 @@
     "waiting": "ລໍຖ້າຄິວ",
     "continue": "ລົມຕໍ່ເປັນແຊັດ",
     "recent": "ການປຽບທຽບລ່າສຸດ",
-    "deleteRun": "ລຶບການປຽບທຽບ: {{title}}"
+    "deleteRun": "ລຶບການປຽບທຽບ: {{title}}",
+    "toTraining": "ໃຊ້ເປັນຂໍ້ມູນຝຶກ",
+    "toTrainingDone": "ເພີ່ມລົງຂໍ້ມູນຝຶກຂອງ AI ແລ້ວ",
+    "toTrainingAi": "ສຳລັບ AI ຕົວໃດ",
+    "toTrainingAnswer": "ຄຳຕອບທີ່ຈະໃຫ້ຮຽນ (ແກ້ໄດ້)",
+    "toTrainingHint": "ບັນທຶກວ່າຂຽນໂດຍ {{model}}: ກວດວ່າເງື່ອນໄຂຂອງໂມເດວນີ້ອະນຸຍາດໃຫ້ນຳຄຳຕອບໄປຝຶກ."
   },
   "knowledge": {
     "title": "ຄວາມຮູ້",
@@ -1043,7 +1050,86 @@
     "measured": "{{minutes}} ນາທີ, VRAM ສູງສຸດ {{vram}} GB",
     "registered": "ລົງທະບຽນແລ້ວ",
     "register": "ລົງທະບຽນ",
-    "refreshExports": "ໂຫຼດໃໝ່"
+    "refreshExports": "ໂຫຼດໃໝ່",
+    "trainManual": "ແລ່ນເອງເທື່ອລະຂັ້ນ (PowerShell)",
+    "data": {
+      "title": "1. ຂໍ້ມູນຝຶກ",
+      "hint": "ບົດສົນທະນາທີ່ມີຄຳຕອບດີ ແລະ ທ່ານກວດແລ້ວ. ພາສາລາວຕ້ອງມີຄົນອ່ານລາວກວດ.",
+      "total": "{{count}} ບົດສົນທະນາ",
+      "records": "{{count}} ລາຍການ",
+      "remove": "ລຶບ {{name}}",
+      "lastSplit": "ແບ່ງລ່າສຸດ: train {{train}}, val {{val}}, test {{test}}",
+      "fromReview": "ເພີ່ມຈາກໜ້າກວດຄຳຕອບ",
+      "compareHint": "ໃນໜ້າປຽບທຽບ, ປຸ່ມ \"ໃຊ້ເປັນຂໍ້ມູນຝຶກ\" ໃຕ້ຄຳຕອບຈະເພີ່ມມາບ່ອນນີ້."
+    },
+    "job": {
+      "title": "2. ຝຶກ",
+      "noEnv": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງ environment ສຳລັບຝຶກ ({{path}}). ເບິ່ງ README ຫົວຂໍ້ຕັ້ງເຄື່ອງໃໝ່ ຂັ້ນທີ 8.",
+      "check": "ກວດເຄື່ອງນີ້",
+      "checking": "ກຳລັງກວດ…",
+      "ready": "ພ້ອມ: {{gpu}}",
+      "notReady": "ຍັງບໍ່ພ້ອມ",
+      "baseModel": "ໂມເດວຕົ້ນແບບທີ່ຈະຝຶກ (Hugging Face)",
+      "baseModelHint": "ຈະດາວໂຫຼດຕອນຝຶກຄັ້ງທຳອິດ. ອ່ານໃບອະນຸຍາດກ່ອນ. VRAM 4 GB ຄວນໃຊ້ຂະໜາດ 0.5B-1.5B.",
+      "steps": "ຈຳນວນ step",
+      "epochs": "Epochs",
+      "seqLength": "ຄວາມຍາວສູງສຸດ",
+      "loraR": "LoRA r",
+      "stepsHint": "Steps -1 ແມ່ນຝຶກຄົບຕາມ epochs; ໃສ່ຕົວເລກນ້ອຍເພື່ອທົດສອບໄວ.",
+      "unload": "Unload ໂມເດວແຊັດກ່ອນ (ຄືນ VRAM)",
+      "licenseReminder": "ຄຳຕອບທີ່ໂມເດວອື່ນຂຽນ: ກວດວ່າເງື່ອນໄຂຂອງໂມເດວນັ້ນອະນຸຍາດໃຫ້ນຳໄປຝຶກ.",
+      "start": "ເລີ່ມຝຶກ",
+      "otherRunning": "\"{{name}}\" ກຳລັງຝຶກຢູ່; ຝຶກໄດ້ເທື່ອລະວຽກ.",
+      "progress": "ຄວາມຄືບໜ້າການຝຶກ",
+      "stepOf": "Step {{step}} ຈາກ {{total}}",
+      "registered": "ສຳເລັດ: AI ນີ້ຕອບໃນແຊັດດ້ວຍເວີຊັນນີ້ໄດ້ແລ້ວ.",
+      "notRegistered": "ສົ່ງອອກແລ້ວ ແຕ່ຍັງບໍ່ໄດ້ລົງທະບຽນ ({{code}}). ເປີດ LM Studio ແລ້ວກົດລົງທະບຽນຂ້າງລຸ່ມ.",
+      "stop": "ຢຸດ",
+      "stopping": "ກຳລັງຢຸດ (ບັນທຶກ checkpoint)…",
+      "log": "Log"
+    },
+    "stages": {
+      "doctor": "ກວດ",
+      "prepare": "ກຽມຂໍ້ມູນ",
+      "train": "ຝຶກ",
+      "export": "ສົ່ງອອກ GGUF",
+      "register": "ລົງທະບຽນ"
+    },
+    "jobStatus": {
+      "running": "ກຳລັງເຮັດວຽກ",
+      "stopping": "ກຳລັງຢຸດ",
+      "finished": "ສຳເລັດແລ້ວ",
+      "failed": "ລົ້ມເຫຼວ",
+      "stopped": "ຢຸດແລ້ວ"
+    },
+    "runs": {
+      "title": "3. ຮອບການຝຶກ ແລະ ເວີຊັນ",
+      "none": "ຍັງບໍ່ເຄີຍຝຶກ.",
+      "resume": "ຝຶກຕໍ່",
+      "compareVersions": "ປຽບທຽບເວີຊັນ (ປະເມີນ)",
+      "needEvalSet": "ເລືອກຊຸດປະເມີນໃນໜ້າແກ້ໄຂກ່ອນ."
+    },
+    "runStatus": {
+      "finished": "ສຳເລັດ",
+      "stopped": "ຢຸດ",
+      "failed": "ລົ້ມເຫຼວ",
+      "interrupted": "ຖືກຂັດຈັງຫວະ",
+      "empty": "ຍັງບໍ່ເລີ່ມ"
+    },
+    "issues": {
+      "PYTHON_VERSION": "ເວີຊັນ Python ບໍ່ຮອງຮັບ",
+      "NO_NVIDIA_GPU": "ບໍ່ພົບ GPU NVIDIA",
+      "GPU_TOO_OLD": "GPU ເກົ່າເກີນໄປ",
+      "TORCH_MISSING": "ບໍ່ມີ PyTorch",
+      "TORCH_CPU_ONLY": "PyTorch ບໍ່ມີ CUDA",
+      "LIBRARY_MISSING": "ບໍ່ມີ: {{library}}",
+      "NO_BF16": "fp16 (ບໍ່ມີ bf16)",
+      "LOW_VRAM": "VRAM ໜ້ອຍ: ໂມເດວນ້ອຍເທົ່ານັ້ນ",
+      "LOW_DISK": "ພື້ນທີ່ດິສກ໌ເຫຼືອໜ້ອຍ"
+    },
+    "evalSet": "ຊຸດປະເມີນ",
+    "evalSetNone": "ບໍ່ມີ",
+    "evalSetHint": "ບໍ່ນຳໄປຝຶກ; ໃຊ້ປຽບທຽບໂມເດວຕົ້ນແບບກັບແຕ່ລະເວີຊັນທີ່ຝຶກ."
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",
@@ -1213,6 +1299,21 @@
     "MYAI_FOLDER_NOT_OWNED": "ໂຟນເດີ {{path}} ບໍ່ແມ່ນຂອງ AI ນີ້, ຈຶ່ງບໍ່ໄດ້ລຶບ.",
     "MYAI_VERSION_INVALID": "ບໍ່ພົບບັນທຶກການຝຶກ {{run}} ຫຼື ບໍ່ແມ່ນຂອງ AI ນີ້.",
     "MYAI_HASH_MISMATCH": "ໄຟລ໌ໂມເດວຂອງ {{run}} ປ່ຽນຫຼັງສົ່ງອອກ (SHA-256 ບໍ່ກົງ). ສົ່ງອອກໃໝ່ອີກຄັ້ງ.",
-    "AI_DEPLOY_MISSING": "LM Studio ແລະ Ollama ຍັງບໍ່ເຫັນ {{model}}. ເປີດ LM Studio (ໜ້າ My Models) ໃຫ້ມັນພົບໄຟລ໌ກ່ອນ ແລ້ວລອງໃໝ່."
+    "AI_DEPLOY_MISSING": "LM Studio ແລະ Ollama ຍັງບໍ່ເຫັນ {{model}}. ເປີດ LM Studio (ໜ້າ My Models) ໃຫ້ມັນພົບໄຟລ໌ກ່ອນ ແລ້ວລອງໃໝ່.",
+    "TRAINING_BUSY": "AI ຕົວອື່ນກຳລັງຝຶກຢູ່. ຝຶກໄດ້ເທື່ອລະວຽກ.",
+    "TRAINING_ENV_MISSING": "ບໍ່ພົບ environment ສຳລັບຝຶກ ({{path}}).",
+    "TRAINING_INVALID": "ການຕັ້ງຄ່າການຝຶກບໍ່ຖືກຕ້ອງ ({{field}}).",
+    "DATASET_EMPTY": "AI ນີ້ຍັງບໍ່ມີຂໍ້ມູນຝຶກ.",
+    "DATASET_INVALID": "ຂໍ້ມູນຝຶກຕ້ອງມີຄຳຖາມ ແລະ ຄຳຕອບປິດທ້າຍ.",
+    "TRAINING_PREFLIGHT_FAILED": "ເຄື່ອງນີ້ຍັງບໍ່ພ້ອມຝຶກ (ເບິ່ງທີ່ກວດເຄື່ອງນີ້).",
+    "TRAINING_STEP_FAILED": "ຂັ້ນ \"{{step}}\" ລົ້ມເຫຼວ (exit code {{exit_code}}). ເບິ່ງ log.",
+    "TRAINING_STOPPED": "ຢຸດການຝຶກແລ້ວ.",
+    "TRAINING_FAILED": "ການຝຶກລົ້ມເຫຼວ: {{detail}}",
+    "OUT_OF_MEMORY": "ໜ່ວຍຄວາມຈຳ GPU ບໍ່ພໍ. Unload ໂມເດວແຊັດ ຫຼື ຫຼຸດຄວາມຍາວສູງສຸດ ຫຼື LoRA r.",
+    "NO_TRAINING_RECORDS": "ຫຼັງກຽມຂໍ້ມູນແລ້ວບໍ່ມີລາຍການທີ່ໃຊ້ຝຶກໄດ້.",
+    "NO_CUDA": "PyTorch ໃຊ້ GPU ບໍ່ໄດ້.",
+    "LLAMA_CPP_MISSING": "ບໍ່ພົບ llama.cpp ສຳລັບຂັ້ນສ້າງ GGUF ({{path}}).",
+    "EXPORT_FAILED": "ການສົ່ງອອກ GGUF ລົ້ມເຫຼວ. ເບິ່ງ log.",
+    "NO_CHECKPOINT": "ຮອບນີ້ບໍ່ມີ checkpoint ໃຫ້ຝຶກຕໍ່."
   }
 }

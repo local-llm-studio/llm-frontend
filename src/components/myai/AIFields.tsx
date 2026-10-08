@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
+import { useEvalSets } from "@/api/evals";
 import { errorMessage } from "@/api/client";
 import { type AIDraft, type BaseProvider, type TeacherProvider, useMyAIs } from "@/api/myai";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -157,6 +158,27 @@ export function BehaviorFields({ draft, setDraft }: Props) {
         </label>
       </div>
       {draft.agent_mode && <p className="text-warn wrap-anywhere">{t("myai.agentHint")}</p>}
+      <EvalSetField draft={draft} setDraft={setDraft} />
     </div>
+  );
+}
+
+/** The AI's evaluation set: its questions are never trained on, and versions are compared on it. */
+function EvalSetField({ draft, setDraft }: Props) {
+  const { t } = useTranslation();
+  const sets = useEvalSets();
+  return (
+    <label className={label}>
+      {t("myai.evalSet")}
+      <Select value={draft.eval_set_id ?? ""} onChange={(e) => setDraft({ ...draft, eval_set_id: e.target.value || null })}>
+        <option value="">{t("myai.evalSetNone")}</option>
+        {(sets.data ?? []).map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.name} ({s.item_count})
+          </option>
+        ))}
+      </Select>
+      <span className="text-mute wrap-anywhere">{t("myai.evalSetHint")}</span>
+    </label>
   );
 }

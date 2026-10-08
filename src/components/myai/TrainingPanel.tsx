@@ -1,17 +1,323 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/api/client";
-import { type MyAI, useExports, useRegisterExport } from "@/api/myai";
+import { errorMessage, errorText } from "@/api/client";
+import { useStartRun } from "@/api/evals";
+import {
+  type MyAI,
+  type TrainBody,
+  trainingDoctor,
+  useDataset,
+  useExports,
+  useImportReview,
+  useRegisterExport,
+  useRemoveDatasetFile,
+  useRuns,
+  useStartTraining,
+  useStopTraining,
+  useTraining,
+} from "@/api/myai";
 import { CopyButton } from "@/components/chat/CopyButton";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
+import { useUi } from "@/stores/ui";
 
-/** Training runs outside the app for now (llm-backend/training, docs/TRAINING_EXPERIMENT.md):
- * the steps with this AI's folder filled in, then Register for what the export step produced. */
+const DEFAULT_BASE = "unsloth/Qwen2.5-0.5B-Instruct"; // measured on a 4 GB GPU (docs/TRAINING_EXPERIMENT.md)
+const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
+const section = "grid gap-2 rounded-md border border-line p-2.5";
+
+/** Train an AI in the app: its data, a training job with live progress, its runs and versions.
+ * The work is done by the scripts in llm-backend/training, run by the backend. */
 export function TrainingPanel({ ai }: { ai: MyAI }) {
+  const { t } = useTranslation();
+  return (
+    <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
+      <span className="font-semibold">{t("myai.trainTitle")}</span>
+      <DataSection ai={ai} />
+      <TrainSection ai={ai} />
+      <RunsSection ai={ai} />
+      <ManualSteps ai={ai} />
+    </div>
+  );
+}
+
+function DataSection({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
+  const data = useDataset(ai.id);
+  const review = useImportReview(ai.id);
+  const remove = useRemoveDatasetFile(ai.id);
+  const error = data.error ?? review.error ?? remove.error;
+  return (
+    <section className={section} aria-label={t("myai.data.title")}>
+      <span className="font-semibold">{t("myai.data.title")}</span>
+      <p className="text-mute wrap-anywhere">{t("myai.data.hint")}</p>
+      {data.data && (
+        <>
+          <span>{t("myai.data.total", { count: data.data.records })}</span>
+          <ul className="grid gap-1">
+            {data.data.files.map((f) => (
+              <li key={f.name} className="flex flex-wrap items-center gap-2">
+                <code className="wrap-anywhere">{f.name}</code>
+                <span className="text-mute">
+                  {t("myai.data.records", { count: f.records })} · {formatNumber(f.bytes / 1024, i18n.language, 0)} KB
+                </span>
+                <Button size="sm" variant="ghost" aria-label={t("myai.data.remove", { name: f.name })} onClick={() => remove.mutate(f.name)}>
+                  ✕
+                </Button>
+              </li>
+            ))}
+          </ul>
+          {data.data.card?.counts && (
+            <span className="text-mute wrap-anywhere">
+              {t("myai.data.lastSplit", {
+                train: data.data.card.counts.train ?? 0,
+                val: data.data.card.counts.val ?? 0,
+                test: data.data.card.counts.test ?? 0,
+              })}
+            </span>
+          )}
+        </>
+      )}
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" disabled={review.isPending} onClick={() => review.mutate(["corrections", "thumbs_up"])}>
+          {t("myai.data.fromReview")}
+        </Button>
+      </div>
+      <p className="text-mute wrap-anywhere">{t("myai.data.compareHint")}</p>
+      {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
+    </section>
+  );
+}
+
+function TrainSection({ ai }: { ai: MyAI }) {
+  const { t, i18n } = useTranslation();
+  const status = useTraining().data;
+  const start = useStartTraining(ai.id);
+  const stop = useStopTraining();
+  const [doctor, setDoctor] = useState<Awaited<ReturnType<typeof trainingDoctor>> | null>(null);
+  const [doctorError, setDoctorError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [form, setForm] = useState<TrainBody>({
+    base_model: DEFAULT_BASE,
+    max_steps: 60,
+    epochs: 1,
+    max_seq_length: 512,
+    lora_r: 16,
+    unload_models: true,
+  });
+  const job = status?.job ?? null;
+  const ours = job && job.ai_id === ai.id ? job : null;
+  const busy = !!job && ["running", "stopping"].includes(job.status);
+  const num = (key: keyof TrainBody) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [key]: Number(e.target.value) });
+
+  const check = () => {
+    setChecking(true);
+    setDoctorError(null);
+    trainingDoctor()
+      .then(setDoctor, (e) => setDoctorError(errorMessage(t, e)))
+      .finally(() => setChecking(false));
+  };
+
+  return (
+    <section className={section} aria-label={t("myai.job.title")}>
+      <span className="font-semibold">{t("myai.job.title")}</span>
+      {status && !status.python_found && <p className="text-warn wrap-anywhere">{t("myai.job.noEnv", { path: status.python })}</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" disabled={checking || !status?.python_found} onClick={check}>
+          {checking ? t("myai.job.checking") : t("myai.job.check")}
+        </Button>
+        {doctor && (
+          <span className={doctor.ready ? "text-ok" : "text-rec"}>
+            {doctor.ready ? t("myai.job.ready", { gpu: doctor.torch_gpu?.name ?? "" }) : t("myai.job.notReady")}
+          </span>
+        )}
+        {doctor?.issues.map((i) => (
+          <Pill key={i.code + (i.library ?? "")} tone={i.level === "fail" ? "default" : "warn"}>
+            {t(`myai.issues.${i.code}`, { defaultValue: i.code, library: i.library ?? "" })}
+          </Pill>
+        ))}
+        {doctorError && <span className="text-rec wrap-anywhere">{doctorError}</span>}
+      </div>
+
+      {!busy && (
+        <div className="grid gap-2">
+          <label className="grid gap-1">
+            {t("myai.job.baseModel")}
+            <Input value={form.base_model} onChange={(e) => setForm({ ...form, base_model: e.target.value.trim() })} />
+            <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
+          </label>
+          <div className="flex flex-wrap gap-3">
+            <label className="grid w-28 gap-1">
+              {t("myai.job.steps")}
+              <Input type="number" min={-1} value={form.max_steps} onChange={num("max_steps")} />
+            </label>
+            <label className="grid w-28 gap-1">
+              {t("myai.job.epochs")}
+              <Input type="number" min={0.1} step={0.5} value={form.epochs} onChange={num("epochs")} />
+            </label>
+            <label className="grid w-32 gap-1">
+              {t("myai.job.seqLength")}
+              <Input type="number" min={128} step={128} value={form.max_seq_length} onChange={num("max_seq_length")} />
+            </label>
+            <label className="grid w-24 gap-1">
+              {t("myai.job.loraR")}
+              <Input type="number" min={4} max={128} value={form.lora_r} onChange={num("lora_r")} />
+            </label>
+          </div>
+          <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
+          <label className="flex items-center gap-1.5">
+            <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
+            {t("myai.job.unload")}
+          </label>
+          <p className="text-mute wrap-anywhere">{t("myai.job.licenseReminder")}</p>
+          <Button
+            variant="primary"
+            className="justify-self-start"
+            disabled={start.isPending || !status?.python_found || !form.base_model}
+            onClick={() => start.mutate(form)}
+          >
+            {t("myai.job.start")}
+          </Button>
+          {start.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error)}</p>}
+        </div>
+      )}
+
+      {busy && !ours && <p className="text-mute wrap-anywhere">{t("myai.job.otherRunning", { name: job?.ai_name })}</p>}
+      {ours && (
+        <div className="grid gap-1.5" role="status">
+          <ol className="flex flex-wrap gap-1.5">
+            {STAGES.map((s) => (
+              <li key={s}>
+                <Pill tone={s === ours.stage ? (ours.status === "failed" ? "default" : "warn") : STAGES.indexOf(s) < STAGES.indexOf(ours.stage) || ours.status === "finished" ? "ok" : "default"}>
+                  {t(`myai.stages.${s}`)}
+                </Pill>
+              </li>
+            ))}
+          </ol>
+          <span>
+            {t(`myai.jobStatus.${ours.status}`)} · {ours.run}
+          </span>
+          {ours.stage === "train" && ours.max_steps ? (
+            <>
+              <progress className="w-full" max={ours.max_steps} value={ours.step ?? 0} aria-label={t("myai.job.progress")} />
+              <span className="text-mute">
+                {t("myai.job.stepOf", { step: ours.step ?? 0, total: ours.max_steps })}
+                {ours.loss != null && ` · loss ${formatNumber(ours.loss, i18n.language, 3)}`}
+                {ours.eval_loss != null && ` · eval ${formatNumber(ours.eval_loss, i18n.language, 3)}`}
+                {ours.vram_peak_bytes != null && ` · VRAM ${formatGB(ours.vram_peak_bytes, i18n.language, 2)} GB`}
+              </span>
+            </>
+          ) : null}
+          {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
+          {ours.status === "finished" && (
+            <p className={ours.registered ? "text-ok" : "text-warn"}>
+              {ours.registered ? t("myai.job.registered") : t("myai.job.notRegistered", { code: ours.warning ?? "" })}
+            </p>
+          )}
+          {busy && (
+            <Button size="sm" variant="danger" className="justify-self-start" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
+              {ours.status === "stopping" ? t("myai.job.stopping") : t("myai.job.stop")}
+            </Button>
+          )}
+          {ours.log.length > 0 && (
+            <details>
+              <summary className="cursor-pointer text-mute">{t("myai.job.log")}</summary>
+              <pre className="max-h-48 overflow-auto rounded bg-code p-2 text-[11px] whitespace-pre-wrap text-code-ink">{ours.log.join("\n")}</pre>
+            </details>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function RunsSection({ ai }: { ai: MyAI }) {
+  const { t, i18n } = useTranslation();
+  const job = useTraining().data?.job;
+  const runs = useRuns(ai.id, job?.status);
   const exports = useExports(ai.id);
   const register = useRegisterExport(ai.id);
+  const start = useStartTraining(ai.id);
+  const startEval = useStartRun();
+  const openEval = useUi((s) => s.openEval);
+  const busy = !!job && ["running", "stopping"].includes(job.status);
+  const { refetch } = exports;
+  useEffect(() => {
+    if (job?.status === "finished") void refetch();
+  }, [job?.status, refetch]);
+
+  const trained = (ai.versions ?? []).filter((v) => v.deploy_provider && v.deploy_model);
+  const compareVersions = () => {
+    if (!ai.eval_set_id) return;
+    const targets = [
+      ...(ai.base_provider && ai.base_model ? [{ provider: ai.base_provider, model: ai.base_model }] : []),
+      ...trained.slice(-3).map((v) => ({ provider: v.deploy_provider!, model: v.deploy_model! })),
+    ];
+    startEval.mutate({ set_id: ai.eval_set_id, targets, judge: null }, { onSuccess: (r) => openEval(ai.eval_set_id!, r.id) });
+  };
+
+  return (
+    <section className={section} aria-label={t("myai.runs.title")}>
+      <span className="font-semibold">{t("myai.runs.title")}</span>
+      {runs.data?.length === 0 && <p className="text-mute">{t("myai.runs.none")}</p>}
+      <ul className="grid gap-1.5">
+        {(runs.data ?? []).map((r) => {
+          const exp = exports.data?.find((x) => x.run === r.run);
+          return (
+            <li key={r.run} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-2 py-1.5">
+              <span className="font-semibold">{r.run}</span>
+              <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
+              {r.base_model && <span className="text-mute wrap-anywhere">{r.base_model}</span>}
+              {r.measured?.seconds != null && (
+                <span className="text-mute">
+                  {t("myai.measured", {
+                    minutes: formatNumber(r.measured.seconds / 60, i18n.language, 1),
+                    vram: formatGB(r.measured.vram_peak_bytes ?? 0, i18n.language, 2),
+                  })}
+                </span>
+              )}
+              {r.metrics.eval_loss != null && <span className="text-mute">eval loss {formatNumber(r.metrics.eval_loss, i18n.language, 3)}</span>}
+              <span className="flex-1" />
+              {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
+                <Button
+                  size="sm"
+                  disabled={busy || start.isPending}
+                  onClick={() => start.mutate({ base_model: r.base_model ?? DEFAULT_BASE, max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
+                >
+                  {t("myai.runs.resume")}
+                </Button>
+              )}
+              {exp &&
+                (exp.registered ? (
+                  <Pill tone="ok">{t("myai.registered")}</Pill>
+                ) : (
+                  <Button size="sm" variant="primary" disabled={register.isPending} onClick={() => register.mutate(r.run)}>
+                    {t("myai.register")}
+                  </Button>
+                ))}
+            </li>
+          );
+        })}
+      </ul>
+      {(register.error ?? start.error) && <p className="text-rec wrap-anywhere">{errorMessage(t, register.error ?? start.error)}</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" onClick={() => (void runs.refetch(), void exports.refetch())}>
+          {t("myai.refreshExports")}
+        </Button>
+        <Button size="sm" disabled={!ai.eval_set_id || trained.length === 0 || startEval.isPending} onClick={compareVersions}>
+          {t("myai.runs.compareVersions")}
+        </Button>
+        {!ai.eval_set_id && <span className="text-mute wrap-anywhere">{t("myai.runs.needEvalSet")}</span>}
+      </div>
+      {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
+    </section>
+  );
+}
+
+/** The same steps by hand in PowerShell (docs/TRAINING_EXPERIMENT.md). */
+function ManualSteps({ ai }: { ai: MyAI }) {
+  const { t } = useTranslation();
   const py = ".venv-train\\Scripts\\python";
   const steps = [
     { title: t("myai.trainSteps.setup"), cmd: "powershell -ExecutionPolicy Bypass -File training\\setup_env.ps1" },
@@ -19,11 +325,10 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
     { title: t("myai.trainSteps.train"), cmd: `${py} -m training.train_sft --config "${ai.folder}\\training\\run-001\\config.json"` },
     { title: t("myai.trainSteps.export"), cmd: `${py} -m training.export --ai "${ai.folder}" --run run-001` },
   ];
-
   return (
-    <div className="grid gap-2.5 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
-      <span className="font-semibold">{t("myai.trainTitle")}</span>
-      <p className="text-mute wrap-anywhere">{t("myai.trainIntro")}</p>
+    <details>
+      <summary className="cursor-pointer text-mute">{t("myai.trainManual")}</summary>
+      <p className="my-1.5 text-mute wrap-anywhere">{t("myai.trainIntro")}</p>
       <ol className="grid gap-2">
         {steps.map((s, i) => (
           <li key={i} className="grid gap-1">
@@ -37,42 +342,6 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
           </li>
         ))}
       </ol>
-      <p className="text-mute wrap-anywhere">{t("myai.trainNotes")}</p>
-
-      <span className="font-semibold">{t("myai.exportsTitle")}</span>
-      {exports.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, exports.error)}</p>}
-      {exports.isSuccess && exports.data.length === 0 && <p className="text-mute wrap-anywhere">{t("myai.noExports")}</p>}
-      <ul className="grid gap-1.5">
-        {(exports.data ?? []).map((x) => (
-          <li key={x.run} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-2 py-1.5">
-            <span className="font-semibold">{x.run}</span>
-            {x.base_model && <Pill>{x.base_model}</Pill>}
-            {x.bytes != null && <span className="text-mute">{t("models.gb", { value: formatGB(x.bytes, i18n.language, 2) })}</span>}
-            {x.measured?.seconds != null && (
-              <span className="text-mute">{t("myai.measured", {
-                minutes: formatNumber(x.measured.seconds / 60, i18n.language, 1),
-                vram: formatGB(x.measured.vram_peak_bytes ?? 0, i18n.language, 2),
-              })}</span>
-            )}
-            <span className="flex-1" />
-            {x.registered ? (
-              <Pill tone="ok">{t("myai.registered")}</Pill>
-            ) : (
-              <Button size="sm" variant="primary" disabled={register.isPending} onClick={() => register.mutate(x.run)}>
-                {t("myai.register")}
-              </Button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {register.isError && (
-        <p role="alert" className="text-rec wrap-anywhere">
-          {errorMessage(t, register.error)}
-        </p>
-      )}
-      <Button size="sm" className="justify-self-start" onClick={() => void exports.refetch()}>
-        {t("myai.refreshExports")}
-      </Button>
-    </div>
+    </details>
   );
 }

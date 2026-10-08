@@ -32,6 +32,9 @@ interface UiState {
   setMode: (mode: Mode) => void;
   openSettings: (tab?: SettingsTab, agentView?: "settings" | "activity") => void;
   selectChat: (id: string | null, focusMessageId?: string | null) => void;
+  /** Evaluate page: open this set and run (e.g. "Compare versions" from My AI). */
+  evalFocus: { setId: string; runId: string } | null;
+  openEval: (setId: string, runId: string) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
   closeDialog: () => void;
 }
@@ -53,6 +56,9 @@ export const useUi = create<UiState>((set, get) => ({
   setMode: (mode) => set({ mode, page: get().lastPage[mode] }),
   openSettings: (tab, agentView) =>
     set({ page: "settings", settingsTab: tab ?? get().settingsTab, agentView: agentView ?? "settings" }),
+  evalFocus: null,
+  openEval: (setId, runId) =>
+    set({ evalFocus: { setId, runId }, page: "evals", mode: "studio", lastPage: { ...get().lastPage, studio: "evals" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>
     set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" } }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),

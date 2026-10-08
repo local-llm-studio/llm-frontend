@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { api } from "@/api/client";
+import { useTraining } from "@/api/myai";
 import { usePulls } from "@/api/models";
 import { useChat, useLoadedModels, useProviders } from "@/api/chats";
 import { useHealth, useSettings } from "@/api/settings";
@@ -31,12 +32,20 @@ function WorkChips() {
     queryFn: () => api<{ status: string }[]>("/api/evals/runs"),
     refetchInterval: 10_000,
   }).data;
+  const training = useTraining().data?.job;
   const downloading = pulls.filter((j) => j.status === "running").length;
   const evaluating = (runs ?? []).filter((r) => r.status === "running").length;
   return (
     <>
       {downloading > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.downloading", { count: downloading })}</span>}
       {evaluating > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.evaluating", { count: evaluating })}</span>}
+      {training && ["running", "stopping"].includes(training.status) && (
+        <span className="rounded-sm bg-white/10 px-1.5">
+          {training.stage === "train" && training.max_steps
+            ? t("status.trainingStep", { name: training.ai_name, step: training.step ?? 0, total: training.max_steps })
+            : t("status.training", { name: training.ai_name, stage: t(`myai.stages.${training.stage}`) })}
+        </span>
+      )}
     </>
   );
 }

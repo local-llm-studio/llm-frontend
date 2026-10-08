@@ -23,6 +23,8 @@ export interface AIDraft {
   agent_mode: boolean;
   pivot_lang: "" | "en" | "th";
   license_note: string;
+  /** Its evaluation set: never trained on, used to compare versions. */
+  eval_set_id: string | null;
 }
 
 export interface MyAI extends AIDraft {
@@ -34,7 +36,16 @@ export interface MyAI extends AIDraft {
   trained: boolean;
   /** Why a chat cannot use it now (an error code), or null. */
   unusable_reason: string | null;
-  versions?: { id: string; version: number; kind: string; notes: string; sha256: string | null; created_at: string }[];
+  versions?: {
+    id: string;
+    version: number;
+    kind: string;
+    notes: string;
+    sha256: string | null;
+    created_at: string;
+    deploy_provider: "lmstudio" | "ollama" | null;
+    deploy_model: string | null;
+  }[];
   created_at: string;
   updated_at: string;
 }
@@ -53,6 +64,7 @@ export const BLANK_AI: AIDraft = {
   agent_mode: false,
   pivot_lang: "",
   license_note: "",
+  eval_set_id: null,
 };
 
 const KEY = ["myai"];
@@ -154,4 +166,124 @@ export function useRegisterExport(id: string) {
     mutationFn: (run: string) => api<MyAI>(`/api/myai/${id}/register`, { method: "POST", body: JSON.stringify({ run }) }),
     onSuccess: done,
   });
+}
+
+// --- Training data ------------------------------------------------------------------------
+
+export interface DatasetSummary {
+  files: { name: string; records: number; bytes: number }[];
+  records: number;
+  card: { counts?: Record<string, number>; problems?: Record<string, number> } | null;
+}
+
+export function useDataset(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "dataset"], queryFn: () => api<DatasetSummary>(`/api/myai/${id}/dataset`) });
+}
+
+function useDatasetMutation<T>(id: string, fn: (arg: T) => Promise<DatasetSummary>) {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: fn, onSuccess: (d) => qc.setQueryData([...KEY, id, "dataset"], d) });
+}
+
+export const useImportReview = (id: string) =>
+  useDatasetMutation(id, (sources: ("corrections" | "thumbs_up")[]) =>
+    api<DatasetSummary>(`/api/myai/${id}/dataset/from-review`, { method: "POST", body: JSON.stringify({ sources }) }),
+  );
+
+export const useRemoveDatasetFile = (id: string) =>
+  useDatasetMutation(id, (name: string) =>
+    api<DatasetSummary>(`/api/myai/${id}/dataset/files/${encodeURIComponent(name)}`, { method: "DELETE" }),
+  );
+
+/** One conversation (question + chosen answer) into an AI's training data, e.g. from Compare. */
+export function useAddRecord() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; messages: { role: string; content: string }[]; source_kind: "human" | "compare" | "teacher"; source_model?: string | null }) =>
+      api<DatasetSummary>(`/api/myai/${id}/dataset/records`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: (d, v) => qc.setQueryData([...KEY, v.id, "dataset"], d),
+  });
+}
+
+// --- Training jobs ------------------------------------------------------------------------
+
+export interface TrainJob {
+  ai_id: string;
+  ai_name: string;
+  run: string;
+  stage: "doctor" | "prepare" | "train" | "export" | "register";
+  status: "running" | "stopping" | "finished" | "failed" | "stopped";
+  step: number | null;
+  max_steps: number | null;
+  loss: number | null;
+  eval_loss: number | null;
+  vram_peak_bytes: number | null;
+  elapsed: number | null;
+  registered: boolean;
+  warning: string | null;
+  error: { code: string; params: Record<string, unknown> } | null;
+  log: string[];
+}
+
+export interface TrainingStatus {
+  job: TrainJob | null;
+  python: string;
+  python_found: boolean;
+  llama_cpp: boolean;
+}
+
+/** Polled every 2 s while a job runs (the status bar chip and the Train panel). */
+export function useTraining() {
+  return useQuery({
+    queryKey: ["training"],
+    queryFn: () => api<TrainingStatus>("/api/training"),
+    refetchInterval: (q) => (q.state.data?.job && ["running", "stopping"].includes(q.state.data.job.status) ? 2000 : 15_000),
+  });
+}
+
+export interface TrainBody {
+  base_model: string;
+  max_steps: number;
+  epochs: number;
+  max_seq_length: number;
+  lora_r: number;
+  unload_models: boolean;
+  resume_run?: string | null;
+}
+
+export function useStartTraining(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: TrainBody) => api<TrainJob>(`/api/myai/${id}/train`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
+export function useStopTraining() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ job: TrainJob | null }>("/api/training/stop", { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
+export const trainingDoctor = () =>
+  api<{ ready: boolean; issues: { level: "fail" | "warn"; code: string; library?: string }[]; torch_gpu: { name?: string } | null }>(
+    "/api/training/doctor",
+    { method: "POST" },
+  );
+
+export interface TrainRun {
+  run: string;
+  status: "finished" | "stopped" | "failed" | "interrupted" | "empty";
+  base_model: string | null;
+  checkpoints: number;
+  measured: { seconds?: number; vram_peak_bytes?: number } | null;
+  metrics: { train_loss?: number; eval_loss?: number };
+  exported: boolean;
+  error: { code: string } | null;
+}
+
+export function useRuns(id: string, refresh: unknown) {
+  return useQuery({ queryKey: [...KEY, id, "runs", refresh], queryFn: () => api<TrainRun[]>(`/api/myai/${id}/runs`) });
 }

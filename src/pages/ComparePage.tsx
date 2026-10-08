@@ -12,6 +12,7 @@ import {
   getCompare,
   useCompareRuns,
 } from "@/api/compare";
+import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useRateMessage } from "@/api/review";
 import { postStream } from "@/api/stream";
 import { useSystem } from "@/api/system";
@@ -200,6 +201,7 @@ export function ComparePage() {
               {run.targets.map((target, i) => (
                 <AnswerCard
                   key={i}
+                  question={run.prompt}
                   target={target}
                   answer={answers[i] ?? null}
                   error={errors[i] ?? null}
@@ -268,12 +270,14 @@ function TargetPicker({
 }
 
 function AnswerCard({
+  question,
   target,
   answer,
   error,
   waiting,
   onRated,
 }: {
+  question: string;
   target: CompareTarget;
   answer: Message | null;
   error: string | null;
@@ -330,6 +334,7 @@ function AnswerCard({
           )}
         </div>
       )}
+      {answer?.content && !streaming && <AddToTraining question={question} answer={answer.content} model={target.model} />}
       {branch.isError && <ErrorBanner>{errorMessage(t, branch.error)}</ErrorBanner>}
     </Card>
   );
@@ -374,5 +379,71 @@ function RecentRuns({
         </div>
       ))}
     </Card>
+  );
+}
+
+/** Keep this question and answer (edited if needed) as training data for one of your AIs. The
+ * answer is marked as written by this model, so its license can be checked before training. */
+function AddToTraining({ question, answer, model }: { question: string; answer: string; model: string }) {
+  const { t } = useTranslation();
+  const ais = useMyAIs();
+  const add = useAddRecord();
+  const [open, setOpen] = useState(false);
+  const [aiId, setAiId] = useState("");
+  const [text, setText] = useState(answer);
+  const items = (ais.data?.items ?? []).filter((a) => a.status !== "archived");
+  const target = aiId || items[0]?.id || "";
+  if (!open)
+    return (
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" onClick={() => (setText(answer), setOpen(true))}>
+          {t("compare.toTraining")}
+        </Button>
+        {add.isSuccess && <span className="text-ok">{t("compare.toTrainingDone")}</span>}
+      </div>
+    );
+  return (
+    <div className="grid gap-1.5 text-[12.5px]" role="group" aria-label={t("compare.toTraining")}>
+      {items.length === 0 ? (
+        <span className="text-mute">{t("myai.noneYet")}</span>
+      ) : (
+        <>
+          <label className="grid gap-1">
+            {t("compare.toTrainingAi")}
+            <Select value={target} onChange={(e) => setAiId(e.target.value)}>
+              {items.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label className="grid gap-1">
+            {t("compare.toTrainingAnswer")}
+            <Textarea className="h-28 resize-y" value={text} onChange={(e) => setText(e.target.value)} />
+          </label>
+          <span className="text-mute wrap-anywhere">{t("compare.toTrainingHint", { model })}</span>
+        </>
+      )}
+      {add.isError && <ErrorBanner>{errorMessage(t, add.error)}</ErrorBanner>}
+      <div className="flex gap-1.5">
+        <Button
+          size="sm"
+          variant="primary"
+          disabled={!target || !text.trim() || add.isPending}
+          onClick={() =>
+            add.mutate(
+              { id: target, messages: [{ role: "user", content: question }, { role: "assistant", content: text }], source_kind: "compare", source_model: model },
+              { onSuccess: () => setOpen(false) },
+            )
+          }
+        >
+          {t("common.save")}
+        </Button>
+        <Button size="sm" onClick={() => setOpen(false)}>
+          {t("common.cancel")}
+        </Button>
+      </div>
+    </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels, useProviders } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
+import { useUi } from "@/stores/ui";
 import {
   type Check,
   type CheckType,
@@ -37,10 +38,16 @@ const blankItem = (): EvalItem => ({ prompt: "", reference: "", checks: [], lang
 export function EvalPage() {
   const { t } = useTranslation();
   const sets = useEvalSets();
-  const [picked, setPicked] = useState<string | null>(null);
+  // opened from elsewhere (My AI > Compare versions): that set and run, once
+  const [focus] = useState(() => {
+    const f = useUi.getState().evalFocus;
+    if (f) useUi.setState({ evalFocus: null });
+    return f;
+  });
+  const [picked, setPicked] = useState<string | null>(focus?.setId ?? null);
   const setId = picked ?? sets.data?.[0]?.id ?? null;
   const [editing, setEditing] = useState<"new" | "edit" | null>(null);
-  const [runId, setRunId] = useState<string | null>(null);
+  const [runId, setRunId] = useState<string | null>(focus?.runId ?? null);
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
