@@ -18,6 +18,8 @@ const DEFAULTS: ShareOptions = {
   include_versions: false,
   show_meta: true,
   redact: true,
+  include_images: false,
+  strip_image_metadata: true,
 };
 
 function Option({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -130,6 +132,19 @@ export function ShareDialog({ chatId }: { chatId: string }) {
             <Option label={t("share.redact")}>
               <input type="checkbox" className="mt-1" checked={opts.redact} onChange={(e) => set({ redact: e.target.checked })} />
             </Option>
+            <Option label={t("share.images")} hint={t("share.imagesHint")}>
+              <input type="checkbox" className="mt-1" checked={opts.include_images} onChange={(e) => set({ include_images: e.target.checked })} />
+            </Option>
+            {opts.include_images && (
+              <Option label={t("share.stripMetadata")} hint={t("share.stripMetadataHint")}>
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  checked={opts.strip_image_metadata}
+                  onChange={(e) => set({ strip_image_metadata: e.target.checked })}
+                />
+              </Option>
+            )}
           </fieldset>
 
           <ErrorBanner tone="info">{t("share.redactWarning")}</ErrorBanner>

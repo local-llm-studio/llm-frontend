@@ -8,6 +8,7 @@ import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { formatNumber } from "@/lib/format";
+import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
 import { MemoryProposals } from "./MemoryProposals";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
@@ -160,6 +161,7 @@ function UserMessage({
 
   return (
     <div className="max-w-[760px] self-end rounded-[10px_10px_2px_10px] bg-me px-[13px] py-[9px]">
+      {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
       <div className="whitespace-pre-wrap wrap-anywhere">{m.content}</div>
       <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 text-xs text-mute">
         <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />

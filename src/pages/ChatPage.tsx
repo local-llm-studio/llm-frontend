@@ -4,6 +4,8 @@ import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } f
 import { errorMessage } from "@/api/client";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
+import { useVision } from "@/api/attachments";
+import { AttachButton, PendingChips, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
@@ -44,6 +46,11 @@ export function ChatPage() {
   const [draft, setDraft] = useState("");
   // The text came (partly) from speech: Agent mode treats such turns more strictly.
   const [fromVoice, setFromVoice] = useState(false);
+  const files = useComposerFiles();
+  const vision = useVision(chatId, chat.data?.model ?? null);
+  // Images go only to models that can see them: say so before sending, not after.
+  const imagesBlocked = files.hasImages && vision.data?.available === false;
+  const [dragging, setDragging] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
 
@@ -85,10 +92,11 @@ export function ChatPage() {
 
   const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
-    if (!text || !chatId || busy) return;
+    if (!text || !chatId || busy || files.uploading || imagesBlocked) return;
     setDraft("");
     setFromVoice(false);
-    void stream.send(chatId, text, voice || fromVoice ? "voice" : "text");
+    void stream.send(chatId, text, voice || fromVoice ? "voice" : "text", files.ids);
+    files.clear();
   };
 
   // A transcript is added to what is already typed; with "Send after speaking" it is sent.
@@ -183,7 +191,21 @@ export function ChatPage() {
         )}
       </div>
 
-      <div className="grid gap-2 border-t border-line bg-panel px-[18px] pt-2.5 pb-3">
+      <div
+        className={`grid gap-2 border-t bg-panel px-[18px] pt-2.5 pb-3 ${dragging ? "border-acc bg-acc-soft" : "border-line"}`}
+        onDragOver={(e) => {
+          if (!e.dataTransfer.types.includes("Files")) return;
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          if (!e.dataTransfer.files.length) return;
+          e.preventDefault();
+          setDragging(false);
+          files.add(e.dataTransfer.files);
+        }}
+      >
         {stream.startError && (
           <ErrorBanner
             actions={
@@ -196,6 +218,12 @@ export function ChatPage() {
           </ErrorBanner>
         )}
         <VoiceBanner />
+        <PendingChips files={files.files} onRemove={files.remove} />
+        {imagesBlocked && (
+          <p role="alert" className="text-[12.5px] text-warn wrap-anywhere">
+            {t("attach.noVision", { model: data?.model ?? "" })}
+          </p>
+        )}
         {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
         <div className="flex items-end gap-2">
           <Textarea
@@ -216,13 +244,19 @@ export function ChatPage() {
               }
             }}
           />
+          <AttachButton onFiles={files.add} disabled={!chatId} />
           <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
             <Button className="h-9 min-w-[72px]" onClick={() => void stream.stop()}>
               {t("message.stop")}
             </Button>
           ) : (
-            <Button className="h-9 min-w-[72px]" variant="primary" onClick={() => send()} disabled={busy || !draft.trim()}>
+            <Button
+              className="h-9 min-w-[72px]"
+              variant="primary"
+              onClick={() => send()}
+              disabled={busy || !draft.trim() || files.uploading || imagesBlocked}
+            >
               {t("composer.send")}
             </Button>
           )}

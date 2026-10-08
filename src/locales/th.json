@@ -168,7 +168,11 @@
     "redactWarning": "การซ่อนข้อมูลส่วนตัวทำได้เท่าที่ทำได้ ไม่รับประกันว่าครบ เปิดไฟล์ตรวจดูก่อนส่ง",
     "preview": "ตัวอย่าง",
     "copyMarkdown": "คัดลอกเป็น Markdown",
-    "save": "บันทึกไฟล์"
+    "save": "บันทึกไฟล์",
+    "images": "รวมรูปภาพ",
+    "imagesHint": "ปิดไว้เป็นค่าเริ่มต้น: รูปอาจเผยสถานที่และบุคคล",
+    "stripMetadata": "ลบข้อมูลรูป (EXIF, GPS)",
+    "stripMetadataHint": "กล้อง วันที่ และตำแหน่งที่เก็บอยู่ในรูป"
   },
   "providers": {
     "ollama": "Ollama",
@@ -732,6 +736,18 @@
     "useInChat": "ใช้ความจำ",
     "useInChatHint": "ข้อมูลที่อนุมัติในหน้าความจำจะใส่ใน prompt ของแชตนี้"
   },
+  "attach": {
+    "add": "แนบไฟล์",
+    "addHint": "แนบรูปหรือไฟล์ (PDF, Word, ข้อความ, โค้ด) หรือลากมาวางที่นี่ก็ได้ ไม่มีอะไรออกจากเครื่องนี้",
+    "pending": "ไฟล์ที่จะส่ง",
+    "uploading": "กำลังเพิ่ม…",
+    "textChars": "ข้อความ {{count}} ตัวอักษร",
+    "image": "รูปภาพ",
+    "remove": "เอา {{name}} ออก",
+    "onMessage": "ไฟล์แนบ",
+    "kb": "{{value}} KB",
+    "noVision": "{{model}} มองเห็นรูปไม่ได้ เอารูปออก หรือเลือกโมเดลที่รองรับรูปภาพ (vision)"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "เซิร์ฟเวอร์ของแอปปฏิเสธคำขอนี้ เพราะไม่ได้มาจากที่อยู่ของแอปเอง ให้เปิด http://127.0.0.1:8765 หรือถ้าใช้ dev server (พอร์ต 5173) ให้เปิด backend พร้อม DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "แอปไม่พบสิ่งที่ร้องขอ",
@@ -790,7 +806,7 @@
     "RAG_EXTRA_MISSING": "ยังไม่ได้ติดตั้งส่วนความรู้ ให้รัน: {{command}}",
     "EMBED_MODEL_NOT_SET": "เลือกโมเดล embedding ที่หน้าความรู้",
     "EMBED_FAILED": "{{provider}} สร้าง embedding ด้วย {{model}} ไม่ได้ ตรวจว่าเป็นโมเดล embedding",
-    "FILE_TYPE_NOT_SUPPORTED": "ไม่รองรับไฟล์ {{ext}} ใช้ PDF, .docx, .txt หรือ .md",
+    "FILE_TYPE_NOT_SUPPORTED": "ไม่รองรับไฟล์ {{ext}} ที่นี่",
     "FILE_TOO_LARGE": "ไฟล์ใหญ่เกินไป",
     "FILE_UNREADABLE": "อ่านไฟล์ไม่ได้ ไฟล์อาจเสียหรือถูกล็อกไว้",
     "DOCUMENT_EMPTY": "ไม่พบข้อความ PDF ที่สแกนมามีแต่รูปภาพ ต้องแปลงเป็นข้อความ (OCR) ก่อน",
@@ -862,6 +878,9 @@
     "TEMPLATE_NOT_FOUND": "ไม่พบแม่แบบ",
     "TOO_MANY_TEMPLATES": "คลังเต็มแล้ว ({{limit}} แม่แบบ)",
     "MEMORY_LOOKS_SECRET": "ดูเหมือนเป็นข้อมูลลับ จึงไม่ได้บันทึก",
-    "MEMORY_NOT_FOUND": "ไม่พบความจำ"
+    "MEMORY_NOT_FOUND": "ไม่พบความจำ",
+    "ATTACHMENT_NOT_FOUND": "ไฟล์นั้นไม่มีแล้ว",
+    "TOO_MANY_ATTACHMENTS": "แนบได้ไม่เกิน {{limit}} ไฟล์ต่อข้อความ",
+    "VISION_UNSUPPORTED": "โมเดลนี้มองเห็นรูปไม่ได้"
   }
 }

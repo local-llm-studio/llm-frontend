@@ -1,4 +1,5 @@
 import type { ToolCallRecord } from "./agent";
+import type { AttachmentInfo } from "./attachments";
 import type { Sources } from "./knowledge";
 
 export type ProviderName = "ollama" | "lmstudio";
@@ -23,6 +24,8 @@ export interface Message {
   sources?: Sources | null;
   /** Agent mode: the tool calls the model proposed in this reply, in order. */
   tool_calls?: ToolCallRecord[];
+  /** Files and images on a user message. */
+  attachments?: AttachmentInfo[];
   /** Facts the model suggested remembering; saved only if the user accepts. */
   memory_proposals?: string[];
   /** "voice" when the user message came from speech. */

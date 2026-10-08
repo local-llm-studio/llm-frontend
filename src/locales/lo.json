@@ -168,7 +168,11 @@
     "redactWarning": "ການເຊື່ອງຂໍ້ມູນສ່ວນຕົວເຮັດໄດ້ເທົ່າທີ່ເຮັດໄດ້ ບໍ່ຮັບປະກັນວ່າຄົບ ເປີດໄຟລ໌ກວດເບິ່ງກ່ອນສົ່ງ",
     "preview": "ຕົວຢ່າງ",
     "copyMarkdown": "ສຳເນົາເປັນ Markdown",
-    "save": "ບັນທຶກໄຟລ໌"
+    "save": "ບັນທຶກໄຟລ໌",
+    "images": "ລວມຮູບພາບ",
+    "imagesHint": "ປິດໄວ້ເປັນຄ່າເລີ່ມຕົ້ນ: ຮູບອາດເປີດເຜີຍສະຖານທີ່ ແລະ ບຸກຄົນ",
+    "stripMetadata": "ລຶບຂໍ້ມູນຮູບ (EXIF, GPS)",
+    "stripMetadataHint": "ກ້ອງ, ວັນທີ ແລະ ສະຖານທີ່ທີ່ເກັບຢູ່ໃນຮູບ"
   },
   "providers": {
     "ollama": "Ollama",
@@ -732,6 +736,18 @@
     "useInChat": "ໃຊ້ຄວາມຈຳ",
     "useInChatHint": "ຂໍ້ມູນທີ່ອະນຸມັດໃນໜ້າຄວາມຈຳຈະໃສ່ໃນ prompt ຂອງແຊັດນີ້"
   },
+  "attach": {
+    "add": "ແນບໄຟລ໌",
+    "addHint": "ແນບຮູບ ຫຼື ໄຟລ໌ (PDF, Word, ຂໍ້ຄວາມ, ໂຄ້ດ) ຫຼື ລາກມາວາງຢູ່ນີ້ກໍໄດ້ ບໍ່ມີຫຍັງອອກຈາກເຄື່ອງນີ້",
+    "pending": "ໄຟລ໌ທີ່ຈະສົ່ງ",
+    "uploading": "ກຳລັງເພີ່ມ…",
+    "textChars": "ຂໍ້ຄວາມ {{count}} ຕົວອັກສອນ",
+    "image": "ຮູບພາບ",
+    "remove": "ເອົາ {{name}} ອອກ",
+    "onMessage": "ໄຟລ໌ແນບ",
+    "kb": "{{value}} KB",
+    "noVision": "{{model}} ເບິ່ງຮູບບໍ່ໄດ້ ເອົາຮູບອອກ ຫຼື ເລືອກໂມເດວທີ່ຮອງຮັບຮູບພາບ (vision)"
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "ເຊີບເວີຂອງແອັບປະຕິເສດຄຳຂໍນີ້ ເພາະບໍ່ໄດ້ມາຈາກທີ່ຢູ່ຂອງແອັບເອງ ໃຫ້ເປີດ http://127.0.0.1:8765 ຫຼື ຖ້າໃຊ້ dev server (ພອດ 5173) ໃຫ້ເປີດ backend ພ້ອມ DEV_ORIGIN=http://localhost:5173",
     "NOT_FOUND": "ແອັບບໍ່ພົບສິ່ງທີ່ຮ້ອງຂໍ",
@@ -790,7 +806,7 @@
     "RAG_EXTRA_MISSING": "ຍັງບໍ່ໄດ້ຕິດຕັ້ງສ່ວນຄວາມຮູ້. ໃຫ້ແລ່ນ: {{command}}",
     "EMBED_MODEL_NOT_SET": "ເລືອກໂມເດວ embedding ທີ່ໜ້າຄວາມຮູ້.",
     "EMBED_FAILED": "{{provider}} ສ້າງ embedding ດ້ວຍ {{model}} ບໍ່ໄດ້. ກວດວ່າເປັນໂມເດວ embedding.",
-    "FILE_TYPE_NOT_SUPPORTED": "ບໍ່ຮອງຮັບໄຟລ໌ {{ext}}. ໃຊ້ PDF, .docx, .txt ຫຼື .md.",
+    "FILE_TYPE_NOT_SUPPORTED": "ບໍ່ຮອງຮັບໄຟລ໌ {{ext}} ຢູ່ນີ້",
     "FILE_TOO_LARGE": "ໄຟລ໌ໃຫຍ່ເກີນໄປ.",
     "FILE_UNREADABLE": "ອ່ານໄຟລ໌ບໍ່ໄດ້. ໄຟລ໌ອາດເສຍ ຫຼື ຖືກລັອກໄວ້.",
     "DOCUMENT_EMPTY": "ບໍ່ພົບຂໍ້ຄວາມ. PDF ທີ່ສະແກນມາມີແຕ່ຮູບພາບ, ຕ້ອງແປງເປັນຂໍ້ຄວາມ (OCR) ກ່ອນ.",
@@ -862,6 +878,9 @@
     "TEMPLATE_NOT_FOUND": "ບໍ່ພົບແມ່ແບບ",
     "TOO_MANY_TEMPLATES": "ຄັງເຕັມແລ້ວ ({{limit}} ແມ່ແບບ)",
     "MEMORY_LOOKS_SECRET": "ເບິ່ງຄືເປັນຂໍ້ມູນລັບ ຈຶ່ງບໍ່ໄດ້ບັນທຶກ",
-    "MEMORY_NOT_FOUND": "ບໍ່ພົບຄວາມຈຳ"
+    "MEMORY_NOT_FOUND": "ບໍ່ພົບຄວາມຈຳ",
+    "ATTACHMENT_NOT_FOUND": "ໄຟລ໌ນັ້ນບໍ່ມີແລ້ວ",
+    "TOO_MANY_ATTACHMENTS": "ແນບໄດ້ບໍ່ເກີນ {{limit}} ໄຟລ໌ຕໍ່ຂໍ້ຄວາມ",
+    "VISION_UNSUPPORTED": "ໂມເດວນີ້ເບິ່ງຮູບບໍ່ໄດ້"
   }
 }

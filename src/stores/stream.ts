@@ -24,7 +24,7 @@ interface StreamState {
   /** Agent mode: calls waiting for the user's decision (the confirmation dialog). */
   pending: PendingCall[];
   controller: AbortController | null;
-  send: (chatId: string, content: string, source?: "text" | "voice") => Promise<void>;
+  send: (chatId: string, content: string, source?: "text" | "voice", attachmentIds?: string[]) => Promise<void>;
   /** The dialog answered (or the call ended some other way): stop showing it. */
   dismissPending: (callId: string) => void;
   regenerate: (chatId: string, messageId: string) => Promise<void>;
@@ -132,7 +132,8 @@ export const useStream = create<StreamState>((set, get) => {
     agent: null,
     pending: [],
     controller: null,
-    send: (chatId, content, source = "text") => run(chatId, `/api/chats/${chatId}/messages`, { content, source }),
+    send: (chatId, content, source = "text", attachmentIds = []) =>
+      run(chatId, `/api/chats/${chatId}/messages`, { content, source, attachment_ids: attachmentIds }),
     dismissPending: (callId) => set({ pending: get().pending.filter((p) => p.id !== callId) }),
     regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
     edit: (chatId, messageId, content) => run(chatId, `/api/messages/${messageId}/edit`, { content }),

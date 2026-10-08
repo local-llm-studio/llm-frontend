@@ -15,6 +15,8 @@ export interface ShareOptions {
   include_versions: boolean;
   show_meta: boolean;
   redact: boolean;
+  include_images: boolean;
+  strip_image_metadata: boolean;
 }
 
 export const exportChat = (id: string, format: "json" | "md") =>

@@ -534,6 +534,56 @@
     "element": "button",
     "maxLength": 26
   },
+  "attach.add": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "attach.addHint": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "tooltip",
+    "maxLength": 160
+  },
+  "attach.image": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "attach.kb": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "attach.noVision": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "attach.onMessage": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "attach.pending": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "attach.remove": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "attach.textChars": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "label",
+    "maxLength": 45
+  },
+  "attach.uploading": {
+    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
+    "element": "button",
+    "maxLength": 20
+  },
   "backup.counts.chats": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "button",
@@ -1149,6 +1199,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.ATTACHMENT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.AUDIO_EMPTY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1674,6 +1729,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TOO_MANY_ATTACHMENTS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TOO_MANY_ITEMS": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1725,6 +1785,11 @@
     "maxLength": 240
   },
   "errors.URL_NOT_ALLOWED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VISION_UNSUPPORTED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -2949,6 +3014,16 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "share.images": {
+    "where": "Share dialog",
+    "element": "button",
+    "maxLength": 23
+  },
+  "share.imagesHint": {
+    "where": "Share dialog",
+    "element": "tooltip",
+    "maxLength": 120
+  },
   "share.include": {
     "where": "Share dialog",
     "element": "button",
@@ -2998,6 +3073,16 @@
     "where": "Share dialog",
     "element": "label",
     "maxLength": 47
+  },
+  "share.stripMetadata": {
+    "where": "Share dialog",
+    "element": "label",
+    "maxLength": 52
+  },
+  "share.stripMetadataHint": {
+    "where": "Share dialog",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "share.subtitle": {
     "where": "Share dialog",

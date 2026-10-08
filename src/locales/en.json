@@ -172,7 +172,11 @@
     "redactWarning": "Hiding personal data is best effort and not guaranteed. Open the file and check it before you send it.",
     "preview": "Preview",
     "copyMarkdown": "Copy as Markdown",
-    "save": "Save file"
+    "save": "Save file",
+    "images": "Include images",
+    "imagesHint": "Off by default: photos can show places and people.",
+    "stripMetadata": "Remove photo details (EXIF, GPS)",
+    "stripMetadataHint": "Camera, date and location stored inside the image."
   },
   "providers": {
     "ollama": "Ollama",
@@ -741,6 +745,18 @@
     "useInChat": "Use memory",
     "useInChatHint": "Approved facts from the Memory page go into this chat's prompt."
   },
+  "attach": {
+    "add": "Attach files",
+    "addHint": "Attach images or files (PDF, Word, text, code). You can also drop them here. Nothing leaves this PC.",
+    "pending": "Files to send",
+    "uploading": "Adding…",
+    "textChars": "{{count}} characters of text",
+    "image": "Image",
+    "remove": "Remove {{name}}",
+    "onMessage": "Attached files",
+    "kb": "{{value}} KB",
+    "noVision": "{{model}} cannot see images. Remove the image, or choose a model that supports images (vision)."
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -799,7 +815,7 @@
     "RAG_EXTRA_MISSING": "Knowledge is not installed. Run: {{command}}",
     "EMBED_MODEL_NOT_SET": "Choose an embedding model on the Knowledge page.",
     "EMBED_FAILED": "{{provider}} could not make embeddings with {{model}}. Check that it is an embedding model.",
-    "FILE_TYPE_NOT_SUPPORTED": "{{ext}} files are not supported. Use PDF, .docx, .txt or .md.",
+    "FILE_TYPE_NOT_SUPPORTED": "{{ext}} files are not supported here.",
     "FILE_TOO_LARGE": "The file is too large.",
     "FILE_UNREADABLE": "The file could not be read. It may be damaged or protected.",
     "DOCUMENT_EMPTY": "No text was found. A scanned PDF has only images; it needs text recognition (OCR) first.",
@@ -871,6 +887,9 @@
     "TEMPLATE_NOT_FOUND": "Template not found.",
     "TOO_MANY_TEMPLATES": "The library is full ({{limit}} templates).",
     "MEMORY_LOOKS_SECRET": "This looks like a secret, so it was not saved.",
-    "MEMORY_NOT_FOUND": "Memory not found."
+    "MEMORY_NOT_FOUND": "Memory not found.",
+    "ATTACHMENT_NOT_FOUND": "That file is no longer available.",
+    "TOO_MANY_ATTACHMENTS": "At most {{limit}} files per message.",
+    "VISION_UNSUPPORTED": "This model cannot see images."
   }
 }
