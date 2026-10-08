@@ -7,6 +7,7 @@ import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
@@ -186,6 +187,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
       return (
         <>
           <UpdatesCard />
+          <RestartCard />
           <Card className="text-[12.5px]">
             <CardTitle>{t("settings.about")}</CardTitle>
             <p>{t("settings.aboutText", { version: version ?? "?" })}</p>

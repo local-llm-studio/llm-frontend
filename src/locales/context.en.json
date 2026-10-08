@@ -2074,6 +2074,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.RESTART_BUSY": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.RESTART_UNAVAILABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.RESTORE_BUSY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -4289,6 +4299,46 @@
     "element": "button",
     "maxLength": 20
   },
+  "restart.busy": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 90
+  },
+  "restart.button": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "restart.confirm": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 72
+  },
+  "restart.failed": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "restart.hint": {
+    "where": "Other",
+    "element": "tooltip",
+    "maxLength": 197
+  },
+  "restart.title": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "restart.waiting": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 103
+  },
+  "restart.yes": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
   "review.add": {
     "where": "Review answers page / rating and correction under a chat answer",
     "element": "button",
@@ -5299,6 +5349,156 @@
     "element": "label",
     "maxLength": 47
   },
+  "trainSetup.confirmEnv": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainSetup.confirmGguf": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainSetup.confirmTitle": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "trainSetup.confirmYes": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "trainSetup.done": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.envHint": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "tooltip",
+    "maxLength": 168
+  },
+  "trainSetup.failed": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainSetup.ggufHint": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "trainSetup.gpu": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 80
+  },
+  "trainSetup.install": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.intro": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 100
+  },
+  "trainSetup.needGit": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 56
+  },
+  "trainSetup.noGpu": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 64
+  },
+  "trainSetup.open": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "trainSetup.output": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.reinstall": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 36
+  },
+  "trainSetup.setUp": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.smallGpu": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 84
+  },
+  "trainSetup.steps.check": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "trainSetup.steps.env": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 52
+  },
+  "trainSetup.steps.gguf": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 56
+  },
+  "trainSetup.steps.next": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSetup.steps.vs": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSetup.tasks.llama_cpp": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.tasks.train_env": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "trainSetup.title": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "heading",
+    "maxLength": 44
+  },
+  "trainSetup.todo": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.toMyAi": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.unknown": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainSetup.vsHow": {
+    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
+    "element": "message",
+    "maxLength": 333
+  },
   "updates.available": {
     "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
     "element": "label",
@@ -5668,155 +5868,5 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 34
-  },
-  "trainSetup.confirmEnv": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "message",
-    "maxLength": 240
-  },
-  "trainSetup.confirmGguf": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "message",
-    "maxLength": 240
-  },
-  "trainSetup.confirmTitle": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "heading",
-    "maxLength": 40
-  },
-  "trainSetup.confirmYes": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 21
-  },
-  "trainSetup.done": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.envHint": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "tooltip",
-    "maxLength": 168
-  },
-  "trainSetup.failed": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "message",
-    "maxLength": 240
-  },
-  "trainSetup.ggufHint": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "tooltip",
-    "maxLength": 120
-  },
-  "trainSetup.gpu": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 80
-  },
-  "trainSetup.install": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.intro": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 100
-  },
-  "trainSetup.needGit": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 56
-  },
-  "trainSetup.noGpu": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 64
-  },
-  "trainSetup.open": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 24
-  },
-  "trainSetup.output": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.reinstall": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 36
-  },
-  "trainSetup.setUp": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.smallGpu": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 84
-  },
-  "trainSetup.steps.check": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 21
-  },
-  "trainSetup.steps.env": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 52
-  },
-  "trainSetup.steps.gguf": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 56
-  },
-  "trainSetup.steps.next": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 40
-  },
-  "trainSetup.steps.vs": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "label",
-    "maxLength": 40
-  },
-  "trainSetup.tasks.llama_cpp": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.tasks.train_env": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 32
-  },
-  "trainSetup.title": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "heading",
-    "maxLength": 44
-  },
-  "trainSetup.todo": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.toMyAi": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.unknown": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "button",
-    "maxLength": 20
-  },
-  "trainSetup.vsHow": {
-    "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
-    "element": "message",
-    "maxLength": 333
   }
 }
