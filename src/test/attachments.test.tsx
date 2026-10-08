@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { AttachButton, MessageAttachments, PendingChips, useComposerFiles } from "@/components/chat/Attachments";
+import { AttachButton, MessageAttachments, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import i18n from "@/i18n";
 
 function Composer() {
@@ -62,5 +62,24 @@ describe("composer attachments", () => {
     );
     expect(screen.getByAltText("cat.png")).toHaveAttribute("src", "/api/attachments/i1");
     expect(screen.getByText("plan.pdf").closest("a")).toHaveAttribute("download", "plan.pdf");
+  });
+});
+
+describe("paste into the composer", () => {
+  const clipboard = (files: File[], text = "") =>
+    ({ files: Object.assign(files, { item: (i: number) => files[i] }), getData: (type: string) => (type === "text/plain" ? text : "") }) as unknown as DataTransfer;
+
+  it("attaches a pasted screenshot with a real name, and copied files as they are", () => {
+    const shot = new File(["x"], "image.png", { type: "image/png" });
+    const doc = new File(["y"], "report.pdf", { type: "application/pdf" });
+    const out = pastedFiles(clipboard([shot, doc]), new Date("2026-10-09T01:02:03Z"));
+    expect(out.map((f) => f.name)).toEqual(["pasted-20261009010203.png", "report.pdf"]);
+    expect(out[0].type).toBe("image/png");
+  });
+
+  it("pastes text as text when the clipboard also has text", () => {
+    expect(pastedFiles(clipboard([new File(["x"], "image.png", { type: "image/png" })], "Hello"))).toEqual([]);
+    expect(pastedFiles(clipboard([]))).toEqual([]);
+    expect(pastedFiles(null)).toEqual([]);
   });
 });

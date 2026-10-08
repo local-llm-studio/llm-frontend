@@ -18,6 +18,19 @@ export interface PendingFile {
 
 let counter = 0;
 
+/** Files pasted with Ctrl+V (a screenshot, or files copied in Explorer). When the clipboard also
+ * holds text (e.g. copied from Word, which adds a picture of it), the text is pasted instead.
+ * A pasted screenshot has no real name ("image.png"), so it gets one with the time. */
+export function pastedFiles(data: DataTransfer | null, now = new Date()): File[] {
+  if (!data || !data.files.length || data.getData("text/plain").trim()) return [];
+  const stamp = now.toISOString().slice(0, 19).replace(/[-:T]/g, "");
+  return Array.from(data.files).map((f, i) =>
+    /^image\.(png|jpe?g|gif|webp)$/i.test(f.name) || !f.name
+      ? new File([f], `pasted-${stamp}${i ? `-${i + 1}` : ""}.${(f.type.split("/")[1] || "png").replace("jpeg", "jpg")}`, { type: f.type })
+      : f,
+  );
+}
+
 /** Files waiting in the composer: uploaded at once, sent with the next message. */
 export function useComposerFiles() {
   const { t } = useTranslation();

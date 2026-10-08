@@ -5,7 +5,7 @@ import { errorMessage } from "@/api/client";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
-import { AttachButton, PendingChips, useComposerFiles } from "@/components/chat/Attachments";
+import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
@@ -232,6 +232,13 @@ export function ChatPage() {
             onChange={(e) => {
               setDraft(e.target.value);
               if (!e.target.value) setFromVoice(false);
+            }}
+            onPaste={(e) => {
+              // Ctrl+V of a screenshot or copied files attaches them, like 📎 or dropping
+              const pasted = chatId ? pastedFiles(e.clipboardData) : [];
+              if (!pasted.length) return;
+              e.preventDefault();
+              files.add(pasted);
             }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
