@@ -17,8 +17,8 @@ function Bar({ used, total, label }: { used: number; total: number; label: strin
   );
 }
 
-/** Status bar part: voice device, VRAM and RAM in use. Values the backend cannot read show "Not available". */
-export function ResourceReadouts() {
+/** Status bar part: voice device (Chat mode only), VRAM and RAM in use. Values the backend cannot read show "Not available". */
+export function ResourceReadouts({ voice: showVoice = true }: { voice?: boolean }) {
   const { t, i18n } = useTranslation();
   const sys = useSystem().data;
   if (!sys) return null;
@@ -34,7 +34,7 @@ export function ResourceReadouts() {
 
   return (
     <>
-      <span>{t("status.voice", { device: voiceText })}</span>
+      {showVoice && <span>{t("status.voice", { device: voiceText })}</span>}
       <span title={gpu.status === "unavailable" ? t(`system.reasons.${gpu.reason}`, { defaultValue: gpu.reason }) : undefined}>
         {t("status.vram")}
         {gpu.status === "ok" ? (

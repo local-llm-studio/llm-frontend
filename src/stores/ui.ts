@@ -1,16 +1,18 @@
 import { create } from "zustand";
 
-// Pages by mode (INFORMATION_ARCHITECTURE.md). Only pages that exist are listed; later phases
-// add theirs (Benchmark in AI Lab, Tasks in Chat, a Train mode).
-export type Mode = "chat" | "lab";
-export type ChatPageName = "chat" | "templates" | "memory" | "knowledge" | "review" | "models";
-export type LabPageName = "compare" | "evals" | "stats";
-export type Page = ChatPageName | LabPageName | "settings";
+// Pages by mode (TASK_MODE_SPLIT.md): Chat holds chatting and what chats use; Create & Train
+// ("studio") holds building and testing AIs. Only pages that exist are listed.
+export type Mode = "chat" | "studio";
+export const MODES: Mode[] = ["chat", "studio"];
+export type ChatPageName = "chat" | "memory" | "knowledge" | "review" | "models";
+export type StudioPageName = "overview" | "templates" | "compare" | "evals" | "stats";
+export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
-const LAB_PAGES: Page[] = ["compare", "evals", "stats"];
-export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : LAB_PAGES.includes(page) ? "lab" : "chat");
+export const CHAT_PAGES: Page[] = ["chat", "memory", "knowledge", "review", "models"];
+export const STUDIO_PAGES: Page[] = ["overview", "templates", "compare", "evals", "stats"];
+export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 
 interface UiState {
   page: Page;
@@ -37,7 +39,7 @@ interface UiState {
 export const useUi = create<UiState>((set, get) => ({
   page: "chat",
   mode: "chat",
-  lastPage: { chat: "chat", lab: "compare" },
+  lastPage: { chat: "chat", studio: "overview" },
   settingsTab: "general",
   agentView: "settings",
   selectedChatId: null,

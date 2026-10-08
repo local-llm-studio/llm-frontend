@@ -4,6 +4,7 @@ import { api } from "@/api/client";
 import { usePulls } from "@/api/models";
 import { useChat, useLoadedModels, useProviders } from "@/api/chats";
 import { useHealth, useSettings } from "@/api/settings";
+import { useSystem } from "@/api/system";
 import { cn } from "@/lib/utils";
 import { ResourceReadouts } from "./ResourceReadouts";
 import { useUi } from "@/stores/ui";
@@ -54,8 +55,39 @@ function MicIndicator() {
   );
 }
 
-// Provider connection, loaded model, auto-save state, then voice device, VRAM and RAM.
+/** Create & Train: running work, then the GPU, VRAM and RAM of this computer. */
+function StudioStatus() {
+  const { t } = useTranslation();
+  const gpu = useSystem().data?.gpu;
+  return (
+    <>
+      <MicIndicator />
+      <WorkChips />
+      {gpu?.status === "ok" && <span>{t("status.gpu", { name: gpu.name })}</span>}
+      <ResourceReadouts voice={false} />
+    </>
+  );
+}
+
+// Chat mode: provider connection, loaded model, auto-save state, then voice device, VRAM and RAM.
+// Create & Train mode: running work, GPU, VRAM and RAM. Running work shows in both.
 export function StatusBar() {
+  const mode = useUi((s) => s.mode);
+  const page = useUi((s) => s.page);
+  const { t } = useTranslation();
+  const studio = mode === "studio" && page !== "settings";
+
+  return (
+    <footer
+      aria-label={t("status.label")}
+      className="col-span-full flex items-center gap-[18px] overflow-hidden bg-rail px-3.5 text-xs whitespace-nowrap text-rail-ink"
+    >
+      {studio ? <StudioStatus /> : <ChatStatus />}
+    </footer>
+  );
+}
+
+function ChatStatus() {
   const { t } = useTranslation();
   const health = useHealth();
   const settings = useSettings();
@@ -78,10 +110,7 @@ export function StatusBar() {
   }
 
   return (
-    <footer
-      aria-label={t("status.label")}
-      className="col-span-full flex items-center gap-[18px] overflow-hidden bg-rail px-3.5 text-xs whitespace-nowrap text-rail-ink"
-    >
+    <>
       {health.isError ? (
         <span role="status">
           <Dot tone="down" />
@@ -112,6 +141,6 @@ export function StatusBar() {
       )}
       {saveFiles !== undefined && <span>{saveFiles ? t("status.autosaveFiles") : t("status.autosaveDb")}</span>}
       <ResourceReadouts />
-    </footer>
+    </>
   );
 }

@@ -32,7 +32,20 @@
     "stats": "Usage stats",
     "templates": "My AI",
     "memory": "Memory",
-    "evals": "Evaluate models"
+    "evals": "Evaluate models",
+    "overview": "Overview",
+    "short": {
+      "chat": "Chats",
+      "templates": "My AI",
+      "memory": "Memory",
+      "knowledge": "Documents",
+      "review": "Review",
+      "models": "Models",
+      "overview": "Overview",
+      "compare": "Compare",
+      "evals": "Evaluate",
+      "stats": "Stats"
+    }
   },
   "chatList": {
     "label": "Chats",
@@ -202,7 +215,8 @@
     "micOn": "Mic on",
     "micHandsFree": "Mic on (hands-free)",
     "downloading": "Downloading {{count}}",
-    "evaluating": "Evaluating {{count}}"
+    "evaluating": "Evaluating {{count}}",
+    "gpu": "GPU: {{name}}"
   },
   "settings": {
     "title": "Settings",
@@ -966,11 +980,16 @@
     "modes": "Modes",
     "mode": {
       "chat": "Chat",
-      "lab": "AI Lab"
+      "studio": "Create & Train"
     },
     "agent": "Agent on",
     "agentHint": "Agent mode is allowed. Open its settings and the log of every action.",
-    "theme": "Theme: {{theme}} (click to change)"
+    "theme": "Theme: {{theme}} (click to change)",
+    "modeHint": {
+      "chat": "Chat, and what chats use: memory, documents, models",
+      "studio": "Build, test and compare your own AIs"
+    },
+    "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)"
   },
   "myai": {
     "create": "Create AI",
@@ -1017,6 +1036,18 @@
         "hint": "Write your own instructions."
       }
     }
+  },
+  "overview": {
+    "title": "Create & Train",
+    "available": "Available now",
+    "open": "Open",
+    "items": {
+      "templates": "Make an AI from a model, instructions, your documents and settings. Nothing is trained.",
+      "compare": "Send one prompt to several models and compare the answers.",
+      "evals": "Run a test set on models and rate the answers.",
+      "stats": "Replies, tokens and speed per model, from your saved chats."
+    },
+    "notTraining": "Training is not built yet. The numbers below are read from this computer now; they are not training estimates."
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

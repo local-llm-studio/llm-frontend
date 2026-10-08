@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ChatPageName, Mode, StudioPageName } from "@/stores/ui";
 import { api } from "./client";
 
 export type Language = "en" | "lo" | "th";
@@ -7,6 +8,9 @@ export type Theme = "system" | "light" | "dark";
 export interface SettingsValues {
   "ui.language": Language;
   "ui.theme": Theme;
+  "ui.mode": Mode;
+  "ui.page.chat": ChatPageName;
+  "ui.page.studio": StudioPageName;
   "providers.ollama.base_url": string;
   "providers.lmstudio.base_url": string;
   "storage.save_to_files": boolean;

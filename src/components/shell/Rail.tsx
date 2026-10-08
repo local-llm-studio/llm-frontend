@@ -1,28 +1,32 @@
-import { BarChart3, BookMarked, BookOpen, Brain, Boxes, ClipboardCheck, Columns3, FlaskConical, MessageSquare } from "lucide-react";
+import { BarChart3, BookMarked, BookOpen, Brain, Boxes, ClipboardCheck, Columns3, FlaskConical, LayoutDashboard, MessageSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
 
 type Item = { page: Page; icon: typeof MessageSquare; label: string };
 
-// Each mode shows only its own pages, in groups (INFORMATION_ARCHITECTURE.md). Settings is in
-// the header, for every mode.
+// Each mode shows only its own pages, in groups (TASK_MODE_SPLIT.md). Settings is in the header,
+// for every mode. Each icon has a short visible label (its accessible name); the tooltip has the
+// full page name.
 const GROUPS: Record<Mode, Item[][]> = {
+  // chatting, then what chats use
   chat: [
-    [{ page: "chat", icon: MessageSquare, label: "nav.chat" }],
+    [{ page: "chat", icon: MessageSquare, label: "chat" }],
     [
-      { page: "templates", icon: BookMarked, label: "nav.templates" },
-      { page: "memory", icon: Brain, label: "nav.memory" },
-      { page: "knowledge", icon: BookOpen, label: "nav.knowledge" },
-      { page: "review", icon: ClipboardCheck, label: "nav.review" },
+      { page: "memory", icon: Brain, label: "memory" },
+      { page: "knowledge", icon: BookOpen, label: "knowledge" },
+      { page: "review", icon: ClipboardCheck, label: "review" },
+      { page: "models", icon: Boxes, label: "models" },
     ],
-    [{ page: "models", icon: Boxes, label: "nav.models" }],
   ],
-  lab: [
+  // building an AI, then testing it
+  studio: [
+    [{ page: "overview", icon: LayoutDashboard, label: "overview" }],
+    [{ page: "templates", icon: BookMarked, label: "templates" }],
     [
-      { page: "compare", icon: Columns3, label: "nav.compare" },
-      { page: "evals", icon: FlaskConical, label: "nav.evals" },
-      { page: "stats", icon: BarChart3, label: "nav.stats" },
+      { page: "compare", icon: Columns3, label: "compare" },
+      { page: "evals", icon: FlaskConical, label: "evals" },
+      { page: "stats", icon: BarChart3, label: "stats" },
     ],
   ],
 };
@@ -32,20 +36,23 @@ export function Rail() {
   const { page, mode, setPage } = useUi();
 
   return (
-    <nav aria-label={t("nav.main")} className="flex flex-col items-center gap-1 bg-rail py-2.5">
+    <nav aria-label={t("nav.main")} className="flex min-h-0 flex-col items-center gap-1 overflow-y-auto bg-rail py-2">
       {GROUPS[mode].map((group, g) => (
-        <div key={g} className={cn("flex flex-col items-center gap-1", g > 0 && "mt-1.5 border-t border-white/10 pt-2.5")}>
+        <div key={g} className={cn("flex flex-col items-center gap-1", g > 0 && "mt-1 border-t border-white/10 pt-2")}>
           {group.map(({ page: p, icon: Icon, label }) => (
             <button
               key={p}
               type="button"
               onClick={() => setPage(p)}
               aria-current={page === p ? "page" : undefined}
-              aria-label={t(label)}
-              title={t(label)}
-              className={cn("grid size-11 place-items-center rounded-lg text-rail-ink", page === p && "bg-acc text-acc-ink")}
+              title={t(`nav.${label}`)}
+              className={cn(
+                "flex w-[68px] flex-col items-center gap-0.5 rounded-lg px-1 py-1.5 text-rail-ink",
+                page === p && "bg-acc text-acc-ink",
+              )}
             >
-              <Icon className="size-[22px]" strokeWidth={1.7} aria-hidden />
+              <Icon className="size-5" strokeWidth={1.7} aria-hidden />
+              <span className="line-clamp-2 text-center text-[11px] leading-tight wrap-anywhere">{t(`nav.short.${label}`)}</span>
             </button>
           ))}
         </div>

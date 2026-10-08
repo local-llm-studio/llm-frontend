@@ -7,6 +7,7 @@ import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { SetupWizard } from "@/components/dialogs/SetupWizard";
 import { ChatList } from "@/components/shell/ChatList";
 import { Header } from "@/components/shell/Header";
+import { useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ import { EvalPage } from "@/pages/EvalPage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
 import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
+import { OverviewPage } from "@/pages/OverviewPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { StatsPage } from "@/pages/StatsPage";
@@ -23,8 +25,8 @@ import { TemplatesPage } from "@/pages/TemplatesPage";
 import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
-// Header (mode switcher, Settings) on top; then icon rail | chat list | main area | per-chat panel;
-// status bar below.
+// Header (mode switcher, Settings) on top; then labelled icon rail | chat list | main area |
+// per-chat panel; status bar below.
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
 export function App() {
   const { i18n } = useTranslation();
@@ -38,6 +40,8 @@ export function App() {
   }, [language, i18n]);
 
   useEffect(() => applyTheme(theme), [theme]);
+  useRememberMode();
+  useModeShortcuts();
 
   const isChat = page === "chat";
   return (
@@ -46,8 +50,8 @@ export function App() {
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
         isChat
-          ? "grid-cols-[60px_1fr] min-[900px]:grid-cols-[60px_272px_1fr_284px]"
-          : "grid-cols-[60px_1fr]",
+          ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
+          : "grid-cols-[76px_1fr]",
       )}
     >
       <Header />
@@ -80,5 +84,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "templates") return <TemplatesPage />;
   if (page === "memory") return <MemoryPage />;
   if (page === "evals") return <EvalPage />;
+  if (page === "overview") return <OverviewPage />;
   return <SettingsPage />;
 }
+
