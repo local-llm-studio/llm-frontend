@@ -43,7 +43,8 @@ const WHERE = {
   evals: "Evaluate models page (prompt sets, runs, results, ratings)",
   attach: "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
   memory: "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
-  templates: "Prompt library page, template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
+  myai: "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+  templates: "My AI page (was prompt library), template menu next to New chat, Save as template in the chat panel. starters.* are editable starter system prompts",
   errors: "Error banners and messages",
 };
 

@@ -13,23 +13,47 @@ export interface PromptTemplate {
   model: string | null;
   params: ChatParams;
   tags: string[];
+  /** My AI: what chats started from it use. */
+  use_knowledge: boolean;
+  use_memory: boolean;
+  agent_mode: boolean;
+  pivot_lang: "" | "en" | "th";
+  purpose: "" | Purpose;
   created_at: string;
   updated_at: string;
 }
 
-export type TemplateDraft = Pick<PromptTemplate, "name" | "system_prompt" | "provider" | "model" | "params" | "tags">;
+export type Purpose = "chat" | "translator" | "coding" | "documents" | "custom";
+
+export type TemplateDraft = Pick<
+  PromptTemplate,
+  "name" | "system_prompt" | "provider" | "model" | "params" | "tags" | "use_knowledge" | "use_memory" | "agent_mode" | "pivot_lang" | "purpose"
+>;
+
+export const BLANK_DRAFT: TemplateDraft = {
+  name: "",
+  system_prompt: "",
+  provider: null,
+  model: null,
+  params: {},
+  tags: [],
+  use_knowledge: false,
+  use_memory: true,
+  agent_mode: false,
+  pivot_lang: "",
+  purpose: "",
+};
 
 const STARTERS = ["translator", "reviewer", "summarizer", "laoWriter"] as const;
 
 /** Starter templates in the current UI language; written once, then they are the user's own. */
 export function starterTemplates(t: TFunction): TemplateDraft[] {
   return STARTERS.map((key) => ({
+    ...BLANK_DRAFT,
     name: t(`templates.starters.${key}.name`),
     system_prompt: t(`templates.starters.${key}.prompt`),
-    provider: null,
-    model: null,
-    params: {},
     tags: [t("templates.starterTag")],
+    purpose: key === "translator" ? "translator" : key === "reviewer" ? "coding" : "chat",
   }));
 }
 

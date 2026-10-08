@@ -30,7 +30,7 @@
     "knowledge": "Knowledge",
     "activity": "Agent activity",
     "stats": "Usage stats",
-    "templates": "Prompt library",
+    "templates": "My AI",
     "memory": "Memory",
     "evals": "Evaluate models"
   },
@@ -696,9 +696,9 @@
     }
   },
   "templates": {
-    "title": "Prompt library",
-    "intro": "Reusable system prompts. A template can also choose the provider, model and temperature of new chats.",
-    "new": "New template",
+    "title": "My AI",
+    "intro": "Your assistants: a system prompt, and optionally a model, temperature, your documents, memory, Agent mode and translation. Start a chat with one, or create a new one.",
+    "new": "Blank",
     "newTitle": "New template",
     "editTitle": "Edit template",
     "import": "Import",
@@ -971,6 +971,52 @@
     "agent": "Agent on",
     "agentHint": "Agent mode is allowed. Open its settings and the log of every action.",
     "theme": "Theme: {{theme}} (click to change)"
+  },
+  "myai": {
+    "create": "Create AI",
+    "wizardTitle": "Create AI · step {{step}} of {{total}}",
+    "step1": "What should it do?",
+    "step2": "Which model? Installed models are best; the list suggests ones that fit this purpose and this PC.",
+    "recommended": "Suggested for this",
+    "downloadStarted": "Download started (see the Models page). Choose the model above when it is done.",
+    "noTraining": "Nothing is trained: an AI here is a prompt, a model and the parts of the app it uses.",
+    "withTests": "Also make a small test set (Evaluate models)",
+    "documentsHint": "Add your documents on the Knowledge page; this AI will answer from them with sources.",
+    "embeddingReminder": "Documents also need an embedding model (for example BGE-M3), chosen on the Knowledge page.",
+    "agentHint": "Agent mode lets the model act on your PC, always asking first. It works only while Agent mode is allowed in Settings > Agent.",
+    "back": "Back",
+    "next": "Next",
+    "createAndOpen": "Create and open a chat",
+    "purposes": {
+      "chat": {
+        "title": "Chat assistant",
+        "hint": "Everyday questions and writing.",
+        "name": "My assistant",
+        "prompt": "You are a helpful, honest assistant. Answer in the user's language, clearly and briefly. Say so when you are not sure instead of guessing."
+      },
+      "translator": {
+        "title": "Translator",
+        "hint": "Lao, Thai and English.",
+        "name": "Translator",
+        "prompt": "You translate between Lao, Thai and English. Translate the user's text into the language they ask for (if they do not say: Lao or Thai to English, English to Lao). Keep the meaning, tone and formatting; translate naturally, not word by word. Reply with the translation only."
+      },
+      "coding": {
+        "title": "Coding helper",
+        "hint": "Explain, write and review code.",
+        "name": "Coding helper",
+        "prompt": "You are a careful programming assistant. Give working code with short explanations, point out bugs and security problems, and ask when requirements are unclear. Do not invent APIs; say when you are not sure a function exists."
+      },
+      "documents": {
+        "title": "Ask my documents",
+        "hint": "Answers from your files, with sources.",
+        "name": "Document assistant",
+        "prompt": "Answer only from the document excerpts you are given, and cite them as [1], [2]. If the excerpts do not contain the answer, say so plainly; do not use outside knowledge."
+      },
+      "custom": {
+        "title": "Custom",
+        "hint": "Write your own instructions."
+      }
+    }
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

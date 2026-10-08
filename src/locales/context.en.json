@@ -3039,6 +3039,166 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.agentHint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 200
+  },
+  "myai.back": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.create": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.createAndOpen": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 36
+  },
+  "myai.documentsHint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 136
+  },
+  "myai.downloadStarted": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.embeddingReminder": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.next": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.noTraining": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.purposes.chat.hint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.purposes.chat.name": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.purposes.chat.prompt": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.purposes.chat.title": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.purposes.coding.hint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.purposes.coding.name": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 21
+  },
+  "myai.purposes.coding.prompt": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 360
+  },
+  "myai.purposes.coding.title": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.purposes.custom.hint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.purposes.custom.title": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.purposes.documents.hint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.purposes.documents.name": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 29
+  },
+  "myai.purposes.documents.prompt": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 271
+  },
+  "myai.purposes.documents.title": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.purposes.translator.hint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "myai.purposes.translator.name": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.purposes.translator.prompt": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 439
+  },
+  "myai.purposes.translator.title": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.recommended": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 29
+  },
+  "myai.step1": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 29
+  },
+  "myai.step2": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.withTests": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 71
+  },
+  "myai.wizardTitle": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "heading",
+    "maxLength": 61
+  },
   "nav.activity": {
     "where": "Left icon rail",
     "element": "button",

@@ -4,6 +4,7 @@ import { useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import { saveFile } from "@/api/io";
 import {
+  BLANK_DRAFT,
   exportTemplates,
   type PromptTemplate,
   type TemplateDraft,
@@ -17,9 +18,10 @@ import type { ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
+import { CreateAIWizard } from "@/components/myai/CreateAIWizard";
 import { useUi } from "@/stores/ui";
 
-const EMPTY: TemplateDraft = { name: "", system_prompt: "", provider: null, model: null, params: {}, tags: [] };
+const EMPTY: TemplateDraft = BLANK_DRAFT;
 
 /** Prompt library: reusable system prompts, optionally with a provider, model and temperature. */
 export function TemplatesPage() {
@@ -30,6 +32,7 @@ export function TemplatesPage() {
   const [editing, setEditing] = useState<{ id?: string; draft: TemplateDraft } | null>(null);
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
   const q = query.trim().toLowerCase();
   const items = (templates.data ?? []).filter(
     (x) => !q || x.name.toLowerCase().includes(q) || x.tags.some((tag) => tag.toLowerCase().includes(q)),
@@ -39,9 +42,10 @@ export function TemplatesPage() {
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="flex-1 text-base font-semibold">{t("templates.title")}</h2>
-        <Button variant="primary" onClick={() => setEditing({ draft: EMPTY })}>
-          {t("templates.new")}
+        <Button variant="primary" onClick={() => (setCreating(true), setEditing(null))}>
+          {t("myai.create")}
         </Button>
+        <Button onClick={() => (setEditing({ draft: EMPTY }), setCreating(false))}>{t("templates.new")}</Button>
         <Button onClick={() => fileInput.current?.click()}>{t("templates.import")}</Button>
         <input
           ref={fileInput}
@@ -79,6 +83,7 @@ export function TemplatesPage() {
             </p>
           )}
           {templates.isError && <p className="text-rec">{errorMessage(t, templates.error)}</p>}
+          {creating && <CreateAIWizard onDone={() => setCreating(false)} />}
           {editing && (
             <TemplateEditor
               key={editing.id ?? "new"}
@@ -122,6 +127,9 @@ function TemplateRow({ template: x, onEdit }: { template: PromptTemplate; onEdit
             <Pill key={tag}>{tag}</Pill>
           ))}
           {x.model && <Pill className="max-w-60 truncate">{x.model}</Pill>}
+          {x.use_knowledge && <Pill tone="ok">{t("knowledge.useInChat")}</Pill>}
+          {x.agent_mode && <Pill tone="warn">{t("agent.useInChat")}</Pill>}
+          {x.pivot_lang && <Pill>{t("pivot.via", { lang: t(`languages.${x.pivot_lang}`) })}</Pill>}
           <span className="flex-1" />
           <Button size="sm" variant="primary" disabled={create.isPending} onClick={() => create.mutate(x.id, { onSuccess: (c) => selectChat(c.id) })}>
             {t("templates.useInNewChat")}
@@ -204,6 +212,28 @@ export function TemplateEditor({ id, initial, onDone }: { id?: string; initial: 
               setD({ ...d, params: e.target.value === "" ? {} : { ...d.params, temperature: Number(e.target.value) } })
             }
           />
+        </label>
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={d.use_knowledge} onChange={(e) => setD({ ...d, use_knowledge: e.target.checked })} />
+          {t("knowledge.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5">
+          <input type="checkbox" checked={d.use_memory} onChange={(e) => setD({ ...d, use_memory: e.target.checked })} />
+          {t("memory.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5" title={t("myai.agentHint")}>
+          <input type="checkbox" checked={d.agent_mode} onChange={(e) => setD({ ...d, agent_mode: e.target.checked })} />
+          {t("agent.useInChat")}
+        </label>
+        <label className="flex items-center gap-1.5">
+          {t("pivot.label")}
+          <Select value={d.pivot_lang} onChange={(e) => setD({ ...d, pivot_lang: e.target.value as TemplateDraft["pivot_lang"] })}>
+            <option value="">{t("pivot.off")}</option>
+            <option value="en">{t("pivot.via", { lang: t("languages.en") })}</option>
+            <option value="th">{t("pivot.via", { lang: t("languages.th") })}</option>
+          </Select>
         </label>
       </div>
       <label className="grid gap-1">
