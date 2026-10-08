@@ -28,6 +28,13 @@ function settingsResponse(language: string) {
       "voice.auto_send": false,
       "voice.read_aloud": false,
       "voice.mic_mode": "press",
+      "backup.folder": "",
+      "backup.schedule": "weekly",
+      "backup.keep": 7,
+      "backup.include_chat_logs": true,
+      "backup.include_knowledge": false,
+      "backup.include_attachments": true,
+      "backup.last_scheduled": "",
     },
     data_dir: "C:\\data",
   };
@@ -62,6 +69,17 @@ function mockFetch(language: string) {
           gpu: { status: "unavailable", reason: "NO_NVIDIA_GPU" },
           disks: [{ label: "data", path: "C:/data", status: "ok", drive: "C:", total_bytes: 2 ** 40, free_bytes: 2 ** 39 }],
           voice: { status: "unavailable", reason: "NOT_LOADED" },
+        },
+        "/api/backup": {
+          folder: "C:\data\backups",
+          backups: [
+            {
+              name: "local-llm-studio-backup-1-manual.zip",
+              path: "C:\data\backups\local-llm-studio-backup-1-manual.zip",
+              size_bytes: 2048,
+              manifest: { format: "local-llm-studio-backup", app_version: "0.1.0", revision: "0006", created_at: "2026-10-08T03:00:00Z", reason: "scheduled", counts: { chats: 2 }, includes: [] },
+            },
+          ],
         },
         "/api/agent": {
           elevated: false,

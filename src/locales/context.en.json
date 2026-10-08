@@ -534,6 +534,181 @@
     "element": "button",
     "maxLength": 26
   },
+  "backup.counts.chats": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "backup.counts.corrections": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "backup.counts.documents": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 31
+  },
+  "backup.counts.memories": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "backup.counts.messages": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 29
+  },
+  "backup.counts.prompt_templates": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 31
+  },
+  "backup.counts.tool_calls": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "backup.download": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.folder": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "backup.folderHint": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "tooltip",
+    "maxLength": 151
+  },
+  "backup.include": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.intro": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "backup.keep": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "backup.made": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "backup.madeOn": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "label",
+    "maxLength": 58
+  },
+  "backup.mb": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.now": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.parts.attachments": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.parts.chat_logs": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 36
+  },
+  "backup.parts.knowledge": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 31
+  },
+  "backup.preview": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "backup.reasons.before-restore": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "backup.reasons.manual": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.reasons.scheduled": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.recent": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 23
+  },
+  "backup.restore": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.restoreFile": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "backup.restoreNow": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.restoreWarning": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "message",
+    "maxLength": 240
+  },
+  "backup.schedule": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "backup.schedules.daily": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.schedules.off": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.schedules.weekly": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backup.title": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "backup.working": {
+    "where": "Settings > Backup card (backup, schedule, restore)",
+    "element": "button",
+    "maxLength": 20
+  },
   "chat.branchedFrom": {
     "where": "Chat page, header and empty state",
     "element": "label",
@@ -984,6 +1159,26 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.BACKUP_DAMAGED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.BACKUP_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.BACKUP_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.BACKUP_TOO_NEW": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.CANNOT_BRANCH": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1329,6 +1524,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.format": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.into_itself": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1359,6 +1559,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.no_manifest": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.no_roots": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1375,6 +1580,11 @@
     "maxLength": 240
   },
   "errors.reasons.not_in_list": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.not_zip": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -1404,12 +1614,27 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.too_large": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.trailing": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
   },
   "errors.reasons.unc": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.unsafe_name": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.RESTORE_BUSY": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240

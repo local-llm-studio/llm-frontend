@@ -618,6 +618,51 @@
     "errors": "Errors",
     "dayLine": "{{replies}} replies · {{tokens}} tokens"
   },
+  "backup": {
+    "title": "Backup",
+    "intro": "One zip file with your chats, settings (Agent settings too) and everything else in the app's database. Downloaded models are never included.",
+    "include": "Also include",
+    "parts": {
+      "chat_logs": "Chat files (chat_logs)",
+      "knowledge": "Knowledge documents",
+      "attachments": "Attachments"
+    },
+    "folder": "Backup folder",
+    "folderHint": "Leave empty for the default folder. A folder on another drive protects against a disk failure.",
+    "schedule": "Automatic backup",
+    "schedules": {
+      "off": "Off",
+      "daily": "Every day",
+      "weekly": "Every week"
+    },
+    "keep": "Keep the newest",
+    "now": "Back up now",
+    "working": "Working…",
+    "made": "Saved: {{path}}",
+    "restoreFile": "Restore from a file…",
+    "preview": "Restore this backup?",
+    "madeOn": "Made {{date}} by version {{version}}",
+    "counts": {
+      "chats": "{{count}} chats",
+      "messages": "{{count}} messages",
+      "corrections": "{{count}} corrections",
+      "documents": "{{count}} documents",
+      "tool_calls": "{{count}} agent actions",
+      "prompt_templates": "{{count}} templates",
+      "memories": "{{count}} memories"
+    },
+    "restoreWarning": "Your current data is replaced. A backup of it is made first, so you can go back.",
+    "restoreNow": "Restore",
+    "restore": "Restore…",
+    "recent": "Recent backups",
+    "download": "Download",
+    "mb": "{{value}} MB",
+    "reasons": {
+      "manual": "by you",
+      "scheduled": "automatic",
+      "before-restore": "before a restore"
+    }
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -722,7 +767,12 @@
       "not_in_list": "It is not in your app list (Settings → Agent mode).",
       "name_only": "Give only part of a name, not a path.",
       "is_root": "An allowed folder itself cannot be moved, renamed or deleted.",
-      "into_itself": "A folder cannot go inside itself."
+      "into_itself": "A folder cannot go inside itself.",
+      "not_zip": "It is not a zip file.",
+      "unsafe_name": "It contains files that a backup from this app never has.",
+      "too_large": "It is too large, or expands too much.",
+      "no_manifest": "It has no backup description (manifest.json).",
+      "format": "It was not made by this app."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -734,6 +784,11 @@
     "TOO_MANY_ITEMS": "Too many items (more than {{limit}}) in {{path}}.",
     "AGENT_EXTRA_MISSING": "Delete is not installed. Install it with: {{command}}",
     "COMMAND_DENIED": "Blocked: this command looks dangerous ({{reason}}). The app never runs it, even if allowed.",
-    "PROGRAM_NOT_FOUND": "Program not found: {{program}}"
+    "PROGRAM_NOT_FOUND": "Program not found: {{program}}",
+    "BACKUP_INVALID": "This is not a usable backup file. {{reasonText}}",
+    "BACKUP_DAMAGED": "The database in this backup is damaged, so it was not restored.",
+    "BACKUP_TOO_NEW": "This backup was made by a newer version ({{app_version}}). Update the app first.",
+    "BACKUP_NOT_FOUND": "Backup not found.",
+    "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore."
   }
 }

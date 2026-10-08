@@ -33,6 +33,7 @@ const WHERE = {
   agent: "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
   activity: "Agent activity page (log of every tool call)",
   stats: "Usage stats page (per model and per day)",
+  backup: "Settings > Backup card (backup, schedule, restore)",
   errors: "Error banners and messages",
 };
 

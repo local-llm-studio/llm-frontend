@@ -18,6 +18,13 @@ export interface SettingsValues {
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;
+  "backup.folder": string;
+  "backup.schedule": "off" | "daily" | "weekly";
+  "backup.keep": 3 | 7 | 14 | 30;
+  "backup.include_chat_logs": boolean;
+  "backup.include_knowledge": boolean;
+  "backup.include_attachments": boolean;
+  "backup.last_scheduled": string;
   "voice.whisper_model": "tiny" | "base" | "small" | "medium" | "large-v3";
   "voice.idle_unload_minutes": 0 | 5 | 15 | 60;
   "voice.language": "auto" | "lo" | "th" | "en";
