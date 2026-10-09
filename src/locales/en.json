@@ -1144,7 +1144,59 @@
     },
     "evalSet": "Evaluation set",
     "evalSetNone": "None",
-    "evalSetHint": "Never trained on; used to compare the base model and each trained version."
+    "evalSetHint": "Never trained on; used to compare the base model and each trained version.",
+    "viewer": {
+      "open": "View data",
+      "title": "Training data of {{name}}",
+      "description": "Read only. Rows with a problem are marked the way preparing the data marks them; they are left out of training.",
+      "file": "File",
+      "split": {
+        "train": "Last split: train",
+        "val": "Last split: val",
+        "test": "Last split: test"
+      },
+      "source": "Collected: {{name}}",
+      "search": "Search text",
+      "problemsOnly": "Only rows with a problem",
+      "count": "{{matches}} of {{total}} rows",
+      "range": "{{from}}–{{to}} of {{count}}",
+      "prev": "Previous",
+      "next": "Next",
+      "none": "No rows match.",
+      "noFiles": "No training data yet.",
+      "col": {
+        "line": "Line",
+        "question": "Question",
+        "answer": "Answer",
+        "from": "From",
+        "check": "Check"
+      },
+      "ok": "OK",
+      "details": "Show the whole conversation of line {{line}}",
+      "truncated": "Shown up to 20,000 characters per message; the file holds the full text.",
+      "role": {
+        "system": "System",
+        "user": "Question",
+        "assistant": "Answer"
+      },
+      "kind": {
+        "human": "By you",
+        "compare": "Compare",
+        "teacher": "Teacher model"
+      },
+      "problem": {
+        "duplicate": "Duplicate of line {{line}}",
+        "invalid_json": "Not valid JSON",
+        "unrecognised": "Not a conversation",
+        "empty": "Empty",
+        "bad_message": "A message is malformed",
+        "empty_message": "A message is empty",
+        "no_final_answer": "No final answer",
+        "no_question": "No question",
+        "too_long": "Too long (over 8,000 characters)"
+      },
+      "duplicates": "Duplicates"
+    }
   },
   "trainSetup": {
     "title": "Get ready to train",
@@ -1399,6 +1451,7 @@
     "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat.",
     "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org.",
     "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again.",
-    "MYAI_DUPLICATE_RUN": "{{run}} is the same model file as {{same_as}}: nothing new to register."
+    "MYAI_DUPLICATE_RUN": "{{run}} is the same model file as {{same_as}}: nothing new to register.",
+    "DATASET_FILE_MISSING": "This data file does not exist yet. The train / val / test files appear after the first training run prepares the data."
   }
 }

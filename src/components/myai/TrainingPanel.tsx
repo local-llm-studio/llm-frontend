@@ -20,6 +20,7 @@ import {
 } from "@/api/myai";
 import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
+import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -87,6 +88,9 @@ function DataSection({ ai }: { ai: MyAI }) {
         <Button size="sm" disabled={review.isPending} onClick={() => review.mutate(["corrections", "thumbs_up"])}>
           {t("myai.data.fromReview")}
         </Button>
+        {(data.data?.records ?? 0) + Object.values(data.data?.card?.counts ?? {}).reduce((a, b) => a + b, 0) > 0 && (
+          <DatasetViewerButton ai={ai} />
+        )}
       </div>
       <p className="text-mute wrap-anywhere">{t("myai.data.compareHint")}</p>
       {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}

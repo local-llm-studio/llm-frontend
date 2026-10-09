@@ -185,7 +185,67 @@ export function useDataset(id: string) {
 
 function useDatasetMutation<T>(id: string, fn: (arg: T) => Promise<DatasetSummary>) {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: fn, onSuccess: (d) => qc.setQueryData([...KEY, id, "dataset"], d) });
+  return useMutation({
+    mutationFn: fn,
+    onSuccess: (d) => {
+      qc.setQueryData([...KEY, id, "dataset"], d);
+      void qc.invalidateQueries({ queryKey: [...KEY, id, "view"] });
+    },
+  });
+}
+
+// --- Data viewer (read only) --------------------------------------------------------------
+
+/** "train" / "val" / "test" are the last split; sources are the files the app collects. */
+export interface DatasetFileInfo {
+  name: string;
+  kind: "split" | "source";
+  bytes: number;
+}
+
+export interface DatasetRow {
+  line: number;
+  messages: { role: string; content: string }[];
+  /** the raw line, when it is not a conversation */
+  raw: string | null;
+  meta: Record<string, unknown> | null;
+  /** why prepare would leave it out (an error-like code), or null */
+  problem: string | null;
+  duplicate_of: number | null;
+  truncated: boolean;
+}
+
+export interface DatasetPage {
+  file: string;
+  total: number;
+  matches: number;
+  offset: number;
+  limit: number;
+  problems: Record<string, number>;
+  rows: DatasetRow[];
+}
+
+export const VIEW_PAGE = 25;
+
+export function useDatasetFiles(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "view", "files"],
+    queryFn: () => api<{ files: DatasetFileInfo[] }>(`/api/myai/${id}/dataset/view`),
+    enabled,
+  });
+}
+
+export function useDatasetRows(id: string, file: string | null, q: string, offset: number, problems: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "view", file, q, offset, problems],
+    queryFn: () => {
+      const params = new URLSearchParams({ q, offset: String(offset), limit: String(VIEW_PAGE) });
+      if (problems) params.set("problems", "true");
+      return api<DatasetPage>(`/api/myai/${id}/dataset/view/${encodeURIComponent(file ?? "")}?${params}`);
+    },
+    enabled: !!file,
+    placeholderData: (prev) => prev,
+  });
 }
 
 export const useImportReview = (id: string) =>
