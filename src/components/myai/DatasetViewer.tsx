@@ -4,24 +4,20 @@ import { errorMessage } from "@/api/client";
 import { type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useDatasetFiles, useDatasetRows } from "@/api/myai";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
-import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Input, Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+import { useUi } from "@/stores/ui";
 
 const SEARCH_DELAY_MS = 300;
 
-/** "View data": a read-only table of the AI's training data, one page at a time (the server
- * streams the file), with search and the problems prepare would drop. */
+/** "View data" in My AI: opens the Training data page on this AI. */
 export function DatasetViewerButton({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const openData = useUi((s) => s.openData);
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
-        {t("myai.viewer.open")}
-      </Button>
-      {open && <Viewer ai={ai} />}
-    </Dialog>
+    <Button size="sm" variant="ghost" onClick={() => openData(ai.id)}>
+      {t("myai.viewer.open")}
+    </Button>
   );
 }
 
@@ -29,7 +25,9 @@ function fileLabel(t: (k: string, o?: Record<string, unknown>) => string, f: Dat
   return f.kind === "split" ? t(`myai.viewer.split.${f.name}`) : t("myai.viewer.source", { name: f.name });
 }
 
-function Viewer({ ai }: { ai: MyAI }) {
+/** A read-only table of an AI's training data, one page at a time (the server streams the
+ * file), with search and the problems prepare would drop. */
+export function DatasetBrowser({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
   const files = useDatasetFiles(ai.id, true);
   const list = files.data?.files ?? [];
@@ -61,17 +59,8 @@ function Viewer({ ai }: { ai: MyAI }) {
   const error = files.error ?? page.error;
 
   return (
-    <DialogContent
-      title={t("myai.viewer.title", { name: ai.name })}
-      description={t("myai.viewer.description")}
-      className="w-[min(1000px,96vw)]"
-      footer={
-        <DialogClose asChild>
-          <Button variant="ghost">{t("myai.close")}</Button>
-        </DialogClose>
-      }
-    >
-      <div className="grid gap-3 px-[18px] py-3">
+    <div className="grid gap-3">
+      <p className="text-mute wrap-anywhere">{t("myai.viewer.description")}</p>
         {files.data && list.length === 0 && <p className="text-mute">{t("myai.viewer.noFiles")}</p>}
         {list.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
@@ -163,8 +152,7 @@ function Viewer({ ai }: { ai: MyAI }) {
             </Button>
           </div>
         )}
-      </div>
-    </DialogContent>
+    </div>
   );
 }
 

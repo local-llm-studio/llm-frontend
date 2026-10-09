@@ -5,13 +5,13 @@ import { create } from "zustand";
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
 export type ChatPageName = "chat" | "memory" | "knowledge" | "review" | "models";
-export type StudioPageName = "overview" | "myai" | "compare" | "evals" | "stats";
+export type StudioPageName = "overview" | "myai" | "data" | "compare" | "evals" | "stats";
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
 export const CHAT_PAGES: Page[] = ["chat", "memory", "knowledge", "review", "models"];
-export const STUDIO_PAGES: Page[] = ["overview", "myai", "compare", "evals", "stats"];
+export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "compare", "evals", "stats"];
 export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 
 interface UiState {
@@ -35,6 +35,9 @@ interface UiState {
   /** Evaluate page: open this set and run (e.g. "Compare versions" from My AI). */
   evalFocus: { setId: string; runId: string } | null;
   openEval: (setId: string, runId: string) => void;
+  /** Training data page: the AI whose data is shown. */
+  dataAiId: string | null;
+  openData: (aiId: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
   closeDialog: () => void;
 }
@@ -59,6 +62,9 @@ export const useUi = create<UiState>((set, get) => ({
   evalFocus: null,
   openEval: (setId, runId) =>
     set({ evalFocus: { setId, runId }, page: "evals", mode: "studio", lastPage: { ...get().lastPage, studio: "evals" } }),
+  dataAiId: null,
+  openData: (dataAiId) =>
+    set({ dataAiId, page: "data", mode: "studio", lastPage: { ...get().lastPage, studio: "data" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>
     set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" } }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),

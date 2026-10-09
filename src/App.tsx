@@ -22,6 +22,7 @@ import { OverviewPage } from "@/pages/OverviewPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { StatsPage } from "@/pages/StatsPage";
+import { DataPage } from "@/pages/DataPage";
 import { type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
@@ -85,6 +86,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "evals") return <EvalPage />;
   if (page === "overview") return <OverviewPage />;
   if (page === "myai") return <MyAIPage />;
+  if (page === "data") return <DataPage />;
   return <SettingsPage />;
 }
 

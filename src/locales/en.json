@@ -43,9 +43,11 @@
       "compare": "Compare",
       "evals": "Evaluate",
       "stats": "Stats",
-      "myai": "My AI"
+      "myai": "My AI",
+      "data": "Data"
     },
-    "myai": "My AI"
+    "myai": "My AI",
+    "data": "Training data"
   },
   "chatList": {
     "label": "Chats",
@@ -958,7 +960,8 @@
       "compare": "Send one prompt to several models and compare the answers.",
       "evals": "Run a test set on models and rate the answers.",
       "stats": "Replies, tokens and speed per model, from your saved chats.",
-      "myai": "Your own models: create one, keep its data in its own folder, and train it later."
+      "myai": "Your own models: create one, keep its data in its own folder, and train it later.",
+      "data": "Look through each AI's training data: search, problems, whole conversations (read only)."
     },
     "notTraining": "Train your own models on this PC: get it ready below (once), then use My AI > Train. The numbers below are read from this PC now."
   },
@@ -1147,7 +1150,6 @@
     "evalSetHint": "Never trained on; used to compare the base model and each trained version.",
     "viewer": {
       "open": "View data",
-      "title": "Training data of {{name}}",
       "description": "Read only. Rows with a problem are marked the way preparing the data marks them; they are left out of training.",
       "file": "File",
       "split": {
@@ -1262,6 +1264,10 @@
     "wholeText": "Learns the whole conversation, not only the answers",
     "fromAi": "Taken from this AI's settings (Edit); a change here is for this run only.",
     "oldBase": "Now: {{model}} (an installed chat model, which cannot be trained). Choose the model to train from:"
+  },
+  "dataPage": {
+    "ai": "AI",
+    "noAIs": "No AI yet. Create one in My AI, then add training data to it."
   },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",

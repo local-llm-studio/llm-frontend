@@ -1269,6 +1269,16 @@
     "element": "heading",
     "maxLength": 40
   },
+  "dataPage.ai": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dataPage.noAIs": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 98
+  },
   "desktop.closeToTray": {
     "where": "Settings > Desktop app card (only in the installed app)",
     "element": "button",
@@ -4189,11 +4199,6 @@
     "element": "button",
     "maxLength": 24
   },
-  "myai.viewer.title": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "heading",
-    "maxLength": 40
-  },
   "myai.viewer.truncated": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "message",
@@ -4218,6 +4223,11 @@
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 23
+  },
+  "nav.data": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 21
   },
   "nav.evals": {
     "where": "Left icon rail",
@@ -4274,6 +4284,11 @@
     "element": "label",
     "maxLength": 14
   },
+  "nav.short.data": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
   "nav.short.evals": {
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
     "element": "label",
@@ -4328,6 +4343,11 @@
     "where": "Create & Train mode: Overview page",
     "element": "label",
     "maxLength": 93
+  },
+  "overview.items.data": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "overview.items.evals": {
     "where": "Create & Train mode: Overview page",

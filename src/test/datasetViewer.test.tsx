@@ -2,7 +2,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { DatasetPage, MyAI } from "@/api/myai";
-import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
+import { DatasetBrowser, DatasetViewerButton } from "@/components/myai/DatasetViewer";
+import { DataPage } from "@/pages/DataPage";
+import { useUi } from "@/stores/ui";
 import i18n from "@/i18n";
 
 const AI = { id: "a1", name: "Lao helper" } as MyAI;
@@ -20,6 +22,9 @@ function stub(pages: (url: URL) => DatasetPage) {
       const url = new URL(input, "http://x");
       urls.push(url);
       const json = (d: unknown) => new Response(JSON.stringify(d));
+      if (url.pathname === "/api/myai")
+        return json({ root: "E:/m", items: [AI, { ...AI, id: "a2", name: "Thai helper" }] });
+      if (url.pathname === "/api/myai/a2/dataset/view") return json({ files: [] });
       if (url.pathname === "/api/myai/a1/dataset/view")
         return json({ files: [{ name: "train", kind: "split", bytes: 10 }, { name: "collected.jsonl", kind: "source", bytes: 5 }] });
       return json(pages(url));
@@ -32,15 +37,12 @@ const page = (over: Partial<DatasetPage>): DatasetPage => ({
   file: "train", total: 60, matches: 60, offset: 0, limit: 25, problems: {}, rows: [], ...over,
 });
 
-function open() {
+function renderWith(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  render(
-    <QueryClientProvider client={qc}>
-      <DatasetViewerButton ai={AI} />
-    </QueryClientProvider>,
-  );
-  fireEvent.click(screen.getByRole("button", { name: "View data" }));
+  render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
 }
+
+const open = () => renderWith(<DatasetBrowser ai={AI} />);
 
 beforeAll(async () => {
   await i18n.changeLanguage("en");
@@ -93,5 +95,21 @@ describe("Data viewer", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Only rows with a problem" }));
     await waitFor(() => expect(urls.at(-1)?.searchParams.get("problems")).toBe("true"));
     expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(3);
+  });
+});
+
+describe("Training data page", () => {
+  it("View data in My AI opens the page on that AI; another AI can be picked", async () => {
+    stub(() => page({ rows: [row(1, "q", "a")] }));
+    renderWith(<DatasetViewerButton ai={AI} />);
+    fireEvent.click(screen.getByRole("button", { name: "View data" }));
+    expect(useUi.getState()).toMatchObject({ page: "data", mode: "studio", dataAiId: "a1" });
+    renderWith(<DataPage />);
+    expect(await screen.findByText("60 of 60 rows")).toBeInTheDocument();
+    const pick = screen.getByRole("combobox", { name: "AI" });
+    expect(pick).toHaveValue("a1");
+    fireEvent.change(pick, { target: { value: "a2" } });
+    expect(await screen.findByText("No training data yet.")).toBeInTheDocument();
+    expect(useUi.getState().dataAiId).toBe("a2");
   });
 });
