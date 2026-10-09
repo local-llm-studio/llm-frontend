@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, MessageSquare } from "lucide-react";
+import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, MessageSquare, Mic } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -25,6 +25,7 @@ const GROUPS: Record<Mode, Item[][]> = {
     [
       { page: "myai", icon: Bot, label: "myai" },
       { page: "data", icon: Database, label: "data" },
+      { page: "voices", icon: Mic, label: "voices" },
     ],
     [
       { page: "compare", icon: Columns3, label: "compare" },

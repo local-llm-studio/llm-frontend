@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { type StudioPageName, useUi } from "@/stores/ui";
 
-const AVAILABLE: StudioPageName[] = ["myai", "data", "compare", "evals", "stats"];
+const AVAILABLE: StudioPageName[] = ["myai", "data", "voices", "compare", "evals", "stats"];
 
 /** Landing page of Create & Train: what exists, getting this PC ready to train (first-time
  * users start here), and this computer as the backend reads it (live; it differs per machine). */

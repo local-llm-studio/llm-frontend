@@ -2304,12 +2304,37 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.VOICE_CONSENT_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VOICE_EXTRA_MISSING": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
   },
+  "errors.VOICE_FILE_EXISTS": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_FILE_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_FOLDER_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VOICE_MODEL_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -4329,7 +4354,17 @@
     "element": "label",
     "maxLength": 14
   },
+  "nav.short.voices": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
   "nav.stats": {
+    "where": "Left icon rail",
+    "element": "button",
+    "maxLength": 20
+  },
+  "nav.voices": {
     "where": "Left icon rail",
     "element": "button",
     "maxLength": 20
@@ -4363,6 +4398,11 @@
     "where": "Create & Train mode: Overview page",
     "element": "label",
     "maxLength": 95
+  },
+  "overview.items.voices": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "overview.notTraining": {
     "where": "Create & Train mode: Overview page",
@@ -6144,6 +6184,166 @@
     "element": "button",
     "maxLength": 20
   },
+  "voices.archive": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.back": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.cancel": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.consent.attach": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 34
+  },
+  "voices.consent.confirmOwn": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.consent.date": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.consent.fileLater": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.consent.missing": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.consent.needed": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 85
+  },
+  "voices.consent.note": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 45
+  },
+  "voices.consent.ok.other": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 26
+  },
+  "voices.consent.ok.own": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 32
+  },
+  "voices.consent.other": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 36
+  },
+  "voices.consent.otherOn": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 55
+  },
+  "voices.consent.own": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.consent.ownAt": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 85
+  },
+  "voices.consent.speaker": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voices.consent.title": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "voices.consent.whose": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 29
+  },
+  "voices.copyPath": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 26
+  },
+  "voices.counts": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.create.languages": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voices.create.name": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 29
+  },
+  "voices.create.submit": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.create.title": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "voices.delete": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.deleteErasure": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.deleteFiles": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.deleteList": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.deleteTitle": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 45
+  },
+  "voices.deleteYes": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voices.empty": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 21
+  },
   "voice.sendNow": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "label",
@@ -6174,13 +6374,78 @@
     "element": "label",
     "maxLength": 58
   },
+  "voices.intro": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 263
+  },
   "voice.size": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "label",
     "maxLength": 40
   },
+  "voices.lang.en": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.lang.lo": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.lang.th": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.new": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.open": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
   "voice.speak": {
     "where": "Chat page voice controls / Settings > Voice",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.privacy": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.root": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voices.speaker": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 28
+  },
+  "voices.status.archived": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.status.draft": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.status.ready": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.status.recording": {
+    "where": "Other",
     "element": "button",
     "maxLength": 20
   },
@@ -6198,6 +6463,11 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 23
+  },
+  "voices.unarchive": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
   },
   "voice.title": {
     "where": "Chat page voice controls / Settings > Voice",

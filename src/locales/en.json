@@ -44,10 +44,12 @@
       "evals": "Evaluate",
       "stats": "Stats",
       "myai": "My AI",
-      "data": "Data"
+      "data": "Data",
+      "voices": "Voices"
     },
     "myai": "My AI",
-    "data": "Training data"
+    "data": "Training data",
+    "voices": "Voices"
   },
   "chatList": {
     "label": "Chats",
@@ -961,7 +963,8 @@
       "evals": "Run a test set on models and rate the answers.",
       "stats": "Replies, tokens and speed per model, from your saved chats.",
       "myai": "Your own models: create one, keep its data in its own folder, and train it later.",
-      "data": "Look through each AI's training data: search, problems, whole conversations (read only)."
+      "data": "Look through each AI's training data: search, problems, whole conversations (read only).",
+      "voices": "Record your own voice (with consent) so the app can later speak with it."
     },
     "notTraining": "Train your own models on this PC: get it ready below (once), then use My AI > Train. The numbers below are read from this PC now."
   },
@@ -1269,6 +1272,64 @@
     "ai": "AI",
     "noAIs": "No AI yet. Create one in My AI, then add training data to it."
   },
+  "voices": {
+    "new": "New voice",
+    "back": "All voices",
+    "intro": "A voice belongs to one named person. Record only your own voice, or the voice of someone whose consent you record here. Never use audio from the internet or videos.",
+    "privacy": "Recordings, datasets and voice models stay on this PC; they are not in backups and are never sent anywhere.",
+    "empty": "No voice yet.",
+    "root": "Voice folders:",
+    "speaker": "Speaker: {{name}}",
+    "counts": "Takes: {{accepted}} accepted ({{minutes}} min), {{unreviewed}} to review, {{rejected}} rejected",
+    "copyPath": "Copy folder path",
+    "open": "Open",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "delete": "Delete",
+    "deleteTitle": "Delete the voice \"{{name}}\"?",
+    "deleteFiles": "Its folder is removed: {{count}} files, {{size}} (recordings, datasets, models, consent). Its sessions and takes are removed from the database.",
+    "deleteList": "Files to delete",
+    "deleteErasure": "Files are deleted the normal way; secure erasure from the disk is not guaranteed.",
+    "deleteYes": "Delete everything",
+    "cancel": "Cancel",
+    "status": {
+      "draft": "Draft",
+      "recording": "Recording",
+      "ready": "Ready",
+      "archived": "Archived"
+    },
+    "lang": {
+      "lo": "Lao",
+      "th": "Thai",
+      "en": "English"
+    },
+    "create": {
+      "title": "New voice",
+      "name": "Name of this voice",
+      "languages": "Languages it will speak",
+      "submit": "Create voice"
+    },
+    "consent": {
+      "title": "Consent",
+      "whose": "Whose voice is it?",
+      "own": "My own voice",
+      "other": "Another person's voice",
+      "speaker": "Speaker's name",
+      "confirmOwn": "I confirm this is my own voice and I agree to record it and make a voice model from it on this PC.",
+      "date": "Date of consent",
+      "note": "How consent was given (note)",
+      "fileLater": "You can attach a consent file (PDF, image or text) after creating. A note or a file is needed before recording.",
+      "ok": {
+        "own": "Own voice, confirmed",
+        "other": "Consent recorded"
+      },
+      "missing": "Consent missing",
+      "needed": "Add a note or attach a consent file before recording.",
+      "ownAt": "{{name}} confirmed it is their own voice on {{when}}.",
+      "otherOn": "{{name}} gave consent on {{date}}.",
+      "attach": "Attach a consent file"
+    }
+  },
   "errors": {
     "FORBIDDEN_ORIGIN": "The app server refused this request because it did not come from the app's own address. Open http://127.0.0.1:8765, or, when using the dev server (port 5173), start the backend with DEV_ORIGIN=http://localhost:5173.",
     "NOT_FOUND": "The app could not find what was requested.",
@@ -1458,6 +1519,11 @@
     "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org.",
     "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again.",
     "MYAI_DUPLICATE_RUN": "{{run}} is the same model file as {{same_as}}: nothing new to register.",
-    "DATASET_FILE_MISSING": "This data file does not exist yet. The train / val / test files appear after the first training run prepares the data."
+    "DATASET_FILE_MISSING": "This data file does not exist yet. The train / val / test files appear after the first training run prepares the data.",
+    "VOICE_CONSENT_MISSING": "The speaker's consent is missing. Own voice: confirm it. Another person: give a date and a note or a file.",
+    "VOICE_FOLDER_INVALID": "This voice's folder is not where it must be ({{path}}). Nothing was changed.",
+    "VOICE_NOT_FOUND": "This voice no longer exists.",
+    "VOICE_FILE_INVALID": "Only a PDF, PNG, JPG or TXT file up to 10 MB can be attached.",
+    "VOICE_FILE_EXISTS": "A file with this name is already there; files are never overwritten."
   }
 }
