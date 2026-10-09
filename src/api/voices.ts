@@ -63,3 +63,94 @@ export const voiceDeletePreview = (id: string) =>
   api<{ folder: string; files: { path: string; bytes: number }[]; bytes: number }>(`/api/voices/${id}/delete-preview`);
 
 export const useDeleteVoice = () => useVoiceMutation((id: string) => api<{ deleted: string }>(`/api/voices/${id}`, { method: "DELETE" }));
+
+// --- V3: sessions and takes --------------------------------------------------------------
+
+export interface VoiceSession {
+  id: string;
+  started_at: string;
+  device_label: string;
+  sample_rate: number;
+  channels: number;
+  requested: Record<string, unknown>;
+  applied: Record<string, unknown>;
+  room_note: string;
+  distance_note: string;
+  notes: string;
+  app_version: string;
+  takes: number;
+  speech_dbfs_mean: number | null;
+  noise_dbfs_mean: number | null;
+}
+
+export interface SessionDifference {
+  field: string;
+  before: string[];
+  now: string;
+}
+
+export interface TakeQuality {
+  duration_s?: number;
+  peak_dbfs?: number | null;
+  speech_rms_dbfs?: number | null;
+  noise_floor_dbfs?: number | null;
+  leading_silence_s?: number;
+  trailing_silence_s?: number;
+  warnings?: string[];
+  trim?: { start_ms: number; end_ms: number };
+}
+
+export interface VoiceTake {
+  id: string;
+  session_id: string | null;
+  language: VoiceLang;
+  text: string;
+  audio_path: string;
+  duration_ms: number;
+  sample_rate: number;
+  quality: TakeQuality;
+  review_status: "unreviewed" | "accepted" | "rejected";
+  created_at: string;
+}
+
+export function useVoiceSessions(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "sessions"], queryFn: () => api<{ items: VoiceSession[] }>(`/api/voices/${id}/sessions`) });
+}
+
+export function useVoiceTakes(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "takes"], queryFn: () => api<{ items: VoiceTake[] }>(`/api/voices/${id}/takes`) });
+}
+
+export const startVoiceSession = (
+  id: string,
+  body: {
+    device_label: string;
+    sample_rate: number;
+    channels: number;
+    requested: Record<string, unknown>;
+    applied: Record<string, unknown>;
+    room_note: string;
+    distance_note: string;
+    notes: string;
+  },
+) => api<VoiceSession & { differences: SessionDifference[] }>(`/api/voices/${id}/sessions`, { method: "POST", body: JSON.stringify(body) });
+
+export const uploadTake = (id: string, sessionId: string, language: VoiceLang, text: string, wav: Blob) =>
+  api<VoiceTake>(
+    `/api/voices/${id}/takes?${new URLSearchParams({ session_id: sessionId, language, text })}`,
+    { method: "POST", body: wav, headers: { "Content-Type": "audio/wav" } },
+  );
+
+export const takeAudioUrl = (voiceId: string, takeId: string) => `/api/voices/${voiceId}/takes/${takeId}/audio`;
+
+export const useUpdateTake = (voiceId: string) =>
+  useVoiceMutation(
+    ({ id, ...body }: { id: string; review_status?: VoiceTake["review_status"]; text?: string; trim_start_ms?: number; trim_end_ms?: number }) =>
+      api<VoiceTake>(`/api/voices/${voiceId}/takes/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  );
+
+export const useDeleteTake = (voiceId: string) =>
+  useVoiceMutation((id: string) => api<{ deleted: string }>(`/api/voices/${voiceId}/takes/${id}`, { method: "DELETE" }));
+
+export const takeToLab = (voiceId: string, takeId: string, name: string) =>
+  api<{ wav: string; text: string }>(`/api/voices/${voiceId}/takes/${takeId}/to-lab`, { method: "POST", body: JSON.stringify({ name }) });

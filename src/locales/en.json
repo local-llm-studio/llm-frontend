@@ -1328,6 +1328,112 @@
       "ownAt": "{{name}} confirmed it is their own voice on {{when}}.",
       "otherOn": "{{name}} gave consent on {{date}}.",
       "attach": "Attach a consent file"
+    },
+    "sessions": {
+      "title": "Recording sessions",
+      "none": "No session yet.",
+      "when": "Started",
+      "processing": "Processing",
+      "someOn": "Some on",
+      "takes": "Takes",
+      "speech": "Speech dBFS",
+      "noise": "Noise dBFS",
+      "levelsHint": "Average levels of the takes in each session. A session much quieter or noisier than the others makes the voice less even."
+    },
+    "windows": {
+      "title": "Before recording: turn off Windows sound effects (you must do this yourself)",
+      "why": "The app turns off the browser's processing, but it cannot control Windows or the sound card.",
+      "s1": "Settings › System › Sound › your microphone › Audio enhancements: Off.",
+      "s2": "Turn off Voice clarity / Voice focus if they are there.",
+      "s3": "Turn off noise suppression in the sound card's own app (Realtek, Nahimic, …).",
+      "s4": "Quiet room, fans and air conditioning off, the same microphone and distance every time."
+    },
+    "rec": {
+      "newSession": "New recording session",
+      "chooseMic": "Choose a microphone",
+      "mic": "Microphone",
+      "micDenied": "The microphone could not be opened. Allow it for this app and check that it is connected.",
+      "room": "Room",
+      "roomHint": "e.g. bedroom, curtains closed",
+      "distance": "Distance from the mouth",
+      "distanceHint": "e.g. 20 cm",
+      "notes": "Notes",
+      "start": "Start session",
+      "sessionOn": "Recording with {{mic}}",
+      "end": "End session",
+      "rate": "Sample rate",
+      "proc": {
+        "echoCancellation": "Echo cancellation",
+        "noiseSuppression": "Noise suppression",
+        "autoGainControl": "Automatic gain"
+      },
+      "off": "Off",
+      "on": "On",
+      "unknown": "Not reported",
+      "notOff": "The browser did not turn off: {{list}}. The recording is processed; another browser or microphone may allow it.",
+      "differs": "This session differs from earlier ones. Mixing them makes the voice less consistent; you can continue anyway.",
+      "field": {
+        "device_label": "Microphone",
+        "sample_rate": "Sample rate",
+        "channels": "Channels",
+        "echoCancellation": "Echo cancellation",
+        "noiseSuppression": "Noise suppression",
+        "autoGainControl": "Automatic gain"
+      },
+      "deviceChanged": "The microphones changed during this session. A different microphone changes the voice data: end this session and start a new one.",
+      "level": "Input level",
+      "clipping": "Too loud: the sound clipped. Move back a little or lower the microphone level, then record again.",
+      "sentence": "Sentence to read (the transcript)",
+      "language": "Language",
+      "howTo": "Press Record, wait a moment, read the sentence, wait a moment, press Stop.",
+      "record": "Record",
+      "stop": "Stop",
+      "recording": "Recording…",
+      "saving": "Saving and checking…"
+    },
+    "takes": {
+      "title": "Takes",
+      "filter": "Show takes",
+      "show": {
+        "all": "All",
+        "unreviewed": "To review",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "none": "No takes.",
+      "status": {
+        "unreviewed": "To review",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "peak": "peak {{db}} dBFS",
+      "noise": "noise {{db}} dBFS",
+      "transcript": "Transcript",
+      "save": "Save",
+      "trimmed": "Trimmed to {{start}}–{{end}} s (the original file is unchanged)",
+      "listen": "Listen to the take",
+      "accept": "Accept",
+      "reject": "Reject",
+      "again": "Record again",
+      "edit": "Edit transcript",
+      "trim": "Trim silence",
+      "delete": "Delete",
+      "toLab": "Use as reference clip for the engine test:",
+      "inLab": "Copied to {{path}}"
+    },
+    "check": {
+      "CLIPPED": "Clipped",
+      "TOO_QUIET": "Too quiet",
+      "NOISY": "Noisy background",
+      "NO_EDGE_SILENCE": "No silence at the start or end",
+      "LONG_SILENCE": "Long silence at the start or end",
+      "SUDDEN_NOISE": "Sudden noise",
+      "TOO_SHORT": "Too short",
+      "TOO_LONG": "Too long",
+      "NO_SPEECH": "No speech heard",
+      "NOT_MONO": "Not mono",
+      "NOT_PCM_16_OR_24": "Not 16/24-bit PCM",
+      "LOW_SAMPLE_RATE": "Sample rate below 16 kHz"
     }
   },
   "errors": {
@@ -1524,6 +1630,11 @@
     "VOICE_FOLDER_INVALID": "This voice's folder is not where it must be ({{path}}). Nothing was changed.",
     "VOICE_NOT_FOUND": "This voice no longer exists.",
     "VOICE_FILE_INVALID": "Only a PDF, PNG, JPG or TXT file up to 10 MB can be attached.",
-    "VOICE_FILE_EXISTS": "A file with this name is already there; files are never overwritten."
+    "VOICE_FILE_EXISTS": "A file with this name is already there; files are never overwritten.",
+    "VOICE_SESSION_INVALID": "This recording session does not exist; start a new one.",
+    "VOICE_TAKE_REJECTED": "The take was not saved ({{reason}}). It must be an uncompressed mono WAV with text and a language.",
+    "VOICE_TAKE_NOT_FOUND": "This take no longer exists.",
+    "VOICE_TAKE_NOT_ACCEPTED": "Accept the take first.",
+    "VOICE_TRIM_INVALID": "The trim points must be inside the take and the start before the end."
   }
 }
