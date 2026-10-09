@@ -1434,6 +1434,34 @@
       "NOT_MONO": "Not mono",
       "NOT_PCM_16_OR_24": "Not 16/24-bit PCM",
       "LOW_SAMPLE_RATE": "Sample rate below 16 kHz"
+    },
+    "scripts": {
+      "title": "Sentence lists",
+      "add": "Add a list",
+      "none": "No list yet. A list is a text file with one sentence per line.",
+      "file": "Text file (.txt, UTF-8)",
+      "text": "Sentences, one per line (lines starting with # are skipped)",
+      "name": "List name (letters, digits, - and _)",
+      "source": "Who wrote the list?",
+      "mine": "I wrote it",
+      "other": "From somewhere else",
+      "reviewer": "Checked by (a person who reads Lao)",
+      "laoRule": "A Lao list must be written by you or checked by a Lao reader before it is read. Do not let an AI write or approve it alone.",
+      "save": "Save list",
+      "byMe": "Written by me",
+      "approvedBy": "Checked by {{name}}",
+      "noReview": "No review needed",
+      "needsReader": "Needs a Lao reader",
+      "stats": "{{sentences}} sentences · about {{minutes}} min to read (estimate at {{cps}} characters/s) · {{distinct}} different characters",
+      "toneMarks": "Tone marks:",
+      "approve": "Mark as checked",
+      "open": "Show sentences",
+      "close": "Hide sentences",
+      "blocked": "This Lao list is not checked yet; it cannot be read until a Lao reader checks it.",
+      "next": "Read the next one (no. {{n}})",
+      "done": "{{takes}} takes · {{accepted}} accepted",
+      "read": "Read",
+      "readN": "Read sentence {{n}}"
     }
   },
   "errors": {
@@ -1635,6 +1663,8 @@
     "VOICE_TAKE_REJECTED": "The take was not saved ({{reason}}). It must be an uncompressed mono WAV with text and a language.",
     "VOICE_TAKE_NOT_FOUND": "This take no longer exists.",
     "VOICE_TAKE_NOT_ACCEPTED": "Accept the take first.",
-    "VOICE_TRIM_INVALID": "The trim points must be inside the take and the start before the end."
+    "VOICE_TRIM_INVALID": "The trim points must be inside the take and the start before the end.",
+    "VOICE_SCRIPT_INVALID": "The list was not saved ({{reason}}): it needs a name of letters, digits, - or _, a language, and UTF-8 text with at least one sentence.",
+    "VOICE_SCRIPT_NOT_FOUND": "This sentence list no longer exists."
   }
 }

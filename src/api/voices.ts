@@ -154,3 +154,59 @@ export const useDeleteTake = (voiceId: string) =>
 
 export const takeToLab = (voiceId: string, takeId: string, name: string) =>
   api<{ wav: string; text: string }>(`/api/voices/${voiceId}/takes/${takeId}/to-lab`, { method: "POST", body: JSON.stringify({ name }) });
+
+// --- V3: script bank -----------------------------------------------------------------------
+
+export interface VoiceScript {
+  name: string;
+  language: VoiceLang;
+  source: "mine" | "other";
+  approved: boolean;
+  approved_by: string;
+  approved_at: string | null;
+  imported_at: string;
+  stats: {
+    sentences: number;
+    characters: number;
+    distinct_characters: number;
+    reading_seconds: number | null;
+    chars_per_second: number;
+    tone_marks: Record<string, number>;
+  };
+}
+
+export interface ScriptDetail extends Omit<VoiceScript, "stats"> {
+  sentences: { index: number; text: string; takes: number; accepted: number }[];
+}
+
+export function useVoiceScripts(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "scripts"], queryFn: () => api<{ items: VoiceScript[] }>(`/api/voices/${id}/scripts`) });
+}
+
+export function useScriptDetail(id: string, name: string | null) {
+  return useQuery({
+    queryKey: [...KEY, id, "script", name],
+    queryFn: () => api<ScriptDetail>(`/api/voices/${id}/scripts/${encodeURIComponent(name ?? "")}`),
+    enabled: !!name,
+  });
+}
+
+export const useAddScript = (id: string) =>
+  useVoiceMutation(
+    ({ name, language, text, writtenByMe, reviewer }: { name: string; language: VoiceLang; text: string; writtenByMe: boolean; reviewer: string }) =>
+      api<{ items: VoiceScript[] }>(
+        `/api/voices/${id}/scripts?${new URLSearchParams({ name, language, written_by_me: String(writtenByMe), reviewer })}`,
+        { method: "POST", body: text, headers: { "Content-Type": "text/plain; charset=utf-8" } },
+      ),
+  );
+
+export const useApproveScript = (id: string) =>
+  useVoiceMutation(({ name, reviewer }: { name: string; reviewer: string }) =>
+    api<{ items: VoiceScript[] }>(`/api/voices/${id}/scripts/${encodeURIComponent(name)}/approve`, {
+      method: "POST",
+      body: JSON.stringify({ reviewer }),
+    }),
+  );
+
+export const useDeleteScript = (id: string) =>
+  useVoiceMutation((name: string) => api<{ items: VoiceScript[] }>(`/api/voices/${id}/scripts/${encodeURIComponent(name)}`, { method: "DELETE" }));

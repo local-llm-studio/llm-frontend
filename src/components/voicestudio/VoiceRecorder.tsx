@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
+import { ScriptBank } from "@/components/voicestudio/ScriptBank";
 import { TakeList } from "@/components/voicestudio/TakeList";
 import { formatDateTime } from "@/lib/format";
 import { type OpenMic, MicRecorder, PROCESSING, audioInputs, processingNotOff } from "@/lib/wavRecorder";
@@ -51,6 +52,7 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
           onStarted={(session, info, differences, rec) => setActive({ session, mic: info, differences, rec })}
         />
       )}
+      <ScriptBank voice={voice} onPick={(text, language) => setRepeat({ text, language })} />
       <Card className="grid gap-2">
         <CardTitle>{t("voices.sessions.title")}</CardTitle>
         {sessions.data && sessions.data.items.length === 0 && <p className="text-mute">{t("voices.sessions.none")}</p>}

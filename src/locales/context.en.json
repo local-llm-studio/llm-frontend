@@ -2339,6 +2339,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.VOICE_SCRIPT_INVALID": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VOICE_SCRIPT_NOT_FOUND": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VOICE_SESSION_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
@@ -6693,6 +6703,136 @@
     "where": "Other",
     "element": "button",
     "maxLength": 23
+  },
+  "voices.scripts.add": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.scripts.approve": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.scripts.approvedBy": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voices.scripts.blocked": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.scripts.byMe": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 21
+  },
+  "voices.scripts.close": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voices.scripts.done": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 63
+  },
+  "voices.scripts.file": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voices.scripts.laoRule": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.scripts.mine": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.scripts.name": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 58
+  },
+  "voices.scripts.needsReader": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 29
+  },
+  "voices.scripts.next": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 47
+  },
+  "voices.scripts.none": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 100
+  },
+  "voices.scripts.noReview": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 26
+  },
+  "voices.scripts.open": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 23
+  },
+  "voices.scripts.other": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voices.scripts.read": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.scripts.readN": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voices.scripts.reviewer": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 56
+  },
+  "voices.scripts.save": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.scripts.source": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voices.scripts.stats": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voices.scripts.text": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 95
+  },
+  "voices.scripts.title": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "voices.scripts.toneMarks": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
   },
   "voices.sessions.levelsHint": {
     "where": "Other",
