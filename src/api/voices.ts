@@ -98,6 +98,8 @@ export interface TakeQuality {
   trailing_silence_s?: number;
   warnings?: string[];
   trim?: { start_ms: number; end_ms: number };
+  /** what speech recognition heard: a hint only, never applied */
+  asr_hint?: { text: string; model: string; language_setting: string; detected_language: string | null; device: string | null; at: string };
 }
 
 export interface VoiceTake {
@@ -210,3 +212,6 @@ export const useApproveScript = (id: string) =>
 
 export const useDeleteScript = (id: string) =>
   useVoiceMutation((name: string) => api<{ items: VoiceScript[] }>(`/api/voices/${id}/scripts/${encodeURIComponent(name)}`, { method: "DELETE" }));
+
+export const useAsrHint = (voiceId: string) =>
+  useVoiceMutation((takeId: string) => api<VoiceTake>(`/api/voices/${voiceId}/takes/${takeId}/asr-hint`, { method: "POST" }));

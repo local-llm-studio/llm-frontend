@@ -1462,6 +1462,17 @@
       "done": "{{takes}} takes · {{accepted}} accepted",
       "read": "Read",
       "readN": "Read sentence {{n}}"
+    },
+    "hint": {
+      "run": "Speech recognition hint",
+      "running": "Listening…",
+      "title": "Hint only: what speech recognition heard",
+      "extra": "Heard, but not in the transcript",
+      "missing": "In the transcript, but not heard",
+      "empty": "(nothing heard)",
+      "used": "Whisper {{model}}, language set to {{lang}}, detected {{detected}}. Weak in Lao; it never changes the take — you decide.",
+      "settings": "Speech recognition hint per language",
+      "explain": "Shows what Whisper hears next to the transcript, with differences marked. It is weak in Lao, so it is a hint only; turn it off for a language if it does not help."
     }
   },
   "errors": {
@@ -1665,6 +1676,7 @@
     "VOICE_TAKE_NOT_ACCEPTED": "Accept the take first.",
     "VOICE_TRIM_INVALID": "The trim points must be inside the take and the start before the end.",
     "VOICE_SCRIPT_INVALID": "The list was not saved ({{reason}}): it needs a name of letters, digits, - or _, a language, and UTF-8 text with at least one sentence.",
-    "VOICE_SCRIPT_NOT_FOUND": "This sentence list no longer exists."
+    "VOICE_SCRIPT_NOT_FOUND": "This sentence list no longer exists.",
+    "VOICE_HINT_OFF": "The speech recognition hint is turned off for this language."
   }
 }

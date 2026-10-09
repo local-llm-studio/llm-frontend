@@ -2329,6 +2329,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.VOICE_HINT_OFF": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VOICE_MODEL_MISSING": {
     "where": "Error banners and messages",
     "element": "error",
@@ -6463,6 +6468,51 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 20
+  },
+  "voices.hint.empty": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.hint.explain": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 260
+  },
+  "voices.hint.extra": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 52
+  },
+  "voices.hint.missing": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 52
+  },
+  "voices.hint.run": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voices.hint.running": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.hint.settings": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 58
+  },
+  "voices.hint.title": {
+    "where": "Other",
+    "element": "heading",
+    "maxLength": 64
+  },
+  "voices.hint.used": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "voice.shortcut": {
     "where": "Chat page voice controls / Settings > Voice",
