@@ -5749,6 +5749,16 @@
     "element": "label",
     "maxLength": 47
   },
+  "trainBase.downloaded": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 55
+  },
+  "trainBase.downloadedShort": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 20
+  },
   "trainBase.fromAi": {
     "where": "Other",
     "element": "message",
@@ -5763,6 +5773,16 @@
     "where": "Other",
     "element": "button",
     "maxLength": 36
+  },
+  "trainBase.notChecked": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainBase.notDownloaded": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
   },
   "trainBase.oldBase": {
     "where": "Other",

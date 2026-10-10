@@ -430,10 +430,13 @@ export function useDeleteRun(id: string) {
 /** Base models to train from (checked on Hugging Face; the license is the user's to read). */
 export interface BaseModel {
   repo: string;
-  params_b: number;
-  license: string;
-  note: "measured" | "thai_untested" | null;
+  /** null for a model found only in the download cache (not in the checked list) */
+  params_b: number | null;
+  license: string | null;
+  note: "measured" | "thai_untested" | "downloaded" | null;
   answers_only: boolean;
+  /** size in the Hugging Face cache on this PC, or null when not downloaded yet */
+  downloaded_bytes?: number | null;
 }
 
 export function useBaseModels() {

@@ -130,8 +130,9 @@ describe("Train panel", () => {
         if (url === "/api/training") return json({ job, python: "D:/x/python.exe", python_found: true, llama_cpp: true });
         if (url === "/api/training/base-models")
           return json([
-            { repo: "unsloth/Qwen2.5-0.5B-Instruct", params_b: 0.5, license: "apache-2.0", note: "measured", answers_only: true },
-            { repo: "unsloth/Qwen3-4B", params_b: 4, license: "apache-2.0", note: null, answers_only: true },
+            { repo: "unsloth/Qwen2.5-0.5B-Instruct", params_b: 0.5, license: "apache-2.0", note: "measured", answers_only: true, downloaded_bytes: 1.45 * 2 ** 30 },
+            { repo: "unsloth/Qwen3-4B", params_b: 4, license: "apache-2.0", note: null, answers_only: true, downloaded_bytes: null },
+            { repo: "someone/my-model", params_b: null, license: null, note: "downloaded", answers_only: false, downloaded_bytes: 2 ** 30 },
           ]);
         if (url === "/api/system") return json({ gpu: { status: "ok", name: "GTX", vram_total_bytes: 4 * 2 ** 30, vram_used_bytes: 0 }, disks: [] });
         if (url.endsWith("/runs"))
@@ -192,6 +193,24 @@ describe("Train panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ from_run: "run-001" }));
     expect(screen.getByText("from run-099")).toBeInTheDocument();
+  });
+
+  it("the base model list shows what is already downloaded on this PC", async () => {
+    stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const base = await screen.findByRole("combobox", { name: "Base model to train (Hugging Face)" });
+    await waitFor(() =>
+      expect(within(base).getAllByRole("option").map((o) => o.textContent).slice(0, 3)).toEqual([
+        "unsloth/Qwen2.5-0.5B-Instruct · 0.5B · apache-2.0 · ✓ downloaded",
+        "unsloth/Qwen3-4B · 4B · apache-2.0",
+        "someone/my-model · ✓ downloaded",
+      ]),
+    );
+    expect(screen.getByText("Downloaded on this PC: 1.45 GB")).toBeInTheDocument();
+    fireEvent.change(base, { target: { value: "unsloth/Qwen3-4B" } });
+    expect(await screen.findByText(/Not downloaded yet/)).toBeInTheDocument();
+    fireEvent.change(base, { target: { value: "someone/my-model" } });
+    expect(await screen.findByText(/not in the checked list/)).toBeInTheDocument();
   });
 
   it("follows a running job and can stop it", async () => {

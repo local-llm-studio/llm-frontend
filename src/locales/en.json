@@ -1275,7 +1275,11 @@
     "tooBig": "Probably too big for this GPU's VRAM (not measured)",
     "wholeText": "Learns the whole conversation, not only the answers",
     "fromAi": "Taken from this AI's settings (Edit); a change here is for this run only.",
-    "oldBase": "Now: {{model}} (an installed chat model, which cannot be trained). Choose the model to train from:"
+    "oldBase": "Now: {{model}} (an installed chat model, which cannot be trained). Choose the model to train from:",
+    "downloadedShort": "downloaded",
+    "downloaded": "Downloaded on this PC: {{size}} GB",
+    "notDownloaded": "Not downloaded yet: the first training run downloads it from Hugging Face",
+    "notChecked": "Found on this PC; not in the checked list (license and size unknown here)"
   },
   "dataPage": {
     "ai": "AI",
