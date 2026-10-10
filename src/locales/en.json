@@ -1289,7 +1289,21 @@
     "downloadedShort": "downloaded",
     "downloaded": "Downloaded on this PC: {{size}} GB",
     "notDownloaded": "Not downloaded yet: the first training run downloads it from Hugging Face",
-    "notChecked": "Found on this PC; not in the checked list (license and size unknown here)"
+    "notChecked": "Found on this PC; not in the checked list (license and size unknown here)",
+    "findOriginals": "Find the originals of my downloaded models",
+    "finding": "Looking up on Hugging Face…",
+    "findHint": "Models downloaded for chat (GGUF) cannot be trained. This asks Hugging Face which model each was made from; one with full weights appears in the list above (it is downloaded when you train). Only the model names are sent.",
+    "found": "{{trainable}} of {{total}} can be trained (checked {{when}})",
+    "status": {
+      "trainable": "can be trained",
+      "no_weights": "its original has no full weights",
+      "not_chat": "its original is not a chat model",
+      "no_base_model": "its page does not say which model it was made from",
+      "lookup_failed": "could not be looked up (offline or not on Hugging Face)"
+    },
+    "originalOf": "Original of {{gguf}} (the model you downloaded for chat)",
+    "toDownload": "Downloaded when you train: {{size}} GB",
+    "gated": "Hugging Face asks for a login and the license to be accepted before download"
   },
   "dataPage": {
     "ai": "AI",

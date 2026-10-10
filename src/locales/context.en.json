@@ -5814,7 +5814,32 @@
     "element": "button",
     "maxLength": 20
   },
+  "trainBase.findHint": {
+    "where": "Other",
+    "element": "tooltip",
+    "maxLength": 354
+  },
+  "trainBase.finding": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 44
+  },
+  "trainBase.findOriginals": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 68
+  },
+  "trainBase.found": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 96
+  },
   "trainBase.fromAi": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 240
+  },
+  "trainBase.gated": {
     "where": "Other",
     "element": "message",
     "maxLength": 240
@@ -5844,6 +5869,11 @@
     "element": "message",
     "maxLength": 240
   },
+  "trainBase.originalOf": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 90
+  },
   "trainBase.other": {
     "where": "Other",
     "element": "label",
@@ -5854,10 +5884,40 @@
     "element": "label",
     "maxLength": 40
   },
+  "trainBase.status.lookup_failed": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 88
+  },
+  "trainBase.status.no_base_model": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 80
+  },
+  "trainBase.status.not_chat": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 52
+  },
+  "trainBase.status.no_weights": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 52
+  },
+  "trainBase.status.trainable": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 23
+  },
   "trainBase.thaiUntested": {
     "where": "Other",
     "element": "label",
     "maxLength": 71
+  },
+  "trainBase.toDownload": {
+    "where": "Other",
+    "element": "label",
+    "maxLength": 61
   },
   "trainBase.tooBig": {
     "where": "Other",

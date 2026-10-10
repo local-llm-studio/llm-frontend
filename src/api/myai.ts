@@ -433,10 +433,45 @@ export interface BaseModel {
   /** null for a model found only in the download cache (not in the checked list) */
   params_b: number | null;
   license: string | null;
-  note: "measured" | "thai_untested" | "downloaded" | null;
+  note: "measured" | "thai_untested" | "downloaded" | "original" | null;
   answers_only: boolean;
   /** size in the Hugging Face cache on this PC, or null when not downloaded yet */
   downloaded_bytes?: number | null;
+  /** for an original: the GGUF model downloaded for chat it belongs to, its weights' size, and
+   * whether Hugging Face asks for a login and the license to be accepted */
+  from_gguf?: string;
+  /** params_b guessed from the weights' size (2 bytes each), not checked */
+  params_estimated?: boolean;
+  weights_bytes?: number | null;
+  gated?: boolean;
+}
+
+export interface OriginalLookup {
+  gguf: string;
+  original?: string;
+  status: "trainable" | "no_weights" | "not_chat" | "no_base_model" | "lookup_failed";
+  license?: string | null;
+  weights_bytes?: number;
+  gated?: boolean;
+}
+
+export function useOriginals() {
+  return useQuery({
+    queryKey: ["training", "originals"],
+    queryFn: () => api<{ checked_at: string | null; items: OriginalLookup[] }>("/api/training/originals"),
+  });
+}
+
+/** Ask Hugging Face for the originals of the downloaded GGUF models (network, on request). */
+export function useFindOriginals() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ checked_at: string; items: OriginalLookup[] }>("/api/training/originals", { method: "POST" }),
+    onSuccess: (d) => {
+      qc.setQueryData(["training", "originals"], d);
+      void qc.invalidateQueries({ queryKey: ["training", "base-models"] });
+    },
+  });
 }
 
 export function useBaseModels() {

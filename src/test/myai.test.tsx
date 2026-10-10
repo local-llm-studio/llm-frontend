@@ -213,6 +213,30 @@ describe("Train panel", () => {
     expect(await screen.findByText(/not in the checked list/)).toBeInTheDocument();
   });
 
+  it("downloaded chat models: their originals are looked up only on request, then offered", async () => {
+    const calls = stubPanel();
+    const base = (window.fetch as unknown as { getMockImplementation: () => (u: string, i?: RequestInit) => Promise<Response> }).getMockImplementation();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, method: init?.method ?? "GET", body: null });
+        if (url === "/api/training/originals" && init?.method === "POST")
+          return new Response(JSON.stringify({ checked_at: "2026-10-10T08:00:00Z", items: [
+            { gguf: "GnLOLot/Mini-GGUF", original: "GnLOLot/Mini", status: "trainable", weights_bytes: 2 * 2 ** 30, gated: false },
+            { gguf: "x/only-GGUF", status: "no_base_model" },
+          ] }));
+        if (url === "/api/training/originals") return new Response(JSON.stringify({ checked_at: null, items: [] }));
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const find = await screen.findByRole("button", { name: "Find the originals of my downloaded models" });
+    expect(calls.some((c) => c.url === "/api/training/originals" && c.method === "POST")).toBe(false);
+    fireEvent.click(find);
+    expect(await screen.findByText(/1 of 2 can be trained/)).toBeInTheDocument();
+    expect(screen.getByText(/x\/only-GGUF: its page does not say which model it was made from/)).toBeInTheDocument();
+  });
+
   it("follows a running job and can stop it", async () => {
     const job = { ai_id: "a1", ai_name: "Lao helper", run: "run-002", stage: "train", status: "running", step: 12, max_steps: 60,
       loss: 1.234, eval_loss: null, vram_peak_bytes: 2 ** 30, elapsed: 30, registered: false, warning: null, error: null, log: ["Unsloth: x"] };

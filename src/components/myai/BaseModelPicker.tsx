@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useBaseModels } from "@/api/myai";
+import { errorMessage } from "@/api/client";
+import { useBaseModels, useFindOriginals, useOriginals } from "@/api/myai";
+import { Button } from "@/components/ui/button";
 import { useSystem } from "@/api/system";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -41,8 +43,9 @@ export function BaseModelPicker({ value, onChange }: { value: string; onChange: 
             <option key={m.repo} value={m.repo}>
               {[
                 m.repo,
-                m.params_b != null && `${m.params_b}B`,
+                m.params_b != null && `${m.params_estimated ? "≈" : ""}${m.params_b}B`,
                 m.license,
+                m.from_gguf && `← ${m.from_gguf}`,
                 m.downloaded_bytes != null && `✓ ${t("trainBase.downloadedShort")}`,
               ]
                 .filter(Boolean)
@@ -60,10 +63,24 @@ export function BaseModelPicker({ value, onChange }: { value: string; onChange: 
           {known.downloaded_bytes != null ? (
             <Pill tone="ok">{t("trainBase.downloaded", { size: formatGB(known.downloaded_bytes, i18n.language, 2) })}</Pill>
           ) : (
-            <Pill>{t("trainBase.notDownloaded")}</Pill>
+            <Pill className="whitespace-normal wrap-anywhere">
+              {known.weights_bytes
+                ? t("trainBase.toDownload", { size: formatGB(known.weights_bytes, i18n.language, 2) })
+                : t("trainBase.notDownloaded")}
+            </Pill>
+          )}
+          {known.from_gguf && <Pill className="whitespace-normal wrap-anywhere">{t("trainBase.originalOf", { gguf: known.from_gguf })}</Pill>}
+          {known.gated && (
+            <Pill tone="warn" className="whitespace-normal wrap-anywhere">
+              {t("trainBase.gated")}
+            </Pill>
           )}
           {known.license && <Pill>{t("trainBase.license", { license: known.license })}</Pill>}
-          {known.note === "downloaded" && <Pill tone="warn">{t("trainBase.notChecked")}</Pill>}
+          {(known.note === "downloaded" || known.note === "original") && (
+            <Pill tone="warn" className="whitespace-normal wrap-anywhere">
+              {t("trainBase.notChecked")}
+            </Pill>
+          )}
           {known.note === "measured" && <Pill tone="ok">{t("trainBase.measured")}</Pill>}
           {known.note === "thai_untested" && <Pill tone="warn">{t("trainBase.thaiUntested")}</Pill>}
           {vramGb !== null && vramGb < 6 && known.params_b != null && fit(known.params_b) === "large" && (
@@ -73,6 +90,47 @@ export function BaseModelPicker({ value, onChange }: { value: string; onChange: 
         </div>
       )}
       <span className="text-mute wrap-anywhere">{t("myai.job.baseModelHint")}</span>
+      <FindOriginals />
+    </div>
+  );
+}
+
+/** The GGUF models downloaded for chat cannot be trained; their originals on Hugging Face can.
+ * Looked up only when asked (network); the list keeps what was found. */
+function FindOriginals() {
+  const { t, i18n } = useTranslation();
+  const last = useOriginals().data;
+  const find = useFindOriginals();
+  const items = last?.items ?? [];
+  const trainable = items.filter((o) => o.status === "trainable");
+  const others = items.filter((o) => o.status !== "trainable");
+  return (
+    <div className="grid gap-1 rounded-md border border-line p-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" disabled={find.isPending} onClick={() => find.mutate()}>
+          {find.isPending ? t("trainBase.finding") : t("trainBase.findOriginals")}
+        </Button>
+        {last?.checked_at && (
+          <span className="text-mute wrap-anywhere">
+            {t("trainBase.found", {
+              trainable: trainable.length,
+              total: items.length,
+              when: new Date(last.checked_at).toLocaleString(i18n.language),
+            })}
+          </span>
+        )}
+      </div>
+      <span className="text-mute wrap-anywhere">{t("trainBase.findHint")}</span>
+      {others.length > 0 && (
+        <ul className="grid gap-0.5 text-xs text-mute">
+          {others.map((o) => (
+            <li key={o.gguf} className="wrap-anywhere">
+              {o.gguf}: {t(`trainBase.status.${o.status}`)}
+            </li>
+          ))}
+        </ul>
+      )}
+      {find.error && <p className="text-rec wrap-anywhere">{errorMessage(t, find.error)}</p>}
     </div>
   );
 }
