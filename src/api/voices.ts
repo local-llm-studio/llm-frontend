@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "./client";
+import { ApiError, api } from "./client";
 
 export type VoiceLang = "lo" | "th" | "en";
 export type VoiceStatus = "draft" | "recording" | "ready" | "archived";
@@ -217,3 +217,136 @@ export const useDeleteScript = (id: string) =>
 
 export const useAsrHint = (voiceId: string) =>
   useVoiceMutation((takeId: string) => api<VoiceTake>(`/api/voices/${voiceId}/takes/${takeId}/asr-hint`, { method: "POST" }));
+
+// --- V5-V7: voice models, listening sessions --------------------------------------------------
+
+export type VoiceEngine = "omnivoice" | "sebridge";
+
+export interface EngineStatus {
+  installed: boolean;
+  parts: Record<string, boolean>;
+  loaded: boolean;
+  license_note: string;
+  ref_min_s: number | null;
+  ref_max_s: number | null;
+}
+
+export interface VoiceModelInfo {
+  id: string;
+  voice_id: string;
+  engine: VoiceEngine;
+  kind: "reference" | "finetuned";
+  artifact_path: string;
+  sha256: string;
+  license_note: string;
+  measured: { reference_seconds?: number; take_id?: string; language?: VoiceLang; warnings?: string[] };
+  approved: boolean;
+  created_at: string;
+}
+
+export interface EvalSummaryEngine {
+  ratings: number;
+  items_rated: number;
+  raters: string[];
+  scores: Record<string, { mean: number | null; n: number }>;
+  with_dropped_or_added_words: number;
+  with_tone_errors: number;
+}
+
+export interface VoiceEvalInfo {
+  id: string;
+  model_id: string | null;
+  status: "open" | "finished" | "approved" | "rejected";
+  seed: number;
+  script: string;
+  items: { item: string; text: string; label?: "voice" | "current" }[];
+  raters: string[];
+  summary: {
+    items_in_session: number;
+    raters: string[];
+    engines: Record<string, EvalSummaryEngine>;
+    agreement: Record<string, { exact_percent: number | null; pairs: number }>;
+    note: string;
+  } | null;
+  created_at: string;
+}
+
+export interface RatingDraft {
+  item: string;
+  intelligibility?: number | null;
+  naturalness?: number | null;
+  similarity?: number | null;
+  pronunciation?: number | null;
+  dropped_or_added?: string;
+  tone_errors?: string;
+  notes?: string;
+}
+
+export function useVoiceEngines() {
+  return useQuery({ queryKey: [...KEY, "engines"], queryFn: () => api<Record<VoiceEngine, EngineStatus>>("/api/voices/engines") });
+}
+
+export function useVoiceModels(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "models"], queryFn: () => api<{ items: VoiceModelInfo[] }>(`/api/voices/${id}/models`) });
+}
+
+export const useCreateVoiceModel = (id: string) =>
+  useVoiceMutation((body: { engine: VoiceEngine; take_id: string }) =>
+    api<VoiceModelInfo>(`/api/voices/${id}/models`, { method: "POST", body: JSON.stringify(body) }),
+  );
+
+export const useDeleteVoiceModel = (id: string) =>
+  useVoiceMutation((modelId: string) => api<{ deleted: string }>(`/api/voices/${id}/models/${modelId}`, { method: "DELETE" }));
+
+export const modelReferenceUrl = (voiceId: string, modelId: string) => `/api/voices/${voiceId}/models/${modelId}/reference`;
+
+/** Speak a sentence in this voice; returns a WAV blob (a failed engine throws its error). */
+export async function tryVoiceModel(voiceId: string, modelId: string, text: string): Promise<Blob> {
+  const res = await fetch(`/api/voices/${voiceId}/models/${modelId}/try`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text }),
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new ApiError(body?.error?.code ?? "UNKNOWN", body?.error?.params ?? {}, res.status);
+  }
+  return res.blob();
+}
+
+export function useVoiceEvals(id: string) {
+  return useQuery({ queryKey: [...KEY, id, "evals"], queryFn: () => api<{ items: VoiceEvalInfo[] }>(`/api/voices/${id}/evals`) });
+}
+
+export const useCreateVoiceEval = (id: string) =>
+  useVoiceMutation((body: { model_id: string; script: string; count: number }) =>
+    api<VoiceEvalInfo>(`/api/voices/${id}/evals`, { method: "POST", body: JSON.stringify(body) }),
+  );
+
+export const evalAudioUrl = (voiceId: string, evalId: string, item: string) => `/api/voices/${voiceId}/evals/${evalId}/items/${item}/audio`;
+
+export const useSaveRatings = (id: string) =>
+  useVoiceMutation(({ evalId, rater, ratings }: { evalId: string; rater: string; ratings: RatingDraft[] }) =>
+    api<VoiceEvalInfo>(`/api/voices/${id}/evals/${evalId}/ratings`, { method: "POST", body: JSON.stringify({ rater, ratings }) }),
+  );
+
+export const useFinishEval = (id: string) =>
+  useVoiceMutation((evalId: string) => api<VoiceEvalInfo>(`/api/voices/${id}/evals/${evalId}/finish`, { method: "POST" }));
+
+export const useDecideEval = (id: string) =>
+  useVoiceMutation(({ evalId, approve }: { evalId: string; approve: boolean }) =>
+    api<VoiceEvalInfo>(`/api/voices/${id}/evals/${evalId}/decide`, { method: "POST", body: JSON.stringify({ approve }) }),
+  );
+
+export interface Speaker {
+  model_id: string;
+  voice_id: string;
+  voice_name: string;
+  engine: VoiceEngine;
+  language: VoiceLang;
+}
+
+/** Voices the app may read with: ready (an approved listening session), consent recorded. */
+export function useSpeakers() {
+  return useQuery({ queryKey: [...KEY, "speakers"], queryFn: () => api<{ items: Speaker[] }>("/api/voices/speakers") });
+}

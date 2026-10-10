@@ -67,6 +67,17 @@ export async function transcribe(audio: Blob, lang: string): Promise<{ text: str
 }
 
 export async function laoSpeech(text: string): Promise<Blob> {
-  const res = await rawPost("/api/voice/tts", JSON.stringify({ text }), "application/json");
+  const res = await rawPost("/api/voice/tts", JSON.stringify({ text, lang: "lo" }), "application/json");
   return res.blob();
+}
+
+/** Thai or English in the voice chosen in Settings (Voice Studio); null when none is chosen or
+ * it cannot be used now (also when the app cannot be reached), and the browser speaks instead. */
+export async function voiceSpeech(text: string, lang: "th" | "en"): Promise<Blob | null> {
+  try {
+    const res = await rawPost("/api/voice/tts", JSON.stringify({ text, lang }), "application/json");
+    return await res.blob();
+  } catch {
+    return null;
+  }
 }

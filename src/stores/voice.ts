@@ -8,7 +8,7 @@
 //   or read aloud, so the app never records its own voice.
 import { create } from "zustand";
 import { ApiError } from "@/api/client";
-import { laoSpeech, transcribe } from "@/api/voice";
+import { laoSpeech, transcribe, voiceSpeech } from "@/api/voice";
 import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
@@ -320,9 +320,11 @@ export const useVoice = create<VoiceState>((set, get) => {
       const lang = detectLang(text);
       set({ speaking: true });
       try {
-        if (lang === "lo") {
-          const wav = await laoSpeech(text);
-          if (token !== speechToken) return;
+        // Lao always comes from the app (the chosen voice or the current one); Thai and English
+        // only when a voice was chosen for them in Settings, otherwise the browser speaks
+        const wav = lang === "lo" ? await laoSpeech(text) : await voiceSpeech(text, lang);
+        if (token !== speechToken) return;
+        if (wav) {
           const url = URL.createObjectURL(wav);
           player = new Audio(url);
           await new Promise<void>((resolve) => {

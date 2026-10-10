@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { ScriptBank } from "@/components/voicestudio/ScriptBank";
+import { ListeningTest } from "@/components/voicestudio/ListeningTest";
+import { VoiceModels } from "@/components/voicestudio/VoiceModels";
 import { TakeList } from "@/components/voicestudio/TakeList";
 import { formatDateTime } from "@/lib/format";
 import { type OpenMic, MicRecorder, PROCESSING, audioInputs, processingNotOff } from "@/lib/wavRecorder";
@@ -59,6 +61,8 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
         {sessions.data && sessions.data.items.length > 0 && <SessionTable items={sessions.data.items} />}
       </Card>
       <TakeList voice={voice} onRepeat={(text, language) => setRepeat({ text, language })} />
+      <VoiceModels voice={voice} />
+      <ListeningTest voice={voice} />
     </>
   );
 }

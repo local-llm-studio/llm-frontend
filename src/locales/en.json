@@ -353,7 +353,17 @@
     "idleNever": "never",
     "bargeIn": "Talk over replies",
     "bargeInHint": "Speaking while a reply is read aloud stops the reading and starts listening. With speakers (no headset) the reply's own sound may trigger it.",
-    "idleStopped": "Hands-free listening turned itself off after {{count}} minutes of silence."
+    "idleStopped": "Hands-free listening turned itself off after {{count}} minutes of silence.",
+    "speaker": {
+      "title": "Voice that reads each language",
+      "for": "Voice for {{lang}}",
+      "defaultLao": "Current Lao voice (MMS-TTS)",
+      "defaultBrowser": "The system voice",
+      "test": "Test",
+      "browser": "No voice of yours is used for this language now; the system voice reads it.",
+      "hint": "If a chosen voice cannot speak (engine not running, no consent), the current voice reads instead.",
+      "none": "No voice of yours is ready yet: make one in Create & Train › Voices and approve a listening test."
+    }
   },
   "dataFolder": {
     "change": "Change folder",
@@ -1486,6 +1496,84 @@
       "used": "Whisper {{model}}, language set to {{lang}}, detected {{detected}}. Weak in Lao; it never changes the take — you decide.",
       "settings": "Speech recognition hint per language",
       "explain": "Shows what Whisper hears next to the transcript, with differences marked. It is weak in Lao, so it is a hint only; turn it off for a language if it does not help."
+    },
+    "engine": {
+      "omnivoice": "OmniVoice",
+      "sebridge": "SE-Bridge-TTS (CosyVoice2)"
+    },
+    "models": {
+      "title": "Voice made from your recordings",
+      "intro": "Pick an accepted take: the engine copies the voice from it (no training). Then listen with Try, and test it with Lao listeners below before the app reads with it.",
+      "engine": "Engine",
+      "notInstalled": "not installed",
+      "take": "Reference take",
+      "pickTake": "Choose an accepted take",
+      "noAccepted": "No accepted take yet",
+      "create": "Make the voice",
+      "installed": "Installed on this PC",
+      "installHint": "Not installed yet (see docs/VOICE_EXPERIMENT.md)",
+      "lengthRule": "This engine's documentation asks for a reference of {{min}}-{{max}} s.",
+      "approved": "Approved by a listening test",
+      "notApproved": "Not tested yet",
+      "refLength": "reference {{s}} s",
+      "warn": {
+        "REF_TOO_SHORT": "Reference shorter than the engine asks",
+        "REF_TOO_LONG": "Reference longer than the engine asks"
+      },
+      "reference": "The reference clip",
+      "tryPlaceholder": "A sentence to hear in this voice",
+      "tryText": "Sentence to try",
+      "try": "Try",
+      "speaking": "Speaking…",
+      "firstLoad": "The first time loads the engine (it can take minutes); later sentences are faster.",
+      "result": "The sentence in this voice"
+    },
+    "eval": {
+      "title": "Listening test (blind)",
+      "intro": "Sentences that were never used as the reference, spoken by this voice and by the current Lao voice, in a shuffled order with the names hidden. People who speak Lao score them. Only an approved test makes the voice ready for the app.",
+      "model": "Voice",
+      "pick": "Choose",
+      "noModel": "Make the voice first",
+      "script": "Test sentences (a checked list)",
+      "noScript": "Add a checked sentence list first",
+      "count": "Sentences",
+      "create": "Make the test",
+      "making": "Making…",
+      "makingHint": "Every sentence is spoken twice (this voice and the current one); this can take a few minutes.",
+      "items": "{{count}} items",
+      "raters": "raters: {{names}}",
+      "status": {
+        "open": "Open",
+        "finished": "Finished",
+        "approved": "Approved",
+        "rejected": "Not approved"
+      },
+      "howTo": "Hand the computer to one listener at a time. Each listens with headphones in this order and scores 1 (bad) to 5 (very good). The names of the voices stay hidden until you finish.",
+      "reference": "The reference voice (to judge similarity)",
+      "rater": "Listener's name",
+      "dim": {
+        "intelligibility": "Understandable",
+        "naturalness": "Natural",
+        "similarity": "Like the reference",
+        "pronunciation": "Pronunciation and tones"
+      },
+      "dropped": "Missing or added words",
+      "tones": "Wrong tones",
+      "notes": "Notes",
+      "saved": "Scores of {{name}} saved.",
+      "save": "Save this listener's scores",
+      "finish": "Finish and show the names",
+      "nextRater": "After saving, the next listener writes their own name and scores the same items.",
+      "counts": "{{items}} items, {{raters}} listener(s)",
+      "which": "Voice",
+      "problems": "Problems noted",
+      "problemCounts": "words {{words}}, tones {{tones}}",
+      "current": "Current Lao voice",
+      "agreement": "Listeners agreeing exactly:",
+      "smallSample": "Few sentences and few listeners prove little: read these numbers as a hint and listen to the items yourself.",
+      "approve": "Approve: the app may read with this voice",
+      "reject": "Not good enough",
+      "approveHint": "After approving, choose this voice in Settings › Voice."
     }
   },
   "errors": {
@@ -1693,6 +1781,17 @@
     "VOICE_HINT_OFF": "The speech recognition hint is turned off for this language.",
     "TRAINING_FROM_RUN_INVALID": "Cannot start from {{run}} ({{reason}}): it must be a finished run of this AI with a saved adapter, trained from the same base model.",
     "ADAPTER_MISSING": "The adapter of the run to start from is missing ({{path}}).",
-    "ADAPTER_NOT_TRAINABLE": "The adapter was loaded but nothing in it can be trained ({{path}}). Start from the base model instead."
+    "ADAPTER_NOT_TRAINABLE": "The adapter was loaded but nothing in it can be trained ({{path}}). Start from the base model instead.",
+    "VOICE_ENGINE_UNSUPPORTED": "The voice engine {{engine}} cannot be used ({{reason}}). Install it first (docs/VOICE_EXPERIMENT.md).",
+    "VOICE_ENGINE_FAILED": "The voice engine {{engine}} failed ({{reason}}). Its log is in voice-lab in the data folder.",
+    "VOICE_MODEL_NOT_FOUND": "This voice no longer exists.",
+    "VOICE_MODEL_INVALID": "The reference clip of this voice changed or is missing; make the voice again.",
+    "VOICE_NOT_READY": "This voice is not ready: approve a listening test first.",
+    "VOICE_EVAL_NOT_FOUND": "This listening test no longer exists.",
+    "VOICE_EVAL_NO_SENTENCES": "No test sentence is left: every sentence of the list was used as a reference.",
+    "VOICE_EVAL_CLOSED": "This listening test is finished; scores cannot change.",
+    "VOICE_EVAL_INVALID": "A score is not valid (item {{item}}).",
+    "VOICE_EVAL_NO_RATINGS": "Save at least one listener's scores first.",
+    "VOICE_EVAL_NOT_FINISHED": "Finish the test first."
   }
 }

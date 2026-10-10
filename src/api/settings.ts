@@ -54,6 +54,10 @@ export interface SettingsValues {
   "voices.asr_hint.lo": boolean;
   "voices.asr_hint.th": boolean;
   "voices.asr_hint.en": boolean;
+  /** Voice Studio: the voice model that reads each language ("" = the current voice) */
+  "voice.speaker.lo": string;
+  "voice.speaker.th": string;
+  "voice.speaker.en": string;
 }
 
 export interface SettingsResponse {

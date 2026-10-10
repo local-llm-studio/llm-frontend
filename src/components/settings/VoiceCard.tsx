@@ -4,6 +4,7 @@ import { useVoiceStatus } from "@/api/voice";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { ModelDownload } from "@/components/voice/ModelDownload";
+import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
 import { formatNumber } from "@/lib/format";
 
 const SIZES = ["tiny", "base", "small", "medium", "large-v3"] as const;
@@ -22,6 +23,7 @@ export function VoiceCard() {
   return (
     <Card className={formGrid}>
       <CardTitle className="col-span-full">{t("voice.title")}</CardTitle>
+      <SpeakerChoice />
       {voice && !w?.installed && (
         <p className="col-span-full wrap-anywhere">
           {t("errors.VOICE_EXTRA_MISSING")} <code className="rounded bg-acc-soft px-1">pip install -e ".[voice]"</code>
