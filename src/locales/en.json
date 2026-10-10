@@ -1442,7 +1442,7 @@
       "none": "No list yet. A list is a text file with one sentence per line.",
       "file": "Text file (.txt, UTF-8)",
       "text": "Sentences, one per line (lines starting with # are skipped)",
-      "name": "List name (letters, digits, - and _)",
+      "name": "List name",
       "source": "Who wrote the list?",
       "mine": "I wrote it",
       "other": "From somewhere else",

@@ -160,7 +160,9 @@ export const takeToLab = (voiceId: string, takeId: string, name: string) =>
 // --- V3: script bank -----------------------------------------------------------------------
 
 export interface VoiceScript {
+  /** the file name (safe, generated); `title` is what the user called it */
   name: string;
+  title?: string;
   language: VoiceLang;
   source: "mine" | "other";
   approved: boolean;
@@ -195,9 +197,9 @@ export function useScriptDetail(id: string, name: string | null) {
 
 export const useAddScript = (id: string) =>
   useVoiceMutation(
-    ({ name, language, text, writtenByMe, reviewer }: { name: string; language: VoiceLang; text: string; writtenByMe: boolean; reviewer: string }) =>
+    ({ title, language, text, writtenByMe, reviewer }: { title: string; language: VoiceLang; text: string; writtenByMe: boolean; reviewer: string }) =>
       api<{ items: VoiceScript[] }>(
-        `/api/voices/${id}/scripts?${new URLSearchParams({ name, language, written_by_me: String(writtenByMe), reviewer })}`,
+        `/api/voices/${id}/scripts?${new URLSearchParams({ title, language, written_by_me: String(writtenByMe), reviewer })}`,
         { method: "POST", body: text, headers: { "Content-Type": "text/plain; charset=utf-8" } },
       ),
   );

@@ -79,12 +79,12 @@ describe("Sentence lists", () => {
     renderIt();
     fireEvent.click(await screen.findByRole("button", { name: "Add a list" }));
     fireEvent.change(screen.getByRole("textbox", { name: /Sentences, one per line/ }), { target: { value: "ສະບາຍດີ\nຂອບໃຈ" } });
-    fireEvent.change(screen.getByRole("textbox", { name: /List name/ }), { target: { value: "lao_1" } });
+    fireEvent.change(screen.getByRole("textbox", { name: /List name/ }), { target: { value: "ຊື່ຂອງຂ້ອຍ" } });
     fireEvent.click(screen.getByRole("button", { name: "Save list" }));
     await waitFor(() => expect(calls.some((c) => c.method === "POST")).toBe(true));
     const post = calls.find((c) => c.method === "POST")!;
     const params = new URL(post.url, "http://x").searchParams;
-    expect([params.get("name"), params.get("language"), params.get("written_by_me")]).toEqual(["lao_1", "lo", "true"]);
+    expect([params.get("title"), params.get("language"), params.get("written_by_me")]).toEqual(["ຊື່ຂອງຂ້ອຍ", "lo", "true"]);
     expect(post.body).toBe("ສະບາຍດີ\nຂອບໃຈ");
   });
 });
