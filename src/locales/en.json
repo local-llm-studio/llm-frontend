@@ -1412,7 +1412,8 @@
       "record": "Record",
       "stop": "Stop",
       "recording": "Recording…",
-      "saving": "Saving and checking…"
+      "saving": "Saving and checking…",
+      "nothing": "Nothing was recorded: no sound reached the app. Check that the level meter moves while you speak; if it does not, end the session and start a new one, or choose another microphone."
     },
     "takes": {
       "title": "Takes",

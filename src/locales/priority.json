@@ -1431,6 +1431,7 @@
   "voices.rec.micDenied": "P2",
   "voices.rec.newSession": "P2",
   "voices.rec.notes": "P2",
+  "voices.rec.nothing": "P2",
   "voices.rec.notOff": "P2",
   "voices.rec.off": "P2",
   "voices.rec.on": "P2",

@@ -243,7 +243,10 @@ function Recorder({
     }
     setRecording(false);
     const wav = mic.stop();
-    if (!wav) return;
+    if (!wav) {
+      setError(t("voices.rec.nothing"));
+      return;
+    }
     setSaving(true);
     try {
       await uploadTake(voice.id, active.session.id, language, text.trim(), wav);

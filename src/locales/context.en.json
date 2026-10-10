@@ -7159,6 +7159,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "voices.rec.nothing": {
+    "where": "Other",
+    "element": "message",
+    "maxLength": 288
+  },
   "voices.rec.notOff": {
     "where": "Other",
     "element": "message",

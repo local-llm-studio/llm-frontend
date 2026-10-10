@@ -100,7 +100,14 @@ export class MicRecorder {
       this.onLevel(peakDb(e.data));
       if (this.recording) this.chunks.push(e.data);
     };
+    // The browser only runs nodes that lead to the output: route the tap to the speakers at
+    // zero volume (nothing is heard; without it no samples arrive and the meter stays still).
+    const mute = this.ctx.createGain();
+    mute.gain.value = 0;
     this.ctx.createMediaStreamSource(this.stream).connect(this.node);
+    this.node.connect(mute).connect(this.ctx.destination);
+    // a context made after an await can start suspended
+    if (this.ctx.state === "suspended") await this.ctx.resume();
     track.addEventListener("ended", this.deviceListener);
     navigator.mediaDevices.addEventListener("devicechange", this.deviceListener);
     this.info = {
