@@ -136,7 +136,9 @@ describe("Train panel", () => {
         if (url === "/api/system") return json({ gpu: { status: "ok", name: "GTX", vram_total_bytes: 4 * 2 ** 30, vram_used_bytes: 0 }, disks: [] });
         if (url.endsWith("/runs"))
           return json([{ run: "run-001", status: "finished", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 2,
-            measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, metrics: { eval_loss: 1 }, exported: true, error: null }]);
+            measured: { seconds: 600, vram_peak_bytes: 3 * 2 ** 30 }, metrics: { eval_loss: 1 }, exported: true, adapter: true, error: null },
+            { run: "run-000", status: "finished", base_model: "unsloth/Qwen3-4B", checkpoints: 0, measured: null, metrics: {},
+            exported: false, adapter: true, from_run: "run-099", error: null }]);
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
         if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
         if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
@@ -175,6 +177,21 @@ describe("Train panel", () => {
     await waitFor(() => expect(calls.some((c) => c.url === "/api/myai/a1/runs/run-001" && c.method === "DELETE")).toBe(true));
     // the same steps by hand, with this AI's folder
     expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
+  });
+
+  it("a new run can start from a finished run of the same base model and train it further", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    // the AI's base model (the default here) is the one run-001 was trained from
+    const from = await screen.findByRole("combobox", { name: "Start from" });
+    await waitFor(() => expect(within(from).getAllByRole("option").map((o) => o.textContent)).toEqual([
+      "The base model (new adapters)", "run-001: train it further",
+    ])); // run-000 used another base model
+    fireEvent.change(from, { target: { value: "run-001" } });
+    expect(screen.getByText(/continues from what run-001 learned/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Start training" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ from_run: "run-001" }));
+    expect(screen.getByText("from run-099")).toBeInTheDocument();
   });
 
   it("follows a running job and can stop it", async () => {

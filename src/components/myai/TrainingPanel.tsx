@@ -5,6 +5,7 @@ import { useStartRun } from "@/api/evals";
 import {
   type MyAI,
   type TrainBody,
+  type TrainRun,
   trainingDoctor,
   deleteRunPreview,
   useDataset,
@@ -24,7 +25,7 @@ import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
@@ -102,6 +103,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
   const status = useTraining().data;
   const start = useStartTraining(ai.id);
+  const runs = useRuns(ai.id, status?.job?.status);
   const stop = useStopTraining();
   const [doctor, setDoctor] = useState<Awaited<ReturnType<typeof trainingDoctor>> | null>(null);
   const [doctorError, setDoctorError] = useState<string | null>(null);
@@ -157,8 +159,13 @@ function TrainSection({ ai }: { ai: MyAI }) {
 
       {!busy && (
         <div className="grid gap-2">
-          <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model })} />
+          <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model, from_run: null })} />
           <span className="text-mute wrap-anywhere">{t("trainBase.fromAi")}</span>
+          <StartFrom
+            runs={(runs.data ?? []).filter((r) => r.status === "finished" && r.adapter && r.base_model === form.base_model)}
+            value={form.from_run ?? null}
+            onChange={(from_run) => setForm({ ...form, from_run })}
+          />
           <div className="flex flex-wrap gap-3">
             <label className="grid w-28 gap-1">
               {t("myai.job.steps")}
@@ -290,6 +297,7 @@ function RunsSection({ ai }: { ai: MyAI }) {
               <span className="font-semibold">{r.run}</span>
               <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
               {r.base_model && <span className="text-mute wrap-anywhere">{r.base_model}</span>}
+              {r.from_run && <Pill className="whitespace-normal wrap-anywhere">{t("myai.fromRun.pill", { run: r.from_run })}</Pill>}
               {r.measured?.seconds != null && (
                 <span className="text-mute">
                   {t("myai.measured", {
@@ -411,5 +419,27 @@ function ManualSteps({ ai }: { ai: MyAI }) {
         ))}
       </ol>
     </details>
+  );
+}
+
+/** Where a new run starts: new adapters on the base model, or a finished run's adapter trained
+ * further (same base model; its LoRA rank is kept). */
+function StartFrom({ runs, value, onChange }: { runs: TrainRun[]; value: string | null; onChange: (run: string | null) => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className="grid gap-1">
+      <label className="flex min-w-0 flex-wrap items-center gap-2">
+        <span>{t("myai.fromRun.label")}</span>
+        <Select value={value ?? ""} onChange={(e) => onChange(e.target.value || null)} className="max-w-full">
+          <option value="">{t("myai.fromRun.base")}</option>
+          {runs.map((r) => (
+            <option key={r.run} value={r.run}>
+              {t("myai.fromRun.run", { run: r.run })}
+            </option>
+          ))}
+        </Select>
+      </label>
+      <span className="text-mute wrap-anywhere">{value ? t("myai.fromRun.hintRun", { run: value }) : t("myai.fromRun.hintBase")}</span>
+    </div>
   );
 }

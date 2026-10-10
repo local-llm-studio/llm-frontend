@@ -1379,6 +1379,16 @@
     "element": "heading",
     "maxLength": 40
   },
+  "errors.ADAPTER_MISSING": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.ADAPTER_NOT_TRAINABLE": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.AGENT_ADMIN_REFUSED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2160,6 +2170,11 @@
     "maxLength": 240
   },
   "errors.TRAINING_FAILED": {
+    "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TRAINING_FROM_RUN_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -3507,6 +3522,36 @@
   "myai.folderTitle": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "heading",
+    "maxLength": 40
+  },
+  "myai.fromRun.base": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
+    "maxLength": 47
+  },
+  "myai.fromRun.hintBase": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 240
+  },
+  "myai.fromRun.hintRun": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 394
+  },
+  "myai.fromRun.label": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "aria",
+    "maxLength": 80
+  },
+  "myai.fromRun.pill": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.fromRun.run": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "label",
     "maxLength": 40
   },
   "myai.howMade": {

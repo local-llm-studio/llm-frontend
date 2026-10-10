@@ -313,6 +313,8 @@ export interface TrainBody {
   lora_r: number;
   unload_models: boolean;
   resume_run?: string | null;
+  /** start from this finished run's adapter and train it further (same base model) */
+  from_run?: string | null;
 }
 
 export function useStartTraining(id: string) {
@@ -349,6 +351,10 @@ export interface TrainRun {
   measured: { seconds?: number; vram_peak_bytes?: number } | null;
   metrics: { train_loss?: number; eval_loss?: number };
   exported: boolean;
+  /** a LoRA adapter was saved: a new run can start from it */
+  adapter?: boolean;
+  /** the run this one started from, if any */
+  from_run?: string | null;
   error: { code: string } | null;
 }
 

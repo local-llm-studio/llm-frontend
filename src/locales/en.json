@@ -1202,6 +1202,14 @@
         "too_long": "Too long (over 8,000 characters)"
       },
       "duplicates": "Duplicates"
+    },
+    "fromRun": {
+      "label": "Start from",
+      "base": "The base model (new adapters)",
+      "run": "{{run}}: train it further",
+      "hintBase": "Each run starts again from the base model. The same data and settings give the same model; train longer with more steps (or steps -1 and more epochs).",
+      "hintRun": "A new run continues from what {{run}} learned and trains it further with the steps below (the same LoRA rank as {{run}}; the optimizer starts fresh). Training the same data again and again can make it worse on anything else: compare the versions.",
+      "pill": "from {{run}}"
     }
   },
   "trainSetup": {
@@ -1678,6 +1686,9 @@
     "VOICE_TRIM_INVALID": "The trim points must be inside the take and the start before the end.",
     "VOICE_SCRIPT_INVALID": "The list was not saved ({{reason}}): it needs a name of letters, digits, - or _, a language, and UTF-8 text with at least one sentence.",
     "VOICE_SCRIPT_NOT_FOUND": "This sentence list no longer exists.",
-    "VOICE_HINT_OFF": "The speech recognition hint is turned off for this language."
+    "VOICE_HINT_OFF": "The speech recognition hint is turned off for this language.",
+    "TRAINING_FROM_RUN_INVALID": "Cannot start from {{run}} ({{reason}}): it must be a finished run of this AI with a saved adapter, trained from the same base model.",
+    "ADAPTER_MISSING": "The adapter of the run to start from is missing ({{path}}).",
+    "ADAPTER_NOT_TRAINABLE": "The adapter was loaded but nothing in it can be trained ({{path}}). Start from the base model instead."
   }
 }
