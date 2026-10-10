@@ -718,6 +718,7 @@
   "myai.job.baseModelHint": "P2",
   "myai.job.check": "P2",
   "myai.job.checking": "P2",
+  "myai.job.duplicateHint": "P2",
   "myai.job.epochs": "P2",
   "myai.job.licenseReminder": "P2",
   "myai.job.log": "P2",

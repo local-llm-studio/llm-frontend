@@ -284,6 +284,7 @@ export interface TrainJob {
   elapsed: number | null;
   registered: boolean;
   warning: string | null;
+  warning_params?: Record<string, unknown>;
   error: { code: string; params: Record<string, unknown> } | null;
   log: string[];
 }

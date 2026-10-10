@@ -222,11 +222,17 @@ function TrainSection({ ai }: { ai: MyAI }) {
             </>
           ) : null}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
-          {ours.status === "finished" && (
-            <p className={ours.registered ? "text-ok" : "text-warn"}>
-              {ours.registered ? t("myai.job.registered") : t("myai.job.notRegistered", { code: ours.warning ?? "" })}
-            </p>
-          )}
+          {ours.status === "finished" &&
+            (ours.warning === "MYAI_DUPLICATE_RUN" ? (
+              // the same model file as an earlier run: nothing to register (same base, data, settings and seed)
+              <p className="text-warn wrap-anywhere">
+                {errorText(t, ours.warning, { run: ours.run, ...ours.warning_params })} {t("myai.job.duplicateHint")}
+              </p>
+            ) : (
+              <p className={ours.registered ? "text-ok" : "text-warn"}>
+                {ours.registered ? t("myai.job.registered") : t("myai.job.notRegistered", { code: ours.warning ?? "" })}
+              </p>
+            ))}
           {busy && (
             <Button size="sm" variant="danger" className="justify-self-start" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
               {ours.status === "stopping" ? t("myai.job.stopping") : t("myai.job.stop")}

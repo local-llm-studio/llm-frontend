@@ -3594,6 +3594,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.job.duplicateHint": {
+    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
+    "element": "tooltip",
+    "maxLength": 239
+  },
   "myai.job.epochs": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
     "element": "button",

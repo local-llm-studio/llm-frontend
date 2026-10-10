@@ -1102,7 +1102,8 @@
       "notRegistered": "Exported, but not registered yet ({{code}}). Open LM Studio, then press Register below.",
       "stop": "Stop",
       "stopping": "Stopping (saving a checkpoint)…",
-      "log": "Log"
+      "log": "Log",
+      "duplicateHint": "The same base model, data and settings give the same model. Delete this run, or change the data or a setting (for example the steps) and train again."
     },
     "stages": {
       "doctor": "Check",
