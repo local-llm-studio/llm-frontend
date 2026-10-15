@@ -106,6 +106,16 @@ describe("assistant message", () => {
     expect(box.querySelector("strong")).toHaveTextContent("step");
   });
 
+  it("shows the model above the answer and the action icons, named, only on hover or focus", () => {
+    const p = renderItem({ content: "Answer" });
+    expect(screen.getByText("llama3.2:1b")).toBeInTheDocument();
+    const good = screen.getByRole("button", { name: "Good answer" });
+    expect(good.closest(".group-hover\\:opacity-100")).toHaveClass("opacity-0");
+    fireEvent.click(good);
+    expect(p.onRate).toHaveBeenCalledWith("a1", 1);
+    expect(screen.getByRole("button", { name: "Copy as Markdown" })).toHaveAttribute("title", "Copy as Markdown");
+  });
+
   it("shows no thinking box for a reply without thinking", () => {
     const { container } = renderItem({ content: "Answer" });
     expect(container.querySelector("details")).toBeNull();

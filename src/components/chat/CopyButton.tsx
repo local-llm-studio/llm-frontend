@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Check, Copy } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { IconButton } from "./IconButton";
 
 /** Copies text to the clipboard and shows "Copied" for a moment (announced to screen readers). */
 export function CopyButton({
@@ -9,11 +11,14 @@ export function CopyButton({
   label,
   className,
   variant = "default",
+  iconOnly = false,
 }: {
   text: string | (() => Promise<string>);
   label?: string;
   className?: string;
   variant?: "default" | "code";
+  /** A copy icon (a check once copied); the label is its name and tooltip. */
+  iconOnly?: boolean;
 }) {
   const { t } = useTranslation();
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
@@ -35,6 +40,13 @@ export function CopyButton({
   };
 
   const shown = state === "copied" ? t("common.copied") : state === "failed" ? t("common.copyFailed") : (label ?? t("common.copy"));
+  if (iconOnly) {
+    return (
+      <IconButton label={shown} onClick={() => void copy()} aria-live="polite" className={className}>
+        {state === "copied" ? <Check aria-hidden /> : <Copy aria-hidden />}
+      </IconButton>
+    );
+  }
   return (
     <Button
       size="sm"

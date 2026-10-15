@@ -1,3 +1,4 @@
+import { GitBranch, Pencil, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
@@ -8,12 +9,14 @@ import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { formatNumber } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
 import { MemoryProposals } from "./MemoryProposals";
 import { ThinkingBlock } from "./ThinkingBlock";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
+import { IconButton, revealOnHover } from "./IconButton";
 import { Markdown } from "./Markdown";
 
 interface Props {
@@ -42,33 +45,19 @@ function ReviewActions({ m, onRate, onEdit }: { m: Message; onRate?: Props["onRa
   return (
     <>
       {onRate && (
-        <span className="flex items-center gap-1" role="group" aria-label={t("review.rating")}>
-          <Button
-            size="sm"
-            variant={m.rating === 1 ? "primary" : "default"}
-            aria-pressed={m.rating === 1}
-            aria-label={t("review.good")}
-            title={t("review.good")}
-            onClick={() => rate(1)}
-          >
-            <span aria-hidden>👍</span>
-          </Button>
-          <Button
-            size="sm"
-            variant={m.rating === -1 ? "primary" : "default"}
-            aria-pressed={m.rating === -1}
-            aria-label={t("review.bad")}
-            title={t("review.bad")}
-            onClick={() => rate(-1)}
-          >
-            <span aria-hidden>👎</span>
-          </Button>
+        <span className="flex items-center" role="group" aria-label={t("review.rating")}>
+          <IconButton label={t("review.good")} pressed={m.rating === 1} onClick={() => rate(1)}>
+            <ThumbsUp aria-hidden fill={m.rating === 1 ? "currentColor" : "none"} />
+          </IconButton>
+          <IconButton label={t("review.bad")} pressed={m.rating === -1} onClick={() => rate(-1)}>
+            <ThumbsDown aria-hidden fill={m.rating === -1 ? "currentColor" : "none"} />
+          </IconButton>
         </span>
       )}
       {onEdit && (
-        <Button size="sm" onClick={onEdit}>
-          {t(m.correction ? "review.editCorrection" : "review.correct")}
-        </Button>
+        <IconButton label={t(m.correction ? "review.editCorrection" : "review.correct")} onClick={onEdit}>
+          <Pencil aria-hidden />
+        </IconButton>
       )}
     </>
   );
@@ -94,7 +83,7 @@ function VersionSwitcher({ m, busy, onSwitch }: { m: Message; busy: boolean; onS
   if (!v || v.count < 2) return null;
   const go = (delta: number) => onSwitch(v.ids[v.index - 1 + delta]);
   return (
-    <span className="flex items-center gap-1 rounded-md border border-line px-1" role="group" aria-label={t("message.versions")}>
+    <span className="flex items-center gap-1 px-1 text-xs text-mute" role="group" aria-label={t("message.versions")}>
       <button
         type="button"
         className="px-1 disabled:opacity-45"
@@ -122,9 +111,9 @@ function BranchButton({ m, busy, onBranch }: { m: Message; busy: boolean; onBran
   const { t } = useTranslation();
   if (!onBranch) return null;
   return (
-    <Button size="sm" disabled={busy} title={t("message.branchHint")} onClick={() => onBranch(m.id)}>
-      {t("message.branch")}
-    </Button>
+    <IconButton label={t("message.branch")} disabled={busy} onClick={() => onBranch(m.id)}>
+      <GitBranch aria-hidden />
+    </IconButton>
   );
 }
 
@@ -173,24 +162,28 @@ function UserMessage({
   }
 
   return (
-    <div className="max-w-[760px] self-end rounded-[10px_10px_2px_10px] bg-me px-[13px] py-[9px]">
-      {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
-      <div className="whitespace-pre-wrap wrap-anywhere">{showPivot && m.pivot?.pivot ? m.pivot.pivot : m.content}</div>
-      {m.pivot?.pivot && <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />}
-      <div className="mt-2 flex flex-wrap items-center justify-end gap-1.5 text-xs text-mute">
+    <div className="group grid max-w-[760px] justify-items-end gap-1 self-end">
+      <div className="rounded-2xl bg-me px-3.5 py-2">
+        {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
+        <div className="whitespace-pre-wrap wrap-anywhere">{showPivot && m.pivot?.pivot ? m.pivot.pivot : m.content}</div>
+        {m.pivot?.pivot && <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />}
+      </div>
+      <div className="flex flex-wrap items-center justify-end gap-0.5">
         <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
-        <CopyButton text={m.content} />
-        <BranchButton m={m} busy={busy} onBranch={onBranch} />
-        <Button
-          size="sm"
-          disabled={busy}
-          onClick={() => {
-            setDraft(m.content);
-            setEditing(true);
-          }}
-        >
-          {t("message.editAndResend")}
-        </Button>
+        <div className={cn("flex items-center gap-0.5", revealOnHover)}>
+          <CopyButton text={m.content} iconOnly />
+          <BranchButton m={m} busy={busy} onBranch={onBranch} />
+          <IconButton
+            label={t("message.editAndResend")}
+            disabled={busy}
+            onClick={() => {
+              setDraft(m.content);
+              setEditing(true);
+            }}
+          >
+            <Pencil aria-hidden />
+          </IconButton>
+        </div>
       </div>
     </div>
   );
@@ -231,10 +224,11 @@ export function MessageItem(props: Props) {
 
   return (
     <div
-      className="max-w-[760px] rounded-[10px_10px_10px_2px] border border-line bg-panel px-3.5 py-3"
+      className="group w-full max-w-[760px]"
       aria-live={isStreaming ? "polite" : undefined}
       aria-busy={isStreaming || undefined}
     >
+      {m.model && <div className="mb-1 font-mono text-xs text-mute wrap-anywhere">{m.model}</div>}
       {!!m.reasoning && <ThinkingBlock text={m.reasoning} ms={m.reasoning_ms} live={isStreaming && !m.content} />}
       {!!m.tool_calls?.length && (
         <div className="mb-2 grid gap-1.5" aria-label={t("agent.callsLabel")}>
@@ -281,7 +275,7 @@ export function MessageItem(props: Props) {
         </ErrorBanner>
       )}
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
+      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
         {isStreaming ? (
           <>
             <Pill tone="warn">{t(thinking && !m.content ? "message.thinking" : "message.streaming")}</Pill>
@@ -291,34 +285,39 @@ export function MessageItem(props: Props) {
           </>
         ) : (
           <>
+            {/* always shown: where you are among versions, and what happened to this answer */}
             <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
-            {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
-            {m.model && <span className="wrap-anywhere">{m.model}</span>}
-            {m.duration_ms != null && (
-              <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
-            )}
-            {m.tokens_per_sec != null && (
-              <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
-            )}
             {m.status === "stopped" && <Pill>{t("message.stopped")}</Pill>}
             {!!m.corrections_used && (
               <Pill title={t("review.usedHint")}>{t("review.used", { count: m.corrections_used })}</Pill>
             )}
             {m.correction && <Pill tone="ok">{t("review.corrected")}</Pill>}
-            {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} />}
-            {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
-            {m.content && onReadAloud && (
-              <Button size="sm" onClick={() => onReadAloud(m.content)}>
-                {t("voice.readAloudOne")}
-              </Button>
-            )}
-            {reviewable && (
-              <ReviewActions
-                m={m}
-                onRate={props.onRate}
-                onEdit={onCorrect && !correcting ? () => setCorrecting(true) : undefined}
-              />
-            )}
+            {/* on hover or keyboard focus, like LM Studio */}
+            <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
+              {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} iconOnly />}
+              {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
+              {m.content && onReadAloud && (
+                <IconButton label={t("voice.readAloudOne")} onClick={() => onReadAloud(m.content)}>
+                  <Volume2 aria-hidden />
+                </IconButton>
+              )}
+              {reviewable && (
+                <ReviewActions
+                  m={m}
+                  onRate={props.onRate}
+                  onEdit={onCorrect && !correcting ? () => setCorrecting(true) : undefined}
+                />
+              )}
+              <span className="ml-1.5 flex flex-wrap gap-x-2">
+                {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
+                {m.duration_ms != null && (
+                  <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
+                )}
+                {m.tokens_per_sec != null && (
+                  <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
+                )}
+              </span>
+            </div>
           </>
         )}
       </div>

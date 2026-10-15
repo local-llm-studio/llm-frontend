@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "@/lib/format";
@@ -21,15 +22,12 @@ export function ThinkingBlock({ text, ms, live }: { text: string; ms: number | n
       ? t("message.thoughtFor", { value: formatNumber(ms / 1000, i18n.language) })
       : t("message.thoughts");
   return (
-    <details
-      className="mb-2 rounded-md border border-line bg-bg/40"
-      open={open}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
-    >
-      <summary className="cursor-pointer px-2.5 py-1.5 text-mute select-none">
+    <details className="group/think mb-2" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded text-mute select-none hover:text-ink [&::-webkit-details-marker]:hidden">
+        <ChevronRight aria-hidden className="size-4 transition-transform group-open/think:rotate-90 motion-reduce:transition-none" />
         <span className={live ? "motion-safe:animate-pulse" : undefined}>{label}</span>
       </summary>
-      <div className="grid gap-1.5 border-t border-line px-2.5 py-2 text-mute">
+      <div className="mt-1.5 ml-2 grid gap-1.5 border-l-2 border-line pl-3 text-mute">
         {/* while streaming, plain text avoids re-parsing Markdown on every piece */}
         {live ? (
           <div className="max-h-72 overflow-auto whitespace-pre-wrap wrap-anywhere">{text}</div>
