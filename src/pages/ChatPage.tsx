@@ -1,4 +1,4 @@
-import { PanelRight, PanelRightClose } from "lucide-react";
+import { ArrowDown, PanelRight, PanelRightClose, Square } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
@@ -78,11 +78,25 @@ export function ChatPage() {
   const focusId = useUi((s) => s.focusMessageId);
   const focusShown = !!focusId && messages.some((m) => m.id === focusId);
 
-  useEffect(() => {
-    if (focusId) return; // opening a search result scrolls to that message instead
+  // Follow new text only while the view is at the bottom: scrolling up to read stays put, and
+  // the ↓ button (or sending a message) goes back to following.
+  const [atBottom, setAtBottom] = useState(true);
+  const toBottom = () => {
     const el = scroller.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [messages.length, lastText, focusId]);
+    setAtBottom(true);
+  };
+  // another chat opens at its end
+  const [shownChat, setShownChat] = useState(chatId);
+  if (shownChat !== chatId) {
+    setShownChat(chatId);
+    setAtBottom(true);
+  }
+  useEffect(() => {
+    if (focusId || !atBottom) return; // a search result scrolls to its message instead
+    const el = scroller.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, lastText, focusId, atBottom]);
 
   // Scroll to the message picked in search, flash it, then go back to normal scrolling.
   useEffect(() => {
@@ -118,6 +132,7 @@ export function ChatPage() {
     if (!text || !chatId || busy || files.uploading || imagesBlocked) return;
     setDraft("");
     setFromVoice(false);
+    setAtBottom(true); // show the new question and its answer
     void stream.send(chatId, text, voice || fromVoice ? "voice" : "text", files.ids);
     files.clear();
   };
@@ -180,7 +195,14 @@ export function ChatPage() {
         </IconButton>
       </header>
 
-      <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5">
+      <div
+        ref={scroller}
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 48);
+        }}
+      >
         {chat.isError && <ErrorBanner>{errorMessage(t, chat.error)}</ErrorBanner>}
         {branch.isError && <ErrorBanner>{errorMessage(t, branch.error)}</ErrorBanner>}
         {data && messages.length === 0 && (
@@ -230,6 +252,17 @@ export function ChatPage() {
           <Pill tone="warn" className="self-start" role="status">
             {t("chat.summarizing")}
           </Pill>
+        )}
+        {!atBottom && messages.length > 0 && (
+          <button
+            type="button"
+            onClick={toBottom}
+            aria-label={t("chat.toBottom")}
+            title={t("chat.toBottom")}
+            className="sticky bottom-1 z-10 mt-auto inline-flex size-9 shrink-0 items-center justify-center self-center rounded-full border border-line bg-panel text-mute shadow-md hover:text-ink"
+          >
+            <ArrowDown aria-hidden className="size-4" />
+          </button>
         )}
       </div>
 
@@ -296,8 +329,14 @@ export function ChatPage() {
           <AttachButton onFiles={files.add} disabled={!chatId} />
           <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
-            <Button className="h-9 min-w-[72px]" onClick={() => void stream.stop()}>
-              {t("message.stop")}
+            // in the send button's place, like LM Studio: a square stop icon
+            <Button
+              className="h-9 min-w-[72px]"
+              aria-label={t("message.stop")}
+              title={t("message.stop")}
+              onClick={() => void stream.stop()}
+            >
+              <Square aria-hidden className="size-4" fill="currentColor" />
             </Button>
           ) : (
             <Button

@@ -107,7 +107,8 @@
     "providerDown": "{{provider}} not reachable",
     "branchedFrom": "Branched from: {{title}}",
     "summarizing": "Summarizing older messages…",
-    "summaryDivider": "Messages above are summarized for the model. Show summary"
+    "summaryDivider": "Messages above are summarized for the model. Show summary",
+    "toBottom": "Go to the latest message"
   },
   "composer": {
     "label": "Message",

@@ -104,7 +104,8 @@
     "providerDown": "เชื่อมต่อ {{provider}} ไม่ได้",
     "branchedFrom": "แยกมาจาก: {{title}}",
     "summarizing": "กำลังสรุปข้อความก่อนหน้า…",
-    "summaryDivider": "ข้อความด้านบนถูกสรุปให้โมเดลแล้ว ดูสรุป"
+    "summaryDivider": "ข้อความด้านบนถูกสรุปให้โมเดลแล้ว ดูสรุป",
+    "toBottom": "ไปที่ข้อความล่าสุด"
   },
   "composer": {
     "label": "ข้อความ",

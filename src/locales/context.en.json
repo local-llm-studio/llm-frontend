@@ -1059,6 +1059,11 @@
     "element": "label",
     "maxLength": 92
   },
+  "chat.toBottom": {
+    "where": "Chat page: round ↓ button shown when the user has scrolled up (tooltip and screen-reader name)",
+    "element": "button",
+    "maxLength": 40
+  },
   "chat.untitled": {
     "where": "Chat page, header and empty state",
     "element": "heading",
