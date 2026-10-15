@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/shell/Header";
 import { Rail } from "@/components/shell/Rail";
-import { useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
+import { useHistoryNav, useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
 import { OverviewPage } from "@/pages/OverviewPage";
 import i18n from "@/i18n";
 import { SettingsPage } from "@/pages/SettingsPage";
@@ -196,5 +196,44 @@ describe("Settings tabs", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Agent" }));
     fireEvent.click(screen.getByRole("tab", { name: "Agent activity" }));
     expect(await screen.findByText("No actions yet.")).toBeInTheDocument();
+  });
+});
+
+describe("browser Back and Forward", () => {
+  function Nav() {
+    useHistoryNav();
+    return null;
+  }
+  // what the browser does on Back / Forward: restore an entry's state and fire popstate
+  const pop = (state: unknown) => act(() => {
+    window.dispatchEvent(new PopStateEvent("popstate", { state }));
+  });
+
+  it("each page change is an entry, and Back returns to the page before", () => {
+    const view = render(<Nav />);
+    const start = window.history.length;
+    act(() => useUi.getState().setPage("myai"));
+    const myai = window.history.state;
+    act(() => useUi.getState().openSettings("voice"));
+    const settings = window.history.state;
+    expect(window.history.length).toBe(start + 2);
+    expect(myai.llmStudioNav).toMatchObject({ page: "myai" });
+    expect(settings.llmStudioNav).toMatchObject({ page: "settings", settingsTab: "voice" });
+
+    pop(myai);
+    expect(useUi.getState()).toMatchObject({ page: "myai", mode: "studio" });
+    expect(window.history.length).toBe(start + 2); // going back adds no entry
+    pop(settings);
+    expect(useUi.getState()).toMatchObject({ page: "settings", settingsTab: "voice" });
+    view.unmount();
+  });
+
+  it("ignores history entries that are not the app's", () => {
+    const view = render(<Nav />);
+    act(() => useUi.getState().setPage("data"));
+    pop({ llmStudioNav: { page: "../evil" } });
+    pop(null);
+    expect(useUi.getState().page).toBe("data");
+    view.unmount();
   });
 });

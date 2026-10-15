@@ -7,7 +7,7 @@ import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { SetupWizard } from "@/components/dialogs/SetupWizard";
 import { ChatList } from "@/components/shell/ChatList";
 import { Header } from "@/components/shell/Header";
-import { useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
+import { useHistoryNav, useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
 import { Rail } from "@/components/shell/Rail";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,7 @@ export function App() {
   useEffect(() => applyTheme(theme), [theme]);
   useRememberMode();
   useModeShortcuts();
+  useHistoryNav();
 
   const isChat = page === "chat";
   return (
