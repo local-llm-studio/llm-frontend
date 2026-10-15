@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
+import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
@@ -36,6 +37,8 @@ interface Props {
   onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
   /** Copy the conversation up to this message into a new chat. */
   onBranch?: (messageId: string) => void;
+  /** The last message of the chat (Alt+R answers it again). */
+  isLast?: boolean;
 }
 
 /** 👍 / 👎 and "Correct the answer" under a finished reply. */
@@ -296,7 +299,12 @@ export function MessageItem(props: Props) {
             <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
               {(m.status === "complete" || m.status === "stopped") && (
                 // a new sibling version; ‹ n/m › switches between them
-                <IconButton label={t("message.regenerate")} disabled={busy} onClick={() => onRegenerate(m.id)}>
+                <IconButton
+                  label={t("message.regenerate")}
+                  shortcut={props.isLast ? CHAT_SHORTCUTS.answerAgain.label : undefined}
+                  disabled={busy}
+                  onClick={() => onRegenerate(m.id)}
+                >
                   <RefreshCw aria-hidden />
                 </IconButton>
               )}

@@ -11,6 +11,7 @@ import { ChatMenu } from "./ChatMenu";
 import { ChatListMenu } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
+import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 
@@ -87,7 +88,12 @@ export function ChatList() {
         <div className="flex items-center gap-0.5">
           <h2 className="flex-1 truncate font-semibold">{t("chatList.label")}</h2>
           <ChatListMenu chatId={selectedChatId} onResult={setNotice} />
-          <IconButton label={t("chatList.newChat")} onClick={newChat} disabled={create.isPending}>
+          <IconButton
+            label={t("chatList.newChat")}
+            shortcut={CHAT_SHORTCUTS.newChat.label}
+            onClick={newChat}
+            disabled={create.isPending}
+          >
             <SquarePen aria-hidden />
           </IconButton>
         </div>

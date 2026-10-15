@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { MicButton, VoiceBanner, VoiceOptions } from "@/components/voice/VoiceControls";
+import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
 import { useUi } from "@/stores/ui";
@@ -93,6 +94,25 @@ export function ChatPage() {
     setTimeout(() => el?.classList.remove(...FLASH), 2000);
   }, [focusId, focusShown]);
 
+  // Alt+N new chat, Alt+R answer the last question again, Alt+P show or hide the settings panel
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const action = chatShortcut(e);
+      if (!action) return;
+      e.preventDefault();
+      if (action === "newChat") {
+        if (!create.isPending) create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
+      } else if (action === "togglePanel") {
+        setPanelOpen(!panelOpen);
+      } else if (chatId && !busy) {
+        const last = messages.at(-1);
+        if (last?.role === "assistant" && last.status !== "streaming") void stream.regenerate(chatId, last.id);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+
   const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
     if (!text || !chatId || busy || files.uploading || imagesBlocked) return;
@@ -152,6 +172,7 @@ export function ChatPage() {
         <IconButton
           className="hidden min-[900px]:inline-flex"
           label={t(panelOpen ? "panel.hide" : "panel.show")}
+          shortcut={CHAT_SHORTCUTS.togglePanel.label}
           pressed={panelOpen}
           onClick={() => setPanelOpen(!panelOpen)}
         >
@@ -178,6 +199,7 @@ export function ChatPage() {
             message={m}
             providerUrl={providers.data?.find((p) => p.name === m.provider)?.base_url}
             busy={busy}
+            isLast={m.id === messages.at(-1)?.id}
             thinking={streamingHere && stream.thinking && m.id === stream.assistant?.id}
             onStop={() => void stream.stop()}
             onRegenerate={(id) => void stream.regenerate(chatId, id)}

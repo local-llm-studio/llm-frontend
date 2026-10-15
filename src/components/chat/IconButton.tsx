@@ -6,15 +6,17 @@ import { cn } from "@/lib/utils";
 export function IconButton({
   label,
   pressed,
+  shortcut,
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<"button">, "aria-label" | "title"> & { label: string; pressed?: boolean }) {
+}: Omit<React.ComponentProps<"button">, "aria-label" | "title"> & { label: string; pressed?: boolean; shortcut?: string }) {
   return (
     <button
       type="button"
       aria-label={label}
-      title={label}
+      title={shortcut ? `${label} (${shortcut})` : label}
+      aria-keyshortcuts={shortcut}
       aria-pressed={pressed}
       className={cn(
         "inline-flex size-7 items-center justify-center rounded-md text-mute transition-colors hover:bg-acc-soft hover:text-ink",
