@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
 import { formatNumber } from "@/lib/format";
+import { useThrottled } from "@/lib/useThrottled";
 import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
@@ -203,6 +204,12 @@ export function MessageItem(props: Props) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
+  // While streaming, Markdown is drawn from a copy taken at most every 200 ms (not every token).
+  // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
+  const liveText = useThrottled(
+    m.status === "streaming" ? m.content.replace(/<remember>[\s\S]*?(<\/remember>|$)/gi, "") : "",
+    200,
+  );
   if (m.role === "user") return <UserMessage m={m} {...props} />;
   const shown = showPivot && m.pivot?.original ? m.pivot.original : m.content;
 
@@ -244,14 +251,7 @@ export function MessageItem(props: Props) {
           ))}
         </div>
       )}
-      {m.content &&
-        // While streaming, plain text avoids re-parsing Markdown on every token.
-        (isStreaming ? (
-          // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
-          <div className="whitespace-pre-wrap wrap-anywhere">{m.content.replace(/<remember>[\s\S]*?(<\/remember>|$)/gi, "")}</div>
-        ) : (
-          <Markdown text={shown} />
-        ))}
+      {m.content && (isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />)}
       {!isStreaming && m.pivot?.original && (
         <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />
       )}

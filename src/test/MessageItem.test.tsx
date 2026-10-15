@@ -346,3 +346,12 @@ describe("visibleMessages", () => {
     expect(visibleMessages([u1, a1, u2, a2], u2, again).map((m) => m.id)).toEqual(["u1", "a1", "u2", "a2c"]);
   });
 });
+
+describe("live Markdown", () => {
+  it("draws Markdown while streaming, without the <remember> part", async () => {
+    renderItem({ status: "streaming", content: "**bold** text <remember>a fact" }, { busy: true });
+    const strong = await screen.findByText("bold");
+    expect(strong.tagName).toBe("STRONG");
+    expect(screen.queryByText(/a fact/)).toBeNull();
+  });
+});
