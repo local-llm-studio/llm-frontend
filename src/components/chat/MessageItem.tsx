@@ -11,6 +11,7 @@ import { formatNumber } from "@/lib/format";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
 import { MemoryProposals } from "./MemoryProposals";
+import { ThinkingBlock } from "./ThinkingBlock";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { Markdown } from "./Markdown";
@@ -234,6 +235,7 @@ export function MessageItem(props: Props) {
       aria-live={isStreaming ? "polite" : undefined}
       aria-busy={isStreaming || undefined}
     >
+      {!!m.reasoning && <ThinkingBlock text={m.reasoning} ms={m.reasoning_ms} live={isStreaming && !m.content} />}
       {!!m.tool_calls?.length && (
         <div className="mb-2 grid gap-1.5" aria-label={t("agent.callsLabel")}>
           {m.tool_calls.map((c) => (

@@ -3229,6 +3229,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "message.thinkingNote": {
+    "where": "Chat page, an answer: the folded box with the model's thinking above the answer",
+    "element": "message",
+    "maxLength": 240
+  },
+  "message.thoughtFor": {
+    "where": "Chat page, an answer: the folded box with the model's thinking above the answer",
+    "element": "button",
+    "maxLength": 40
+  },
+  "message.thoughts": {
+    "where": "Chat page, an answer: the folded box with the model's thinking above the answer",
+    "element": "button",
+    "maxLength": 20
+  },
   "message.tokensPerSec": {
     "where": "Chat page, message and its buttons",
     "element": "button",

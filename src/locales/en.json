@@ -129,7 +129,10 @@
     "saveAndSend": "Save and send",
     "copyMarkdown": "Copy as Markdown",
     "branch": "Branch",
-    "branchHint": "Start a new chat from this point; this chat stays as it is."
+    "branchHint": "Start a new chat from this point; this chat stays as it is.",
+    "thoughtFor": "Thought for {{value}} s",
+    "thoughts": "Thinking",
+    "thinkingNote": "The model's thinking before its answer. It is not sent back to the model and is left out of search, sharing and training data."
   },
   "panel": {
     "label": "Chat settings",

@@ -110,7 +110,10 @@ export const useStream = create<StreamState>((set, get) => {
             const a = get().assistant;
             if (a) set({ assistant: { ...a, content: a.content + text } });
           },
-          onThinking: () => set({ thinking: true }),
+          onThinking: (text) => {
+            const a = get().assistant;
+            set({ thinking: true, ...(a && text ? { assistant: { ...a, reasoning: (a.reasoning ?? "") + text } } : {}) });
+          },
           onSummarizing: () => set({ summarizing: true }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),

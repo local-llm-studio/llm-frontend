@@ -36,6 +36,24 @@ describe("postStream", () => {
     expect(h.onDone).toHaveBeenCalledWith({ id: "a", status: "complete" });
   });
 
+  it("passes on each piece of the model's thinking", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        sseResponse([
+          'event: start\ndata: {"user_message":{"id":"u"},"assistant_message":{"id":"a"}}\n\n',
+          'event: thinking\ndata: {"text":"ຄິດ"}\n\nevent: thinking\ndata: {"text":" ก่อน"}\n\n',
+          'event: delta\ndata: {"text":"ok"}\n\n',
+          'event: done\ndata: {"message":{"id":"a","status":"complete"}}\n\n',
+        ]),
+      ),
+    );
+    const h = { ...handlers(), onThinking: vi.fn() };
+    await postStream("/x", undefined, h);
+    expect(h.onThinking.mock.calls.map((c) => c[0])).toEqual(["ຄິດ", " ก่อน"]);
+    expect(h.onDelta).toHaveBeenCalledWith("ok");
+  });
+
   it("passes on the summarizing and title events", async () => {
     vi.stubGlobal(
       "fetch",

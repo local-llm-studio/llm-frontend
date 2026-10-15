@@ -30,6 +30,9 @@ export interface Message {
   memory_proposals?: string[];
   /** Lao pivot translation: the question as sent to the model, or the model's answer before translation. */
   pivot?: { lang: "en" | "th"; pivot?: string; original?: string } | null;
+  /** The model's thinking before its answer (never sent back to it), and how long it took. */
+  reasoning?: string | null;
+  reasoning_ms?: number | null;
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */

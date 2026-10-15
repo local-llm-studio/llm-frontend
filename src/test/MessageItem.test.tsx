@@ -89,6 +89,28 @@ describe("assistant message", () => {
     expect(p.onStop).toHaveBeenCalled();
   });
 
+  it("shows the thinking open while the model thinks, then folded with the measured time", () => {
+    const { container } = renderItem({ status: "streaming", content: "", reasoning: "Let me check the dates" }, { busy: true, thinking: true });
+    const box = container.querySelector("details")!;
+    expect(box.open).toBe(true);
+    expect(box).toHaveTextContent("Let me check the dates");
+    expect(box).toHaveTextContent("not sent back to the model");
+  });
+
+  it("folds saved thinking under 'Thought for' and never renders its HTML", () => {
+    const { container } = renderItem({ content: "Answer", reasoning: "**step** <img src=x onerror=alert(1)>", reasoning_ms: 20990 });
+    const box = container.querySelector("details")!;
+    expect(box.open).toBe(false);
+    expect(screen.getByText("Thought for 21 s")).toBeInTheDocument();
+    expect(box.querySelector("img")).toBeNull();
+    expect(box.querySelector("strong")).toHaveTextContent("step");
+  });
+
+  it("shows no thinking box for a reply without thinking", () => {
+    const { container } = renderItem({ content: "Answer" });
+    expect(container.querySelector("details")).toBeNull();
+  });
+
   it("renders Markdown and code, never raw HTML or remote images", () => {
     const md = [
       "**bold** <script>alert(1)</script> <img src=x onerror=alert(2)>",

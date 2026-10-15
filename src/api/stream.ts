@@ -6,8 +6,8 @@ import type { Message, StreamResult } from "./types";
 export interface StreamHandlers {
   onStart: (data: { user_message: Message; assistant_message: Message; agent?: ChatAgentState }) => void;
   onDelta: (text: string) => void;
-  /** The model started reasoning before answering (sent once). */
-  onThinking?: () => void;
+  /** A piece of the model's thinking before (or between) its answers. */
+  onThinking?: (text: string) => void;
   onDone: (result: StreamResult) => void;
   onError: (code: string, params: Record<string, unknown>, result?: StreamResult) => void;
   /** Older messages are being summarized before the reply starts (long chats). */
@@ -73,7 +73,7 @@ function dispatch(block: string, h: StreamHandlers) {
   const payload = data ? JSON.parse(data) : {};
   if (event === "start") h.onStart(payload);
   else if (event === "delta") h.onDelta(payload.text);
-  else if (event === "thinking") h.onThinking?.();
+  else if (event === "thinking") h.onThinking?.(payload.text ?? "");
   else if (event === "done") h.onDone(payload.message);
   else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
   else if (event === "summarizing") h.onSummarizing?.();
