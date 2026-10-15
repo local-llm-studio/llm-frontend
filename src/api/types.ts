@@ -53,6 +53,8 @@ export interface ChatParams {
 
 export interface ChatSummary {
   id: string;
+  /** The chat list folder it is in, if any. */
+  folder_id?: string | null;
   kind: "chat" | "compare";
   title: string;
   system_prompt: string;

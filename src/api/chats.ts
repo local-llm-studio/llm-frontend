@@ -40,6 +40,8 @@ export interface ChatPatch {
   /** Use this AI (My AI); null goes back to a plain chat. */
   ai_id?: string | null;
   active_leaf_id?: string;
+  /** Chat list folder; null takes it out of its folder. */
+  folder_id?: string | null;
 }
 
 export function useUpdateChat(id: string) {

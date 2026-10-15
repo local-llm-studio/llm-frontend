@@ -1,12 +1,14 @@
-import { Search, SquarePen } from "lucide-react";
+import { FolderPlus, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
+import { useCreateFolder, useFolders } from "@/api/folders";
 import type { ChatSummary } from "@/api/types";
 import { IconButton } from "@/components/chat/IconButton";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
+import { FolderSection } from "./ChatFolders";
 import { ChatMenu } from "./ChatMenu";
 import { ChatListMenu } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
@@ -34,12 +36,20 @@ export function ChatList() {
   const searching = query.trim().length > 0;
 
   const newChat = () => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
+  const folders = useFolders();
+  const createFolder = useCreateFolder();
+  const [renamingFolder, setRenamingFolder] = useState<string | null>(null);
+  // a new folder starts with a default name, ready to be typed over
+  const newFolder = () => createFolder.mutate(t("folders.newName"), { onSuccess: (f) => setRenamingFolder(f.id) });
 
   const list = chats.data ?? [];
-  const pinned = list.filter((c) => c.pinned);
+  const folderIds = new Set((folders.data ?? []).map((f) => f.id));
+  // a chat in a folder shows only there (a folder that no longer exists does not hide it)
+  const loose = list.filter((c) => !c.folder_id || !folderIds.has(c.folder_id));
+  const pinned = loose.filter((c) => c.pinned);
   const grouped = GROUPS.map((g) => ({
     group: g,
-    items: list.filter((c) => !c.pinned && dateGroup(c.updated_at) === g),
+    items: loose.filter((c) => !c.pinned && dateGroup(c.updated_at) === g),
   }));
 
   const row = (c: ChatSummary) => {
@@ -109,6 +119,15 @@ export function ChatList() {
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
           />
         </div>
+        <button
+          type="button"
+          onClick={newFolder}
+          disabled={createFolder.isPending}
+          className="flex items-center gap-2 rounded-md px-1.5 py-1 text-left font-medium hover:bg-acc-soft/60 disabled:opacity-45"
+        >
+          <FolderPlus aria-hidden className="size-4 text-mute" />
+          {t("folders.new")}
+        </button>
         {notice && (
           <p role="status" className="text-[12.5px] wrap-anywhere">
             {notice}
@@ -129,6 +148,16 @@ export function ChatList() {
         {chats.isSuccess && list.length === 0 && (
           <p className="px-3.5 py-2 text-mute wrap-anywhere">{t("chatList.empty")}</p>
         )}
+        {(folders.data ?? []).map((f) => (
+          <FolderSection
+            key={f.id}
+            folder={f}
+            chats={list.filter((c) => c.folder_id === f.id)}
+            row={row}
+            renaming={renamingFolder === f.id}
+            onRenamed={() => setRenamingFolder(null)}
+          />
+        ))}
         {section("pinned", t("chatList.groups.pinned"), pinned)}
         {grouped.map((g) => section(g.group, t(`chatList.groups.${g.group}`), g.items))}
           </>

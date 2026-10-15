@@ -1004,6 +1004,16 @@
     "element": "aria",
     "maxLength": 80
   },
+  "chatMenu.moveTo": {
+    "where": "Chat list: chat ⋯ menu item that opens the list of folders",
+    "element": "button",
+    "maxLength": 23
+  },
+  "chatMenu.noFolder": {
+    "where": "Chat list: Move to folder submenu item that takes the chat out of its folder",
+    "element": "button",
+    "maxLength": 28
+  },
   "chatMenu.pin": {
     "where": "Chat list, … menu of a chat",
     "element": "button",
@@ -1682,6 +1692,11 @@
   "errors.FOLDER_HAS_LINKS": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.FOLDER_NOT_FOUND": {
+    "where": "Error message when a folder was deleted elsewhere",
+    "element": "message",
     "maxLength": 240
   },
   "errors.FORBIDDEN_ORIGIN": {
@@ -2736,6 +2751,46 @@
   },
   "evals.yourRating": {
     "where": "Evaluate models page (prompt sets, runs, results, ratings)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "folders.delete": {
+    "where": "Chat list: folder menu item",
+    "element": "button",
+    "maxLength": 21
+  },
+  "folders.deleteHint": {
+    "where": "Chat list: tooltip of Delete folder",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "folders.empty": {
+    "where": "Chat list: shown inside an empty open folder",
+    "element": "message",
+    "maxLength": 84
+  },
+  "folders.menu": {
+    "where": "Chat list: name of the ⋯ button on a folder (screen readers)",
+    "element": "button",
+    "maxLength": 34
+  },
+  "folders.nameLabel": {
+    "where": "Chat list: label of the field for naming a folder",
+    "element": "label",
+    "maxLength": 80
+  },
+  "folders.new": {
+    "where": "Chat list (left column): button under the search box that makes a folder",
+    "element": "button",
+    "maxLength": 20
+  },
+  "folders.newName": {
+    "where": "Chat list: the name a new folder starts with (the user types over it)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "folders.rename": {
+    "where": "Chat list: folder menu item",
     "element": "button",
     "maxLength": 20
   },

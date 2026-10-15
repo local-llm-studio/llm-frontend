@@ -1,5 +1,7 @@
+import { DropdownMenu as M } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import { useUpdateChat } from "@/api/chats";
+import { useFolders } from "@/api/folders";
 import { exportChat, saveFile } from "@/api/io";
 import type { ChatSummary } from "@/api/types";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -10,6 +12,7 @@ export function ChatMenu({ chat, title }: { chat: ChatSummary; title: string }) 
   const { t } = useTranslation();
   const openDialog = useUi((s) => s.openDialog);
   const update = useUpdateChat(chat.id);
+  const folders = useFolders().data ?? [];
 
   return (
     <DropdownMenu>
@@ -26,6 +29,32 @@ export function ChatMenu({ chat, title }: { chat: ChatSummary; title: string }) 
           {chat.pinned ? t("chatMenu.unpin") : t("chatMenu.pin")}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => openDialog("tags", chat.id)}>{t("chatMenu.tags")}</DropdownMenuItem>
+        {(folders.length > 0 || chat.folder_id) && (
+          <M.Sub>
+            <M.SubTrigger className="cursor-pointer rounded-md px-2.5 py-1.5 text-sm outline-none data-[highlighted]:bg-acc-soft data-[state=open]:bg-acc-soft">
+              {t("chatMenu.moveTo")} ›
+            </M.SubTrigger>
+            <M.Portal>
+              <M.SubContent
+                sideOffset={4}
+                className="z-50 grid max-h-72 min-w-[150px] overflow-auto rounded-lg border border-line bg-panel p-1 text-ink shadow-lg"
+              >
+                {folders.map((f) => (
+                  <DropdownMenuItem
+                    key={f.id}
+                    disabled={chat.folder_id === f.id}
+                    onSelect={() => update.mutate({ folder_id: f.id })}
+                  >
+                    <span className="truncate">{f.name}</span>
+                  </DropdownMenuItem>
+                ))}
+                {chat.folder_id && (
+                  <DropdownMenuItem onSelect={() => update.mutate({ folder_id: null })}>{t("chatMenu.noFolder")}</DropdownMenuItem>
+                )}
+              </M.SubContent>
+            </M.Portal>
+          </M.Sub>
+        )}
         <DropdownMenuItem onSelect={() => openDialog("share", chat.id)}>{t("chatMenu.share")}</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => void exportChat(chat.id, "json").then(saveFile)}>
           {t("chatMenu.exportJson")}

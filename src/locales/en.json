@@ -77,7 +77,9 @@
     "delete": "Delete",
     "share": "Share",
     "exportJson": "Export as JSON",
-    "exportMd": "Export as Markdown"
+    "exportMd": "Export as Markdown",
+    "moveTo": "Move to folder",
+    "noFolder": "Out of the folder"
   },
   "search": {
     "results": "Search results",
@@ -1838,6 +1840,17 @@
     "VOICE_EVAL_INVALID": "A score is not valid (item {{item}}).",
     "VOICE_EVAL_NO_RATINGS": "Save at least one listener's scores first.",
     "VOICE_EVAL_NOT_FINISHED": "Finish the test first.",
-    "CANNOT_CONTINUE": "This answer cannot be continued. Only a stopped answer from LM Studio can be, and not in Agent mode or with Lao pivot translation."
+    "CANNOT_CONTINUE": "This answer cannot be continued. Only a stopped answer from LM Studio can be, and not in Agent mode or with Lao pivot translation.",
+    "FOLDER_NOT_FOUND": "That folder no longer exists."
+  },
+  "folders": {
+    "new": "New folder",
+    "newName": "New folder",
+    "nameLabel": "Folder name",
+    "menu": "Folder menu: {{name}}",
+    "rename": "Rename",
+    "delete": "Delete folder",
+    "deleteHint": "The chats in it are kept; they move out of the folder.",
+    "empty": "No chats yet. Use “Move to folder” in a chat's menu."
   }
 }
