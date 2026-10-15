@@ -18,12 +18,14 @@ import {
   useStartTraining,
   useStopTraining,
   useTraining,
+  useTrainCheck,
 } from "@/api/myai";
 import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LossChart } from "@/components/myai/LossChart";
 import { SplitBar } from "@/components/myai/SplitBar";
+import { TrainingRisks } from "@/components/myai/TrainingRisks";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -112,6 +114,18 @@ function TrainSection({ ai }: { ai: MyAI }) {
   });
   const job = status?.job ?? null;
   const ours = job && job.ai_id === ai.id ? job : null;
+  // risks of the run in the form; "start anyway" needs them read and accepted
+  const plan = useTrainCheck(ai.id, form);
+  const risks = plan.data?.risks ?? [];
+  const [accepted, setAccepted] = useState(false);
+  // an acceptance covers the risks that were shown: new or different risks need it again
+  const riskKey = risks.map((r) => `${r.code}:${r.level}`).join(",");
+  const [acceptedFor, setAcceptedFor] = useState(riskKey);
+  if (acceptedFor !== riskKey) {
+    setAcceptedFor(riskKey);
+    setAccepted(false);
+  }
+  const memorizedLoss = status?.memorized_loss ?? 0.05;
   const busy = !!job && ["running", "stopping"].includes(job.status);
   const num = (key: keyof TrainBody) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [key]: Number(e.target.value) });
 
@@ -184,13 +198,20 @@ function TrainSection({ ai }: { ai: MyAI }) {
             {t("myai.job.unload")}
           </label>
           <p className="text-mute wrap-anywhere">{t("myai.job.licenseReminder")}</p>
+          {plan.data && <TrainingRisks check={plan.data} />}
+          {risks.length > 0 && (
+            <label className="flex items-start gap-1.5">
+              <input type="checkbox" className="mt-0.5" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
+              <span className="wrap-anywhere">{t("myai.risks.accept")}</span>
+            </label>
+          )}
           <Button
             variant="primary"
             className="justify-self-start"
-            disabled={start.isPending || !status?.python_found || !form.base_model}
-            onClick={() => start.mutate(form)}
+            disabled={start.isPending || !status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
+            onClick={() => start.mutate({ ...form, confirm_risks: risks.length > 0 && accepted })}
           >
-            {t("myai.job.start")}
+            {risks.length > 0 ? t("myai.risks.startAnyway") : t("myai.job.start")}
           </Button>
           {start.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error)}</p>}
         </div>
@@ -220,6 +241,9 @@ function TrainSection({ ai }: { ai: MyAI }) {
                 {ours.eval_loss != null && ` · eval ${formatNumber(ours.eval_loss, i18n.language, 3)}`}
                 {ours.vram_peak_bytes != null && ` · VRAM ${formatGB(ours.vram_peak_bytes, i18n.language, 2)} GB`}
               </span>
+              {ours.loss != null && ours.loss < memorizedLoss && (
+                <p className="text-warn wrap-anywhere">{t("myai.risks.memorizingLive", { loss: formatNumber(ours.loss, i18n.language, 4) })}</p>
+              )}
             </>
           ) : null}
           {/* kept after training ends, so the curve can be read once the job has finished */}
@@ -303,6 +327,17 @@ function RunsSection({ ai }: { ai: MyAI }) {
                 </span>
               )}
               {r.metrics.eval_loss != null && <span className="text-mute">eval loss {formatNumber(r.metrics.eval_loss, i18n.language, 3)}</span>}
+              {r.memorized && (
+                <Pill tone="warn" title={t("myai.risks.memorizedHint")}>
+                  {t("myai.risks.memorized", { loss: formatNumber(r.metrics.train_loss ?? 0, i18n.language, 4) })}
+                </Pill>
+              )}
+              {r.evaluated === false && (
+                <Pill tone="warn" title={t("myai.risks.notEvaluatedHint")}>
+                  {t("myai.risks.notEvaluated")}
+                </Pill>
+              )}
+              {r.evaluated === true && <Pill tone="ok">{t("myai.risks.evaluated")}</Pill>}
               <span className="flex-1" />
               {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
                 <Button

@@ -180,6 +180,38 @@ describe("Train panel", () => {
     expect(screen.getByText(/training.prepare --ai "E:\/Models\/my-ai\/lao-a1"/)).toBeInTheDocument();
   });
 
+  it("shows the run's risks; a risky run starts only after they are accepted; memorized and unevaluated runs are marked", async () => {
+    const calls = stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    const json = (d: unknown) => new Response(JSON.stringify(d));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/train/check")) {
+          calls.push({ url, method: "POST", body: JSON.parse(String(init?.body)) });
+          return json({ records: 2, train: 2, val: 0, test: 0, steps: 1200, passes: 2400, risks: [
+            { code: "FEW_RECORDS", level: "high", params: { records: 2, min: 50 } },
+            { code: "MANY_PASSES", level: "high", params: { passes: 2400, steps: 1200 } },
+          ] });
+        }
+        if (url.endsWith("/runs"))
+          return json([{ run: "run-006", status: "finished", base_model: "x/y", checkpoints: 0, measured: null,
+            metrics: { train_loss: 0.002 }, exported: true, adapter: true, error: null, memorized: true, evaluated: false }]);
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText(/Only 2 conversations \(fewer than 50\)/)).toBeInTheDocument();
+    expect(screen.getByText(/2 conversations → train 2, validation 0, test 0/)).toHaveTextContent(/seen about 2,400 times/);
+    const startBtn = await screen.findByRole("button", { name: "Start anyway" });
+    expect(startBtn).toBeDisabled();
+    fireEvent.click(screen.getByRole("checkbox", { name: /I have read the risks above/ }));
+    fireEvent.click(startBtn);
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ confirm_risks: true }));
+    expect(await screen.findByText("Memorized? (loss 0.002)")).toBeInTheDocument();
+    expect(screen.getByText("Not evaluated yet")).toBeInTheDocument();
+  });
+
   it("a new run can start from a finished run of the same base model and train it further", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

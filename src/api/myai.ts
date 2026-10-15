@@ -302,6 +302,8 @@ export interface TrainingStatus {
   python: string;
   python_found: boolean;
   llama_cpp: boolean;
+  /** below this final training loss a run has most likely learned its data by heart */
+  memorized_loss?: number;
 }
 
 /** Polled every 2 s while a job runs (the status bar chip and the Train panel). */
@@ -323,6 +325,35 @@ export interface TrainBody {
   resume_run?: string | null;
   /** start from this finished run's adapter and train it further (same base model) */
   from_run?: string | null;
+  /** the risks shown before training were read and accepted ("start anyway") */
+  confirm_risks?: boolean;
+}
+
+/** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
+export interface TrainRisk {
+  code: "FEW_RECORDS" | "MANY_PASSES" | "NO_VALIDATION" | "THINKING_BASE" | "FROM_MEMORIZED";
+  level: "warn" | "high";
+  params: Record<string, string | number>;
+}
+
+export interface TrainCheck {
+  records?: number;
+  train?: number;
+  val?: number;
+  test?: number;
+  steps?: number;
+  /** how many times each training conversation is seen */
+  passes?: number | null;
+  risks: TrainRisk[];
+}
+
+/** What a run would do to the data, and its risks, for the form as it is now. */
+export function useTrainCheck(id: string, body: TrainBody) {
+  return useQuery({
+    queryKey: [...KEY, id, "train-check", body],
+    queryFn: () => api<TrainCheck>(`/api/myai/${id}/train/check`, { method: "POST", body: JSON.stringify(body) }),
+    enabled: !!body.base_model,
+  });
 }
 
 export function useStartTraining(id: string) {
@@ -364,6 +395,10 @@ export interface TrainRun {
   /** the run this one started from, if any */
   from_run?: string | null;
   error: { code: string } | null;
+  /** its final training loss is near zero: it most likely learned its data by heart */
+  memorized?: boolean;
+  /** its trained version was in a finished run of the AI's evaluation set (null: not registered) */
+  evaluated?: boolean | null;
 }
 
 export function useRuns(id: string, refresh: unknown) {

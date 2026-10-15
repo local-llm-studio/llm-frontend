@@ -2224,6 +2224,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TRAINING_RISKS_UNCONFIRMED": {
+    "where": "Error when a risky run is started without accepting its risks",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.TRAINING_STEP_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -4153,6 +4158,101 @@
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
     "maxLength": 20
+  },
+  "myai.risks.accept": {
+    "where": "My AI, Train panel: checkbox needed before starting a risky run",
+    "element": "label",
+    "maxLength": 85
+  },
+  "myai.risks.codes.FEW_RECORDS": {
+    "where": "My AI, Train panel: risk explanation",
+    "element": "message",
+    "maxLength": 424
+  },
+  "myai.risks.codes.FROM_MEMORIZED": {
+    "where": "My AI, Train panel: risk explanation",
+    "element": "message",
+    "maxLength": 277
+  },
+  "myai.risks.codes.MANY_PASSES": {
+    "where": "My AI, Train panel: risk explanation",
+    "element": "message",
+    "maxLength": 263
+  },
+  "myai.risks.codes.NO_VALIDATION": {
+    "where": "My AI, Train panel: risk explanation",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.risks.codes.THINKING_BASE": {
+    "where": "My AI, Train panel: risk explanation",
+    "element": "message",
+    "maxLength": 341
+  },
+  "myai.risks.evaluated": {
+    "where": "My AI, runs list: badge on a version that was evaluated",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.risks.heuristic": {
+    "where": "My AI, Train panel: note under the risks",
+    "element": "message",
+    "maxLength": 244
+  },
+  "myai.risks.level.high": {
+    "where": "My AI, Train panel: risk level badge",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.risks.level.warn": {
+    "where": "My AI, Train panel: risk level badge",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.risks.memorized": {
+    "where": "My AI, runs list: badge on a run whose final training loss is near zero",
+    "element": "label",
+    "maxLength": 42
+  },
+  "myai.risks.memorizedHint": {
+    "where": "My AI, runs list: tooltip of the Memorized badge",
+    "element": "tooltip",
+    "maxLength": 244
+  },
+  "myai.risks.memorizingLive": {
+    "where": "My AI, Train panel: warning under the live progress",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.risks.none": {
+    "where": "My AI, Train panel: when the run has no risks",
+    "element": "message",
+    "maxLength": 56
+  },
+  "myai.risks.notEvaluated": {
+    "where": "My AI, runs list: badge on a trained version not yet in a finished evaluation",
+    "element": "label",
+    "maxLength": 28
+  },
+  "myai.risks.notEvaluatedHint": {
+    "where": "My AI, runs list: tooltip of the Not evaluated badge",
+    "element": "tooltip",
+    "maxLength": 168
+  },
+  "myai.risks.plan": {
+    "where": "My AI, Train panel: the run's plan above its risks",
+    "element": "message",
+    "maxLength": 266
+  },
+  "myai.risks.startAnyway": {
+    "where": "My AI, Train panel: start button when the run has risks",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.risks.title": {
+    "where": "My AI, Train panel: box with the run's plan and risks (screen-reader name)",
+    "element": "heading",
+    "maxLength": 40
   },
   "myai.runs.compareVersions": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",

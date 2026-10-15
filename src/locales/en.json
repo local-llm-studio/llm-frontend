@@ -1265,6 +1265,31 @@
       "hint": "Lower is better. If the validation loss rises while the training loss keeps falling, the model may be memorising the training data (overfitting). Check the answers in Lab too; loss alone does not measure quality.",
       "noEval": "Validation loss appears only when the data has a validation split, at each evaluation.",
       "table": "Show as a table"
+    },
+    "risks": {
+      "title": "Before training",
+      "plan": "{{records}} conversations → train {{train}}, validation {{val}}, test {{test}} (estimate). {{steps}} steps: each training conversation is seen about {{passes}} times.",
+      "none": "No risks found with these settings.",
+      "level": {
+        "high": "High risk",
+        "warn": "Warning"
+      },
+      "codes": {
+        "FEW_RECORDS": "Only {{records}} conversations (fewer than {{min}}). The model will learn them by heart instead of learning the language. A better step first: a system prompt, corrected answers (Review) or documents (Knowledge); collect more reviewed conversations before training.",
+        "MANY_PASSES": "Each conversation would be seen about {{passes}} times ({{steps}} steps). Seeing the same data this often makes the model memorize it; use fewer steps or more data.",
+        "NO_VALIDATION": "Too few conversations for a validation part ({{records}}): there will be no validation loss to show whether the model is memorizing.",
+        "THINKING_BASE": "{{base}} is a thinking model. A model trained from it may answer inside a thinking block (LM Studio then shows it as thinking). For answering questions, an instruct model without thinking is usually a better base.",
+        "FROM_MEMORIZED": "The run you start from ended with a training loss of {{loss}}: it most likely memorized its data. Training further from it builds on that; start from the base model instead."
+      },
+      "heuristic": "These levels come from rules of thumb (the limits are in Settings), not from a test of your data. Measure the result with an evaluation before using it.",
+      "accept": "I have read the risks above and want to train anyway.",
+      "startAnyway": "Start anyway",
+      "memorizingLive": "Training loss {{loss}}: near zero, so the model is probably memorizing the data. Consider stopping.",
+      "memorized": "Memorized? (loss {{loss}})",
+      "memorizedHint": "The final training loss is near zero: the model most likely learned its data by heart and may answer other questions badly. Evaluate it before using it.",
+      "notEvaluated": "Not evaluated yet",
+      "notEvaluatedHint": "Compare this version with the base model on your evaluation set (Compare versions) before you rely on it.",
+      "evaluated": "Evaluated"
     }
   },
   "trainSetup": {
@@ -1854,7 +1879,8 @@
     "VOICE_EVAL_NO_RATINGS": "Save at least one listener's scores first.",
     "VOICE_EVAL_NOT_FINISHED": "Finish the test first.",
     "CANNOT_CONTINUE": "This answer cannot be continued. Only a stopped answer from LM Studio can be, and not in Agent mode or with Lao pivot translation.",
-    "FOLDER_NOT_FOUND": "That folder no longer exists."
+    "FOLDER_NOT_FOUND": "That folder no longer exists.",
+    "TRAINING_RISKS_UNCONFIRMED": "This run has risks ({{codes}}). Read them and tick that you want to train anyway."
   },
   "folders": {
     "new": "New folder",
