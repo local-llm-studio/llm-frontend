@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useChatAgentState } from "@/api/agent";
+import { useAgent, useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
 import { useKnowledgeStatus } from "@/api/knowledge";
 import { useMyAIs } from "@/api/myai";
@@ -8,6 +8,7 @@ import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
+import { formatNumber } from "@/lib/format";
 import { MODEL_SELECT_ID } from "@/pages/ChatPage";
 import { ContextMeter } from "./ContextMeter";
 import { PivotSetting } from "./PivotSetting";
@@ -196,6 +197,9 @@ function AgentSwitch({ chat, locked }: { chat: ChatDetail; locked: boolean }) {
   const update = useUpdateChat(chat.id);
   const state = useChatAgentState(chat.id, chat.model).data;
   const why = state && !state.available ? errorText(t, state.reason ?? "UNKNOWN") : null;
+  // what Agent mode adds to every message, from the real tool descriptions (tokens: an estimate)
+  const chars = useAgent().data?.tool_spec_chars ?? 0;
+  const { i18n } = useTranslation();
   return (
     <label className="flex items-start gap-2 text-[12.5px]">
       <input
@@ -212,6 +216,14 @@ function AgentSwitch({ chat, locked }: { chat: ChatDetail; locked: boolean }) {
           <span className="block text-warn wrap-anywhere">{why}</span>
         ) : (
           <span className="block text-mute wrap-anywhere">{why ?? t("agent.useInChatHint")}</span>
+        )}
+        {chars > 0 && (
+          <span className="block text-mute wrap-anywhere">
+            {t("agent.costHint", {
+              chars: formatNumber(chars, i18n.language, 0),
+              tokens: formatNumber(Math.round(chars / 4 / 100) * 100, i18n.language, 0),
+            })}
+          </span>
         )}
       </span>
     </label>

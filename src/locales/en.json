@@ -669,7 +669,8 @@
     "extraMissing": "Delete needs one small extra package (it sends files to the Recycle Bin). Install it with:",
     "runCommand": "Run commands",
     "runCommandWarning": "A command can do almost anything your Windows account can. Turn this on only if you will read every command before allowing it.",
-    "runCommandHint": "Every command asks you first, runs without a shell inside an allowed folder, and stops after its time limit (at most 2 minutes)."
+    "runCommandHint": "Every command asks you first, runs without a shell inside an allowed folder, and stops after its time limit (at most 2 minutes).",
+    "costHint": "Every message also sends the tool descriptions ({{chars}} characters, about {{tokens}} tokens, an estimate), so replies start later. Turn it on only when the model should use tools."
   },
   "activity": {
     "title": "Agent activity",

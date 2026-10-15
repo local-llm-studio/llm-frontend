@@ -24,6 +24,7 @@
   "agent.callsLabel": "P1",
   "agent.confirmBody": "P1",
   "agent.confirmTitle": "P1",
+  "agent.costHint": "P2",
   "agent.decidedBy.policy": "P1",
   "agent.decidedBy.user": "P1",
   "agent.deny": "P1",

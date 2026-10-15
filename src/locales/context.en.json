@@ -124,6 +124,11 @@
     "element": "heading",
     "maxLength": 40
   },
+  "agent.costHint": {
+    "where": "Chat settings panel: note under the Agent mode checkbox about what it adds to every message",
+    "element": "message",
+    "maxLength": 290
+  },
   "agent.decidedBy.policy": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "label",
