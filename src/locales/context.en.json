@@ -4684,6 +4684,11 @@
     "element": "label",
     "maxLength": 72
   },
+  "panel.hide": {
+    "where": "Chat page header: icon button (tooltip) that shows or hides the chat settings panel on the right",
+    "element": "button",
+    "maxLength": 29
+  },
   "panel.label": {
     "where": "Chat settings panel (right column)",
     "element": "aria",
@@ -4718,6 +4723,11 @@
     "where": "Chat settings panel (right column)",
     "element": "button",
     "maxLength": 23
+  },
+  "panel.show": {
+    "where": "Chat page header: icon button (tooltip) that shows or hides the chat settings panel on the right",
+    "element": "button",
+    "maxLength": 29
   },
   "panel.systemHint": {
     "where": "Chat settings panel (right column)",

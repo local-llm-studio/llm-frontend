@@ -1,12 +1,15 @@
+import { PanelRight, PanelRightClose } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { errorMessage } from "@/api/client";
+import { useChatPanel } from "@/api/settings";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
 import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
+import { IconButton } from "@/components/chat/IconButton";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -33,6 +36,7 @@ const COMPOSER_MAX_PX = 160;
 
 export function ChatPage() {
   const { t } = useTranslation();
+  const [panelOpen, setPanelOpen] = useChatPanel();
   const chatId = useUi((s) => s.selectedChatId);
   const selectChat = useUi((s) => s.selectChat);
   const chat = useChat(chatId);
@@ -108,7 +112,11 @@ export function ChatPage() {
     }
   };
 
-  const chooseModel = () => document.getElementById(MODEL_SELECT_ID)?.focus();
+  // the model picker is in the settings panel: open it first if it is hidden
+  const chooseModel = () => {
+    if (!panelOpen) setPanelOpen(true);
+    requestAnimationFrame(() => document.getElementById(MODEL_SELECT_ID)?.focus());
+  };
 
   if (!chatId) {
     return (
@@ -140,6 +148,15 @@ export function ChatPage() {
         <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
+        {/* the panel only shows from 900px wide, so the button does too */}
+        <IconButton
+          className="hidden min-[900px]:inline-flex"
+          label={t(panelOpen ? "panel.hide" : "panel.show")}
+          pressed={panelOpen}
+          onClick={() => setPanelOpen(!panelOpen)}
+        >
+          {panelOpen ? <PanelRightClose aria-hidden /> : <PanelRight aria-hidden />}
+        </IconButton>
       </header>
 
       <div ref={scroller} className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5">

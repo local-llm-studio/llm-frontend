@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/shell/Header";
 import { Rail } from "@/components/shell/Rail";
+import { useChatPanel } from "@/api/settings";
 import { useHistoryNav, useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
 import { OverviewPage } from "@/pages/OverviewPage";
 import i18n from "@/i18n";
@@ -235,5 +236,33 @@ describe("browser Back and Forward", () => {
     pop(null);
     expect(useUi.getState().page).toBe("data");
     view.unmount();
+  });
+});
+
+describe("chat settings panel switch", () => {
+  it("hides and shows the panel at once and saves the choice", async () => {
+    const patches: unknown[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === "/api/settings" && init?.method === "PATCH") {
+          patches.push(JSON.parse(String(init.body)));
+          return new Response(JSON.stringify({ values: { "ui.chat_panel": false } }));
+        }
+        return new Response(JSON.stringify({ values: { "ui.chat_panel": true }, data_dir: "C:/d" }));
+      }),
+    );
+    function Switch() {
+      const [open, setOpen] = useChatPanel();
+      return (
+        <button type="button" onClick={() => setOpen(!open)}>
+          {open ? "open" : "closed"}
+        </button>
+      );
+    }
+    renderShell(<Switch />);
+    fireEvent.click(await screen.findByText("open"));
+    expect(await screen.findByText("closed")).toBeInTheDocument();
+    expect(patches).toEqual([{ "ui.chat_panel": false }]);
   });
 });

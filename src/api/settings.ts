@@ -11,6 +11,8 @@ export interface SettingsValues {
   "ui.mode": Mode;
   "ui.page.chat": ChatPageName;
   "ui.page.studio": StudioPageName;
+  /** Chat page: the chat settings panel on the right is shown. */
+  "ui.chat_panel": boolean;
   /** My AI folders ("" = LM Studio's models folder/my-ai, else DATA_DIR/ais). */
   "myai.folder": string;
   "providers.ollama.base_url": string;
@@ -82,6 +84,13 @@ export function useHealth() {
 
 export function useSettings() {
   return useQuery({ queryKey: ["settings"], queryFn: () => api<SettingsResponse>("/api/settings") });
+}
+
+/** The chat settings panel: shown (the default) or hidden, saved as setting ui.chat_panel. */
+export function useChatPanel() {
+  const open = useSettings().data?.values["ui.chat_panel"] ?? true;
+  const { mutate } = useUpdateSettings();
+  return [open, (next: boolean) => mutate({ "ui.chat_panel": next })] as const;
 }
 
 export function useUpdateSettings() {

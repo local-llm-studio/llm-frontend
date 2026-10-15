@@ -155,7 +155,9 @@
     "contextNear": "Nearing the limit. Start a new chat to keep answers accurate.",
     "contextOver": "Over the limit. The model no longer sees the start of this chat.",
     "unsaved": "Not saved yet (Ctrl+Enter or click outside)",
-    "systemHint": "Used for new messages in this chat; new chats start with it."
+    "systemHint": "Used for new messages in this chat; new chats start with it.",
+    "show": "Show chat settings",
+    "hide": "Hide chat settings"
   },
   "dialogs": {
     "renameTitle": "Rename chat",

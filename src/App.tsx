@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useSettings } from "@/api/settings";
+import { useChatPanel, useSettings } from "@/api/settings";
 import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
@@ -47,13 +47,16 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
+  const [panelOpen] = useChatPanel();
   return (
     <div
       className={cn(
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
         isChat
-          ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
+          ? panelOpen
+            ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
+            : "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
           : "grid-cols-[76px_1fr]",
       )}
     >
@@ -65,7 +68,7 @@ export function App() {
         </div>
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
-      {isChat && (
+      {isChat && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />
         </div>
