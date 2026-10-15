@@ -1086,7 +1086,12 @@
       "remove": "Remove {{name}}",
       "lastSplit": "Last split: train {{train}}, val {{val}}, test {{test}}",
       "fromReview": "Add from Review answers",
-      "compareHint": "In Compare, \"Use as training data\" under an answer adds it here."
+      "compareHint": "In Compare, \"Use as training data\" under an answer adds it here.",
+      "split": {
+        "train": "Train {{n}}",
+        "val": "Validation {{n}}",
+        "test": "Test {{n}}"
+      }
     },
     "job": {
       "title": "2. Train",
@@ -1220,6 +1225,18 @@
       "hintBase": "Each run starts again from the base model. The same data and settings give the same model; train longer with more steps (or steps -1 and more epochs).",
       "hintRun": "A new run continues from what {{run}} learned and trains it further with the steps below (the same LoRA rank as {{run}}; the optimizer starts fresh). Training the same data again and again can make it worse on anything else: compare the versions.",
       "pill": "from {{run}}"
+    },
+    "chart": {
+      "title": "Loss",
+      "train": "Training loss",
+      "eval": "Validation loss",
+      "step": "Step {{step}}",
+      "stepCol": "Step",
+      "summary": "Loss chart up to step {{step}}: latest training loss {{loss}}, latest validation loss {{eval}}",
+      "empty": "The loss chart appears after the first training steps.",
+      "hint": "Lower is better. If the validation loss rises while the training loss keeps falling, the model may be memorising the training data (overfitting). Check the answers in Lab too; loss alone does not measure quality.",
+      "noEval": "Validation loss appears only when the data has a validation split, at each evaluation.",
+      "table": "Show as a table"
     }
   },
   "trainSetup": {

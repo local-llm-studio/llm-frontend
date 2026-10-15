@@ -3404,6 +3404,56 @@
     "element": "button",
     "maxLength": 21
   },
+  "myai.chart.empty": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "message",
+    "maxLength": 87
+  },
+  "myai.chart.eval": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "label",
+    "maxLength": 24
+  },
+  "myai.chart.hint": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "message",
+    "maxLength": 340
+  },
+  "myai.chart.noEval": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "message",
+    "maxLength": 240
+  },
+  "myai.chart.step": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "label",
+    "maxLength": 21
+  },
+  "myai.chart.stepCol": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.chart.summary": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "label",
+    "maxLength": 240
+  },
+  "myai.chart.table": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "button",
+    "maxLength": 24
+  },
+  "myai.chart.title": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "myai.chart.train": {
+    "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
+    "element": "label",
+    "maxLength": 21
+  },
   "myai.close": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
@@ -3468,6 +3518,21 @@
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
     "element": "button",
     "maxLength": 24
+  },
+  "myai.data.split.test": {
+    "where": "Create & Train mode: My AI page, Train panel, data section (bar showing the last train/val/test split)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.data.split.train": {
+    "where": "Create & Train mode: My AI page, Train panel, data section (bar showing the last train/val/test split)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "myai.data.split.val": {
+    "where": "Create & Train mode: My AI page, Train panel, data section (bar showing the last train/val/test split)",
+    "element": "label",
+    "maxLength": 26
   },
   "myai.data.title": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",

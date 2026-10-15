@@ -270,6 +270,13 @@ export function useAddRecord() {
 
 // --- Training jobs ------------------------------------------------------------------------
 
+/** One reported training point: training loss at a logging step, or validation loss at an evaluation. */
+export interface LossPoint {
+  step: number;
+  loss?: number;
+  eval_loss?: number;
+}
+
 export interface TrainJob {
   ai_id: string;
   ai_name: string;
@@ -287,6 +294,7 @@ export interface TrainJob {
   warning_params?: Record<string, unknown>;
   error: { code: string; params: Record<string, unknown> } | null;
   log: string[];
+  history?: LossPoint[];
 }
 
 export interface TrainingStatus {

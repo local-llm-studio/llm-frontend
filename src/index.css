@@ -33,6 +33,9 @@
   --status-dot: #4fd08e;
   --status-bar: #2b3a48;
   --status-fill: #8ea2ff;
+  /* chart series (training vs validation), checked for colour-blind separation on --panel */
+  --series-1: #2b50c8;
+  --series-2: #c2610f;
 }
 
 .dark {
@@ -52,6 +55,8 @@
   --rec: #ff8a70;
   --code: #0a1016;
   --code-ink: #d7e3ee;
+  --series-1: #6a85ec;
+  --series-2: #d7782a;
 }
 
 @theme inline {
@@ -77,6 +82,8 @@
   --color-status-dot: var(--status-dot);
   --color-status-bar: var(--status-bar);
   --color-status-fill: var(--status-fill);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
 
   /* shadcn/ui names mapped onto the same tokens */
   --color-background: var(--bg);

@@ -22,6 +22,8 @@ import {
 import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
+import { LossChart } from "@/components/myai/LossChart";
+import { SplitBar } from "@/components/myai/SplitBar";
 import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -74,15 +76,7 @@ function DataSection({ ai }: { ai: MyAI }) {
               </li>
             ))}
           </ul>
-          {data.data.card?.counts && (
-            <span className="text-mute wrap-anywhere">
-              {t("myai.data.lastSplit", {
-                train: data.data.card.counts.train ?? 0,
-                val: data.data.card.counts.val ?? 0,
-                test: data.data.card.counts.test ?? 0,
-              })}
-            </span>
-          )}
+          {data.data.card?.counts && <SplitBar counts={data.data.card.counts} />}
         </>
       )}
       <div className="flex flex-wrap gap-2">
@@ -228,6 +222,8 @@ function TrainSection({ ai }: { ai: MyAI }) {
               </span>
             </>
           ) : null}
+          {/* kept after training ends, so the curve can be read once the job has finished */}
+          {(ours.stage === "train" || (ours.history?.length ?? 0) > 0) && <LossChart history={ours.history ?? []} maxSteps={ours.max_steps} />}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
           {ours.status === "finished" &&
             (ours.warning === "MYAI_DUPLICATE_RUN" ? (
