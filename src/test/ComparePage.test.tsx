@@ -90,12 +90,14 @@ function stubApi(vramTotal = 4 * GB) {
       if (url === "/api/compare/k1/run") {
         const model = body.index === 0 ? "small" : "big";
         const a = msg({ id: `a${body.index}`, provider: "lmstudio", model, content: "" });
-        answers.push({ ...a, content: `answer from ${model}` });
+        const thought = { reasoning: `plan for ${model}`, reasoning_ms: 2000 };
+        answers.push({ ...a, ...thought, content: `answer from ${model}` });
         return new Response(
           sse([
             ["start", { user_message: msg({ id: "p1", role: "user" }), assistant_message: { ...a, status: "streaming" } }],
+            ["thinking", { text: `plan for ${model}` }],
             ["delta", { text: `answer from ${model}` }],
-            ["done", { message: { ...a, content: `answer from ${model}` } }],
+            ["done", { message: { ...a, ...thought, content: `answer from ${model}` } }],
           ]),
           { headers: { "content-type": "text/event-stream" } },
         );
@@ -146,6 +148,8 @@ describe("Compare page", () => {
     });
     expect(calls.filter((c) => c.url === "/api/compare/k1/run").map((c) => c.body)).toEqual([{ index: 0 }, { index: 1 }]);
     await waitFor(() => expect(screen.getAllByRole("button", { name: "Continue as chat" })).toHaveLength(2));
+    // each model's thinking, folded with its time
+    expect(screen.getAllByText("Thought for 2 s")).toHaveLength(2);
   });
 
   it("has no VRAM warning when the models fit", async () => {

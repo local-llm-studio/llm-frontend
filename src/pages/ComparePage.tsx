@@ -19,6 +19,7 @@ import { useSystem } from "@/api/system";
 import type { Message, ModelInfo, ProviderName } from "@/api/types";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Markdown } from "@/components/chat/Markdown";
+import { ThinkingBlock } from "@/components/chat/ThinkingBlock";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Select, Textarea } from "@/components/ui/input";
@@ -81,7 +82,10 @@ export function ComparePage() {
         {
           onStart: (d) => setAnswer(i, d.assistant_message),
           onDelta: (text) => setAnswers((prev) => prev.map((a, j) => (j === i && a ? { ...a, content: a.content + text } : a))),
-          onDone: () => {},
+          onThinking: (text) =>
+            setAnswers((prev) => prev.map((a, j) => (j === i && a ? { ...a, reasoning: (a.reasoning ?? "") + text } : a))),
+          // the saved fields at once (status, measured thinking time); the run is reloaded at the end
+          onDone: (result) => setAnswers((prev) => prev.map((a, j) => (j === i && a ? { ...a, ...result } : a))),
           onError: (code, params) => setTargetError(i, errorText(t, code, params)),
         },
         ctrl.signal,
@@ -299,6 +303,9 @@ function AnswerCard({
       </CardTitle>
       {waiting && !answer && <Pill>{t("compare.waiting")}</Pill>}
       {streaming && <Pill tone="warn">{t("message.streaming")}</Pill>}
+      {!!answer?.reasoning && (
+        <ThinkingBlock text={answer.reasoning} ms={answer.reasoning_ms} live={streaming && !answer.content} />
+      )}
       {answer?.content &&
         (streaming ? <div className="whitespace-pre-wrap wrap-anywhere">{answer.content}</div> : <Markdown text={answer.content} />)}
       {answer?.status === "error" && answer.error_code && (
