@@ -204,6 +204,12 @@ export function ChatPage() {
             thinkingSince={streamingHere && m.id === stream.assistant?.id ? stream.thinkingSince : null}
             onStop={() => void stream.stop()}
             onRegenerate={(id) => void stream.regenerate(chatId, id)}
+            onContinue={
+              // tested with LM Studio only; not in Agent mode or for pivot-translated answers
+              providers.data?.find((p) => p.name === m.provider)?.capabilities.continue_reply && !data?.agent_mode && !m.pivot
+                ? (id) => void stream.continueReply(chatId, id)
+                : undefined
+            }
             onEdit={(id, content) => void stream.edit(chatId, id, content)}
             onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}

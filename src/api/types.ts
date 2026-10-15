@@ -101,6 +101,8 @@ export interface Capabilities {
   context_per_request: boolean;
   embeddings: boolean;
   tool_calling: boolean;
+  /** A request ending with an answer continues it ("Continue"). */
+  continue_reply?: boolean;
 }
 
 export interface ProviderInfo {

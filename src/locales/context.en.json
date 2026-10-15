@@ -1509,6 +1509,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.CANNOT_CONTINUE": {
+    "where": "Error message when Continue is refused",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.CANNOT_EDIT": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3173,6 +3178,11 @@
     "where": "Chat page, message and its buttons",
     "element": "button",
     "maxLength": 20
+  },
+  "message.continue": {
+    "where": "Chat page, a stopped answer: icon button (tooltip) that lets the model go on writing the same answer",
+    "element": "button",
+    "maxLength": 32
   },
   "message.copyMarkdown": {
     "where": "Chat page, message and its buttons",

@@ -139,7 +139,8 @@
     "firstTokenHint": "Time before the model sent anything: loading the model and reading the prompt. A long prompt (many earlier messages, documents, Agent tools) makes it longer.",
     "promptTokens": "{{value}} prompt tokens",
     "promptTokensHint": "Everything the model read for this answer, as the provider counted it: system prompt, earlier messages, documents and tool definitions.",
-    "thinkingFor": "Thinking… {{value}} s"
+    "thinkingFor": "Thinking… {{value}} s",
+    "continue": "Continue this answer"
   },
   "panel": {
     "label": "Chat settings",
@@ -1836,6 +1837,7 @@
     "VOICE_EVAL_CLOSED": "This listening test is finished; scores cannot change.",
     "VOICE_EVAL_INVALID": "A score is not valid (item {{item}}).",
     "VOICE_EVAL_NO_RATINGS": "Save at least one listener's scores first.",
-    "VOICE_EVAL_NOT_FINISHED": "Finish the test first."
+    "VOICE_EVAL_NOT_FINISHED": "Finish the test first.",
+    "CANNOT_CONTINUE": "This answer cannot be continued. Only a stopped answer from LM Studio can be, and not in Agent mode or with Lao pivot translation."
   }
 }

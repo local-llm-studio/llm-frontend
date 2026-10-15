@@ -32,6 +32,8 @@ interface StreamState {
   /** The dialog answered (or the call ended some other way): stop showing it. */
   dismissPending: (callId: string) => void;
   regenerate: (chatId: string, messageId: string) => Promise<void>;
+  /** Go on with a stopped answer: new text is added to the same message. */
+  continueReply: (chatId: string, messageId: string) => Promise<void>;
   edit: (chatId: string, messageId: string, content: string) => Promise<void>;
   stop: () => Promise<void>;
   clearError: () => void;
@@ -169,6 +171,7 @@ export const useStream = create<StreamState>((set, get) => {
       run(chatId, `/api/chats/${chatId}/messages`, { content, source, attachment_ids: attachmentIds }),
     dismissPending: (callId) => set({ pending: get().pending.filter((p) => p.id !== callId) }),
     regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
+    continueReply: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/continue`),
     edit: (chatId, messageId, content) => run(chatId, `/api/messages/${messageId}/edit`, { content }),
     stop: async () => {
       const { assistant, controller } = get();

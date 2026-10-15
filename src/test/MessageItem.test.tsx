@@ -163,6 +163,27 @@ describe("assistant message", () => {
     }
   });
 
+  it("offers Continue only on a stopped answer, and only when the provider can", () => {
+    const onContinue = vi.fn();
+    const { unmount } = render(
+      <MessageItem
+        message={{ ...base, status: "stopped", content: "1, 2," }}
+        busy={false}
+        onStop={vi.fn()}
+        onRegenerate={vi.fn()}
+        onEdit={vi.fn()}
+        onSwitchVersion={vi.fn()}
+        onChooseModel={vi.fn()}
+        onContinue={onContinue}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Continue this answer" }));
+    expect(onContinue).toHaveBeenCalledWith("a1");
+    unmount();
+    renderItem({ status: "stopped", content: "1, 2," }); // no onContinue: the provider cannot
+    expect(screen.queryByRole("button", { name: "Continue this answer" })).toBeNull();
+  });
+
   it("shows no thinking box for a reply without thinking", () => {
     const { container } = renderItem({ content: "Answer" });
     expect(container.querySelector("details")).toBeNull();
