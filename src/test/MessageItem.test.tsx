@@ -89,12 +89,18 @@ describe("assistant message", () => {
     expect(p.onStop).toHaveBeenCalled();
   });
 
-  it("shows the thinking open while the model thinks, then folded with the measured time", () => {
+  it("previews the last lines of the thinking while the model thinks; the arrow opens it all", async () => {
     const { container } = renderItem({ status: "streaming", content: "", reasoning: "Let me check the dates" }, { busy: true, thinking: true });
+    // folded, with only its last lines previewed
     const box = container.querySelector("details")!;
+    expect(box.open).toBe(false);
+    expect(screen.getByTestId("thinking-preview")).toHaveTextContent("Let me check the dates");
+    expect(screen.getByTestId("thinking-preview")).toHaveClass("max-h-[4.5em]");
+    // the arrow opens the whole text, and the preview gives way to it
+    fireEvent.click(screen.getByText("Thinking…", { selector: "details span" }));
     expect(box.open).toBe(true);
-    expect(box).toHaveTextContent("Let me check the dates");
     expect(box).toHaveTextContent("not sent back to the model");
+    await waitFor(() => expect(screen.queryByTestId("thinking-preview")).toBeNull());
   });
 
   it("folds saved thinking under 'Thought for' and never renders its HTML", () => {
