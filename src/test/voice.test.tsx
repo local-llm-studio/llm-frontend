@@ -200,3 +200,35 @@ describe("switching mic mode", () => {
     expect(screen.getByRole("button", { name: "Speak" })).toBeInTheDocument();
   });
 });
+
+describe("read-aloud speed", () => {
+  it("offers the speeds and saves the one chosen", async () => {
+    const { VoiceOptions } = await import("@/components/voice/VoiceControls");
+    const values: Record<string, unknown> = {
+      "voice.mic_mode": "press",
+      "voice.language": "lo",
+      "voice.auto_send": true,
+      "voice.read_aloud": true,
+      "voice.speed": 1,
+    };
+    const patches: unknown[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_u: string, init?: RequestInit) => {
+        const changes = init?.body ? JSON.parse(String(init.body)) : {};
+        if (init?.method === "PATCH") patches.push(changes);
+        Object.assign(values, changes);
+        return new Response(JSON.stringify({ values, data_dir: "" }));
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <VoiceOptions />
+      </QueryClientProvider>,
+    );
+    const select = await screen.findByRole("combobox", { name: "Speed" });
+    expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual(["0.75×", "0.9×", "1×", "1.15×", "1.3×", "1.5×"]);
+    fireEvent.change(select, { target: { value: "1.3" } });
+    await waitFor(() => expect(patches).toEqual([{ "voice.speed": 1.3 }]));
+  });
+});

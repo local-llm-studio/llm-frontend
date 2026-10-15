@@ -8,7 +8,9 @@
 //   or read aloud, so the app never records its own voice.
 import { create } from "zustand";
 import { ApiError } from "@/api/client";
+import type { SettingsResponse } from "@/api/settings";
 import { laoSpeech, transcribe, voiceSpeech } from "@/api/voice";
+import { queryClient } from "@/lib/queryClient";
 import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
@@ -80,7 +82,13 @@ function micError(e: unknown): ApiError {
  * example after a long utterance), which would leave hands-free mode waiting forever, so a
  * watchdog also resolves once the engine reports it is no longer speaking.
  */
-function speakPiece(text: string, voice: SpeechSynthesisVoice, lang: string, cancelled: () => boolean): Promise<void> {
+function speakPiece(
+  text: string,
+  voice: SpeechSynthesisVoice,
+  lang: string,
+  cancelled: () => boolean,
+  rate = 1,
+): Promise<void> {
   return new Promise((resolve) => {
     let done = false;
     const started = Date.now();
@@ -93,6 +101,7 @@ function speakPiece(text: string, voice: SpeechSynthesisVoice, lang: string, can
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = lang;
+    u.rate = rate; // the read-aloud speed setting (1 = normal)
     u.onend = u.onerror = finish;
     speechSynthesis.speak(u);
     const watchdog = setInterval(() => {
@@ -342,7 +351,8 @@ export const useVoice = create<VoiceState>((set, get) => {
           // Short pieces, one after the other: Chromium can stop long utterances silently.
           for (const piece of speechChunks(text)) {
             if (token !== speechToken) return;
-            await speakPiece(piece, voice, BCP47[lang], () => token !== speechToken);
+            const rate = queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.speed"] ?? 1;
+            await speakPiece(piece, voice, BCP47[lang], () => token !== speechToken, rate);
           }
         }
       } catch (e) {

@@ -6,6 +6,7 @@ import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/setti
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
+import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useStream } from "@/stores/stream";
 import { type MicMode, useVoice } from "@/stores/voice";
@@ -153,9 +154,12 @@ function MicMeter() {
   );
 }
 
+/** Read-aloud speeds (the backend accepts only these). */
+const SPEEDS = [0.75, 0.9, 1, 1.15, 1.3, 1.5];
+
 /** The options row under the composer: voice language, send after speaking, read replies aloud. */
 export function VoiceOptions() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const values = useSettings().data?.values;
   const update = useUpdateSettings();
   if (!values) return null;
@@ -254,6 +258,20 @@ export function VoiceOptions() {
           }}
         />
         {t("voice.readAloud")}
+      </label>
+      <label className="flex items-center gap-1.5" title={t("voice.speedHint")}>
+        {t("voice.speed")}
+        <Select
+          className="px-1.5 py-0.5"
+          value={String(values["voice.speed"] ?? 1)}
+          onChange={(e) => save({ "voice.speed": Number(e.target.value) })}
+        >
+          {SPEEDS.map((s) => (
+            <option key={s} value={String(s)}>
+              {t("voice.speedValue", { value: formatNumber(s, i18n.language, 2) })}
+            </option>
+          ))}
+        </Select>
       </label>
       <span>{t("voice.escHint")}</span>
       {update.isError && (

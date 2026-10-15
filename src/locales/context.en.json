@@ -7304,6 +7304,21 @@
     "element": "heading",
     "maxLength": 48
   },
+  "voice.speed": {
+    "where": "Chat page, options row under the message box: label of the read-aloud speed menu",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voice.speedHint": {
+    "where": "Chat page: tooltip of the read-aloud speed menu",
+    "element": "tooltip",
+    "maxLength": 196
+  },
+  "voice.speedValue": {
+    "where": "Chat page, read-aloud speed menu: one choice (1× = normal)",
+    "element": "label",
+    "maxLength": 20
+  },
   "voices.privacy": {
     "where": "Other",
     "element": "message",

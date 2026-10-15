@@ -27,6 +27,8 @@ export interface SettingsValues {
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;
   "memory.propose": boolean;
+  /** Read-aloud speed for every voice; 1 = normal. */
+  "voice.speed": number;
   "desktop.close_to_tray": boolean;
   "desktop.start_with_windows": boolean;
   "desktop.mic_shortcut": string;

@@ -378,7 +378,10 @@
       "browser": "No voice of yours is used for this language now; the system voice reads it.",
       "hint": "If a chosen voice cannot speak (engine not running, no consent), the current voice reads instead.",
       "none": "No voice of yours is ready yet: make one in Create & Train › Voices and approve a listening test."
-    }
+    },
+    "speed": "Speed",
+    "speedValue": "{{value}}×",
+    "speedHint": "How fast replies are read aloud, for every voice (your Voice Studio voice, the Lao voice and the browser's). 1× is normal."
   },
   "dataFolder": {
     "change": "Change folder",
