@@ -25,7 +25,7 @@ export function SpeakerChoice() {
     setError(null);
     setPlaying(lang);
     try {
-      const wav = lang === "lo" ? await laoSpeech(SAMPLE.lo) : await voiceSpeech(SAMPLE[lang], lang);
+      const wav = lang === "lo" ? (await laoSpeech(SAMPLE.lo)).wav : await voiceSpeech(SAMPLE[lang], lang);
       if (wav) {
         const url = URL.createObjectURL(wav);
         const audio = new Audio(url);

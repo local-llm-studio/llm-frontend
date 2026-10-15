@@ -286,7 +286,20 @@ export function VoiceOptions() {
 /** Voice errors above the composer, each with a fix where there is one. */
 export function VoiceBanner() {
   const { t } = useTranslation();
-  const { error, clearError, idleStopped } = useVoice();
+  const { error, clearError, idleStopped, fellBack } = useVoice();
+  if (!error && fellBack)
+    return (
+      <ErrorBanner
+        tone="info"
+        actions={
+          <Button size="sm" onClick={() => useVoice.setState({ fellBack: null })}>
+            {t("common.dismiss")}
+          </Button>
+        }
+      >
+        {t("voice.fellBack", { why: t(`voice.fellBackWhy.${fellBack}`, { defaultValue: t("voice.fellBackWhy.other") }) })}
+      </ErrorBanner>
+    );
   if (!error && idleStopped)
     return (
       <ErrorBanner

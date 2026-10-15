@@ -6464,6 +6464,36 @@
     "element": "label",
     "maxLength": 103
   },
+  "voice.fellBack": {
+    "where": "Chat page, info banner above the message box after read-aloud fell back to the default voice",
+    "element": "message",
+    "maxLength": 240
+  },
+  "voice.fellBackWhy.engine": {
+    "where": "Chat page, read-aloud fallback banner: the reason",
+    "element": "message",
+    "maxLength": 95
+  },
+  "voice.fellBackWhy.not_ready": {
+    "where": "Chat page, read-aloud fallback banner: the reason",
+    "element": "message",
+    "maxLength": 95
+  },
+  "voice.fellBackWhy.other": {
+    "where": "Chat page, read-aloud fallback banner: the reason when unknown",
+    "element": "message",
+    "maxLength": 32
+  },
+  "voice.fellBackWhy.timeout": {
+    "where": "Chat page, read-aloud fallback banner: the reason",
+    "element": "message",
+    "maxLength": 100
+  },
+  "voice.fellBackWhy.vram": {
+    "where": "Chat page, read-aloud fallback banner: the reason",
+    "element": "message",
+    "maxLength": 240
+  },
   "voice.freeSpace": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",

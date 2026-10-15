@@ -382,7 +382,15 @@
     },
     "speed": "Speed",
     "speedValue": "{{value}}×",
-    "speedHint": "How fast replies are read aloud, for every voice (your Voice Studio voice, the Lao voice and the browser's). 1× is normal."
+    "speedHint": "How fast replies are read aloud, for every voice (your Voice Studio voice, the Lao voice and the browser's). 1× is normal.",
+    "fellBack": "Read with the default Lao voice: your chosen voice could not be used. {{why}}",
+    "fellBackWhy": {
+      "vram": "The graphics card ran out of memory (VRAM). Eject the chat model in LM Studio or Ollama and try again.",
+      "timeout": "The voice took too long. Try a shorter text or a faster speed.",
+      "engine": "The voice engine failed; the backend's log has the details.",
+      "not_ready": "The voice is not ready to use. Check it on the Voices page.",
+      "other": "See the Voices page."
+    }
   },
   "dataFolder": {
     "change": "Change folder",

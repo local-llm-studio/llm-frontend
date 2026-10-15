@@ -66,9 +66,11 @@ export async function transcribe(audio: Blob, lang: string): Promise<{ text: str
   return res.json();
 }
 
-export async function laoSpeech(text: string): Promise<Blob> {
+/** Lao speech, and why the chosen voice was not used when the default one read it instead. */
+export async function laoSpeech(text: string): Promise<{ wav: Blob; fallback: string | null }> {
   const res = await rawPost("/api/voice/tts", JSON.stringify({ text, lang: "lo" }), "application/json");
-  return res.blob();
+  const fallback = res.headers.get("X-Voice-Fallback") ? res.headers.get("X-Voice-Fallback-Kind") || "other" : null;
+  return { wav: await res.blob(), fallback };
 }
 
 /** Thai or English in the voice chosen in Settings (Voice Studio); null when none is chosen or

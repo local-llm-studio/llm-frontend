@@ -49,6 +49,8 @@ interface VoiceState {
   handsFreeStopped: boolean;
   /** Hands-free turned itself off after this many idle minutes (shown once). */
   idleStopped: number | null;
+  /** The chosen voice was not used for the last reading; the default one read it (why: a kind). */
+  fellBack: string | null;
   error: ApiError | null;
   speaking: boolean;
   toggleMic: (opts: MicOptions) => Promise<void>;
@@ -278,6 +280,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     micThreshold: 0,
     handsFreeStopped: false,
     idleStopped: null,
+    fellBack: null,
     error: null,
     speaking: false,
 
@@ -331,7 +334,12 @@ export const useVoice = create<VoiceState>((set, get) => {
       try {
         // Lao always comes from the app (the chosen voice or the current one); Thai and English
         // only when a voice was chosen for them in Settings, otherwise the browser speaks
-        const wav = lang === "lo" ? await laoSpeech(text) : await voiceSpeech(text, lang);
+        let wav: Blob | null;
+        if (lang === "lo") {
+          const lao = await laoSpeech(text);
+          wav = lao.wav;
+          set({ fellBack: lao.fallback }); // say so rather than change voices silently
+        } else wav = await voiceSpeech(text, lang);
         if (token !== speechToken) return;
         if (wav) {
           const url = URL.createObjectURL(wav);

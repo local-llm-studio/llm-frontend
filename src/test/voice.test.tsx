@@ -232,3 +232,14 @@ describe("read-aloud speed", () => {
     await waitFor(() => expect(patches).toEqual([{ "voice.speed": 1.3 }]));
   });
 });
+
+describe("voice fallback notice", () => {
+  it("says when the default voice read instead of the chosen one, and why", async () => {
+    const { VoiceBanner } = await import("@/components/voice/VoiceControls");
+    act(() => useVoice.setState({ error: null, idleStopped: null, fellBack: "vram" }));
+    render(<VoiceBanner />);
+    expect(screen.getByText(/your chosen voice could not be used\. The graphics card ran out of memory/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(useVoice.getState().fellBack).toBeNull();
+  });
+});
