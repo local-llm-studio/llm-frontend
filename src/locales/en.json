@@ -133,7 +133,8 @@
     "branchHint": "Start a new chat from this point; this chat stays as it is.",
     "thoughtFor": "Thought for {{value}} s",
     "thoughts": "Thinking",
-    "thinkingNote": "The model's thinking before its answer. It is not sent back to the model and is left out of search, sharing and training data."
+    "thinkingNote": "The model's thinking before its answer. It is not sent back to the model and is left out of search, sharing and training data.",
+    "regenerate": "Answer again"
   },
   "panel": {
     "label": "Chat settings",

@@ -3204,6 +3204,11 @@
     "element": "button",
     "maxLength": 26
   },
+  "message.regenerate": {
+    "where": "Chat page, an answer: icon button (tooltip) that asks the model for a new version of this answer",
+    "element": "button",
+    "maxLength": 20
+  },
   "message.saveAndSend": {
     "where": "Chat page, message and its buttons",
     "element": "button",

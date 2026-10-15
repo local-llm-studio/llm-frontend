@@ -640,6 +640,7 @@
   "message.interrupted": "P1",
   "message.nextVersion": "P1",
   "message.prevVersion": "P1",
+  "message.regenerate": "P1",
   "message.saveAndSend": "P1",
   "message.seconds": "P1",
   "message.stop": "P1",

@@ -122,6 +122,17 @@ describe("assistant message", () => {
     expect(screen.getByRole("button", { name: "Copy as Markdown" })).toHaveAttribute("title", "Copy as Markdown");
   });
 
+  it("offers Answer again on a finished answer, not while another reply streams", () => {
+    const p = renderItem({ content: "Answer" });
+    fireEvent.click(screen.getByRole("button", { name: "Answer again" }));
+    expect(p.onRegenerate).toHaveBeenCalledWith("a1");
+  });
+
+  it("disables Answer again while a reply streams", () => {
+    renderItem({ content: "Answer" }, { busy: true });
+    expect(screen.getByRole("button", { name: "Answer again" })).toBeDisabled();
+  });
+
   it("shows no thinking box for a reply without thinking", () => {
     const { container } = renderItem({ content: "Answer" });
     expect(container.querySelector("details")).toBeNull();

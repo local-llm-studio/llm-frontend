@@ -1,4 +1,4 @@
-import { GitBranch, Pencil, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { GitBranch, Pencil, RefreshCw, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
@@ -294,6 +294,12 @@ export function MessageItem(props: Props) {
             {m.correction && <Pill tone="ok">{t("review.corrected")}</Pill>}
             {/* on hover or keyboard focus, like LM Studio */}
             <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
+              {(m.status === "complete" || m.status === "stopped") && (
+                // a new sibling version; ‹ n/m › switches between them
+                <IconButton label={t("message.regenerate")} disabled={busy} onClick={() => onRegenerate(m.id)}>
+                  <RefreshCw aria-hidden />
+                </IconButton>
+              )}
               {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} iconOnly />}
               {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
               {m.content && onReadAloud && (
