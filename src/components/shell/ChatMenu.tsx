@@ -14,7 +14,8 @@ export function ChatMenu({ chat, title }: { chat: ChatSummary; title: string }) 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="absolute top-1.5 right-1.5 rounded px-2 text-mute hover:bg-acc-soft data-[state=open]:bg-acc-soft"
+        // shown on the row's hover or focus, on the open chat, and always on touch screens
+        className="absolute top-1 right-1 rounded px-2 text-mute opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 group-has-[[aria-current]]:opacity-100 hover:bg-panel focus-visible:opacity-100 data-[state=open]:bg-panel data-[state=open]:opacity-100 [@media(hover:none)]:opacity-100"
         aria-label={t("chatMenu.label", { title })}
       >
         …

@@ -65,7 +65,8 @@
       "today": "Today",
       "thisWeek": "This week",
       "older": "Older"
-    }
+    },
+    "more": "Import and export"
   },
   "chatMenu": {
     "label": "Actions for {{title}}",

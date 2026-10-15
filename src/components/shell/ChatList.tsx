@@ -1,13 +1,14 @@
+import { Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { ChatSummary } from "@/api/types";
-import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/chat/IconButton";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
 import { ChatMenu } from "./ChatMenu";
-import { ExportMenu, ImportButton } from "./ImportExport";
+import { ChatListMenu } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
 import { type DateGroup, dateGroup, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -42,21 +43,30 @@ export function ChatList() {
 
   const row = (c: ChatSummary) => {
     const title = c.title || t("chat.untitled");
+    const selected = c.id === selectedChatId;
     return (
-      <li key={c.id} className={cn("relative border-l-[3px] border-transparent", c.id === selectedChatId && "border-acc bg-acc-soft")}>
+      <li
+        key={c.id}
+        className={cn("group relative mx-2 rounded-md hover:bg-acc-soft/60", selected && "bg-acc-soft hover:bg-acc-soft")}
+      >
         <button
           type="button"
           onClick={() => selectChat(c.id)}
-          aria-current={c.id === selectedChatId ? "true" : undefined}
-          className="block w-full py-2 pr-9 pl-3.5 text-left"
+          aria-current={selected ? "true" : undefined}
+          // the last change is in the tooltip; the row keeps to one line, like LM Studio
+          title={formatListDate(c.updated_at, i18n.language)}
+          className="block w-full rounded-md py-1.5 pr-9 pl-2.5 text-left"
         >
-          <b className="block truncate font-medium">{title}</b>
-          <small className="text-mute">{formatListDate(c.updated_at, i18n.language)}</small>
-          {c.tags.map((tag) => (
-            <span key={tag} className="ml-1 inline-block rounded-full border border-line px-2 text-xs text-mute">
-              {tag}
+          <span className={cn("block truncate", selected && "font-semibold")}>{title}</span>
+          {c.tags.length > 0 && (
+            <span className="mt-0.5 flex flex-wrap gap-1">
+              {c.tags.map((tag) => (
+                <span key={tag} className="rounded-full border border-line px-2 text-xs text-mute">
+                  {tag}
+                </span>
+              ))}
             </span>
-          ))}
+          )}
         </button>
         <ChatMenu chat={c} title={title} />
       </li>
@@ -66,29 +76,33 @@ export function ChatList() {
   const section = (key: string, title: string, items: ChatSummary[]) =>
     items.length > 0 && (
       <section key={key} aria-label={title}>
-        <h3 className="px-3.5 pt-2 pb-0.5 text-xs font-semibold text-mute">{title}</h3>
+        <h3 className="px-4 pt-3 pb-1 text-xs font-semibold text-mute">{title}</h3>
         <ul>{items.map(row)}</ul>
       </section>
     );
 
   return (
-    <aside aria-label={t("chatList.label")} className="flex min-h-0 flex-col border-r border-line bg-panel">
-      <div className="grid gap-2 p-3">
-        <div className="flex flex-wrap gap-1.5">
-          <Button variant="primary" className="flex-1" onClick={newChat} disabled={create.isPending}>
-            {t("chatList.newChat")}
-          </Button>
-          <ImportButton onResult={setNotice} />
-          <ExportMenu chatId={selectedChatId} onError={setNotice} />
+    <aside aria-label={t("chatList.label")} className="flex min-h-0 min-w-0 flex-col border-r border-line bg-panel">
+      <div className="grid gap-2 px-3 pt-2.5 pb-1">
+        <div className="flex items-center gap-0.5">
+          <h2 className="flex-1 truncate font-semibold">{t("chatList.label")}</h2>
+          <ChatListMenu chatId={selectedChatId} onResult={setNotice} />
+          <IconButton label={t("chatList.newChat")} onClick={newChat} disabled={create.isPending}>
+            <SquarePen aria-hidden />
+          </IconButton>
         </div>
-        <Input
-          type="search"
-          placeholder={t("chatList.search")}
-          aria-label={t("chatList.search")}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => e.key === "Escape" && setQuery("")}
-        />
+        <div className="relative">
+          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-mute" />
+          <Input
+            type="search"
+            className="w-full pl-8"
+            placeholder={t("chatList.search")}
+            aria-label={t("chatList.search")}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+          />
+        </div>
         {notice && (
           <p role="status" className="text-[12.5px] wrap-anywhere">
             {notice}

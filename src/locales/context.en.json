@@ -969,6 +969,11 @@
     "element": "aria",
     "maxLength": 80
   },
+  "chatList.more": {
+    "where": "Chat list (left column)",
+    "element": "button",
+    "maxLength": 28
+  },
   "chatList.newChat": {
     "where": "Chat list (left column)",
     "element": "button",
