@@ -322,6 +322,17 @@ export function MessageItem(props: Props) {
                 {m.tokens_per_sec != null && (
                   <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
                 )}
+                {/* where the wait went: loading the model and reading a long prompt show up here */}
+                {m.first_token_ms != null && (
+                  <span title={t("message.firstTokenHint")}>
+                    {t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) })}
+                  </span>
+                )}
+                {m.prompt_tokens != null && (
+                  <span title={t("message.promptTokensHint")}>
+                    {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
+                  </span>
+                )}
               </span>
             </div>
           </>

@@ -3189,6 +3189,16 @@
     "element": "aria",
     "maxLength": 80
   },
+  "message.firstToken": {
+    "where": "Chat page, an answer: stats under the answer (shown on hover)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "message.firstTokenHint": {
+    "where": "Chat page, an answer: tooltip on the first-token time",
+    "element": "tooltip",
+    "maxLength": 252
+  },
   "message.interrupted": {
     "where": "Chat page, message and its buttons",
     "element": "message",
@@ -3203,6 +3213,16 @@
     "where": "Chat page, message and its buttons",
     "element": "button",
     "maxLength": 26
+  },
+  "message.promptTokens": {
+    "where": "Chat page, an answer: stats under the answer (shown on hover)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "message.promptTokensHint": {
+    "where": "Chat page, an answer: tooltip on the prompt token count",
+    "element": "tooltip",
+    "maxLength": 216
   },
   "message.regenerate": {
     "where": "Chat page, an answer: icon button (tooltip) that asks the model for a new version of this answer",

@@ -133,6 +133,12 @@ describe("assistant message", () => {
     expect(screen.getByRole("button", { name: "Answer again" })).toBeDisabled();
   });
 
+  it("shows the wait before the first token and the prompt size, with what they mean", () => {
+    renderItem({ content: "Answer", first_token_ms: 16200, prompt_tokens: 1816 });
+    expect(screen.getByText("first token 16.2 s")).toHaveAttribute("title", expect.stringContaining("loading the model"));
+    expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
+  });
+
   it("shows no thinking box for a reply without thinking", () => {
     const { container } = renderItem({ content: "Answer" });
     expect(container.querySelector("details")).toBeNull();
