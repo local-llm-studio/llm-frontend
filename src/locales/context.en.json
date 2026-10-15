@@ -3259,6 +3259,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "message.thinkingFor": {
+    "where": "Chat page, an answer: the folding thinking line while the model thinks, with a live count of seconds",
+    "element": "button",
+    "maxLength": 34
+  },
   "message.thinkingNote": {
     "where": "Chat page, an answer: the folded box with the model's thinking above the answer",
     "element": "message",

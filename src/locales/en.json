@@ -138,7 +138,8 @@
     "firstToken": "first token {{value}} s",
     "firstTokenHint": "Time before the model sent anything: loading the model and reading the prompt. A long prompt (many earlier messages, documents, Agent tools) makes it longer.",
     "promptTokens": "{{value}} prompt tokens",
-    "promptTokensHint": "Everything the model read for this answer, as the provider counted it: system prompt, earlier messages, documents and tool definitions."
+    "promptTokensHint": "Everything the model read for this answer, as the provider counted it: system prompt, earlier messages, documents and tool definitions.",
+    "thinkingFor": "Thinking… {{value}} s"
   },
   "panel": {
     "label": "Chat settings",

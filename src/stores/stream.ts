@@ -15,6 +15,8 @@ interface StreamState {
   assistant: Message | null;
   /** The model is reasoning; no answer text yet. */
   thinking: boolean;
+  /** When the first piece of thinking arrived (Date.now()), for the live timer. */
+  thinkingSince: number | null;
   /** Older messages are being summarized before the reply starts. */
   summarizing: boolean;
   /** Lao pivot translation step in progress, if any. */
@@ -53,6 +55,7 @@ export const useStream = create<StreamState>((set, get) => {
       userMessage: null,
       assistant: null,
       thinking: false,
+      thinkingSince: null,
       summarizing: false,
       translating: null,
       startError: null,
@@ -78,6 +81,7 @@ export const useStream = create<StreamState>((set, get) => {
           userMessage: null,
           assistant: null,
           thinking: false,
+          thinkingSince: null,
           summarizing: false,
           translating: null,
           agent: null,
@@ -108,11 +112,20 @@ export const useStream = create<StreamState>((set, get) => {
           },
           onDelta: (text) => {
             const a = get().assistant;
-            if (a) set({ assistant: { ...a, content: a.content + text } });
+            if (!a) return;
+            // the answer starts: show how long the thinking took at once (the browser's count;
+            // the saved reply brings the backend's measurement)
+            const since = get().thinkingSince;
+            const thought = since != null && !a.content && a.reasoning ? { reasoning_ms: Date.now() - since } : {};
+            set({ assistant: { ...a, ...thought, content: a.content + text } });
           },
           onThinking: (text) => {
             const a = get().assistant;
-            set({ thinking: true, ...(a && text ? { assistant: { ...a, reasoning: (a.reasoning ?? "") + text } } : {}) });
+            set({
+              thinking: true,
+              thinkingSince: get().thinkingSince ?? Date.now(),
+              ...(a && text ? { assistant: { ...a, reasoning: (a.reasoning ?? "") + text } } : {}),
+            });
           },
           onSummarizing: () => set({ summarizing: true }),
           onTitle: () => void refresh(),
@@ -145,6 +158,7 @@ export const useStream = create<StreamState>((set, get) => {
     userMessage: null,
     assistant: null,
     thinking: false,
+    thinkingSince: null,
     summarizing: false,
     translating: null,
     startError: null,

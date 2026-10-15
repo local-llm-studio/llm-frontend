@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
@@ -137,6 +137,30 @@ describe("assistant message", () => {
     renderItem({ content: "Answer", first_token_ms: 16200, prompt_tokens: 1816 });
     expect(screen.getByText("first token 16.2 s")).toHaveAttribute("title", expect.stringContaining("loading the model"));
     expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
+  });
+
+  it("counts the seconds while the model thinks", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <MessageItem
+          message={{ ...base, status: "streaming", content: "", reasoning: "hmm" }}
+          busy
+          thinking
+          thinkingSince={Date.now() - 5000}
+          onStop={vi.fn()}
+          onRegenerate={vi.fn()}
+          onEdit={vi.fn()}
+          onSwitchVersion={vi.fn()}
+          onChooseModel={vi.fn()}
+        />,
+      );
+      expect(screen.getByText("Thinking… 5 s")).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(2000));
+      expect(screen.getByText("Thinking… 7 s")).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("shows no thinking box for a reply without thinking", () => {

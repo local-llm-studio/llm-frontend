@@ -1,8 +1,19 @@
 import { ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "@/lib/format";
 import { Markdown } from "./Markdown";
+
+/** The time, updated every second while `on` (the live thinking count). */
+function useNow(on: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!on) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [on]);
+  return now;
+}
 
 /** Characters kept for the live preview; enough for its three lines in any language. */
 const PREVIEW_CHARS = 600;
@@ -10,8 +21,20 @@ const PREVIEW_CHARS = 600;
 /** The model's thinking above its answer. While the model thinks, only its last lines show (the
  * top fades out, like LM Studio); the arrow opens all of it. Folded once the answer starts. The
  * time is the one the backend measured. */
-export function ThinkingBlock({ text, ms, live }: { text: string; ms: number | null | undefined; live: boolean }) {
+export function ThinkingBlock({
+  text,
+  ms,
+  live,
+  since,
+}: {
+  text: string;
+  ms: number | null | undefined;
+  live: boolean;
+  /** When the thinking started (Date.now()), for the live count of seconds. */
+  since?: number | null;
+}) {
   const { t, i18n } = useTranslation();
+  const now = useNow(live && since != null);
   const [open, setOpen] = useState(false);
   // fold again when the answer starts, even if it was opened while thinking
   const [wasLive, setWasLive] = useState(live);
@@ -21,7 +44,9 @@ export function ThinkingBlock({ text, ms, live }: { text: string; ms: number | n
   }
 
   const label = live
-    ? t("message.thinking")
+    ? since != null
+      ? t("message.thinkingFor", { value: Math.max(0, Math.floor((now - since) / 1000)) })
+      : t("message.thinking")
     : ms != null
       ? t("message.thoughtFor", { value: formatNumber(ms / 1000, i18n.language) })
       : t("message.thoughts");

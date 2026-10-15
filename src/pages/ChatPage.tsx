@@ -201,6 +201,7 @@ export function ChatPage() {
             busy={busy}
             isLast={m.id === messages.at(-1)?.id}
             thinking={streamingHere && stream.thinking && m.id === stream.assistant?.id}
+            thinkingSince={streamingHere && m.id === stream.assistant?.id ? stream.thinkingSince : null}
             onStop={() => void stream.stop()}
             onRegenerate={(id) => void stream.regenerate(chatId, id)}
             onEdit={(id, content) => void stream.edit(chatId, id, content)}

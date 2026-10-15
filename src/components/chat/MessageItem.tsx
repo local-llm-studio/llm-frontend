@@ -39,6 +39,8 @@ interface Props {
   onBranch?: (messageId: string) => void;
   /** The last message of the chat (Alt+R answers it again). */
   isLast?: boolean;
+  /** Streaming reply: when its thinking started, for the live count of seconds. */
+  thinkingSince?: number | null;
 }
 
 /** 👍 / 👎 and "Correct the answer" under a finished reply. */
@@ -232,7 +234,7 @@ export function MessageItem(props: Props) {
       aria-busy={isStreaming || undefined}
     >
       {m.model && <div className="mb-1 font-mono text-xs text-mute wrap-anywhere">{m.model}</div>}
-      {!!m.reasoning && <ThinkingBlock text={m.reasoning} ms={m.reasoning_ms} live={isStreaming && !m.content} />}
+      {!!m.reasoning && <ThinkingBlock text={m.reasoning} ms={m.reasoning_ms} live={isStreaming && !m.content} since={props.thinkingSince} />}
       {!!m.tool_calls?.length && (
         <div className="mb-2 grid gap-1.5" aria-label={t("agent.callsLabel")}>
           {m.tool_calls.map((c) => (
