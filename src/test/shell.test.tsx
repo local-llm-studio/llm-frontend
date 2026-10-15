@@ -240,6 +240,31 @@ describe("browser Back and Forward", () => {
 });
 
 describe("chat settings panel switch", () => {
+  beforeEach(() => act(() => useUi.setState({ chatPanel: null })));
+  function Switch() {
+    const [open, setOpen] = useChatPanel();
+    return (
+      <button type="button" onClick={() => setOpen(!open)}>
+        {open ? "open" : "closed"}
+      </button>
+    );
+  }
+
+  it("still switches when saving fails (a backend that does not know the setting)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) =>
+        init?.method === "PATCH"
+          ? new Response(JSON.stringify({ error: { code: "UNKNOWN_SETTING", params: { key: "ui.chat_panel" } } }), { status: 400 })
+          : new Response(JSON.stringify({ values: {}, data_dir: "C:/d" })),
+      ),
+    );
+    renderShell(<Switch />);
+    fireEvent.click(await screen.findByText("open"));
+    await new Promise((r) => setTimeout(r, 20)); // the refused save has come back
+    expect(screen.getByText("closed")).toBeInTheDocument();
+  });
+
   it("hides and shows the panel at once and saves the choice", async () => {
     const patches: unknown[] = [];
     vi.stubGlobal(
@@ -252,14 +277,6 @@ describe("chat settings panel switch", () => {
         return new Response(JSON.stringify({ values: { "ui.chat_panel": true }, data_dir: "C:/d" }));
       }),
     );
-    function Switch() {
-      const [open, setOpen] = useChatPanel();
-      return (
-        <button type="button" onClick={() => setOpen(!open)}>
-          {open ? "open" : "closed"}
-        </button>
-      );
-    }
     renderShell(<Switch />);
     fireEvent.click(await screen.findByText("open"));
     expect(await screen.findByText("closed")).toBeInTheDocument();

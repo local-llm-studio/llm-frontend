@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ChatPageName, Mode, StudioPageName } from "@/stores/ui";
+import { type ChatPageName, type Mode, type StudioPageName, useUi } from "@/stores/ui";
 import { api } from "./client";
 
 export type Language = "en" | "lo" | "th";
@@ -88,9 +88,14 @@ export function useSettings() {
 
 /** The chat settings panel: shown (the default) or hidden, saved as setting ui.chat_panel. */
 export function useChatPanel() {
-  const open = useSettings().data?.values["ui.chat_panel"] ?? true;
+  const saved = useSettings().data?.values["ui.chat_panel"] ?? true;
+  const local = useUi((s) => s.chatPanel);
   const { mutate } = useUpdateSettings();
-  return [open, (next: boolean) => mutate({ "ui.chat_panel": next })] as const;
+  const set = (next: boolean) => {
+    useUi.setState({ chatPanel: next });
+    mutate({ "ui.chat_panel": next });
+  };
+  return [local ?? saved, set] as const;
 }
 
 export function useUpdateSettings() {

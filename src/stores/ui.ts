@@ -37,6 +37,9 @@ interface UiState {
   openEval: (setId: string, runId: string) => void;
   /** Training data page: the AI whose data is shown. */
   dataAiId: string | null;
+  /** The chat panel as last switched in this session; wins over the saved setting, so the switch
+   * works even when saving fails (e.g. a backend that does not know the setting yet). */
+  chatPanel: boolean | null;
   openData: (aiId: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
   closeDialog: () => void;
@@ -63,6 +66,7 @@ export const useUi = create<UiState>((set, get) => ({
   openEval: (setId, runId) =>
     set({ evalFocus: { setId, runId }, page: "evals", mode: "studio", lastPage: { ...get().lastPage, studio: "evals" } }),
   dataAiId: null,
+  chatPanel: null,
   openData: (dataAiId) =>
     set({ dataAiId, page: "data", mode: "studio", lastPage: { ...get().lastPage, studio: "data" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>
