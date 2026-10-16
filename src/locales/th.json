@@ -1855,7 +1855,10 @@
       "notion_token": "ตรวจ integration secret ใน การตั้งค่า > การเชื่อมต่อ",
       "notion_not_shared": "ไม่พบหน้านี้ หรือยังไม่ได้แชร์ให้ integration (⋯ > Connections ใน Notion)",
       "notion_network": "เชื่อมต่อ Notion ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
-      "notion_http": "Notion ตอบ {{http}}: {{detail}}"
+      "notion_http": "Notion ตอบ {{http}}: {{detail}}",
+      "image_timeout": "ใช้เวลานานเกิน {{seconds}} วินาที",
+      "image_program": "โปรแกรมหยุด: {{detail}}",
+      "no_program": "ไฟล์ที่ดาวน์โหลดไม่มีโปรแกรม"
     },
     "NOT_A_FOLDER": "นี่ไม่ใช่โฟลเดอร์: {{path}}",
     "NOT_A_FILE": "นี่ไม่ใช่ไฟล์: {{path}}",
@@ -2000,7 +2003,12 @@
     "CANVAS_EMPTY_REPLY": "โมเดลไม่ได้เขียนอะไร Canvas ไม่เปลี่ยน ลองใหม่",
     "SCHEDULE_NOT_FOUND": "คำสั่งตั้งเวลานี้ไม่มีแล้ว",
     "SCHEDULE_FAILED": "คำสั่งตั้งเวลารันไม่ได้",
-    "SCHEDULES_FULL": "คำสั่งตั้งเวลามากเกินไป ({{limit}}) ลบบางอันก่อน"
+    "SCHEDULES_FULL": "คำสั่งตั้งเวลามากเกินไป ({{limit}}) ลบบางอันก่อน",
+    "IMAGE_NOT_INSTALLED": "ดาวน์โหลดโปรแกรมวาดรูปและโมเดลก่อน (การตั้งค่า > ระบบ)",
+    "IMAGE_BUSY": "กำลังวาดรูปอยู่แล้ว รอให้เสร็จก่อน",
+    "IMAGE_FAILED": "สร้างรูปไม่ได้ {{reasonText}}",
+    "IMAGE_SETUP_FAILED": "ตั้งค่าการวาดรูปไม่สำเร็จ {{reasonText}}",
+    "IMAGE_SETUP_BUSY": "กำลังดาวน์โหลดอยู่แล้ว"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",
@@ -2207,5 +2215,17 @@
     "neverRun": "ยังไม่เคยรัน",
     "runNow": "รันตอนนี้",
     "openChat": "เปิดแชทของมัน"
+  },
+  "images": {
+    "title": "รูปภาพ",
+    "intro": "สร้างรูปจากข้อความในเครื่องนี้ด้วย stable-diffusion.cpp (ไม่ส่งอะไรออกไป) ดาวน์โหลดโปรแกรมและโมเดลครั้งเดียว ไฟล์ถูกตรวจก่อนเก็บ บน GPU 4 GB รูป 512 px อาจใช้เวลาหนึ่งนาทีหรือมากกว่า",
+    "installed": "พร้อม: {{models}}",
+    "model": "โมเดลรูป",
+    "download": "ดาวน์โหลด",
+    "license": "สัญญาอนุญาต: {{license}}",
+    "sdxlWarning": "SDXL-Turbo ขนาด 6.9 GB อาจไม่พอสำหรับ GPU 4 GB (จะใช้ CPU และช้า) สัญญาอนุญาตให้ใช้แบบไม่ใช่เชิงพาณิชย์",
+    "progress": "กำลังดาวน์โหลด {{file}}: {{done}} จาก {{total}} GB",
+    "mode": "วาดรูป (ข้อความถัดไป)",
+    "drawing": "กำลังวาดรูป… (อาจใช้เวลาหลายนาที)"
   }
 }

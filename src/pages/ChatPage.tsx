@@ -1,4 +1,4 @@
-import { ArrowDown, BookText, Brain, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
+import { ArrowDown, BookText, Brain, Image as ImageIcon, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,7 @@ import { CanvasHost } from "@/components/chat/CanvasPanel";
 import { Followups } from "@/components/chat/Followups";
 import { PICKER_ROWS, PromptPicker, pickerKey, slashQuery } from "@/components/chat/PromptPicker";
 import { matchPrompts, type SavedPrompt, usePrompts } from "@/api/prompts";
+import { useImageStatus, useMakeImage } from "@/api/images";
 import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
@@ -57,6 +58,9 @@ export function ChatPage() {
   const [draft, setDraft] = useState("");
   const [research, setResearch] = useState(false); // Phase 11: the next question is a deep research
   const [promptsOpen, setPromptsOpen] = useState(false); // Phase 12: the prompt library list
+  const [imageMode, setImageMode] = useState(false); // Phase 12: the next message draws a picture
+  const imageStatus = useImageStatus().data;
+  const makeImage = useMakeImage(chatId);
   const [picker, setPicker] = useState({ query: "", active: 0 }); // the chosen row, for this query
   // The text came (partly) from speech: Agent mode treats such turns more strictly.
   const [fromVoice, setFromVoice] = useState(false);
@@ -177,6 +181,13 @@ export function ChatPage() {
 
   const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
+    if (imageMode && text && chatId && !makeImage.isPending) {
+      // Phase 12 item 99: draw a picture on this PC instead of asking the chat model
+      setDraft("");
+      setAtBottom(true);
+      makeImage.mutate({ prompt: text, model: imageStatus?.models[0] ?? "sd15" });
+      return;
+    }
     if (!text || !chatId || busy || files.uploading || imagesBlocked) return;
     setDraft("");
     setFromVoice(false);
@@ -301,6 +312,16 @@ export function ChatPage() {
             {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
           </Pill>
         )}
+        {makeImage.isPending && (
+          <Pill tone="warn" className="self-start" role="status">
+            {t("images.drawing")}
+          </Pill>
+        )}
+        {makeImage.isError && (
+          <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+            {errorMessage(t, makeImage.error)}
+          </p>
+        )}
         {streamingHere && stream.researching && (
           <Pill tone="warn" className="self-start" role="status">
             {stream.researching.step === "plan"
@@ -413,6 +434,11 @@ export function ChatPage() {
             <BookText aria-hidden />
           </IconButton>
           {data && <ThinkToggle chatId={data.id} params={data.params} />}
+          {!!imageStatus?.engine && !!imageStatus.models.length && (
+            <IconButton label={t("images.mode")} pressed={imageMode} className="size-9" onClick={() => setImageMode((v) => !v)}>
+              <ImageIcon aria-hidden />
+            </IconButton>
+          )}
           {data?.use_web && (
             <IconButton
               label={t("web.research")}

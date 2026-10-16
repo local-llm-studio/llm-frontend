@@ -1855,7 +1855,10 @@
       "notion_token": "ກວດ integration secret ໃນ ການຕັ້ງຄ່າ > ການເຊື່ອມຕໍ່.",
       "notion_not_shared": "ບໍ່ພົບໜ້ານີ້, ຫຼື ບໍ່ໄດ້ແບ່ງປັນໃຫ້ integration (⋯ > Connections ໃນ Notion).",
       "notion_network": "ເຊື່ອມຕໍ່ Notion ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
-      "notion_http": "Notion ຕອບ {{http}}: {{detail}}"
+      "notion_http": "Notion ຕອບ {{http}}: {{detail}}",
+      "image_timeout": "ໃຊ້ເວລາດົນກວ່າ {{seconds}} ວິນາທີ.",
+      "image_program": "ໂປຣແກຣມຢຸດ: {{detail}}",
+      "no_program": "ໄຟລ໌ທີ່ດາວໂຫຼດບໍ່ມີໂປຣແກຣມ."
     },
     "NOT_A_FOLDER": "ນີ້ບໍ່ແມ່ນໂຟນເດີ: {{path}}",
     "NOT_A_FILE": "ນີ້ບໍ່ແມ່ນໄຟລ໌: {{path}}",
@@ -2000,7 +2003,12 @@
     "CANVAS_EMPTY_REPLY": "ໂມເດວບໍ່ໄດ້ຂຽນຫຍັງ; Canvas ບໍ່ປ່ຽນ. ລອງໃໝ່.",
     "SCHEDULE_NOT_FOUND": "ຄຳສັ່ງຕັ້ງເວລານີ້ບໍ່ມີແລ້ວ.",
     "SCHEDULE_FAILED": "ຄຳສັ່ງຕັ້ງເວລາແລ່ນບໍ່ໄດ້.",
-    "SCHEDULES_FULL": "ຄຳສັ່ງຕັ້ງເວລາຫຼາຍເກີນ ({{limit}}). ລຶບບາງອັນກ່ອນ."
+    "SCHEDULES_FULL": "ຄຳສັ່ງຕັ້ງເວລາຫຼາຍເກີນ ({{limit}}). ລຶບບາງອັນກ່ອນ.",
+    "IMAGE_NOT_INSTALLED": "ດາວໂຫຼດໂປຣແກຣມແຕ້ມຮູບ ແລະ ໂມເດວກ່ອນ (ການຕັ້ງຄ່າ > ລະບົບ).",
+    "IMAGE_BUSY": "ກຳລັງແຕ້ມຮູບຢູ່ແລ້ວ. ລໍຖ້າໃຫ້ແລ້ວກ່ອນ.",
+    "IMAGE_FAILED": "ສ້າງຮູບບໍ່ໄດ້. {{reasonText}}",
+    "IMAGE_SETUP_FAILED": "ການຕັ້ງຄ່າຮູບບໍ່ສຳເລັດ. {{reasonText}}",
+    "IMAGE_SETUP_BUSY": "ກຳລັງດາວໂຫຼດຢູ່ແລ້ວ."
   },
   "folders": {
     "new": "ໂຟນເດີໃໝ່",
@@ -2207,5 +2215,17 @@
     "neverRun": "ຍັງບໍ່ເຄີຍແລ່ນ",
     "runNow": "ແລ່ນຕອນນີ້",
     "openChat": "ເປີດແຊັດຂອງມັນ"
+  },
+  "images": {
+    "title": "ຮູບພາບ",
+    "intro": "ສ້າງຮູບຈາກຂໍ້ຄວາມໃນເຄື່ອງນີ້ດ້ວຍ stable-diffusion.cpp (ບໍ່ສົ່ງຫຍັງອອກ). ດາວໂຫຼດໂປຣແກຣມ ແລະ ໂມເດວໜຶ່ງເທື່ອດຽວ; ໄຟລ໌ຖືກກວດກ່ອນເກັບ. ໃນ GPU 4 GB ຮູບ 512 px ອາດໃຊ້ເວລາໜຶ່ງນາທີ ຫຼື ຫຼາຍກວ່າ.",
+    "installed": "ພ້ອມ: {{models}}",
+    "model": "ໂມເດວຮູບ",
+    "download": "ດາວໂຫຼດ",
+    "license": "ລິຂະສິດ: {{license}}",
+    "sdxlWarning": "SDXL-Turbo ຂະໜາດ 6.9 GB ອາດບໍ່ພໍສຳລັບ GPU 4 GB (ຈະໃຊ້ CPU ແລະ ຊ້າ). ລິຂະສິດໃຫ້ໃຊ້ແບບບໍ່ແມ່ນການຄ້າ.",
+    "progress": "ກຳລັງດາວໂຫຼດ {{file}}: {{done}} ຈາກ {{total}} GB",
+    "mode": "ແຕ້ມຮູບ (ຂໍ້ຄວາມຕໍ່ໄປ)",
+    "drawing": "ກຳລັງແຕ້ມຮູບ… (ອາດໃຊ້ເວລາຫຼາຍນາທີ)"
   }
 }

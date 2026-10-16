@@ -1866,7 +1866,10 @@
       "notion_token": "Check the integration secret in Settings > Connectors.",
       "notion_not_shared": "The page was not found, or it is not shared with the integration (⋯ > Connections in Notion).",
       "notion_network": "Notion could not be reached. Check the internet connection.",
-      "notion_http": "Notion answered {{http}}: {{detail}}"
+      "notion_http": "Notion answered {{http}}: {{detail}}",
+      "image_timeout": "It took longer than {{seconds}} seconds.",
+      "image_program": "The program stopped: {{detail}}",
+      "no_program": "The download did not contain the program."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -2011,7 +2014,12 @@
     "CANVAS_EMPTY_REPLY": "The model wrote nothing; the canvas is unchanged. Try again.",
     "SCHEDULE_NOT_FOUND": "This scheduled prompt no longer exists.",
     "SCHEDULE_FAILED": "The scheduled prompt could not run.",
-    "SCHEDULES_FULL": "Too many scheduled prompts ({{limit}}). Delete some first."
+    "SCHEDULES_FULL": "Too many scheduled prompts ({{limit}}). Delete some first.",
+    "IMAGE_NOT_INSTALLED": "Download the picture program and a model first (Settings > System).",
+    "IMAGE_BUSY": "A picture is already being drawn. Wait for it to finish.",
+    "IMAGE_FAILED": "The picture could not be made. {{reasonText}}",
+    "IMAGE_SETUP_FAILED": "The picture setup failed. {{reasonText}}",
+    "IMAGE_SETUP_BUSY": "A picture download is already running."
   },
   "folders": {
     "new": "New folder",
@@ -2222,5 +2230,17 @@
     "neverRun": "Not run yet",
     "runNow": "Run now",
     "openChat": "Open its chat"
+  },
+  "images": {
+    "title": "Pictures",
+    "intro": "Make pictures from text on this PC with stable-diffusion.cpp (nothing is sent anywhere). Download the program and one model once; files are checked before they are kept. On a 4 GB GPU a 512 px picture can take a minute or more.",
+    "installed": "Ready: {{models}}",
+    "model": "Picture model",
+    "download": "Download",
+    "license": "License: {{license}}",
+    "sdxlWarning": "SDXL-Turbo is 6.9 GB and may not fit a 4 GB GPU (it then uses the CPU and is slow). Its license is for non-commercial use.",
+    "progress": "Downloading {{file}}: {{done}} of {{total}} GB",
+    "mode": "Draw a picture (next message)",
+    "drawing": "Drawing the picture… (this can take minutes)"
   }
 }

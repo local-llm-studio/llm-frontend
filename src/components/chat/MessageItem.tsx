@@ -259,6 +259,7 @@ export function MessageItem(props: Props) {
           ))}
         </div>
       )}
+      {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
       {m.content && (
         <CiteContext.Provider value={cites}>
           <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>

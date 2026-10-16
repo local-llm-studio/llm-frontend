@@ -2354,6 +2354,31 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.IMAGE_BUSY": {
+    "where": "Error: a second picture while one is drawn",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMAGE_FAILED": {
+    "where": "Error: drawing failed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMAGE_NOT_INSTALLED": {
+    "where": "Error: picture asked before the setup",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMAGE_SETUP_BUSY": {
+    "where": "Error: a second picture download",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.IMAGE_SETUP_FAILED": {
+    "where": "Settings > System: picture download failed",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.IMPORT_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2729,6 +2754,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.image_program": {
+    "where": "Error reason: sd-cli ended with an error",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.image_timeout": {
+    "where": "Error reason: picture time limit",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.into_itself": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2771,6 +2806,11 @@
   },
   "errors.reasons.no_manifest": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.no_program": {
+    "where": "Error reason: sd-cli.exe missing from the zip",
     "element": "error",
     "maxLength": 240
   },
@@ -3698,6 +3738,56 @@
     "where": "Top bar: mode switcher (Chat / Create & Train), Agent badge, theme, Settings",
     "element": "label",
     "maxLength": 55
+  },
+  "images.download": {
+    "where": "Settings > System: downloads the program and the chosen picture model",
+    "element": "button",
+    "maxLength": 20
+  },
+  "images.drawing": {
+    "where": "Chat: status pill while a picture is made",
+    "element": "status",
+    "maxLength": 71
+  },
+  "images.installed": {
+    "where": "Settings > System: downloaded picture models",
+    "element": "status",
+    "maxLength": 28
+  },
+  "images.intro": {
+    "where": "Settings > System: explanation in the pictures card",
+    "element": "description",
+    "maxLength": 364
+  },
+  "images.license": {
+    "where": "Settings > System: license of the chosen picture model",
+    "element": "label",
+    "maxLength": 32
+  },
+  "images.mode": {
+    "where": "Chat composer: toggle that makes the next message a picture prompt",
+    "element": "button",
+    "maxLength": 47
+  },
+  "images.model": {
+    "where": "Settings > System: model menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 21
+  },
+  "images.progress": {
+    "where": "Settings > System: picture setup download progress",
+    "element": "status",
+    "maxLength": 74
+  },
+  "images.sdxlWarning": {
+    "where": "Settings > System: warning when SDXL-Turbo is chosen",
+    "element": "description",
+    "maxLength": 240
+  },
+  "images.title": {
+    "where": "Settings > System: title of the card for making pictures",
+    "element": "label",
+    "maxLength": 40
   },
   "io.exportAll": {
     "where": "Chat list, Import and Export",

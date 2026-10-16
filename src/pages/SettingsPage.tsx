@@ -11,6 +11,7 @@ import { SystemCard } from "@/components/settings/SystemCard";
 import { ConnectorsCard } from "@/components/settings/ConnectorsCard";
 import { PromptsCard } from "@/components/settings/PromptsCard";
 import { SchedulesCard } from "@/components/settings/SchedulesCard";
+import { ImagesCard } from "@/components/settings/ImagesCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
@@ -194,6 +195,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
         <>
           <SystemCard />
           <PythonCard />
+          <ImagesCard />
         </>
       );
     case "agent":
