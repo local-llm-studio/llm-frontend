@@ -63,6 +63,9 @@ export interface AgentSettings {
   spotify_client_id: string;
   spotify_client_secret: string;
   spotify_secret_set?: boolean;
+  /** Phase 12 Notion connector: the token is never sent back */
+  notion_token?: string;
+  notion_token_set?: boolean;
   /** Protected folders the user added, and built-in ones turned off (never the locked ones). */
   protected_extra: string[];
   protected_off: string[];

@@ -286,7 +286,8 @@
       "system": "System",
       "agent": "Agent",
       "data": "Data and backup",
-      "updates": "Updates and about"
+      "updates": "Updates and about",
+      "connectors": "Connectors"
     },
     "agentSettings": "Settings",
     "about": "About",
@@ -653,7 +654,12 @@
       "done": "Done",
       "first_video": "Opens the first video found",
       "first_track": "Opens the first track found",
-      "engine": "Search engine"
+      "engine": "Search engine",
+      "service": "Service",
+      "parent": "Under page",
+      "title": "Title",
+      "content": "Text that will be sent",
+      "page": "Page"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -677,7 +683,11 @@
       "youtube_play": "Play on YouTube",
       "spotify_play": "Play on Spotify",
       "web_results": "Find web links",
-      "maps_link": "Google Maps link"
+      "maps_link": "Google Maps link",
+      "notion_search": "Search Notion",
+      "notion_read_page": "Read a Notion page",
+      "notion_create_page": "Create a Notion page",
+      "notion_append": "Add to a Notion page"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -1848,7 +1858,11 @@
       "search_nothing": "No search found any page.",
       "checksum": "A downloaded file was not the published one (checksum), so it was not kept. Try again later.",
       "download_http": "The download server answered with {{http}}.",
-      "download_network": "The download server could not be reached. Check the internet connection."
+      "download_network": "The download server could not be reached. Check the internet connection.",
+      "notion_token": "Check the integration secret in Settings > Connectors.",
+      "notion_not_shared": "The page was not found, or it is not shared with the integration (⋯ > Connections in Notion).",
+      "notion_network": "Notion could not be reached. Check the internet connection.",
+      "notion_http": "Notion answered {{http}}: {{detail}}"
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -1984,7 +1998,9 @@
     "PYTHON_DOWNLOAD_BUSY": "Python is already being downloaded.",
     "PYTHON_NOT_INSTALLED": "Python is not downloaded yet (Settings > System).",
     "PROMPT_NOT_FOUND": "This prompt no longer exists.",
-    "PROMPTS_FULL": "The prompt library is full ({{limit}} prompts). Delete some first."
+    "PROMPTS_FULL": "The prompt library is full ({{limit}} prompts). Delete some first.",
+    "NOTION_FAILED": "Notion did not answer. {{reasonText}}",
+    "NOTION_BAD_ID": "This is not a Notion page id or link: {{value}}"
   },
   "folders": {
     "new": "New folder",
@@ -2146,5 +2162,17 @@
     "name": "Name",
     "text": "Prompt",
     "textPlaceholder": "e.g. Translate the text below into Lao, keeping names as they are:"
+  },
+  "connectors": {
+    "title": "Connectors",
+    "intro": "Outside services the AI may use in Agent mode. Reading asks before it runs once the chat has read files or web pages; writing always asks. Nothing is deleted.",
+    "notionStep1": "At notion.so/my-integrations, create an internal integration and copy its secret.",
+    "notionStep2": "In Notion, open each page the AI may use, then ⋯ > Connections > add the integration. It sees only those pages.",
+    "notionStep3": "Paste the secret here, save, and press Test connection.",
+    "notionToken": "Notion integration secret",
+    "tokenSaved": "Secret saved (type to replace)",
+    "test": "Test connection",
+    "testOk": "Connected as {{name}} in the workspace {{workspace}}.",
+    "notionPrivacy": "What the AI reads from Notion and writes to it leaves this PC (to Notion). The secret stays in this app and is never shown to the model."
   }
 }

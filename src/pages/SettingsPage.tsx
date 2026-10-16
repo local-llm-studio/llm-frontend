@@ -8,6 +8,7 @@ import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { ConnectorsCard } from "@/components/settings/ConnectorsCard";
 import { PromptsCard } from "@/components/settings/PromptsCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
@@ -22,7 +23,7 @@ import { ActivityPage } from "@/pages/ActivityPage";
 import { type SettingsTab, useUi } from "@/stores/ui";
 
 const THEMES: Theme[] = ["system", "light", "dark"];
-const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "data", "updates"];
+const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "connectors", "data", "updates"];
 type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
@@ -201,6 +202,8 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <BenchCard />
         </>
       );
+    case "connectors":
+      return <ConnectorsCard />;
     case "data":
       return (
         <>

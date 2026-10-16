@@ -282,7 +282,8 @@
       "system": "ระบบ",
       "agent": "Agent",
       "data": "ข้อมูลและการสำรอง",
-      "updates": "อัปเดตและเกี่ยวกับ"
+      "updates": "อัปเดตและเกี่ยวกับ",
+      "connectors": "การเชื่อมต่อ"
     },
     "agentSettings": "การตั้งค่า",
     "about": "เกี่ยวกับ",
@@ -644,7 +645,12 @@
       "done": "เสร็จแล้ว",
       "first_video": "เปิดวิดีโอแรกที่เจอ",
       "first_track": "เปิดเพลงแรกที่เจอ",
-      "engine": "เสิร์ชเอนจิน"
+      "engine": "เสิร์ชเอนจิน",
+      "service": "บริการ",
+      "parent": "ภายใต้หน้า",
+      "title": "ชื่อเรื่อง",
+      "content": "ข้อความที่จะส่ง",
+      "page": "หน้า"
     },
     "tools": {
       "list_dir": "ดูรายการในโฟลเดอร์",
@@ -668,7 +674,11 @@
       "youtube_play": "เล่นใน YouTube",
       "spotify_play": "เล่นใน Spotify",
       "web_results": "หาลิงก์ในเว็บ",
-      "maps_link": "ลิงก์ Google Maps"
+      "maps_link": "ลิงก์ Google Maps",
+      "notion_search": "ค้นหาใน Notion",
+      "notion_read_page": "อ่านหน้า Notion",
+      "notion_create_page": "สร้างหน้า Notion",
+      "notion_append": "เพิ่มลงหน้า Notion"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",
@@ -1837,7 +1847,11 @@
       "search_nothing": "ไม่พบหน้าเว็บจากการค้นหาใดเลย",
       "checksum": "ไฟล์ที่ดาวน์โหลดไม่ตรงกับที่เผยแพร่ (checksum) จึงไม่เก็บไว้ ลองใหม่ภายหลัง",
       "download_http": "เซิร์ฟเวอร์ดาวน์โหลดตอบกลับด้วย {{http}}",
-      "download_network": "เชื่อมต่อเซิร์ฟเวอร์ดาวน์โหลดไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต"
+      "download_network": "เชื่อมต่อเซิร์ฟเวอร์ดาวน์โหลดไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
+      "notion_token": "ตรวจ integration secret ใน การตั้งค่า > การเชื่อมต่อ",
+      "notion_not_shared": "ไม่พบหน้านี้ หรือยังไม่ได้แชร์ให้ integration (⋯ > Connections ใน Notion)",
+      "notion_network": "เชื่อมต่อ Notion ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
+      "notion_http": "Notion ตอบ {{http}}: {{detail}}"
     },
     "NOT_A_FOLDER": "นี่ไม่ใช่โฟลเดอร์: {{path}}",
     "NOT_A_FILE": "นี่ไม่ใช่ไฟล์: {{path}}",
@@ -1973,7 +1987,9 @@
     "PYTHON_DOWNLOAD_BUSY": "กำลังดาวน์โหลด Python อยู่แล้ว",
     "PYTHON_NOT_INSTALLED": "ยังไม่ได้ดาวน์โหลด Python (การตั้งค่า > ระบบ)",
     "PROMPT_NOT_FOUND": "คำสั่งนี้ไม่มีแล้ว",
-    "PROMPTS_FULL": "คลังคำสั่งเต็มแล้ว ({{limit}} คำสั่ง) ลบบางอันก่อน"
+    "PROMPTS_FULL": "คลังคำสั่งเต็มแล้ว ({{limit}} คำสั่ง) ลบบางอันก่อน",
+    "NOTION_FAILED": "Notion ไม่ตอบ {{reasonText}}",
+    "NOTION_BAD_ID": "นี่ไม่ใช่ id หรือลิงก์ของหน้า Notion: {{value}}"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",
@@ -2131,5 +2147,17 @@
     "name": "ชื่อ",
     "text": "คำสั่ง",
     "textPlaceholder": "เช่น: แปลข้อความด้านล่างเป็นภาษาลาว โดยคงชื่อไว้ตามเดิม:"
+  },
+  "connectors": {
+    "title": "การเชื่อมต่อ",
+    "intro": "บริการภายนอกที่ AI ใช้ได้ใน Agent mode การอ่านจะถามก่อนเมื่อแชทอ่านไฟล์หรือหน้าเว็บแล้ว การเขียนถามทุกครั้ง ไม่มีการลบ",
+    "notionStep1": "ที่ notion.so/my-integrations สร้าง internal integration แล้วคัดลอก secret ของมัน",
+    "notionStep2": "ใน Notion เปิดแต่ละหน้าที่ AI ใช้ได้ แล้ว ⋯ > Connections > เพิ่ม integration มันจะเห็นเฉพาะหน้าเหล่านั้น",
+    "notionStep3": "วาง secret ที่นี่ บันทึก แล้วกด ทดสอบการเชื่อมต่อ",
+    "notionToken": "Notion integration secret",
+    "tokenSaved": "บันทึก Secret แล้ว (พิมพ์เพื่อเปลี่ยน)",
+    "test": "ทดสอบการเชื่อมต่อ",
+    "testOk": "เชื่อมต่อแล้วในชื่อ {{name}} ใน workspace {{workspace}}",
+    "notionPrivacy": "สิ่งที่ AI อ่านจากและเขียนไป Notion จะออกจากเครื่องนี้ (ไปที่ Notion) Secret เก็บไว้ในแอปนี้และไม่แสดงให้โมเดลเห็น"
   }
 }

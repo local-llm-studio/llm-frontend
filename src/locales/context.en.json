@@ -234,6 +234,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.content": {
+    "where": "Agent approval / tool-call card: row label, the full text sent to Notion",
+    "element": "label",
+    "maxLength": 36
+  },
   "agent.preview.cwd": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -289,6 +294,16 @@
     "element": "label",
     "maxLength": 40
   },
+  "agent.preview.page": {
+    "where": "Agent approval / tool-call card: row label, a Notion page id",
+    "element": "label",
+    "maxLength": 20
+  },
+  "agent.preview.parent": {
+    "where": "Agent approval / tool-call card: row label, the Notion page or database a new page goes under",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.path": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -304,6 +319,11 @@
     "element": "label",
     "maxLength": 23
   },
+  "agent.preview.service": {
+    "where": "Agent approval / tool-call card: row label, the outside service",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.size_bytes": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -313,6 +333,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 32
+  },
+  "agent.preview.title": {
+    "where": "Agent approval / tool-call card: row label, title of the new Notion page",
+    "element": "label",
+    "maxLength": 40
   },
   "agent.preview.url": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -613,6 +638,26 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 20
+  },
+  "agent.tools.notion_append": {
+    "where": "Agent mode: tool name on cards, the approval dialog and Settings",
+    "element": "button",
+    "maxLength": 32
+  },
+  "agent.tools.notion_create_page": {
+    "where": "Agent mode: tool name on cards, the approval dialog and Settings",
+    "element": "button",
+    "maxLength": 32
+  },
+  "agent.tools.notion_read_page": {
+    "where": "Agent mode: tool name on cards, the approval dialog and Settings",
+    "element": "button",
+    "maxLength": 29
+  },
+  "agent.tools.notion_search": {
+    "where": "Agent mode: tool name on cards, the approval dialog and Settings",
+    "element": "button",
+    "maxLength": 21
   },
   "agent.tools.open_app": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -1609,6 +1654,56 @@
     "element": "button",
     "maxLength": 20
   },
+  "connectors.intro": {
+    "where": "Settings > Connectors: explanation under the title",
+    "element": "description",
+    "maxLength": 253
+  },
+  "connectors.notionPrivacy": {
+    "where": "Settings > Connectors: privacy warning",
+    "element": "description",
+    "maxLength": 240
+  },
+  "connectors.notionStep1": {
+    "where": "Settings > Connectors: Notion setup step 1",
+    "element": "text",
+    "maxLength": 240
+  },
+  "connectors.notionStep2": {
+    "where": "Settings > Connectors: Notion setup step 2",
+    "element": "text",
+    "maxLength": 240
+  },
+  "connectors.notionStep3": {
+    "where": "Settings > Connectors: Notion setup step 3",
+    "element": "text",
+    "maxLength": 88
+  },
+  "connectors.notionToken": {
+    "where": "Settings > Connectors: field for the Notion token",
+    "element": "placeholder",
+    "maxLength": 40
+  },
+  "connectors.test": {
+    "where": "Settings > Connectors: button that checks the saved Notion token",
+    "element": "button",
+    "maxLength": 24
+  },
+  "connectors.testOk": {
+    "where": "Settings > Connectors: result of a successful test",
+    "element": "status",
+    "maxLength": 85
+  },
+  "connectors.title": {
+    "where": "Settings > Connectors: card title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "connectors.tokenSaved": {
+    "where": "Settings > Connectors: token field when a token is saved",
+    "element": "placeholder",
+    "maxLength": 48
+  },
   "dataFolder.change": {
     "where": "Settings > Data folder dialog",
     "element": "button",
@@ -2369,6 +2464,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.NOTION_BAD_ID": {
+    "where": "Error: the model gave something that is not a Notion page id",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOTION_FAILED": {
+    "where": "Error from the Notion connector",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.NO_TRAINING_RECORDS": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2581,6 +2686,26 @@
   },
   "errors.reasons.not_in_list": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.notion_http": {
+    "where": "Error reason: Notion answered with an HTTP error",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.notion_network": {
+    "where": "Error reason: no connection to Notion",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.notion_not_shared": {
+    "where": "Error reason: Notion answered 404",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.notion_token": {
+    "where": "Error reason: Notion refused the token",
     "element": "error",
     "maxLength": 240
   },
@@ -6327,6 +6452,11 @@
   "settings.tabs.agent": {
     "where": "Settings page",
     "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.connectors": {
+    "where": "Settings: tab for outside services (Notion)",
+    "element": "tab",
     "maxLength": 20
   },
   "settings.tabs.data": {

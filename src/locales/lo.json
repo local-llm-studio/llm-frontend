@@ -282,7 +282,8 @@
       "system": "ລະບົບ",
       "agent": "Agent",
       "data": "ຂໍ້ມູນ ແລະ ການສຳຮອງ",
-      "updates": "ອັບເດດ ແລະ ກ່ຽວກັບ"
+      "updates": "ອັບເດດ ແລະ ກ່ຽວກັບ",
+      "connectors": "ການເຊື່ອມຕໍ່"
     },
     "agentSettings": "ການຕັ້ງຄ່າ",
     "about": "ກ່ຽວກັບ",
@@ -644,7 +645,12 @@
       "done": "ສຳເລັດ",
       "first_video": "ເປີດວິດີໂອທຳອິດທີ່ພົບ",
       "first_track": "ເປີດເພງທຳອິດທີ່ພົບ",
-      "engine": "ເຄື່ອງມືຄົ້ນຫາ"
+      "engine": "ເຄື່ອງມືຄົ້ນຫາ",
+      "service": "ບໍລິການ",
+      "parent": "ພາຍໃຕ້ໜ້າ",
+      "title": "ຫົວຂໍ້",
+      "content": "ຂໍ້ຄວາມທີ່ຈະສົ່ງ",
+      "page": "ໜ້າ"
     },
     "tools": {
       "list_dir": "ເບິ່ງລາຍການໃນໂຟນເດີ",
@@ -668,7 +674,11 @@
       "youtube_play": "ຫຼິ້ນໃນ YouTube",
       "spotify_play": "ຫຼິ້ນໃນ Spotify",
       "web_results": "ຊອກລິ້ງໃນເວັບ",
-      "maps_link": "ລິ້ງ Google Maps"
+      "maps_link": "ລິ້ງ Google Maps",
+      "notion_search": "ຄົ້ນຫາໃນ Notion",
+      "notion_read_page": "ອ່ານໜ້າ Notion",
+      "notion_create_page": "ສ້າງໜ້າ Notion",
+      "notion_append": "ເພີ່ມໃສ່ໜ້າ Notion"
     },
     "settingsTitle": "ໂໝດ Agent",
     "settingsIntro": "ໃຫ້ໂມເດວເຮັດວຽກໃນເຄື່ອງນີ້ໄດ້ ໂມເດວເຮັດໄດ້ພຽງສະເໜີ ແອັບຈະກວດທຸກການເຮັດວຽກ ແລະ ຖາມທ່ານກ່ອນເຮັດສິ່ງສຳຄັນ",
@@ -1837,7 +1847,11 @@
       "search_nothing": "ບໍ່ພົບໜ້າເວັບຈາກການຄົ້ນຫາໃດເລີຍ.",
       "checksum": "ໄຟລ໌ທີ່ດາວໂຫຼດບໍ່ກົງກັບທີ່ເຜີຍແຜ່ (checksum) ຈຶ່ງບໍ່ເກັບໄວ້. ລອງໃໝ່ພາຍຫຼັງ.",
       "download_http": "ເຊີບເວີດາວໂຫຼດຕອບກັບດ້ວຍ {{http}}.",
-      "download_network": "ເຊື່ອມຕໍ່ເຊີບເວີດາວໂຫຼດບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ."
+      "download_network": "ເຊື່ອມຕໍ່ເຊີບເວີດາວໂຫຼດບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
+      "notion_token": "ກວດ integration secret ໃນ ການຕັ້ງຄ່າ > ການເຊື່ອມຕໍ່.",
+      "notion_not_shared": "ບໍ່ພົບໜ້ານີ້, ຫຼື ບໍ່ໄດ້ແບ່ງປັນໃຫ້ integration (⋯ > Connections ໃນ Notion).",
+      "notion_network": "ເຊື່ອມຕໍ່ Notion ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
+      "notion_http": "Notion ຕອບ {{http}}: {{detail}}"
     },
     "NOT_A_FOLDER": "ນີ້ບໍ່ແມ່ນໂຟນເດີ: {{path}}",
     "NOT_A_FILE": "ນີ້ບໍ່ແມ່ນໄຟລ໌: {{path}}",
@@ -1973,7 +1987,9 @@
     "PYTHON_DOWNLOAD_BUSY": "ກຳລັງດາວໂຫຼດ Python ຢູ່ແລ້ວ.",
     "PYTHON_NOT_INSTALLED": "ຍັງບໍ່ໄດ້ດາວໂຫຼດ Python (ການຕັ້ງຄ່າ > ລະບົບ).",
     "PROMPT_NOT_FOUND": "ຄຳສັ່ງນີ້ບໍ່ມີແລ້ວ.",
-    "PROMPTS_FULL": "ຄັງຄຳສັ່ງເຕັມແລ້ວ ({{limit}} ຄຳສັ່ງ). ລຶບບາງອັນກ່ອນ."
+    "PROMPTS_FULL": "ຄັງຄຳສັ່ງເຕັມແລ້ວ ({{limit}} ຄຳສັ່ງ). ລຶບບາງອັນກ່ອນ.",
+    "NOTION_FAILED": "Notion ບໍ່ຕອບ. {{reasonText}}",
+    "NOTION_BAD_ID": "ນີ້ບໍ່ແມ່ນ id ຫຼື ລິ້ງຂອງໜ້າ Notion: {{value}}"
   },
   "folders": {
     "new": "ໂຟນເດີໃໝ່",
@@ -2131,5 +2147,17 @@
     "name": "ຊື່",
     "text": "ຄຳສັ່ງ",
     "textPlaceholder": "ເຊັ່ນ: ແປຂໍ້ຄວາມລຸ່ມນີ້ເປັນພາສາລາວ, ຮັກສາຊື່ໄວ້ຄືເກົ່າ:"
+  },
+  "connectors": {
+    "title": "ການເຊື່ອມຕໍ່",
+    "intro": "ບໍລິການພາຍນອກທີ່ AI ໃຊ້ໄດ້ໃນ Agent mode. ການອ່ານຈະຖາມກ່ອນ ຫຼັງຈາກແຊັດໄດ້ອ່ານໄຟລ໌ ຫຼື ໜ້າເວັບແລ້ວ; ການຂຽນຖາມທຸກຄັ້ງ. ບໍ່ມີການລຶບ.",
+    "notionStep1": "ທີ່ notion.so/my-integrations ສ້າງ internal integration ແລ້ວສຳເນົາ secret ຂອງມັນ.",
+    "notionStep2": "ໃນ Notion ເປີດແຕ່ລະໜ້າທີ່ AI ໃຊ້ໄດ້, ແລ້ວ ⋯ > Connections > ເພີ່ມ integration. ມັນເຫັນສະເພາະໜ້າເຫຼົ່ານັ້ນ.",
+    "notionStep3": "ວາງ secret ບ່ອນນີ້, ບັນທຶກ, ແລ້ວກົດ ທົດສອບການເຊື່ອມຕໍ່.",
+    "notionToken": "Notion integration secret",
+    "tokenSaved": "ບັນທຶກ Secret ແລ້ວ (ພິມເພື່ອປ່ຽນ)",
+    "test": "ທົດສອບການເຊື່ອມຕໍ່",
+    "testOk": "ເຊື່ອມຕໍ່ແລ້ວໃນນາມ {{name}} ໃນ workspace {{workspace}}.",
+    "notionPrivacy": "ສິ່ງທີ່ AI ອ່ານຈາກ ແລະ ຂຽນໄປ Notion ຈະອອກຈາກເຄື່ອງນີ້ (ໄປ Notion). Secret ເກັບໄວ້ໃນແອັບນີ້ ແລະ ບໍ່ສະແດງໃຫ້ໂມເດວເຫັນ."
   }
 }
