@@ -2529,6 +2529,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.search_nothing": {
+    "where": "Error reason: none of the research searches returned a page",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.slow_pattern": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2981,6 +2986,11 @@
   },
   "errors.WEB_SEARCH_FAILED": {
     "where": "Error text on a failed Find web links tool card",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.WEB_SEARCH_OFF": {
+    "where": "Error when deep research is asked in a chat without web search",
     "element": "error",
     "maxLength": 240
   },
@@ -8783,6 +8793,26 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 34
+  },
+  "web.research": {
+    "where": "Chat composer: toggle button (telescope icon) that makes the next question a deep web research with a report",
+    "element": "button",
+    "maxLength": 47
+  },
+  "web.researchPlan": {
+    "where": "Chat: status pill while the model plans its web searches",
+    "element": "status",
+    "maxLength": 60
+  },
+  "web.researchRead": {
+    "where": "Chat: status pill while the model takes notes from one web page",
+    "element": "status",
+    "maxLength": 92
+  },
+  "web.researchSearch": {
+    "where": "Chat: status pill during one of the planned web searches",
+    "element": "status",
+    "maxLength": 82
   },
   "web.searchedFor": {
     "where": "Sources list under an answer: the web search text that was used",

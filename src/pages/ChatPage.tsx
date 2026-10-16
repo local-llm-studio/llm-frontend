@@ -1,4 +1,4 @@
-import { ArrowDown, PanelRight, PanelRightClose, Square } from "lucide-react";
+import { ArrowDown, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
@@ -49,6 +49,7 @@ export function ChatPage() {
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
+  const [research, setResearch] = useState(false); // Phase 11: the next question is a deep research
   // The text came (partly) from speech: Agent mode treats such turns more strictly.
   const [fromVoice, setFromVoice] = useState(false);
   const files = useComposerFiles();
@@ -133,8 +134,9 @@ export function ChatPage() {
     setDraft("");
     setFromVoice(false);
     setAtBottom(true); // show the new question and its answer
-    void stream.send(chatId, text, voice || fromVoice ? "voice" : "text", files.ids);
+    void stream.send(chatId, text, voice || fromVoice ? "voice" : "text", files.ids, research && !!data?.use_web);
     files.clear();
+    setResearch(false);
   };
 
   // A transcript is added to what is already typed; with "Send after speaking" it is sent.
@@ -248,6 +250,15 @@ export function ChatPage() {
             {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
           </Pill>
         )}
+        {streamingHere && stream.researching && (
+          <Pill tone="warn" className="self-start" role="status">
+            {stream.researching.step === "plan"
+              ? t("web.researchPlan")
+              : stream.researching.step === "search"
+                ? t("web.researchSearch", { n: stream.researching.n, total: stream.researching.total, query: stream.researching.query })
+                : t("web.researchRead", { n: stream.researching.n, total: stream.researching.total, title: stream.researching.title })}
+          </Pill>
+        )}
         {streamingHere && stream.searchingWeb && (
           <Pill tone="warn" className="self-start" role="status">
             {stream.searchingWeb.query ? t("web.searchingFor", { query: stream.searchingWeb.query }) : t("web.searching")}
@@ -332,6 +343,16 @@ export function ChatPage() {
             }}
           />
           <AttachButton onFiles={files.add} disabled={!chatId} />
+          {data?.use_web && (
+            <IconButton
+              label={t("web.research")}
+              pressed={research}
+              className="size-9"
+              onClick={() => setResearch((v) => !v)}
+            >
+              <Telescope aria-hidden />
+            </IconButton>
+          )}
           <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
             // in the send button's place, like LM Studio: a square stop icon

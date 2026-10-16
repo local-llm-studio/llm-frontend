@@ -1830,7 +1830,8 @@
       "spotify_http": "Spotify answered with error {{http}}.",
       "locked": "This folder is always protected.",
       "search_network": "The search engine could not be reached. Check the internet connection.",
-      "search_http": "The search engine answered with {{http}}; it may be limiting searches. Try again in a few minutes."
+      "search_http": "The search engine answered with {{http}}; it may be limiting searches. Try again in a few minutes.",
+      "search_nothing": "No search found any page."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -1960,7 +1961,8 @@
     "TASK_NOT_RUNNING": "This task is not running.",
     "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent.",
     "SPOTIFY_FAILED": "Spotify did not answer the search. {{reasonText}}",
-    "WEB_SEARCH_FAILED": "The web search did not work. {{reasonText}}"
+    "WEB_SEARCH_FAILED": "The web search did not work. {{reasonText}}",
+    "WEB_SEARCH_OFF": "Turn on \"Search the web\" for this chat first (chat settings)."
   },
   "folders": {
     "new": "New folder",
@@ -2057,6 +2059,10 @@
     "useInChatHint": "Before answering, the model writes a search, reads the first pages found and cites them [1]. Only the search text is sent (to DuckDuckGo).",
     "searching": "Writing a web search…",
     "searchingFor": "Searching the web: {{query}}",
-    "searchedFor": "Searched the web for: {{query}}"
+    "searchedFor": "Searched the web for: {{query}}",
+    "research": "Deep research (next question)",
+    "researchPlan": "Deep research: planning the searches…",
+    "researchSearch": "Deep research: search {{n}} of {{total}}: {{query}}",
+    "researchRead": "Deep research: reading page {{n}} of {{total}}: {{title}}"
   }
 }

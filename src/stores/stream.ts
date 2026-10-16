@@ -21,6 +21,8 @@ interface StreamState {
   summarizing: boolean;
   /** Web search before the reply (Phase 11): the search text once the model wrote it. */
   searchingWeb: { query: string } | null;
+  /** Deep research step (Phase 11 item 84): plan, search n/total (query), read n/total (title). */
+  researching: { step: "plan" | "search" | "read"; query?: string; title?: string; n?: number; total?: number } | null;
   /** Lao pivot translation step in progress, if any. */
   translating: "question" | "answer" | null;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
@@ -30,7 +32,13 @@ interface StreamState {
   /** Agent mode: calls waiting for the user's decision (the confirmation dialog). */
   pending: PendingCall[];
   controller: AbortController | null;
-  send: (chatId: string, content: string, source?: "text" | "voice", attachmentIds?: string[]) => Promise<void>;
+  send: (
+    chatId: string,
+    content: string,
+    source?: "text" | "voice",
+    attachmentIds?: string[],
+    research?: boolean,
+  ) => Promise<void>;
   /** The dialog answered (or the call ended some other way): stop showing it. */
   dismissPending: (callId: string) => void;
   regenerate: (chatId: string, messageId: string) => Promise<void>;
@@ -62,6 +70,7 @@ export const useStream = create<StreamState>((set, get) => {
       thinkingSince: null,
       summarizing: false,
       searchingWeb: null,
+      researching: null,
       translating: null,
       startError: null,
       agent: null,
@@ -89,6 +98,7 @@ export const useStream = create<StreamState>((set, get) => {
           thinkingSince: null,
           summarizing: false,
           searchingWeb: null,
+          researching: null,
           translating: null,
           agent: null,
           pending: [],
@@ -106,6 +116,7 @@ export const useStream = create<StreamState>((set, get) => {
               assistant: d.assistant_message,
               summarizing: false,
               searchingWeb: null,
+              researching: null,
               translating: null,
               agent: d.agent ?? null,
             }),
@@ -136,6 +147,7 @@ export const useStream = create<StreamState>((set, get) => {
           },
           onSummarizing: () => set({ summarizing: true }),
           onSearchingWeb: (query) => set({ searchingWeb: { query } }),
+          onResearching: (step) => set({ researching: step }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),
           onTranslating: (step) => set({ translating: step }),
@@ -169,13 +181,19 @@ export const useStream = create<StreamState>((set, get) => {
     thinkingSince: null,
     summarizing: false,
     searchingWeb: null,
+    researching: null,
     translating: null,
     startError: null,
     agent: null,
     pending: [],
     controller: null,
-    send: (chatId, content, source = "text", attachmentIds = []) =>
-      run(chatId, `/api/chats/${chatId}/messages`, { content, source, attachment_ids: attachmentIds }),
+    send: (chatId, content, source = "text", attachmentIds = [], research = false) =>
+      run(chatId, `/api/chats/${chatId}/messages`, {
+        content,
+        source,
+        attachment_ids: attachmentIds,
+        ...(research ? { research: true } : {}),
+      }),
     dismissPending: (callId) => set({ pending: get().pending.filter((p) => p.id !== callId) }),
     regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
     continueReply: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/continue`),
