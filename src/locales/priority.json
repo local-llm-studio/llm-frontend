@@ -1416,6 +1416,8 @@
   "tasks.undoAllHint": "P2",
   "tasks.undoneAll": "P2",
   "tasks.undoneSome": "P2",
+  "think.off": "P2",
+  "think.on": "P2",
   "trainBase.downloaded": "P2",
   "trainBase.downloadedShort": "P2",
   "trainBase.findHint": "P2",

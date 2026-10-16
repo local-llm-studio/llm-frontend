@@ -7084,6 +7084,16 @@
     "element": "message",
     "maxLength": 68
   },
+  "think.off": {
+    "where": "Chat composer: brain toggle while thinking is off (tooltip and screen-reader name)",
+    "element": "button",
+    "maxLength": 85
+  },
+  "think.on": {
+    "where": "Chat composer: brain toggle while the model thinks before answering (tooltip and screen-reader name)",
+    "element": "button",
+    "maxLength": 87
+  },
   "trainBase.downloaded": {
     "where": "Other",
     "element": "label",

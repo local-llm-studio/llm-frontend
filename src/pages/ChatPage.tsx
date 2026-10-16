@@ -1,11 +1,11 @@
-import { ArrowDown, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
+import { ArrowDown, Brain, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
+import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders, useUpdateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
-import type { Message } from "@/api/types";
+import type { ChatParams, Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
 import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
@@ -355,6 +355,7 @@ export function ChatPage() {
             }}
           />
           <AttachButton onFiles={files.add} disabled={!chatId} />
+          {data && <ThinkToggle chatId={data.id} params={data.params} />}
           {data?.use_web && (
             <IconButton
               label={t("web.research")}
@@ -404,5 +405,27 @@ function SummaryDivider({ summary }: { summary: string }) {
       <summary className="cursor-pointer">{t("chat.summaryDivider")}</summary>
       <div className="mt-1.5 whitespace-pre-wrap text-ink wrap-anywhere">{summary}</div>
     </details>
+  );
+}
+
+/** Think first or answer at once (Phase 12 item 90): "off" asks the model not to think, which is
+ * much faster on a small GPU; pressed means the model thinks first (its own way). */
+function ThinkToggle({ chatId, params }: { chatId: string; params: ChatParams }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chatId);
+  const thinks = params.think !== "off";
+  return (
+    <IconButton
+      label={t(thinks ? "think.on" : "think.off")}
+      pressed={thinks}
+      className="size-9"
+      onClick={() => {
+        const rest = { ...params };
+        delete rest.think;
+        update.mutate({ params: thinks ? { ...rest, think: "off" } : rest });
+      }}
+    >
+      <Brain aria-hidden />
+    </IconButton>
   );
 }

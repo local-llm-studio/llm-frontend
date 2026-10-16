@@ -2122,5 +2122,9 @@
     "excel_other": "{{count}} tables as Excel (.xlsx)",
     "csv_one": "Table as CSV",
     "csv_other": "{{count}} tables as CSV"
+  },
+  "think": {
+    "on": "Thinks first (slower, deeper). Click to answer at once",
+    "off": "Answers at once (faster). Click to let it think first"
   }
 }

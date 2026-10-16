@@ -49,6 +49,8 @@ export interface ChatParams {
   temperature?: number;
   max_tokens?: number;
   num_ctx?: number;
+  /** Phase 12: "off" asks the model to answer without thinking first */
+  think?: "off";
 }
 
 export interface ChatSummary {
