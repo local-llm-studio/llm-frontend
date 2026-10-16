@@ -274,6 +274,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.replacements": {
+    "where": "Agent approval dialog: how many places an edit changes",
+    "element": "label",
+    "maxLength": 23
+  },
   "agent.preview.size_bytes": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -458,6 +463,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "label",
     "maxLength": 40
+  },
+  "agent.tools.edit_file": {
+    "where": "Agent: name of the edit_file tool on tool-call cards and in the approval dialog",
+    "element": "label",
+    "maxLength": 31
   },
   "agent.tools.find_files": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -1644,6 +1654,26 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.EDIT_AMBIGUOUS": {
+    "where": "Agent tool error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.EDIT_FILE_CHANGED": {
+    "where": "Agent tool error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.EDIT_NO_MATCH": {
+    "where": "Agent tool error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.EDIT_NOT_READ": {
+    "where": "Agent tool error",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.EMBED_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1692,6 +1722,11 @@
   "errors.FILE_NOT_TEXT": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.FILE_NOT_UTF8": {
+    "where": "Agent tool error",
+    "element": "message",
     "maxLength": 240
   },
   "errors.FILE_TOO_LARGE": {

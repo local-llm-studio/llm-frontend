@@ -622,7 +622,8 @@
       "size_bytes": "Size (bytes)",
       "diff": "Changes",
       "timeout_seconds": "Time limit (seconds)",
-      "names": "Files"
+      "names": "Files",
+      "replacements": "Places changed"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -640,7 +641,8 @@
       "delete": "Delete to the Recycle Bin",
       "run_command": "Run a command",
       "web_fetch": "Fetch a web page",
-      "grep_files": "Search inside files"
+      "grep_files": "Search inside files",
+      "edit_file": "Edit part of a file"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -1882,7 +1884,12 @@
     "VOICE_EVAL_NOT_FINISHED": "Finish the test first.",
     "CANNOT_CONTINUE": "This answer cannot be continued. Only a stopped answer from LM Studio can be, and not in Agent mode or with Lao pivot translation.",
     "FOLDER_NOT_FOUND": "That folder no longer exists.",
-    "TRAINING_RISKS_UNCONFIRMED": "This run has risks ({{codes}}). Read them and tick that you want to train anyway."
+    "TRAINING_RISKS_UNCONFIRMED": "This run has risks ({{codes}}). Read them and tick that you want to train anyway.",
+    "EDIT_NOT_READ": "The model must read {{path}} first (in this conversation) before it can edit it.",
+    "EDIT_FILE_CHANGED": "{{path}} changed after the model read it, so it was not edited. The model must read it again.",
+    "EDIT_NO_MATCH": "The text to change was not found in {{path}}.",
+    "EDIT_AMBIGUOUS": "The text to change appears {{count}} times in {{path}}; the edit must name one place (or change all).",
+    "FILE_NOT_UTF8": "{{path}} is not a UTF-8 text file, so it is not edited (it would change its encoding)."
   },
   "folders": {
     "new": "New folder",
