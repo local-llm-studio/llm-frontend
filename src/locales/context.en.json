@@ -534,6 +534,26 @@
     "element": "button",
     "maxLength": 23
   },
+  "agent.undo": {
+    "where": "Agent tool-call card: button that puts back what a file change did",
+    "element": "button",
+    "maxLength": 26
+  },
+  "agent.undoHint": {
+    "where": "Agent tool-call card: tooltip of Undo",
+    "element": "tooltip",
+    "maxLength": 130
+  },
+  "agent.undone": {
+    "where": "Agent tool-call card: badge on a change that was undone",
+    "element": "label",
+    "maxLength": 20
+  },
+  "agent.undoPruned": {
+    "where": "Agent tool-call card: note when the snapshot was pruned",
+    "element": "message",
+    "maxLength": 240
+  },
   "agent.useInChat": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -2209,6 +2229,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.SNAPSHOT_FAILED": {
+    "where": "Agent tool error",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.STREAM_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2322,6 +2347,31 @@
   "errors.TTS_UROMAN_REQUIRED": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.UNDO_ALREADY_DONE": {
+    "where": "Undo error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.UNDO_FILE_CHANGED": {
+    "where": "Undo error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.UNDO_NOT_AVAILABLE": {
+    "where": "Undo error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.UNDO_PRUNED": {
+    "where": "Undo error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.UNDO_UNSUPPORTED": {
+    "where": "Undo error",
+    "element": "message",
     "maxLength": 240
   },
   "errors.UNKNOWN": {

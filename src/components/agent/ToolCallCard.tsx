@@ -1,7 +1,9 @@
-import { Wrench } from "lucide-react";
+import { Undo2, Wrench } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { ToolCallRecord } from "@/api/agent";
-import { errorText } from "@/api/client";
+import { type ToolCallRecord, useUndoCall } from "@/api/agent";
+import { errorMessage, errorText } from "@/api/client";
+import { Button } from "@/components/ui/button";
+import { Pill } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
 import { ArgsBlock, PreviewList, StatusPill, TierPill, toolName } from "./parts";
 
@@ -15,6 +17,7 @@ export function ToolCallCard({ call, header }: { call: ToolCallRecord; header?: 
         <span className="font-semibold">{toolName(t, call.tool)}</span>
         <TierPill tier={call.tier} />
         <StatusPill status={call.status} />
+        {call.undo === "undone" && <Pill>{t("agent.undone")}</Pill>}
         {header}
       </summary>
       <div className="grid gap-2 border-t border-line px-2.5 py-2">
@@ -29,6 +32,8 @@ export function ToolCallCard({ call, header }: { call: ToolCallRecord; header?: 
             </pre>
           </div>
         )}
+        {call.undo === "available" && <UndoButton callId={call.id} />}
+        {call.undo === "unavailable" && <p className="text-xs text-mute wrap-anywhere">{t("agent.undoPruned")}</p>}
         <div className="flex flex-wrap gap-x-3 text-xs text-mute">
           {call.decision && <span>{t(`agent.decidedBy.${call.decision}`)}</span>}
           {call.source === "voice" && <span>{t("agent.fromVoice")}</span>}
@@ -39,5 +44,20 @@ export function ToolCallCard({ call, header }: { call: ToolCallRecord; header?: 
         </div>
       </div>
     </details>
+  );
+}
+
+/** Put back what this finished file change did (only rendered when it can be undone). */
+function UndoButton({ callId }: { callId: string }) {
+  const { t } = useTranslation();
+  const undo = useUndoCall();
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button size="sm" disabled={undo.isPending} title={t("agent.undoHint")} onClick={() => undo.mutate(callId)}>
+        <Undo2 aria-hidden className="size-3.5" />
+        {t("agent.undo")}
+      </Button>
+      {undo.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, undo.error)}</span>}
+    </div>
   );
 }

@@ -674,7 +674,11 @@
     "runCommand": "Run commands",
     "runCommandWarning": "A command can do almost anything your Windows account can. Turn this on only if you will read every command before allowing it.",
     "runCommandHint": "Every command asks you first, runs without a shell inside an allowed folder, and stops after its time limit (at most 2 minutes).",
-    "costHint": "Every message also sends the tool descriptions ({{chars}} characters, about {{tokens}} tokens, an estimate), so replies start later. Turn it on only when the model should use tools."
+    "costHint": "Every message also sends the tool descriptions ({{chars}} characters, about {{tokens}} tokens, an estimate), so replies start later. Turn it on only when the model should use tools.",
+    "undo": "Undo this change",
+    "undoHint": "Puts the file back as it was before this step. Refused if the file changed since.",
+    "undone": "Undone",
+    "undoPruned": "This change can no longer be undone: its old content was removed to save space."
   },
   "activity": {
     "title": "Agent activity",
@@ -1889,7 +1893,13 @@
     "EDIT_FILE_CHANGED": "{{path}} changed after the model read it, so it was not edited. The model must read it again.",
     "EDIT_NO_MATCH": "The text to change was not found in {{path}}.",
     "EDIT_AMBIGUOUS": "The text to change appears {{count}} times in {{path}}; the edit must name one place (or change all).",
-    "FILE_NOT_UTF8": "{{path}} is not a UTF-8 text file, so it is not edited (it would change its encoding)."
+    "FILE_NOT_UTF8": "{{path}} is not a UTF-8 text file, so it is not edited (it would change its encoding).",
+    "UNDO_NOT_AVAILABLE": "There is nothing to undo for this step.",
+    "UNDO_ALREADY_DONE": "This change was already undone.",
+    "UNDO_FILE_CHANGED": "{{path}} changed after this step, so it was not undone (that would lose the newer changes).",
+    "UNDO_PRUNED": "The old content of {{path}} was removed to save space, so this change cannot be undone.",
+    "UNDO_UNSUPPORTED": "A copied folder can be undone only with the agent extra installed (it goes to the Recycle Bin).",
+    "SNAPSHOT_FAILED": "The current content of {{path}} could not be saved for undo, so the change was not made."
   },
   "folders": {
     "new": "New folder",

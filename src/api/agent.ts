@@ -31,6 +31,8 @@ export interface ToolCallRecord {
   created_at: string;
   /** Activity page only. */
   chat_title?: string;
+  /** A finished file change (T2): can it be undone ("unavailable": its old content was pruned)? */
+  undo?: "available" | "undone" | "unavailable" | null;
 }
 
 /** A call waiting for the user (SSE tool_pending). */
@@ -135,6 +137,18 @@ export function useAgentCalls(filters: CallFilters, limit = 100) {
 }
 
 export const exportCalls = (filters: CallFilters) => api<FilePayload>(`/api/agent/calls/export${query(filters)}`);
+
+/** Put back what a finished file change did (a user action; refused if the file changed since). */
+export function useUndoCall() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api<{ undone: boolean }>(`/api/agent/calls/${id}/undo`, { method: "POST" }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["agent-calls"] });
+      void qc.invalidateQueries({ queryKey: ["chat"] });
+    },
+  });
+}
 
 export function useClearCalls() {
   const qc = useQueryClient();

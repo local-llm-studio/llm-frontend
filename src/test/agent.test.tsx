@@ -274,3 +274,31 @@ describe("Activity page", () => {
     );
   });
 });
+
+describe("undo a file change", () => {
+  it("offers Undo only for a change that can be undone, and calls the API", async () => {
+    const { ToolCallCard } = await import("@/components/agent/ToolCallCard");
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push(`${init?.method ?? "GET"} ${url}`);
+        return new Response(JSON.stringify({ undone: true }));
+      }),
+    );
+    const qc = new QueryClient();
+    const view = render(
+      <QueryClientProvider client={qc}>
+        <ToolCallCard call={record({ id: "w1", tool: "write_file", tier: "T2", status: "done", undo: "available" })} />
+        <ToolCallCard call={record({ id: "w2", tool: "write_file", tier: "T2", status: "done", undo: "undone" })} />
+        <ToolCallCard call={record({ id: "w3", tool: "write_file", tier: "T2", status: "done", undo: "unavailable" })} />
+      </QueryClientProvider>,
+    );
+    const buttons = view.getAllByRole("button", { name: "Undo this change" });
+    expect(buttons).toHaveLength(1);
+    expect(view.getByText("Undone")).toBeInTheDocument();
+    expect(view.getByText(/can no longer be undone/)).toBeInTheDocument();
+    fireEvent.click(buttons[0]);
+    await waitFor(() => expect(calls).toContain("POST /api/agent/calls/w1/undo"));
+  });
+});
