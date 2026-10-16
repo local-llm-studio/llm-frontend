@@ -73,6 +73,8 @@ export interface ChatSummary {
   use_knowledge: boolean;
   /** Search the web before answering (pages are sent to the model as untrusted sources). */
   use_web: boolean;
+  /** Phase 12: not listed, searched or saved to files; no memories; deleted when left */
+  temporary?: boolean;
   /** Agent mode: the model may propose tool calls (off by default). */
   agent_mode: boolean;
   /** Approved long-term memories go into this chat's system prompt. */

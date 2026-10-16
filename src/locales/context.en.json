@@ -1329,6 +1329,11 @@
     "element": "placeholder",
     "maxLength": 80
   },
+  "chatList.temporary": {
+    "where": "Chat list header: icon button that starts a temporary chat (tooltip and screen-reader name)",
+    "element": "button",
+    "maxLength": 52
+  },
   "chatMenu.delete": {
     "where": "Chat list, … menu of a chat",
     "element": "button",
@@ -1423,6 +1428,11 @@
     "where": "Chat page, header and empty state",
     "element": "label",
     "maxLength": 92
+  },
+  "chat.temporaryNotice": {
+    "where": "Chat page: notice above the message box in a temporary chat",
+    "element": "status",
+    "maxLength": 240
   },
   "chat.toBottom": {
     "where": "Chat page: round ↓ button shown when the user has scrolled up (tooltip and screen-reader name)",

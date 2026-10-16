@@ -68,7 +68,8 @@
       "thisWeek": "This week",
       "older": "Older"
     },
-    "more": "Import and export"
+    "more": "Import and export",
+    "temporary": "Temporary chat (leaves no trace)"
   },
   "chatMenu": {
     "label": "Actions for {{title}}",
@@ -120,7 +121,8 @@
     "previewReload": "Reload",
     "previewClose": "Close preview",
     "citation": "Source {{n}}",
-    "followups": "Suggested questions"
+    "followups": "Suggested questions",
+    "temporaryNotice": "Temporary chat: it is not saved, not listed or searched, and uses no memories. It is deleted when you open another chat."
   },
   "composer": {
     "label": "Message",

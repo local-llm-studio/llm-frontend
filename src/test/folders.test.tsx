@@ -78,3 +78,14 @@ describe("chat folders", () => {
     await waitFor(() => expect(calls.find((c) => c.url === "/api/folders/f2")?.body).toEqual({ name: "Thai docs" }));
   });
 });
+
+describe("temporary chat (Phase 12 item 94)", () => {
+  it("starts a temporary chat from the list header", async () => {
+    const calls = stub();
+    renderList();
+    fireEvent.click(await screen.findByRole("button", { name: "Temporary chat (leaves no trace)" }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/chats" && c.method === "POST")?.body).toEqual({ temporary: true }),
+    );
+  });
+});

@@ -1,4 +1,4 @@
-import { FolderPlus, Search, SquarePen } from "lucide-react";
+import { FolderPlus, Ghost, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
@@ -36,6 +36,7 @@ export function ChatList() {
   const searching = query.trim().length > 0;
 
   const newChat = () => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
+  const newTemporary = () => create.mutate({ temporary: true }, { onSuccess: (c) => selectChat(c.id) });
   const folders = useFolders();
   const createFolder = useCreateFolder();
   const [renamingFolder, setRenamingFolder] = useState<string | null>(null);
@@ -105,6 +106,9 @@ export function ChatList() {
             disabled={create.isPending}
           >
             <SquarePen aria-hidden />
+          </IconButton>
+          <IconButton label={t("chatList.temporary")} onClick={newTemporary} disabled={create.isPending}>
+            <Ghost aria-hidden />
           </IconButton>
         </div>
         <div className="relative">

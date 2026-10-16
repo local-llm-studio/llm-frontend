@@ -1,8 +1,9 @@
 import { ArrowDown, Brain, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders, useUpdateChat } from "@/api/chats";
-import { errorMessage } from "@/api/client";
+import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { ChatParams, Message } from "@/api/types";
@@ -77,6 +78,20 @@ export function ChatPage() {
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
   const lastText = messages.at(-1)?.content;
+
+  // A temporary chat is deleted as soon as another chat is opened (Phase 12 item 94).
+  const temporaryOpen = useRef<string | null>(null);
+  const qc = useQueryClient();
+  useEffect(() => {
+    if (data?.temporary && data.id === chatId) temporaryOpen.current = data.id;
+  }, [data?.temporary, data?.id, chatId]);
+  useEffect(() => {
+    const left = temporaryOpen.current;
+    if (left && left !== chatId) {
+      temporaryOpen.current = null;
+      void api(`/api/chats/${left}`, { method: "DELETE" }).catch(() => undefined).then(() => qc.removeQueries({ queryKey: ["chat", left] }));
+    }
+  }, [chatId, qc]);
 
   const focusId = useUi((s) => s.focusMessageId);
   const focusShown = !!focusId && messages.some((m) => m.id === focusId);
@@ -323,6 +338,11 @@ export function ChatPage() {
           >
             {errorMessage(t, stream.startError)}
           </ErrorBanner>
+        )}
+        {data?.temporary && (
+          <p role="status" className="rounded-md border border-line px-2.5 py-1.5 text-[12.5px] text-mute wrap-anywhere">
+            {t("chat.temporaryNotice")}
+          </p>
         )}
         <VoiceBanner />
         <PendingChips files={files.files} onRemove={files.remove} />
