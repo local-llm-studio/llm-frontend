@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 
-/** Settings › General: the prompt library (Phase 12 item 95). */
-export function PromptsCard() {
+/** The prompt library (Phase 12 item 95), on the Customize page (`bare`: no card title). */
+export function PromptsCard({ bare = false }: { bare?: boolean }) {
   const { t } = useTranslation();
   const prompts = usePrompts().data ?? [];
   const { save, remove } = usePromptActions();
@@ -15,7 +15,7 @@ export function PromptsCard() {
 
   return (
     <Card className="grid gap-2 text-[12.5px]">
-      <CardTitle>{t("prompts.title")}</CardTitle>
+      {!bare && <CardTitle>{t("prompts.title")}</CardTitle>}
       <p className="text-mute wrap-anywhere">{t("prompts.intro")}</p>
       <ul className="grid gap-1">
         {prompts.map((p) => (

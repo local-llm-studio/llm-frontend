@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-/** Settings › Connectors (Phase 12 item 100): outside services the agent may use. Notion first. */
-export function ConnectorsCard() {
+/** Setting up Notion (Phase 12 item 100), opened from its card on the Customize page. */
+export function ConnectorsCard({ bare = false }: { bare?: boolean }) {
   const { t } = useTranslation();
   const agent = useAgent();
   const update = useUpdateAgent();
@@ -22,9 +22,9 @@ export function ConnectorsCard() {
 
   return (
     <Card className="grid gap-2 text-[12.5px]">
-      <CardTitle>{t("connectors.title")}</CardTitle>
-      <p className="text-mute wrap-anywhere">{t("connectors.intro")}</p>
-      <h3 className="mt-1 font-semibold">Notion</h3>
+      {!bare && <CardTitle>{t("connectors.title")}</CardTitle>}
+      {!bare && <p className="text-mute wrap-anywhere">{t("connectors.intro")}</p>}
+      {!bare && <h3 className="mt-1 font-semibold">Notion</h3>}
       <ol className="list-decimal pl-5 text-mute wrap-anywhere">
         <li>{t("connectors.notionStep1")}</li>
         <li>{t("connectors.notionStep2")}</li>

@@ -31,7 +31,8 @@ type Draft = Omit<ScheduleInfo, "id" | "chat_id" | "last_run" | "last_error"> & 
 
 const EMPTY: Draft = { title: "", prompt: "", every: "daily", at_time: "08:00", weekday: 0, provider: "lmstudio", model: "", use_web: true, enabled: true };
 
-export function SchedulesCard() {
+/** Scheduled prompts, on the Customize page (`bare`: no card title). */
+export function SchedulesCard({ bare = false }: { bare?: boolean }) {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const list = useQuery({ queryKey: ["schedules"], queryFn: () => api<ScheduleInfo[]>("/api/schedules") });
@@ -58,7 +59,7 @@ export function SchedulesCard() {
 
   return (
     <Card className="grid gap-2 text-[12.5px]">
-      <CardTitle>{t("schedules.title")}</CardTitle>
+      {!bare && <CardTitle>{t("schedules.title")}</CardTitle>}
       <p className="text-mute wrap-anywhere">{t("schedules.intro")}</p>
       <ul className="grid gap-1.5">
         {(list.data ?? []).map((s) => (

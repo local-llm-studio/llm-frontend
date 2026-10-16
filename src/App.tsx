@@ -23,6 +23,7 @@ import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { DataPage } from "@/pages/DataPage";
+import { CustomizePage } from "@/pages/CustomizePage";
 import { TasksPage } from "@/pages/TasksPage";
 import { VoicesPage } from "@/pages/VoicesPage";
 import { type Page, useUi } from "@/stores/ui";
@@ -95,6 +96,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "data") return <DataPage />;
   if (page === "voices") return <VoicesPage />;
   if (page === "tasks") return <TasksPage />;
+  if (page === "customize") return <CustomizePage />;
   return <SettingsPage />;
 }
 

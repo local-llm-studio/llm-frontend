@@ -1789,6 +1789,86 @@
     "element": "placeholder",
     "maxLength": 48
   },
+  "customize.connect": {
+    "where": "Customize page: + button on a connector card",
+    "element": "button",
+    "maxLength": 26
+  },
+  "customize.connectors.asana": {
+    "where": "Customize page: Asana card description (coming soon)",
+    "element": "description",
+    "maxLength": 61
+  },
+  "customize.connectors.calendar": {
+    "where": "Customize page: Google Calendar card description (coming soon)",
+    "element": "description",
+    "maxLength": 60
+  },
+  "customize.connectors.drive": {
+    "where": "Customize page: Google Drive card description (coming soon)",
+    "element": "description",
+    "maxLength": 68
+  },
+  "customize.connectors.github": {
+    "where": "Customize page: GitHub card description (coming soon)",
+    "element": "description",
+    "maxLength": 95
+  },
+  "customize.connectors.gmail": {
+    "where": "Customize page: Gmail card description (coming soon)",
+    "element": "description",
+    "maxLength": 52
+  },
+  "customize.connectors.m365": {
+    "where": "Customize page: Microsoft 365 card description (coming soon)",
+    "element": "description",
+    "maxLength": 76
+  },
+  "customize.connectors.notion": {
+    "where": "Customize page: Notion card description",
+    "element": "description",
+    "maxLength": 101
+  },
+  "customize.connectors.slack": {
+    "where": "Customize page: Slack card description (coming soon)",
+    "element": "description",
+    "maxLength": 69
+  },
+  "customize.manage": {
+    "where": "Customize page: check button on a connected connector card",
+    "element": "button",
+    "maxLength": 50
+  },
+  "customize.noMatch": {
+    "where": "Customize page: nothing matches the search",
+    "element": "label",
+    "maxLength": 34
+  },
+  "customize.search": {
+    "where": "Customize page: search field over the connector cards",
+    "element": "placeholder",
+    "maxLength": 28
+  },
+  "customize.soon": {
+    "where": "Customize page: badge on a connector not built yet",
+    "element": "status",
+    "maxLength": 20
+  },
+  "customize.tabs.connectors": {
+    "where": "Customize page: tab with the outside services",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "customize.tabs.prompts": {
+    "where": "Customize page: tab with saved prompts",
+    "element": "tab",
+    "maxLength": 23
+  },
+  "customize.tabs.schedules": {
+    "where": "Customize page: tab with scheduled prompts",
+    "element": "tab",
+    "maxLength": 20
+  },
   "dataFolder.change": {
     "where": "Settings > Data folder dialog",
     "element": "button",
@@ -5619,6 +5699,11 @@
     "element": "button",
     "maxLength": 23
   },
+  "nav.customize": {
+    "where": "Navigation rail: full name of the Customize page (connectors, prompts, schedules) and its title",
+    "element": "label",
+    "maxLength": 20
+  },
   "nav.data": {
     "where": "Left icon rail",
     "element": "button",
@@ -5678,6 +5763,11 @@
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
     "element": "label",
     "maxLength": 14
+  },
+  "nav.short.customize": {
+    "where": "Navigation rail: short label under the Customize icon",
+    "element": "label",
+    "maxLength": 20
   },
   "nav.short.data": {
     "where": "Left icon rail",
@@ -6759,11 +6849,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "settings.tabs.connectors": {
-    "where": "Settings: tab for outside services (Notion)",
-    "element": "tab",
-    "maxLength": 20
-  },
   "settings.tabs.data": {
     "where": "Settings page",
     "element": "button",
@@ -6777,11 +6862,6 @@
   "settings.tabs.providers": {
     "where": "Settings page",
     "element": "button",
-    "maxLength": 20
-  },
-  "settings.tabs.schedules": {
-    "where": "Settings: tab for scheduled prompts",
-    "element": "tab",
     "maxLength": 20
   },
   "settings.tabs.system": {

@@ -46,12 +46,14 @@
       "myai": "My AI",
       "data": "Data",
       "voices": "Voices",
-      "tasks": "Tasks"
+      "tasks": "Tasks",
+      "customize": "Customize"
     },
     "myai": "My AI",
     "data": "Training data",
     "voices": "Voices",
-    "tasks": "Agent tasks"
+    "tasks": "Agent tasks",
+    "customize": "Customize"
   },
   "chatList": {
     "label": "Chats",
@@ -286,9 +288,7 @@
       "system": "System",
       "agent": "Agent",
       "data": "Data and backup",
-      "updates": "Updates and about",
-      "connectors": "Connectors",
-      "schedules": "Scheduled"
+      "updates": "Updates and about"
     },
     "agentSettings": "Settings",
     "about": "About",
@@ -1863,7 +1863,7 @@
       "checksum": "A downloaded file was not the published one (checksum), so it was not kept. Try again later.",
       "download_http": "The download server answered with {{http}}.",
       "download_network": "The download server could not be reached. Check the internet connection.",
-      "notion_token": "Check the integration secret in Settings > Connectors.",
+      "notion_token": "Check the integration secret in Customize > Connectors > Notion.",
       "notion_not_shared": "The page was not found, or it is not shared with the integration (⋯ > Connections in Notion).",
       "notion_network": "Notion could not be reached. Check the internet connection.",
       "notion_http": "Notion answered {{http}}: {{detail}}",
@@ -2174,7 +2174,7 @@
     "title": "Prompt library",
     "intro": "Prompts you use often. Type / at the start of the message box (or press the book button) to put one in.",
     "open": "Prompt library",
-    "none": "No saved prompts yet. Add them in Settings > General.",
+    "none": "No saved prompts yet. Add them in Customize > Prompt library.",
     "noMatch": "No prompt matches.",
     "add": "Add a prompt",
     "edit": "Edit",
@@ -2242,5 +2242,27 @@
     "progress": "Downloading {{file}}: {{done}} of {{total}} GB",
     "mode": "Draw a picture (next message)",
     "drawing": "Drawing the picture… (this can take minutes)"
+  },
+  "customize": {
+    "tabs": {
+      "connectors": "Connectors",
+      "prompts": "Prompt library",
+      "schedules": "Scheduled"
+    },
+    "search": "Search connectors",
+    "noMatch": "No connector matches.",
+    "soon": "Coming soon",
+    "connect": "Connect {{name}}",
+    "manage": "{{name}} is connected: settings",
+    "connectors": {
+      "notion": "Search, read and write the Notion pages you share with this app",
+      "github": "Read issues, pull requests and files from your repositories",
+      "drive": "Search and read files in your Google Drive",
+      "gmail": "Search and summarize your emails",
+      "calendar": "See your schedule and upcoming events",
+      "slack": "Read and search Slack channels and messages",
+      "m365": "OneDrive, SharePoint and Outlook files and mail",
+      "asana": "See and update your tasks and projects"
+    }
   }
 }

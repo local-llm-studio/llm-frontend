@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic } from "lucide-react";
+import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -18,6 +18,8 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "review", icon: ClipboardCheck, label: "review" },
       { page: "models", icon: Boxes, label: "models" },
     ],
+    // Phase 12: connectors, the prompt library and scheduled prompts (like Claude's Customize)
+    [{ page: "customize", icon: SlidersHorizontal, label: "customize" }],
   ],
   // building my own AIs, then testing them
   studio: [
