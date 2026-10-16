@@ -1254,6 +1254,8 @@
   "settings.themes.light": "P2",
   "settings.themes.system": "P2",
   "settings.title": "P2",
+  "settings.webSearch": "P2",
+  "settings.webSearchHint": "P2",
   "setup.confirm": "P2",
   "setup.done": "P2",
   "setup.extraHint.rag": "P2",

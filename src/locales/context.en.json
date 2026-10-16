@@ -6274,6 +6274,16 @@
     "element": "heading",
     "maxLength": 40
   },
+  "settings.webSearch": {
+    "where": "Settings > General: row label for the web search default of new chats",
+    "element": "label",
+    "maxLength": 23
+  },
+  "settings.webSearchHint": {
+    "where": "Settings > General: explanation next to the web search default checkbox",
+    "element": "description",
+    "maxLength": 271
+  },
   "setup.confirm": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "label",
@@ -9030,7 +9040,7 @@
     "maxLength": 50
   },
   "web.searching": {
-    "where": "Chat: status pill while the model writes the web search text",
+    "where": "Chat: status pill while the model decides whether to search the web",
     "element": "status",
     "maxLength": 34
   },

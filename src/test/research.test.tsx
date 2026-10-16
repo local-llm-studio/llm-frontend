@@ -3,6 +3,22 @@ import { useStream } from "@/stores/stream";
 
 afterEach(() => vi.unstubAllGlobals());
 
+describe("web search decided by the model", () => {
+  it("clears the checking status when the model decides not to search", async () => {
+    const seen: unknown[] = [];
+    const events = 'event: searching_web\ndata: {}\n\nevent: searching_web\ndata: {"skipped":true}\n\n';
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(events)), c.close()) }))),
+    );
+    const unsub = useStream.subscribe((s) => seen.push(s.searchingWeb));
+    await useStream.getState().send("c1", "hello");
+    unsub();
+    expect(seen).toContainEqual({ query: "" });
+    expect(seen.at(-1)).toBeNull();
+  });
+});
+
 describe("deep research (Phase 11 item 84)", () => {
   it("sends research: true only when asked, and shows each research step", async () => {
     const bodies: unknown[] = [];

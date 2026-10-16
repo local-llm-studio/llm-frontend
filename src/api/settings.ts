@@ -22,6 +22,8 @@ export interface SettingsValues {
   "chat.last_provider": string;
   "chat.last_model": string;
   "chat.auto_title": boolean;
+  /** Phase 11: new chats start with "Search the web" on (the model decides per question) */
+  "chat.web_search": boolean;
   "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;

@@ -286,7 +286,9 @@
     },
     "agentSettings": "Settings",
     "about": "About",
-    "aboutText": "Local LLM Studio {{version}}. Everything runs on this PC; nothing is sent elsewhere except what you start yourself (model downloads, searches, update checks)."
+    "aboutText": "Local LLM Studio {{version}}. Everything runs on this PC; nothing is sent elsewhere except what you start yourself (model downloads, searches, update checks).",
+    "webSearch": "Search the web",
+    "webSearchHint": "On in new chats: the model searches only when a question needs it (shops, news, prices, links…). Only the search text is sent (to DuckDuckGo). Each chat can turn it off."
   },
   "system": {
     "title": "System",
@@ -2062,8 +2064,8 @@
   },
   "web": {
     "useInChat": "Search the web",
-    "useInChatHint": "Before answering, the model writes a search, reads the first pages found and cites them [1]. Only the search text is sent (to DuckDuckGo).",
-    "searching": "Writing a web search…",
+    "useInChatHint": "The model searches only when a question needs it (shops, news, prices, links…), reads the first pages found and cites them [1]. Only the search text is sent (to DuckDuckGo).",
+    "searching": "Checking whether the web is needed…",
     "searchingFor": "Searching the web: {{query}}",
     "searchedFor": "Searched the web for: {{query}}",
     "research": "Deep research (next question)",

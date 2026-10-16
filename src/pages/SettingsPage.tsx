@@ -109,7 +109,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
   const update = useUpdateSettings();
   const version = useHealth().data?.version;
   const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
-  const check = (id: string, key: "chat.auto_title" | "storage.save_to_files", hint: string) => (
+  const check = (id: string, key: "chat.auto_title" | "chat.web_search" | "storage.save_to_files", hint: string) => (
     <label className="flex items-center gap-1.5">
       <input id={id} type="checkbox" checked={v[key]} onChange={(e) => save({ [key]: e.target.checked })} />
       <span className="wrap-anywhere">{t(hint)}</span>
@@ -149,6 +149,9 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             </Row>
             <Row label={t("settings.autoTitle")} htmlFor="s-title">
               {check("s-title", "chat.auto_title", "settings.autoTitleHint")}
+            </Row>
+            <Row label={t("settings.webSearch")} htmlFor="s-web">
+              {check("s-web", "chat.web_search", "settings.webSearchHint")}
             </Row>
           </Card>
           <DesktopCard />

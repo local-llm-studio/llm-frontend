@@ -146,7 +146,7 @@ export const useStream = create<StreamState>((set, get) => {
             });
           },
           onSummarizing: () => set({ summarizing: true }),
-          onSearchingWeb: (query) => set({ searchingWeb: { query } }),
+          onSearchingWeb: (query) => set({ searchingWeb: query === null ? null : { query } }),
           onResearching: (step) => set({ researching: step }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),
