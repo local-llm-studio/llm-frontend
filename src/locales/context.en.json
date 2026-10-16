@@ -5579,6 +5579,61 @@
     "element": "message",
     "maxLength": 242
   },
+  "project.allDocuments": {
+    "where": "Project settings dialog: choice to search every Knowledge document",
+    "element": "radio",
+    "maxLength": 26
+  },
+  "project.badge": {
+    "where": "Chat list: screen-reader name of the icon on a folder that has project settings",
+    "element": "label",
+    "maxLength": 20
+  },
+  "project.documents": {
+    "where": "Project settings dialog: group title for choosing Knowledge documents",
+    "element": "label",
+    "maxLength": 42
+  },
+  "project.documentsHint": {
+    "where": "Project settings dialog: note under the document choice",
+    "element": "description",
+    "maxLength": 120
+  },
+  "project.instructions": {
+    "where": "Project settings dialog: label of the instructions field",
+    "element": "label",
+    "maxLength": 58
+  },
+  "project.instructionsPlaceholder": {
+    "where": "Project settings dialog: example in the empty instructions field",
+    "element": "placeholder",
+    "maxLength": 112
+  },
+  "project.intro": {
+    "where": "Project settings dialog: description under the title",
+    "element": "description",
+    "maxLength": 240
+  },
+  "project.noDocuments": {
+    "where": "Project settings dialog: when the Knowledge page has no documents",
+    "element": "label",
+    "maxLength": 55
+  },
+  "project.open": {
+    "where": "Chat list: item in a folder's ⋯ menu that opens its project settings",
+    "element": "menuitem",
+    "maxLength": 28
+  },
+  "project.someDocuments": {
+    "where": "Project settings dialog: choice to search only the ticked documents",
+    "element": "radio",
+    "maxLength": 20
+  },
+  "project.title": {
+    "where": "Project settings dialog: title with the folder name",
+    "element": "title",
+    "maxLength": 40
+  },
   "providers.huggingface": {
     "where": "Provider names",
     "element": "button",

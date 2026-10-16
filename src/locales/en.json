@@ -2090,5 +2090,18 @@
     "outputForChat": "Output of the code:\n```\n{{output}}\n```",
     "notInstalled": "To run this code, download Python first.",
     "openSettings": "Open Settings"
+  },
+  "project": {
+    "open": "Project settings…",
+    "badge": "Project",
+    "title": "Project: {{name}}",
+    "intro": "Every chat in this folder follows these instructions and searches these documents.",
+    "instructions": "Instructions for the project's chats",
+    "instructionsPlaceholder": "e.g. You help with our rice farm in Vientiane. Answer in Lao, briefly.",
+    "documents": "Documents its chats search",
+    "allDocuments": "All my documents",
+    "someDocuments": "Only these:",
+    "noDocuments": "No documents yet (Knowledge page).",
+    "documentsHint": "Used when \"Use my documents\" is on in a chat."
   }
 }

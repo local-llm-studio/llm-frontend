@@ -6,6 +6,10 @@ export interface ChatFolder {
   id: string;
   name: string;
   created_at: string;
+  /** Phase 11 projects: added to the system prompt of its chats */
+  instructions?: string;
+  /** the Knowledge documents its chats search; null: all of them */
+  document_ids?: string[] | null;
 }
 
 export function useFolders() {
@@ -25,6 +29,15 @@ export function useRenameFolder() {
   return useMutation({
     mutationFn: ({ id, name }: { id: string; name: string }) =>
       api<ChatFolder>(`/api/folders/${id}`, { method: "PATCH", body: JSON.stringify({ name }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["folders"] }),
+  });
+}
+
+export function useUpdateProject() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; instructions: string; document_ids?: string[]; all_documents?: boolean }) =>
+      api<ChatFolder>(`/api/folders/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["folders"] }),
   });
 }
