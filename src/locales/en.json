@@ -654,7 +654,8 @@
       "update_plan": "Update the plan",
       "youtube_play": "Play on YouTube",
       "spotify_play": "Play on Spotify",
-      "web_results": "Find web links"
+      "web_results": "Find web links",
+      "maps_link": "Google Maps link"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",

@@ -645,7 +645,8 @@
       "update_plan": "อัปเดตแผน",
       "youtube_play": "เล่นใน YouTube",
       "spotify_play": "เล่นใน Spotify",
-      "web_results": "หาลิงก์ในเว็บ"
+      "web_results": "หาลิงก์ในเว็บ",
+      "maps_link": "ลิงก์ Google Maps"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",

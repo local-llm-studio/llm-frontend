@@ -645,7 +645,8 @@
       "update_plan": "ອັບເດດແຜນ",
       "youtube_play": "ຫຼິ້ນໃນ YouTube",
       "spotify_play": "ຫຼິ້ນໃນ Spotify",
-      "web_results": "ຊອກລິ້ງໃນເວັບ"
+      "web_results": "ຊອກລິ້ງໃນເວັບ",
+      "maps_link": "ລິ້ງ Google Maps"
     },
     "settingsTitle": "ໂໝດ Agent",
     "settingsIntro": "ໃຫ້ໂມເດວເຮັດວຽກໃນເຄື່ອງນີ້ໄດ້ ໂມເດວເຮັດໄດ້ພຽງສະເໜີ ແອັບຈະກວດທຸກການເຮັດວຽກ ແລະ ຖາມທ່ານກ່ອນເຮັດສິ່ງສຳຄັນ",

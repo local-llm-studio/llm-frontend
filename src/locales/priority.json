@@ -120,6 +120,7 @@
   "agent.tools.find_files": "P1",
   "agent.tools.grep_files": "P1",
   "agent.tools.list_dir": "P1",
+  "agent.tools.maps_link": "P1",
   "agent.tools.move": "P1",
   "agent.tools.open_app": "P1",
   "agent.tools.open_url": "P1",

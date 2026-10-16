@@ -604,6 +604,11 @@
     "element": "button",
     "maxLength": 21
   },
+  "agent.tools.maps_link": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 26
+  },
   "agent.tools.move": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
