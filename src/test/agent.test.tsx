@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgentStatus, PendingCall, ToolCallRecord } from "@/api/agent";
+import { errorText } from "@/api/client";
 import { postStream } from "@/api/stream";
 import type { Message } from "@/api/types";
 import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
@@ -209,6 +210,9 @@ const status = (o: Partial<AgentStatus> = {}): AgentStatus => ({
     ready_percent: 80,
     run_command: false,
     web_fetch: false,
+    spotify_client_id: "",
+    spotify_client_secret: "",
+    spotify_secret_set: false,
   },
   protected: ["C:\\Windows"],
   approval_seconds: 120,
@@ -238,6 +242,35 @@ describe("Settings → Agent mode", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("A whole drive cannot be allowed");
     expect(put).toBe(1);
     expect(screen.getByText(/Always asks, every single time/)).toBeInTheDocument();
+  });
+
+  it("saves the Spotify keys, sends the secret only when typed, and explains a refused search", async () => {
+    const puts: unknown[] = [];
+    const saved = status();
+    saved.settings = { ...saved.settings, spotify_client_id: "a".repeat(32), spotify_secret_set: true };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (init?.method === "PUT") {
+          puts.push(JSON.parse(String(init.body)));
+          return new Response(JSON.stringify(saved));
+        }
+        return new Response(JSON.stringify(url === "/api/agent" ? (puts.length ? saved : status()) : {}));
+      }),
+    );
+    withQuery(<AgentCard />);
+    fireEvent.change(await screen.findByRole("textbox", { name: "Client ID" }), { target: { value: "a".repeat(32) } });
+    fireEvent.change(screen.getByLabelText("Client Secret"), { target: { value: "b".repeat(32) } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(puts[0]).toEqual({ spotify_client_id: "a".repeat(32), spotify_client_secret: "b".repeat(32) }));
+    expect(await screen.findByPlaceholderText("Secret saved (type to replace)")).toHaveValue("");
+    // a new Client ID alone does not clear the saved secret
+    fireEvent.change(screen.getByRole("textbox", { name: "Client ID" }), { target: { value: "c".repeat(32) } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(puts[1]).toEqual({ spotify_client_id: "c".repeat(32) }));
+    expect(errorText(i18n.t, "SPOTIFY_FAILED", { reason: "spotify_http", http: 429 })).toBe(
+      "Spotify did not answer the search. Spotify answered with error 429.",
+    );
   });
 
   it("explains why Agent mode cannot be turned on as Administrator", async () => {

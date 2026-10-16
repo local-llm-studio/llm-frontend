@@ -30,6 +30,8 @@ export function AgentCard() {
   const [folder, setFolder] = useState("");
   const [appName, setAppName] = useState("");
   const [appPath, setAppPath] = useState("");
+  const [spotifyId, setSpotifyId] = useState<string | null>(null);
+  const [spotifySecret, setSpotifySecret] = useState("");
   const data = agent.data;
   if (!data) return null;
   const s = data.settings;
@@ -215,6 +217,56 @@ export function AgentCard() {
             <span className="block text-mute">{t("agent.runCommandHint")}</span>
           </span>
         </label>
+      </Row>
+
+      <Row label={t("agent.spotify")} htmlFor="ag-spotify-id">
+        <form
+          className="grid gap-1.5 text-[12.5px]"
+          onSubmit={(e) => {
+            e.preventDefault();
+            // the secret is sent only when typed: the backend never sends it back
+            const changes: Partial<AgentSettings> = { spotify_client_id: (spotifyId ?? s.spotify_client_id).trim() };
+            if (spotifySecret.trim()) changes.spotify_client_secret = spotifySecret.trim();
+            save(changes, () => {
+              setSpotifyId(null);
+              setSpotifySecret("");
+            });
+          }}
+        >
+          <div className="flex flex-wrap gap-2">
+            <Input
+              id="ag-spotify-id"
+              className="min-w-0 flex-1"
+              aria-label={t("agent.spotifyId")}
+              placeholder={t("agent.spotifyId")}
+              autoComplete="off"
+              value={spotifyId ?? s.spotify_client_id}
+              onChange={(e) => setSpotifyId(e.target.value)}
+            />
+            <Input
+              type="password"
+              className="min-w-0 flex-1"
+              aria-label={t("agent.spotifySecret")}
+              placeholder={s.spotify_secret_set ? t("agent.spotifySecretSet") : t("agent.spotifySecret")}
+              autoComplete="off"
+              value={spotifySecret}
+              onChange={(e) => setSpotifySecret(e.target.value)}
+            />
+            <Button type="submit" disabled={update.isPending || (spotifyId === null && !spotifySecret.trim())}>
+              {t("common.save")}
+            </Button>
+            {(s.spotify_client_id || s.spotify_secret_set) && (
+              <Button
+                type="button"
+                variant="danger"
+                onClick={() => save({ spotify_client_id: "", spotify_client_secret: "" })}
+              >
+                {t("agent.remove")}
+              </Button>
+            )}
+          </div>
+          <span className="text-mute wrap-anywhere">{t("agent.spotifyHint")}</span>
+        </form>
       </Row>
 
       {!data.extra.installed && (

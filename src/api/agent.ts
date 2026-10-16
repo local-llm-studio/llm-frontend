@@ -59,6 +59,10 @@ export interface AgentSettings {
   max_task_steps: number;
   max_task_minutes: number;
   ready_percent: number;
+  /** spotify_play: the user's own Spotify developer app (the secret is never sent back) */
+  spotify_client_id: string;
+  spotify_client_secret: string;
+  spotify_secret_set?: boolean;
 }
 
 export interface AgentStatus {

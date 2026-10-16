@@ -109,6 +109,16 @@
     "element": "button",
     "maxLength": 24
   },
+  "agent.auto": {
+    "where": "Chat settings panel: switch under Agent mode that turns off the questions for reading and opening",
+    "element": "label",
+    "maxLength": 47
+  },
+  "agent.autoHint": {
+    "where": "Chat settings panel: explanation under the Auto mode switch",
+    "element": "description",
+    "maxLength": 399
+  },
   "agent.callsLabel": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "aria",
@@ -249,6 +259,16 @@
     "element": "label",
     "maxLength": 20
   },
+  "agent.preview.first_track": {
+    "where": "Agent approval / tool-call card: row label, the Spotify track found first is opened",
+    "element": "label",
+    "maxLength": 44
+  },
+  "agent.preview.first_video": {
+    "where": "Agent approval / tool-call card: row label, the YouTube video found first is opened",
+    "element": "label",
+    "maxLength": 44
+  },
   "agent.preview.folder": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -378,6 +398,31 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "heading",
     "maxLength": 40
+  },
+  "agent.spotify": {
+    "where": "Settings > Agent: row label for the Spotify app keys",
+    "element": "label",
+    "maxLength": 20
+  },
+  "agent.spotifyHint": {
+    "where": "Settings > Agent: Spotify row, explanation under the fields",
+    "element": "description",
+    "maxLength": 338
+  },
+  "agent.spotifyId": {
+    "where": "Settings > Agent: Spotify row, field for the Client ID of the user's Spotify developer app",
+    "element": "placeholder",
+    "maxLength": 20
+  },
+  "agent.spotifySecret": {
+    "where": "Settings > Agent: Spotify row, field for the Client Secret",
+    "element": "placeholder",
+    "maxLength": 21
+  },
+  "agent.spotifySecretSet": {
+    "where": "Settings > Agent: Spotify row, Client Secret field when a secret is already saved",
+    "element": "placeholder",
+    "maxLength": 48
   },
   "agent.status.approved": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -559,6 +604,11 @@
     "element": "button",
     "maxLength": 21
   },
+  "agent.tools.spotify_play": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
+  },
   "agent.tools.update_plan": {
     "where": "Agent: name of the update_plan tool on tool-call cards",
     "element": "label",
@@ -578,6 +628,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 20
+  },
+  "agent.tools.youtube_play": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 24
   },
   "agent.tools.youtube_search": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -2384,6 +2439,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.spotify_http": {
+    "where": "Error reason: Spotify answered with an HTTP error code",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.spotify_login": {
+    "where": "Error reason: the Spotify app keys were refused",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.spotify_network": {
+    "where": "Error reason: Spotify was not reachable",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.stream": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2427,6 +2497,11 @@
   "errors.SNAPSHOT_FAILED": {
     "where": "Agent tool error",
     "element": "message",
+    "maxLength": 240
+  },
+  "errors.SPOTIFY_FAILED": {
+    "where": "Error text on a failed Play on Spotify tool card",
+    "element": "error",
     "maxLength": 240
   },
   "errors.STREAM_FAILED": {
@@ -6223,6 +6298,16 @@
     "where": "Status bar (bottom)",
     "element": "button",
     "maxLength": 20
+  },
+  "status.agentAuto": {
+    "where": "Status bar: badge while Agent mode with Auto mode is on for this chat",
+    "element": "label",
+    "maxLength": 20
+  },
+  "status.agentAutoHint": {
+    "where": "Status bar: tooltip of the AGENT AUTO badge",
+    "element": "tooltip",
+    "maxLength": 152
   },
   "status.agentHint": {
     "where": "Status bar (bottom)",

@@ -234,7 +234,9 @@
     "evaluating": "กำลังประเมิน {{count}}",
     "gpu": "GPU: {{name}}",
     "training": "กำลังเทรน {{name}}: {{stage}}",
-    "trainingStep": "กำลังเทรน {{name}}: {{step}}/{{total}}"
+    "trainingStep": "กำลังเทรน {{name}}: {{step}}/{{total}}",
+    "agentAuto": "AGENT อัตโนมัติ",
+    "agentAutoHint": "เปิด Agent โหมดอัตโนมัติในแชทนี้: โมเดลอ่านและเปิดสิ่งต่าง ๆ โดยไม่ถาม"
   },
   "settings": {
     "title": "การตั้งค่า",
@@ -617,7 +619,9 @@
       "timeout_seconds": "จำกัดเวลา (วินาที)",
       "names": "ไฟล์",
       "replacements": "จำนวนจุดที่เปลี่ยน",
-      "done": "เสร็จแล้ว"
+      "done": "เสร็จแล้ว",
+      "first_video": "เปิดวิดีโอแรกที่เจอ",
+      "first_track": "เปิดเพลงแรกที่เจอ"
     },
     "tools": {
       "list_dir": "ดูรายการในโฟลเดอร์",
@@ -637,7 +641,9 @@
       "web_fetch": "ดึงเว็บเพจ",
       "grep_files": "ค้นหาในไฟล์",
       "edit_file": "แก้บางส่วนของไฟล์",
-      "update_plan": "อัปเดตแผน"
+      "update_plan": "อัปเดตแผน",
+      "youtube_play": "เล่นใน YouTube",
+      "spotify_play": "เล่นใน Spotify"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",
@@ -681,7 +687,14 @@
     "taskMinutesValue_other": "{{count}} นาที",
     "readyPercent": "ความพร้อมที่ต้องการ",
     "readyPercentValue": "พร้อมที่ {{value}}%",
-    "taskLimitsHint": "ขีดจำกัดสำหรับหนึ่งงานในหน้างาน และโมเดลต้องผ่านการทดสอบความพร้อมเท่าไรก่อนใช้กับงาน (กฎโดยประมาณ)"
+    "taskLimitsHint": "ขีดจำกัดสำหรับหนึ่งงานในหน้างาน และโมเดลต้องผ่านการทดสอบความพร้อมเท่าไรก่อนใช้กับงาน (กฎโดยประมาณ)",
+    "auto": "โหมดอัตโนมัติ: ทำเลยโดยไม่ถาม",
+    "autoHint": "การอ่านไฟล์ในโฟลเดอร์ที่อนุญาต และการเปิดแอป หน้าเว็บ การค้นหา และเพลง จะทำทันที รวมถึงตอนสั่งด้วยเสียง การแก้ไขหรือลบไฟล์และการรันคำสั่งยังถามอยู่ และการเปิดอะไรก็ตามหลังจากโมเดลอ่านไฟล์หรือผลจากเว็บแล้วก็ยังถาม",
+    "spotify": "Spotify",
+    "spotifyId": "Client ID",
+    "spotifySecret": "Client Secret",
+    "spotifySecretSet": "บันทึก Secret แล้ว (พิมพ์เพื่อเปลี่ยน)",
+    "spotifyHint": "สำหรับ \"เล่นใน Spotify\": สร้างแอปที่ developer.spotify.com แล้วคัดลอก Client ID และ Client Secret มาใส่ที่นี่ ส่งไป Spotify แค่คำค้นหาเท่านั้น Secret เก็บไว้ในแอปนี้และไม่แสดงให้โมเดลเห็น"
   },
   "activity": {
     "title": "กิจกรรมของ Agent",
@@ -1784,7 +1797,10 @@
       "format": "ไม่ได้สร้างโดยแอปนี้",
       "length": "ต้องมี 1 ถึง 200 ตัวอักษร",
       "slow_pattern": "รูปแบบนี้อาจทำงานไม่จบกับบางข้อความ (การซ้ำซ้อนกัน เช่น (a+)+)",
-      "regex": "รูปแบบไม่ใช่ regular expression ที่ถูกต้อง"
+      "regex": "รูปแบบไม่ใช่ regular expression ที่ถูกต้อง",
+      "spotify_login": "ตรวจ Client ID และ Client Secret ใน การตั้งค่า > Agent",
+      "spotify_network": "เชื่อมต่อ Spotify ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
+      "spotify_http": "Spotify ตอบกลับด้วยข้อผิดพลาด {{http}}"
     },
     "NOT_A_FOLDER": "นี่ไม่ใช่โฟลเดอร์: {{path}}",
     "NOT_A_FILE": "นี่ไม่ใช่ไฟล์: {{path}}",
@@ -1912,7 +1928,8 @@
     "TASK_NOT_FOUND": "งานนี้ไม่มีแล้ว",
     "TASK_NOT_PAUSED": "ทำต่อได้เฉพาะงานที่หยุดชั่วคราว หยุด หรือล้มเหลว",
     "TASK_NOT_RUNNING": "งานนี้ไม่ได้ทำอยู่",
-    "TASK_TIME_LIMIT": "งานถึงเวลาที่กำหนดและถูกหยุดชั่วคราว ทำต่อ หรือเพิ่มขีดจำกัดใน Settings > Agent"
+    "TASK_TIME_LIMIT": "งานถึงเวลาที่กำหนดและถูกหยุดชั่วคราว ทำต่อ หรือเพิ่มขีดจำกัดใน Settings > Agent",
+    "SPOTIFY_FAILED": "Spotify ไม่ตอบการค้นหา {{reasonText}}"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",

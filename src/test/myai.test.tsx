@@ -106,6 +106,22 @@ describe("provider My AI in chat", () => {
     await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ ai_id: "a1" }));
   });
 
+  it("offers Auto mode only while Agent mode is on, and sends agent_auto", async () => {
+    act(() => useUi.setState({ selectedChatId: "c1" }));
+    const calls = stub({ ...CHAT, agent_mode: true, agent_grants: { tools: [], folders: [], auto: false } }, []);
+    renderWith(<ChatSettingsPanel />);
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Auto mode: act without asking/ }));
+    await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ agent_auto: true }));
+  });
+
+  it("has no Auto mode switch while Agent mode is off", async () => {
+    act(() => useUi.setState({ selectedChatId: "c1" }));
+    stub(CHAT, []);
+    renderWith(<ChatSettingsPanel />);
+    expect(await screen.findByRole("checkbox", { name: /Agent mode/ })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /Auto mode/ })).toBeNull();
+  });
+
   it("locks the AI's settings while it is set", async () => {
     act(() => useUi.setState({ selectedChatId: "c1" }));
     stub({ ...CHAT, ai_id: "a1", ai_version_id: "v1", system_prompt: "Answer in Lao." }, [AI({})]);

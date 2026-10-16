@@ -238,7 +238,9 @@
     "evaluating": "Evaluating {{count}}",
     "gpu": "GPU: {{name}}",
     "training": "Training {{name}}: {{stage}}",
-    "trainingStep": "Training {{name}}: {{step}}/{{total}}"
+    "trainingStep": "Training {{name}}: {{step}}/{{total}}",
+    "agentAuto": "AGENT AUTO",
+    "agentAutoHint": "Agent mode with Auto mode is on for this chat: the model reads and opens things without asking."
   },
   "settings": {
     "title": "Settings",
@@ -626,7 +628,9 @@
       "timeout_seconds": "Time limit (seconds)",
       "names": "Files",
       "replacements": "Places changed",
-      "done": "Done"
+      "done": "Done",
+      "first_video": "Opens the first video found",
+      "first_track": "Opens the first track found"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -646,7 +650,9 @@
       "web_fetch": "Fetch a web page",
       "grep_files": "Search inside files",
       "edit_file": "Edit part of a file",
-      "update_plan": "Update the plan"
+      "update_plan": "Update the plan",
+      "youtube_play": "Play on YouTube",
+      "spotify_play": "Play on Spotify"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -692,7 +698,14 @@
     "taskMinutesValue_other": "{{count}} minutes",
     "readyPercent": "Readiness needed",
     "readyPercentValue": "ready at {{value}}%",
-    "taskLimitsHint": "Limits for one task on the Tasks page, and how much of the readiness test a model must pass before tasks run on it (a rule of thumb)."
+    "taskLimitsHint": "Limits for one task on the Tasks page, and how much of the readiness test a model must pass before tasks run on it (a rule of thumb).",
+    "auto": "Auto mode: act without asking",
+    "autoHint": "Reading files in the allowed folders and opening apps, web pages, searches and songs run at once, also by voice. Changing or deleting files and running commands still ask, and so does opening anything after the model has read a file or a web result.",
+    "spotify": "Spotify",
+    "spotifyId": "Client ID",
+    "spotifySecret": "Client Secret",
+    "spotifySecretSet": "Secret saved (type to replace)",
+    "spotifyHint": "For \"Play on Spotify\": create an app at developer.spotify.com and copy its Client ID and Client Secret here. Only the search text is sent to Spotify; the secret stays in this app and is never shown to the model."
   },
   "activity": {
     "title": "Agent activity",
@@ -1795,7 +1808,10 @@
       "format": "It was not made by this app.",
       "length": "It must have 1 to 200 characters.",
       "slow_pattern": "This pattern can take forever on some text (nested repeats like (a+)+).",
-      "regex": "The pattern is not a valid regular expression."
+      "regex": "The pattern is not a valid regular expression.",
+      "spotify_login": "Check the Client ID and Client Secret in Settings > Agent.",
+      "spotify_network": "Spotify could not be reached. Check the internet connection.",
+      "spotify_http": "Spotify answered with error {{http}}."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -1923,7 +1939,8 @@
     "TASK_NOT_FOUND": "That task no longer exists.",
     "TASK_NOT_PAUSED": "Only a paused, stopped or failed task can continue.",
     "TASK_NOT_RUNNING": "This task is not running.",
-    "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent."
+    "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent.",
+    "SPOTIFY_FAILED": "Spotify did not answer the search. {{reasonText}}"
   },
   "folders": {
     "new": "New folder",

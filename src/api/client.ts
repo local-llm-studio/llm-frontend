@@ -43,6 +43,6 @@ export function errorText(t: TFunction, code: string, params: Record<string, unk
   const p: Record<string, unknown> = { ...params };
   if (typeof p.provider === "string") p.provider = t(`providers.${p.provider}`, { defaultValue: p.provider });
   // Why a path or app was refused (e.g. "outside_roots"), as a sentence.
-  if (typeof p.reason === "string") p.reasonText = t(`errors.reasons.${p.reason}`, { defaultValue: "" });
+  if (typeof p.reason === "string") p.reasonText = t(`errors.reasons.${p.reason}`, { ...p, defaultValue: "" });
   return t(`errors.${code}`, { ...p, defaultValue: t("errors.UNKNOWN", { code }) });
 }

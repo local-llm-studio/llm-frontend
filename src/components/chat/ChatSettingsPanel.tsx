@@ -136,6 +136,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       </fieldset>
 
       <AgentSwitch chat={chat} locked={locked} />
+      {chat.agent_mode && <AutoSwitch chat={chat} />}
 
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
@@ -225,6 +226,28 @@ function AgentSwitch({ chat, locked }: { chat: ChatDetail; locked: boolean }) {
             })}
           </span>
         )}
+      </span>
+    </label>
+  );
+}
+
+/** Auto mode (threat model T-15): reading and opening (T0, T1) run without asking; changes to
+ * files and commands still ask. Only while Agent mode is on. */
+function AutoSwitch({ chat }: { chat: ChatDetail }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const on = !!chat.agent_grants?.auto;
+  return (
+    <label className="flex items-start gap-2 pl-5 text-[12.5px]">
+      <input
+        type="checkbox"
+        className="mt-0.5"
+        checked={on}
+        onChange={(e) => update.mutate({ agent_auto: e.target.checked })}
+      />
+      <span>
+        {t("agent.auto")}
+        <span className={on ? "block text-warn wrap-anywhere" : "block text-mute wrap-anywhere"}>{t("agent.autoHint")}</span>
       </span>
     </label>
   );

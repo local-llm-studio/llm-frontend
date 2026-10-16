@@ -74,7 +74,7 @@ export interface ChatSummary {
   /** Lao pivot translation: "" off, or the language the model works in. */
   pivot_lang: "" | "en" | "th";
   /** "Allow for this chat" choices made in the confirmation dialog. */
-  agent_grants: { tools: string[]; folders: string[] } | null;
+  agent_grants: { tools: string[]; folders: string[]; auto?: boolean } | null;
   /** My AI: the AI and version this chat uses; while set, its settings are locked. */
   ai_id: string | null;
   ai_version_id: string | null;

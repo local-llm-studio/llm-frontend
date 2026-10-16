@@ -138,9 +138,9 @@ function ChatStatus() {
       {chat.data?.agent_mode && (
         <span
           className="rounded-sm bg-warn px-1.5 font-semibold tracking-wide text-black"
-          title={t("status.agentHint")}
+          title={t(chat.data.agent_grants?.auto ? "status.agentAutoHint" : "status.agentHint")}
         >
-          {t("status.agent")}
+          {t(chat.data.agent_grants?.auto ? "status.agentAuto" : "status.agent")}
         </span>
       )}
       {provider?.reachable && (
