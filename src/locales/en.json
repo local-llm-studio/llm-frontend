@@ -114,7 +114,11 @@
     "diagram": "Diagram",
     "diagramCode": "Show code",
     "diagramShow": "Show diagram",
-    "diagramError": "This diagram could not be drawn: {{error}}"
+    "diagramError": "This diagram could not be drawn: {{error}}",
+    "preview": "Preview",
+    "previewHint": "Runs apart from the app, offline",
+    "previewReload": "Reload",
+    "previewClose": "Close preview"
   },
   "composer": {
     "label": "Message",

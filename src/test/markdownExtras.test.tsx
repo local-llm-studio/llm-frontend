@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { Markdown } from "@/components/chat/Markdown";
+import { canPreview, previewDocument } from "@/components/chat/PreviewPanel";
 import { prepareMath } from "@/lib/mathText";
 
 beforeAll(async () => {
@@ -53,5 +54,30 @@ describe("diagrams in answers (Phase 11 item 81)", () => {
     render(<Markdown text={"```mermaid\nnot a diagram\n```"} />);
     expect(await screen.findByText(/could not be drawn: Parse error on line 1/, {}, { timeout: 2000 })).toBeInTheDocument();
     expect(screen.getByText("not a diagram")).toBeInTheDocument();
+  });
+});
+
+describe("live preview of html/svg (Phase 11 item 82)", () => {
+  it("opens a sandboxed frame and sends the page only after its ready signal", async () => {
+    render(<Markdown text={"```html\n<h1>Hi</h1>\n```\n\n```python\nprint(1)\n```"} />);
+    expect(screen.getAllByRole("button", { name: "Preview" })).toHaveLength(1); // not for python
+    fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+    const frame = screen.getByTitle("Preview") as HTMLIFrameElement;
+    expect(frame.getAttribute("sandbox")).toBe("allow-scripts");
+    expect(frame.getAttribute("src")).toBe("/api/sandbox/preview");
+    const post = vi.spyOn(frame.contentWindow as Window, "postMessage");
+    // a message from anywhere else is ignored
+    window.dispatchEvent(new MessageEvent("message", { data: { type: "sandbox-ready" }, source: window }));
+    expect(post).not.toHaveBeenCalled();
+    window.dispatchEvent(new MessageEvent("message", { data: { type: "sandbox-ready" }, source: frame.contentWindow }));
+    expect(post).toHaveBeenCalledWith({ type: "render", html: "<h1>Hi</h1>" }, "*");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByTitle("Preview")).toBeNull();
+  });
+
+  it("puts an SVG on a page of its own", () => {
+    expect(previewDocument("svg", "<svg/>")).toContain("<body");
+    expect(canPreview("xml", "<svg></svg>")).toBe(true);
+    expect(canPreview("xml", "<note/>")).toBe(false);
   });
 });

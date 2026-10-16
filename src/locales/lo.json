@@ -111,7 +111,11 @@
     "diagram": "ແຜນພາບ",
     "diagramCode": "ສະແດງໂຄດ",
     "diagramShow": "ສະແດງແຜນພາບ",
-    "diagramError": "ແຕ້ມແຜນພາບນີ້ບໍ່ໄດ້: {{error}}"
+    "diagramError": "ແຕ້ມແຜນພາບນີ້ບໍ່ໄດ້: {{error}}",
+    "preview": "ເບິ່ງຕົວຢ່າງ",
+    "previewHint": "ແລ່ນແຍກຈາກແອັບ, ບໍ່ໃຊ້ເນັດ",
+    "previewReload": "ໂຫຼດໃໝ່",
+    "previewClose": "ປິດຕົວຢ່າງ"
   },
   "composer": {
     "label": "ຂໍ້ຄວາມ",

@@ -6,7 +6,8 @@
 import hljs from "highlight.js/lib/common";
 import "highlight.js/styles/github-dark.css";
 import "katex/dist/katex.min.css";
-import { memo, type ReactNode } from "react";
+import { memo, type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import ReactMarkdown, { type Components, type Options } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
@@ -14,6 +15,8 @@ import remarkMath from "remark-math";
 import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 import { Diagram } from "./Diagram";
+import { canPreview, PreviewPanel, previewDocument } from "./PreviewPanel";
+import { Button } from "@/components/ui/button";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -22,15 +25,28 @@ function textOf(node: ReactNode): string {
 }
 
 function CodeBlock({ language, code }: { language: string | null; code: string }) {
+  const { t } = useTranslation();
+  const [preview, setPreview] = useState(false);
   // highlight.js escapes the code it returns, so its HTML output is safe to insert.
   const html =
     language && hljs.getLanguage(language)
       ? hljs.highlight(code, { language, ignoreIllegals: true }).value
       : null;
+  const previewable = canPreview(language, code);
   return (
     <div className="relative my-2">
-      <CopyButton text={code} variant="code" className="absolute top-1.5 right-1.5 px-2 py-0 text-[11px]" />
-      <pre className="overflow-auto rounded-md bg-code px-3 py-2.5 pr-16 font-mono text-[12.5px] leading-normal text-code-ink">
+      <div className="absolute top-1.5 right-1.5 flex gap-1">
+        {previewable && (
+          <Button size="sm" variant="default" className="py-0 text-[11px]" onClick={() => setPreview(true)}>
+            {t("chat.preview")}
+          </Button>
+        )}
+        <CopyButton text={code} variant="code" className="px-2 py-0 text-[11px]" />
+      </div>
+      {preview && <PreviewPanel html={previewDocument(language ?? "", code)} onClose={() => setPreview(false)} />}
+      <pre
+        className={`overflow-auto rounded-md bg-code px-3 py-2.5 font-mono text-[12.5px] leading-normal text-code-ink ${previewable ? "pr-36" : "pr-16"}`}
+      >
         {html ? <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
       </pre>
     </div>

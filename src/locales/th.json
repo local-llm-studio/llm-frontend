@@ -111,7 +111,11 @@
     "diagram": "แผนภาพ",
     "diagramCode": "แสดงโค้ด",
     "diagramShow": "แสดงแผนภาพ",
-    "diagramError": "วาดแผนภาพนี้ไม่ได้: {{error}}"
+    "diagramError": "วาดแผนภาพนี้ไม่ได้: {{error}}",
+    "preview": "ดูตัวอย่าง",
+    "previewHint": "รันแยกจากแอป ไม่ใช้เน็ต",
+    "previewReload": "โหลดใหม่",
+    "previewClose": "ปิดตัวอย่าง"
   },
   "composer": {
     "label": "ข้อความ",

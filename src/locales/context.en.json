@@ -1374,6 +1374,26 @@
     "element": "button",
     "maxLength": 20
   },
+  "chat.preview": {
+    "where": "Chat answer: button on an html/svg code block that shows it running, and the title of the side panel",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chat.previewClose": {
+    "where": "Preview side panel: icon button that closes the panel",
+    "element": "button",
+    "maxLength": 21
+  },
+  "chat.previewHint": {
+    "where": "Preview side panel: short note next to the title (the page cannot reach the app or the internet)",
+    "element": "label",
+    "maxLength": 120
+  },
+  "chat.previewReload": {
+    "where": "Preview side panel: icon button that runs the page again",
+    "element": "button",
+    "maxLength": 20
+  },
   "chat.providerDown": {
     "where": "Chat page, header and empty state",
     "element": "label",
