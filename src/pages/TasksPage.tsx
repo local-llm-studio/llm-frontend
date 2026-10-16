@@ -1,0 +1,296 @@
+import { CheckCircle2, Circle, CircleDot } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useAgent, useAgentCalls, useBench } from "@/api/agent";
+import { useModels } from "@/api/chats";
+import { errorMessage, errorText } from "@/api/client";
+import { type AgentTaskInfo, type NewTask, useCreateTask, useTask, useTaskAction, useTasks } from "@/api/tasks";
+import { ToolCallCard } from "@/components/agent/ToolCallCard";
+import { Markdown } from "@/components/chat/Markdown";
+import { isReady } from "@/components/settings/BenchCard";
+import { Button } from "@/components/ui/button";
+import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { Input, Select, Textarea } from "@/components/ui/input";
+import { formatDateTime } from "@/lib/format";
+import { useStream } from "@/stores/stream";
+import { useUi } from "@/stores/ui";
+
+const TONE: Record<AgentTaskInfo["status"], "ok" | "warn" | "default"> = {
+  running: "warn",
+  paused: "warn",
+  done: "ok",
+  failed: "default",
+  stopped: "default",
+};
+
+/** Phase 10: long tasks in one folder, like Claude Code — a goal, a plan, steps, a report. */
+export function TasksPage() {
+  const { t } = useTranslation();
+  const agent = useAgent().data;
+  const tasks = useTasks();
+  const [selected, setSelected] = useState<string | null>(null);
+  const current = selected ?? tasks.data?.[0]?.id ?? null;
+
+  if (agent && !agent.settings.enabled)
+    return (
+      <section className="grid flex-1 content-start gap-3 overflow-auto p-6">
+        <h2 className="text-lg font-semibold">{t("tasks.title")}</h2>
+        <p className="text-mute wrap-anywhere">{t("tasks.agentOff")}</p>
+        <Button className="justify-self-start" onClick={() => useUi.getState().openSettings("agent")}>
+          {t("tasks.openAgentSettings")}
+        </Button>
+      </section>
+    );
+
+  return (
+    <section className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 min-[1100px]:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="grid content-start gap-4">
+        <h2 className="text-lg font-semibold">{t("tasks.title")}</h2>
+        <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.intro")}</p>
+        <NewTaskForm roots={agent?.settings.roots ?? []} onCreated={setSelected} />
+        <Card className="grid gap-1.5">
+          <CardTitle>{t("tasks.list")}</CardTitle>
+          {tasks.data?.length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.none")}</p>}
+          <ul className="grid gap-1">
+            {(tasks.data ?? []).map((task) => (
+              <li key={task.id}>
+                <button
+                  type="button"
+                  aria-current={task.id === current ? "true" : undefined}
+                  onClick={() => setSelected(task.id)}
+                  className="grid w-full gap-0.5 rounded-md px-2 py-1.5 text-left hover:bg-acc-soft/60 aria-[current]:bg-acc-soft"
+                >
+                  <span className="truncate">{task.goal}</span>
+                  <span className="flex flex-wrap items-center gap-1.5 text-xs text-mute">
+                    <Pill tone={TONE[task.status]}>{t(`tasks.status.${task.status}`)}</Pill>
+                    {t("tasks.stepsOf", { steps: task.steps, max: task.max_steps })}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </div>
+      {current ? <TaskDetail id={current} /> : null}
+    </section>
+  );
+}
+
+function NewTaskForm({ roots, onCreated }: { roots: string[]; onCreated: (id: string) => void }) {
+  const { t } = useTranslation();
+  const create = useCreateTask();
+  const bench = useBench().data;
+  const [form, setForm] = useState<NewTask>({ goal: "", folder: "", provider: "lmstudio", model: "", allow_edits: false, force: false });
+  const [root, setRoot] = useState("");
+  const [sub, setSub] = useState("");
+  const models = useModels(form.provider);
+  const base = root || roots[0] || "";
+  const folder = sub.trim() ? `${base.replace(/[\\/]+$/, "")}\\${sub.trim().replace(/^[\\/]+/, "")}` : base;
+  // the model's latest finished readiness test
+  const latest = bench?.runs.find((r) => r.provider === form.provider && r.model === form.model && r.status === "finished");
+  const ready = !!latest && isReady(latest, bench?.ready_ratio ?? 0.8);
+
+  if (roots.length === 0) return <p className="text-[12.5px] text-warn wrap-anywhere">{t("tasks.noRoots")}</p>;
+  return (
+    <Card className="grid gap-2">
+      <CardTitle>{t("tasks.new")}</CardTitle>
+      <label className="grid gap-1 text-[12.5px]">
+        {t("tasks.goal")}
+        <Textarea
+          className="min-h-[80px]"
+          placeholder={t("tasks.goalPlaceholder")}
+          value={form.goal}
+          onChange={(e) => setForm({ ...form, goal: e.target.value })}
+        />
+      </label>
+      <div className="grid gap-2 min-[500px]:grid-cols-2">
+        <label className="grid gap-1 text-[12.5px]">
+          {t("tasks.root")}
+          <Select value={base} onChange={(e) => setRoot(e.target.value)}>
+            {roots.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className="grid gap-1 text-[12.5px]">
+          {t("tasks.subfolder")}
+          <Input value={sub} placeholder={t("tasks.subfolderPlaceholder")} onChange={(e) => setSub(e.target.value)} />
+        </label>
+        <label className="grid gap-1 text-[12.5px]">
+          {t("bench.provider")}
+          <Select value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value as NewTask["provider"], model: "" })}>
+            <option value="lmstudio">{t("providers.lmstudio")}</option>
+            <option value="ollama">{t("providers.ollama")}</option>
+          </Select>
+        </label>
+        <label className="grid gap-1 text-[12.5px]">
+          {t("bench.model")}
+          <Select value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })}>
+            <option value="">{t("bench.pickModel")}</option>
+            {(models.data ?? []).map((m) => (
+              <option key={m.name} value={m.name}>
+                {m.name}
+              </option>
+            ))}
+          </Select>
+        </label>
+      </div>
+      {form.model && (
+        <p className={`text-[12.5px] wrap-anywhere ${ready ? "text-ok" : "text-warn"}`}>
+          {latest
+            ? t(ready ? "tasks.readyScore" : "tasks.notReadyScore", { passed: latest.passed, total: latest.total })
+            : t("tasks.notTested")}
+        </p>
+      )}
+      <label className="flex items-start gap-1.5 text-[12.5px]">
+        <input type="checkbox" className="mt-0.5" checked={form.allow_edits} onChange={(e) => setForm({ ...form, allow_edits: e.target.checked })} />
+        <span className="wrap-anywhere">{t("tasks.allowEdits")}</span>
+      </label>
+      {form.model && !ready && (
+        <label className="flex items-start gap-1.5 text-[12.5px]">
+          <input type="checkbox" className="mt-0.5" checked={form.force} onChange={(e) => setForm({ ...form, force: e.target.checked })} />
+          <span className="wrap-anywhere">{t("tasks.tryAnyway")}</span>
+        </label>
+      )}
+      <Button
+        variant="primary"
+        className="justify-self-start"
+        disabled={!form.goal.trim() || !form.model || create.isPending || (!ready && !form.force)}
+        onClick={() => create.mutate({ ...form, folder }, { onSuccess: (task) => onCreated(task.id) })}
+      >
+        {t("tasks.start")}
+      </Button>
+      {create.isError && <p className="text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, create.error)}</p>}
+    </Card>
+  );
+}
+
+function TaskDetail({ id }: { id: string }) {
+  const { t, i18n } = useTranslation();
+  const task = useTask(id).data;
+  const action = useTaskAction();
+  // never an unfiltered list (other chats' calls) while the task is still loading
+  const calls = useAgentCalls({ chat_id: task?.chat_id ?? "-" }, 200);
+  const [undoResult, setUndoResult] = useState<string | null>(null);
+  // new steps appear as the task runs: refresh the list when its step count or status changes
+  const qc = useQueryClient();
+  useEffect(() => {
+    void qc.invalidateQueries({ queryKey: ["agent-calls"] });
+  }, [qc, task?.steps, task?.status, task?.pending.length]);
+
+  // a running task waits for approvals here (no chat stream): show them in the approval dialog,
+  // each once (an answered one may still be listed until the next refresh)
+  const shown = useRef(new Set<string>());
+  useEffect(() => {
+    const fresh = (task?.pending ?? []).filter((p) => !shown.current.has(p.id));
+    if (!fresh.length) return;
+    fresh.forEach((p) => shown.current.add(p.id));
+    useStream.setState((s) => ({ pending: [...s.pending, ...fresh] }));
+  }, [task?.pending]);
+
+  if (!task) return null;
+  const doneCount = task.plan.filter((p) => p.status === "done").length;
+  const run = (a: "resume" | "stop" | "undo-all" | "delete") =>
+    action.mutate(
+      { id, action: a },
+      {
+        onSuccess: (r) => {
+          if (a === "undo-all") {
+            const res = r as { undone: number; error: { code: string; params: Record<string, unknown> } | null };
+            setUndoResult(
+              res.error
+                ? `${t("tasks.undoneSome", { count: res.undone })} ${errorText(t, res.error.code, res.error.params)}`
+                : t("tasks.undoneAll", { count: res.undone }),
+            );
+          }
+        },
+      },
+    );
+
+  return (
+    <Card className="grid min-w-0 content-start gap-3" aria-label={task.goal}>
+      <div className="grid gap-1">
+        <CardTitle className="mb-0 wrap-anywhere">{task.goal}</CardTitle>
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-mute">
+          <Pill tone={TONE[task.status]}>{t(`tasks.status.${task.status}`)}</Pill>
+          <span className="wrap-anywhere">{task.folder}</span>
+          <span className="wrap-anywhere">{task.model}</span>
+          <span>{t("tasks.stepsOf", { steps: task.steps, max: task.max_steps })}</span>
+          {task.started_at && <span>{formatDateTime(task.started_at, i18n.language)}</span>}
+          {task.allow_edits && <Pill>{t("tasks.editsAllowed")}</Pill>}
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {task.status === "running" ? (
+          <Button onClick={() => run("stop")} disabled={action.isPending}>
+            {t("tasks.stop")}
+          </Button>
+        ) : (
+          <>
+            {task.status !== "done" && (
+              <Button variant="primary" onClick={() => run("resume")} disabled={action.isPending}>
+                {t("tasks.resume")}
+              </Button>
+            )}
+            <Button onClick={() => run("undo-all")} disabled={action.isPending} title={t("tasks.undoAllHint")}>
+              {t("tasks.undoAll")}
+            </Button>
+            <Button variant="danger" onClick={() => run("delete")} disabled={action.isPending} title={t("tasks.deleteHint")}>
+              {t("tasks.delete")}
+            </Button>
+          </>
+        )}
+      </div>
+      {undoResult && <p className="text-[12.5px] wrap-anywhere">{undoResult}</p>}
+      {action.isError && <p className="text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, action.error)}</p>}
+      {task.error && <p className="text-[12.5px] text-warn wrap-anywhere">{errorText(t, task.error.code, task.error.params)}</p>}
+
+      <section aria-label={t("tasks.plan")} className="grid gap-1">
+        <h3 className="text-sm font-semibold">
+          {t("tasks.plan")} {task.plan.length > 0 && <span className="font-normal text-mute">{t("tasks.planDone", { done: doneCount, total: task.plan.length })}</span>}
+        </h3>
+        {task.plan.length === 0 ? (
+          <p className="text-[12.5px] text-mute">{t("tasks.noPlan")}</p>
+        ) : (
+          <ul className="grid gap-0.5 text-[13px]">
+            {task.plan.map((p, i) => (
+              <li key={i} className="flex items-start gap-1.5">
+                {p.status === "done" ? (
+                  <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-ok" />
+                ) : p.status === "doing" ? (
+                  <CircleDot aria-hidden className="mt-0.5 size-4 shrink-0 text-warn" />
+                ) : (
+                  <Circle aria-hidden className="mt-0.5 size-4 shrink-0 text-mute" />
+                )}
+                <span className={`wrap-anywhere ${p.status === "done" ? "text-mute line-through" : ""}`}>
+                  <span className="sr-only">{t(`tasks.planStatus.${p.status}`)}: </span>
+                  {p.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {task.report && (
+        <section aria-label={t("tasks.report")} className="grid gap-1">
+          <h3 className="text-sm font-semibold">{t("tasks.report")}</h3>
+          <div className="wrap-anywhere">
+            <Markdown text={task.report} />
+          </div>
+        </section>
+      )}
+
+      <section aria-label={t("tasks.steps")} className="grid gap-1.5">
+        <h3 className="text-sm font-semibold">{t("tasks.steps")}</h3>
+        {(calls.data?.items ?? []).length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.noSteps")}</p>}
+        {[...(calls.data?.items ?? [])].reverse().map((c) => (
+          <ToolCallCard key={c.id} call={c} />
+        ))}
+      </section>
+    </Card>
+  );
+}

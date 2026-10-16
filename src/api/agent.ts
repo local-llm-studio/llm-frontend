@@ -55,6 +55,10 @@ export interface AgentSettings {
   max_steps: number;
   run_command: boolean;
   web_fetch: boolean;
+  /** Phase 10 tasks: tool calls and minutes per task; share of the readiness test to pass */
+  max_task_steps: number;
+  max_task_minutes: number;
+  ready_percent: number;
 }
 
 export interface AgentStatus {

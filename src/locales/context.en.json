@@ -244,6 +244,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.done": {
+    "where": "Agent approval / tool-call card: how many plan items are done",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.folder": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -303,6 +308,16 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "agent.readyPercent": {
+    "where": "Settings > Agent: tasks row, readiness menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 26
+  },
+  "agent.readyPercentValue": {
+    "where": "Settings > Agent: tasks row, one readiness choice",
+    "element": "label",
+    "maxLength": 31
   },
   "agent.rememberFolder": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -409,6 +424,36 @@
     "element": "message",
     "maxLength": 240
   },
+  "agent.taskLimits": {
+    "where": "Settings > Agent: row label for the task limits",
+    "element": "label",
+    "maxLength": 20
+  },
+  "agent.taskLimitsHint": {
+    "where": "Settings > Agent: tasks row hint",
+    "element": "message",
+    "maxLength": 213
+  },
+  "agent.taskMinutes": {
+    "where": "Settings > Agent: tasks row, minutes menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 26
+  },
+  "agent.taskMinutesValue": {
+    "where": "Settings > Agent: tasks row, one choice of minutes per task",
+    "element": "label",
+    "maxLength": 28
+  },
+  "agent.taskSteps": {
+    "where": "Settings > Agent: tasks row, steps menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 23
+  },
+  "agent.taskStepsValue": {
+    "where": "Settings > Agent: tasks row, one choice of steps per task",
+    "element": "label",
+    "maxLength": 24
+  },
   "agent.tierHint.T0": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "label",
@@ -513,6 +558,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 21
+  },
+  "agent.tools.update_plan": {
+    "where": "Agent: name of the update_plan tool on tool-call cards",
+    "element": "label",
+    "maxLength": 24
   },
   "agent.tools.web_fetch": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -1594,6 +1644,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.AGENT_MODEL_NOT_READY": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.AGENT_REPEATED_CALL": {
     "where": "Error banners and messages",
     "element": "error",
@@ -1989,6 +2044,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.INVALID_TASK": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
   "errors.INVALID_TOOL_ARGS": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2377,6 +2437,36 @@
   "errors.SUMMARY_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.TASK_BUSY": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.TASK_FAILED": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.TASK_NOT_FOUND": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.TASK_NOT_PAUSED": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.TASK_NOT_RUNNING": {
+    "where": "Tasks error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.TASK_TIME_LIMIT": {
+    "where": "Tasks error",
+    "element": "message",
     "maxLength": 240
   },
   "errors.TOOL_CALLING_UNSUPPORTED": {
@@ -5019,6 +5109,11 @@
     "element": "label",
     "maxLength": 14
   },
+  "nav.short.tasks": {
+    "where": "Navigation rail: short label under the Tasks icon",
+    "element": "label",
+    "maxLength": 20
+  },
   "nav.short.voices": {
     "where": "Left icon rail",
     "element": "button",
@@ -5027,6 +5122,11 @@
   "nav.stats": {
     "where": "Left icon rail",
     "element": "button",
+    "maxLength": 20
+  },
+  "nav.tasks": {
+    "where": "Navigation rail: full name of the Tasks page",
+    "element": "label",
     "maxLength": 20
   },
   "nav.voices": {
@@ -6333,6 +6433,221 @@
     "where": "Settings > System card",
     "element": "label",
     "maxLength": 47
+  },
+  "tasks.agentOff": {
+    "where": "Tasks page: when Agent mode is off",
+    "element": "message",
+    "maxLength": 240
+  },
+  "tasks.allowEdits": {
+    "where": "Tasks page: new task option",
+    "element": "label",
+    "maxLength": 240
+  },
+  "tasks.delete": {
+    "where": "Tasks page: delete a task",
+    "element": "button",
+    "maxLength": 20
+  },
+  "tasks.deleteHint": {
+    "where": "Tasks page: tooltip of Delete task",
+    "element": "tooltip",
+    "maxLength": 152
+  },
+  "tasks.editsAllowed": {
+    "where": "Tasks page: badge on a task with the folder grant",
+    "element": "label",
+    "maxLength": 28
+  },
+  "tasks.goal": {
+    "where": "Tasks page: goal field label",
+    "element": "label",
+    "maxLength": 29
+  },
+  "tasks.goalPlaceholder": {
+    "where": "Tasks page: goal field example",
+    "element": "label",
+    "maxLength": 144
+  },
+  "tasks.intro": {
+    "where": "Tasks page: explanation",
+    "element": "message",
+    "maxLength": 332
+  },
+  "tasks.list": {
+    "where": "Tasks page: list of tasks title",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "tasks.new": {
+    "where": "Tasks page: new task form title",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "tasks.none": {
+    "where": "Tasks page: empty list",
+    "element": "message",
+    "maxLength": 21
+  },
+  "tasks.noPlan": {
+    "where": "Tasks page: no plan yet",
+    "element": "message",
+    "maxLength": 55
+  },
+  "tasks.noRoots": {
+    "where": "Tasks page: new task form without allowed folders",
+    "element": "message",
+    "maxLength": 93
+  },
+  "tasks.noSteps": {
+    "where": "Tasks page: no tool calls yet",
+    "element": "message",
+    "maxLength": 21
+  },
+  "tasks.notReadyScore": {
+    "where": "Tasks page: the chosen model's readiness",
+    "element": "message",
+    "maxLength": 240
+  },
+  "tasks.notTested": {
+    "where": "Tasks page: the chosen model has no readiness test",
+    "element": "message",
+    "maxLength": 108
+  },
+  "tasks.openAgentSettings": {
+    "where": "Tasks page: button when Agent mode is off",
+    "element": "button",
+    "maxLength": 31
+  },
+  "tasks.plan": {
+    "where": "Tasks page: the model's plan section",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "tasks.planDone": {
+    "where": "Tasks page: plan progress",
+    "element": "label",
+    "maxLength": 40
+  },
+  "tasks.planStatus.doing": {
+    "where": "Tasks page: plan item status (screen readers)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.planStatus.done": {
+    "where": "Tasks page: plan item status (screen readers)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.planStatus.todo": {
+    "where": "Tasks page: plan item status (screen readers)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.readyScore": {
+    "where": "Tasks page: the chosen model's readiness",
+    "element": "message",
+    "maxLength": 87
+  },
+  "tasks.report": {
+    "where": "Tasks page: the model's final report",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "tasks.resume": {
+    "where": "Tasks page: continue a paused or stopped task",
+    "element": "button",
+    "maxLength": 20
+  },
+  "tasks.root": {
+    "where": "Tasks page: root picker",
+    "element": "label",
+    "maxLength": 23
+  },
+  "tasks.start": {
+    "where": "Tasks page: start button",
+    "element": "button",
+    "maxLength": 23
+  },
+  "tasks.status.done": {
+    "where": "Tasks page: task status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.status.failed": {
+    "where": "Tasks page: task status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.status.paused": {
+    "where": "Tasks page: task status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.status.running": {
+    "where": "Tasks page: task status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.status.stopped": {
+    "where": "Tasks page: task status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.steps": {
+    "where": "Tasks page: the tool calls of a task",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "tasks.stepsOf": {
+    "where": "Tasks page: steps used of the limit",
+    "element": "label",
+    "maxLength": 40
+  },
+  "tasks.stop": {
+    "where": "Tasks page: stop a running task",
+    "element": "button",
+    "maxLength": 20
+  },
+  "tasks.subfolder": {
+    "where": "Tasks page: subfolder field",
+    "element": "label",
+    "maxLength": 32
+  },
+  "tasks.subfolderPlaceholder": {
+    "where": "Tasks page: subfolder field example",
+    "element": "label",
+    "maxLength": 80
+  },
+  "tasks.title": {
+    "where": "Tasks page: title",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "tasks.tryAnyway": {
+    "where": "Tasks page: start a task on a model that is not ready",
+    "element": "label",
+    "maxLength": 112
+  },
+  "tasks.undoAll": {
+    "where": "Tasks page: undo every file change of a task",
+    "element": "button",
+    "maxLength": 26
+  },
+  "tasks.undoAllHint": {
+    "where": "Tasks page: tooltip of Undo all",
+    "element": "tooltip",
+    "maxLength": 143
+  },
+  "tasks.undoneAll": {
+    "where": "Tasks page: result of Undo all",
+    "element": "message",
+    "maxLength": 40
+  },
+  "tasks.undoneSome": {
+    "where": "Tasks page: result of Undo all when one could not be undone",
+    "element": "message",
+    "maxLength": 68
   },
   "trainBase.downloaded": {
     "where": "Other",

@@ -45,11 +45,13 @@
       "stats": "Stats",
       "myai": "My AI",
       "data": "Data",
-      "voices": "Voices"
+      "voices": "Voices",
+      "tasks": "Tasks"
     },
     "myai": "My AI",
     "data": "Training data",
-    "voices": "Voices"
+    "voices": "Voices",
+    "tasks": "Agent tasks"
   },
   "chatList": {
     "label": "Chats",
@@ -623,7 +625,8 @@
       "diff": "Changes",
       "timeout_seconds": "Time limit (seconds)",
       "names": "Files",
-      "replacements": "Places changed"
+      "replacements": "Places changed",
+      "done": "Done"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -642,7 +645,8 @@
       "run_command": "Run a command",
       "web_fetch": "Fetch a web page",
       "grep_files": "Search inside files",
-      "edit_file": "Edit part of a file"
+      "edit_file": "Edit part of a file",
+      "update_plan": "Update the plan"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -678,7 +682,17 @@
     "undo": "Undo this change",
     "undoHint": "Puts the file back as it was before this step. Refused if the file changed since.",
     "undone": "Undone",
-    "undoPruned": "This change can no longer be undone: its old content was removed to save space."
+    "undoPruned": "This change can no longer be undone: its old content was removed to save space.",
+    "taskLimits": "Tasks",
+    "taskSteps": "Steps per task",
+    "taskStepsValue_one": "{{count}} step",
+    "taskStepsValue_other": "{{count}} steps",
+    "taskMinutes": "Minutes per task",
+    "taskMinutesValue_one": "{{count}} minute",
+    "taskMinutesValue_other": "{{count}} minutes",
+    "readyPercent": "Readiness needed",
+    "readyPercentValue": "ready at {{value}}%",
+    "taskLimitsHint": "Limits for one task on the Tasks page, and how much of the readiness test a model must pass before tasks run on it (a rule of thumb)."
   },
   "activity": {
     "title": "Agent activity",
@@ -1901,7 +1915,15 @@
     "UNDO_UNSUPPORTED": "A copied folder can be undone only with the agent extra installed (it goes to the Recycle Bin).",
     "SNAPSHOT_FAILED": "The current content of {{path}} could not be saved for undo, so the change was not made.",
     "BENCH_BUSY": "A readiness test is already running. Wait for it or stop it.",
-    "BENCH_FAILED": "The readiness test stopped with an error: {{detail}}"
+    "BENCH_FAILED": "The readiness test stopped with an error: {{detail}}",
+    "AGENT_MODEL_NOT_READY": "{{model}} has not passed the readiness test ({{passed}}/{{total}}, {{need}}% needed). Run the test in Settings > Agent, or tick Try anyway.",
+    "INVALID_TASK": "The task needs a goal (up to 4,000 characters).",
+    "TASK_BUSY": "Another task is running. Wait for it or stop it first.",
+    "TASK_FAILED": "The task stopped with an error: {{detail}}",
+    "TASK_NOT_FOUND": "That task no longer exists.",
+    "TASK_NOT_PAUSED": "Only a paused, stopped or failed task can continue.",
+    "TASK_NOT_RUNNING": "This task is not running.",
+    "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent."
   },
   "folders": {
     "new": "New folder",
@@ -1941,5 +1963,56 @@
     "steps": "Steps",
     "pass": "Passed",
     "fail": "Failed"
+  },
+  "tasks": {
+    "title": "Agent tasks",
+    "intro": "Give the agent a goal in one folder, like Claude Code: it plans, works step by step with the file tools and reports. Changes to files ask first (unless you allow edits below), and every change can be undone.",
+    "agentOff": "Agent mode is off. Switch it on and choose the folders it may use in Settings > Agent.",
+    "openAgentSettings": "Open Agent settings",
+    "noRoots": "No allowed folders yet. Add one in Settings > Agent first.",
+    "new": "New task",
+    "goal": "What should it do?",
+    "goalPlaceholder": "e.g. Sort the PDFs in this folder into one subfolder per year and write a list in index.md",
+    "root": "Allowed folder",
+    "subfolder": "Subfolder (optional)",
+    "subfolderPlaceholder": "e.g. Projects\\report",
+    "readyScore": "Ready: passed {{passed}} of {{total}} readiness tasks.",
+    "notReadyScore": "Not ready: passed only {{passed}} of {{total}} readiness tasks. Long tasks will likely go wrong.",
+    "notTested": "This model has not taken the readiness test yet (Settings > Agent).",
+    "allowEdits": "Allow new files, copies and moves in this folder without asking (edits of existing files and deletes still ask).",
+    "tryAnyway": "Try anyway (for testing): the model has not passed the readiness test.",
+    "start": "Start the task",
+    "list": "Tasks",
+    "none": "No tasks yet.",
+    "stepsOf": "{{steps}}/{{max}} steps",
+    "status": {
+      "running": "Running",
+      "paused": "Paused",
+      "done": "Done",
+      "failed": "Failed",
+      "stopped": "Stopped"
+    },
+    "editsAllowed": "New files allowed",
+    "stop": "Stop",
+    "resume": "Continue",
+    "undoAll": "Undo all changes",
+    "undoAllHint": "Puts back every file this task changed, newest first. Stops at a file that changed since.",
+    "undoneAll_one": "{{count}} change undone.",
+    "undoneAll_other": "{{count}} changes undone.",
+    "undoneSome_one": "{{count}} change undone, then it stopped:",
+    "undoneSome_other": "{{count}} changes undone, then it stopped:",
+    "delete": "Delete task",
+    "deleteHint": "Removes the task and its log. Its files stay as they are (use Undo all first to put them back).",
+    "plan": "Plan",
+    "planDone": "({{done}}/{{total}} done)",
+    "noPlan": "The model has not made a plan yet.",
+    "planStatus": {
+      "todo": "To do",
+      "doing": "In progress",
+      "done": "Done"
+    },
+    "report": "Report",
+    "steps": "Steps",
+    "noSteps": "No steps yet."
   }
 }

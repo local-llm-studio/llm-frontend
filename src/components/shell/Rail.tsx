@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, MessageSquare, Mic } from "lucide-react";
+import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -32,6 +32,8 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "evals", icon: FlaskConical, label: "evals" },
       { page: "stats", icon: BarChart3, label: "stats" },
     ],
+    // Phase 10: long agent tasks in one folder
+    [{ page: "tasks", icon: ListChecks, label: "tasks" }],
   ],
 };
 

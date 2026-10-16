@@ -174,6 +174,33 @@ export function AgentCard() {
         </div>
       </Row>
 
+      <Row label={t("agent.taskLimits")} htmlFor="ag-task-steps">
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+          <Select id="ag-task-steps" aria-label={t("agent.taskSteps")} value={s.max_task_steps} onChange={(e) => save({ max_task_steps: Number(e.target.value) })}>
+            {[...new Set([25, 50, 100, 150, 200, s.max_task_steps])].sort((a, b) => a - b).map((n) => (
+              <option key={n} value={n}>
+                {t("agent.taskStepsValue", { count: n })}
+              </option>
+            ))}
+          </Select>
+          <Select aria-label={t("agent.taskMinutes")} value={s.max_task_minutes} onChange={(e) => save({ max_task_minutes: Number(e.target.value) })}>
+            {[...new Set([15, 30, 60, 120, 240, 480, s.max_task_minutes])].sort((a, b) => a - b).map((n) => (
+              <option key={n} value={n}>
+                {t("agent.taskMinutesValue", { count: n })}
+              </option>
+            ))}
+          </Select>
+          <Select aria-label={t("agent.readyPercent")} value={s.ready_percent} onChange={(e) => save({ ready_percent: Number(e.target.value) })}>
+            {[...new Set([60, 70, 80, 90, 100, s.ready_percent])].sort((a, b) => a - b).map((n) => (
+              <option key={n} value={n}>
+                {t("agent.readyPercentValue", { value: n })}
+              </option>
+            ))}
+          </Select>
+          <span className="text-mute wrap-anywhere">{t("agent.taskLimitsHint")}</span>
+        </div>
+      </Row>
+
       <Row label={t("agent.runCommand")} htmlFor="ag-cmd">
         <label className="flex items-start gap-1.5">
           <input
