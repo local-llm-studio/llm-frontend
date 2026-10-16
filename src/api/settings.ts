@@ -26,6 +26,8 @@ export interface SettingsValues {
   "chat.web_search": boolean;
   /** how answers are laid out: rich (tables, lists, headings when they help) or plain */
   "chat.answer_style": "rich" | "plain";
+  /** Phase 12: suggested next questions under the last answer */
+  "chat.followups": boolean;
   "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;

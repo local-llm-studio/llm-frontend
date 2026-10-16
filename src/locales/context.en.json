@@ -1264,6 +1264,11 @@
     "element": "heading",
     "maxLength": 40
   },
+  "chat.followups": {
+    "where": "Chat: screen-reader name of the group of suggested next questions under the last answer",
+    "element": "label",
+    "maxLength": 31
+  },
   "chatList.count": {
     "where": "Chat list (left column)",
     "element": "button",
@@ -6188,6 +6193,16 @@
     "where": "Settings page",
     "element": "button",
     "maxLength": 20
+  },
+  "settings.followups": {
+    "where": "Settings > General: row label for suggested next questions",
+    "element": "label",
+    "maxLength": 31
+  },
+  "settings.followupsHint": {
+    "where": "Settings > General: explanation next to the suggested questions checkbox",
+    "element": "description",
+    "maxLength": 140
   },
   "settings.interface": {
     "where": "Settings page",

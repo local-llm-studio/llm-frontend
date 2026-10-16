@@ -28,6 +28,8 @@ export interface Message {
   attachments?: AttachmentInfo[];
   /** Facts the model suggested remembering; saved only if the user accepts. */
   memory_proposals?: string[];
+  /** Phase 12: suggested next questions (null until asked for) */
+  followups?: string[] | null;
   /** Lao pivot translation: the question as sent to the model, or the model's answer before translation. */
   pivot?: { lang: "en" | "th"; pivot?: string; original?: string } | null;
   /** The model's thinking before its answer (never sent back to it), and how long it took. */

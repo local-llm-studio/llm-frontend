@@ -119,7 +119,8 @@
     "previewHint": "Runs apart from the app, offline",
     "previewReload": "Reload",
     "previewClose": "Close preview",
-    "citation": "Source {{n}}"
+    "citation": "Source {{n}}",
+    "followups": "Suggested questions"
   },
   "composer": {
     "label": "Message",
@@ -295,7 +296,9 @@
       "rich": "Rich: tables, lists and headings when they help",
       "plain": "Plain: as the model writes it"
     },
-    "answerStyleHint": "The model chooses the form itself: a table to compare, steps as a list, short plain sentences for small talk."
+    "answerStyleHint": "The model chooses the form itself: a table to compare, steps as a list, short plain sentences for small talk.",
+    "followups": "Suggested questions",
+    "followupsHint": "After an answer, show 3 questions you may want to ask next (one more short model call)."
   },
   "system": {
     "title": "System",

@@ -10,6 +10,7 @@ import { useVision } from "@/api/attachments";
 import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
+import { Followups } from "@/components/chat/Followups";
 import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
@@ -254,6 +255,9 @@ export function ChatPage() {
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
           />
+          {m.id === messages.at(-1)?.id && !busy && data?.kind === "chat" && (
+            <Followups message={m} disabled={busy} onAsk={(q) => send(q)} />
+          )}
           {data?.summary && m.id === data.summary_upto_id && <SummaryDivider summary={data.summary} />}
           </div>
         ))}
