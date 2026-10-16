@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { type Language, type SettingsValues, type Theme, useHealth, useSettings, useUpdateSettings } from "@/api/settings";
 import { AgentCard } from "@/components/settings/AgentCard";
+import { BenchCard } from "@/components/settings/BenchCard";
 import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
@@ -167,7 +168,12 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
     case "system":
       return <SystemCard />;
     case "agent":
-      return <AgentCard />;
+      return (
+        <>
+          <AgentCard />
+          <BenchCard />
+        </>
+      );
     case "data":
       return (
         <>

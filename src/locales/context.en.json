@@ -804,6 +804,131 @@
     "element": "button",
     "maxLength": 20
   },
+  "bench.cancel": {
+    "where": "Readiness test: stop button while running",
+    "element": "button",
+    "maxLength": 21
+  },
+  "bench.fail": {
+    "where": "Readiness test results table: a failed task",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.history": {
+    "where": "Readiness test: list of runs (screen-reader name)",
+    "element": "label",
+    "maxLength": 21
+  },
+  "bench.intro": {
+    "where": "Settings > Agent > Readiness test: explanation",
+    "element": "message",
+    "maxLength": 372
+  },
+  "bench.model": {
+    "where": "Readiness test: model picker label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.note": {
+    "where": "Readiness test: note under the controls",
+    "element": "message",
+    "maxLength": 309
+  },
+  "bench.notReady": {
+    "where": "Readiness test: badge for a model that did not pass enough tasks",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.pass": {
+    "where": "Readiness test results table: a passed task",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.pickModel": {
+    "where": "Readiness test: empty choice of the model picker",
+    "element": "label",
+    "maxLength": 23
+  },
+  "bench.progress": {
+    "where": "Readiness test: progress bar (screen-reader name)",
+    "element": "label",
+    "maxLength": 40
+  },
+  "bench.provider": {
+    "where": "Readiness test: provider picker label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.ready": {
+    "where": "Readiness test: badge for a model that passed enough tasks",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.result": {
+    "where": "Readiness test results table: column",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.run": {
+    "where": "Readiness test: start button",
+    "element": "button",
+    "maxLength": 20
+  },
+  "bench.running": {
+    "where": "Readiness test: progress text",
+    "element": "message",
+    "maxLength": 58
+  },
+  "bench.score": {
+    "where": "Readiness test: a run's score",
+    "element": "label",
+    "maxLength": 44
+  },
+  "bench.status.cancelled": {
+    "where": "Readiness test: run status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.status.failed": {
+    "where": "Readiness test: run status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.status.finished": {
+    "where": "Readiness test: run status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.status.interrupted": {
+    "where": "Readiness test: run status (the app closed while it ran)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.status.running": {
+    "where": "Readiness test: run status",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.steps": {
+    "where": "Readiness test results table: column (tool calls used)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.task": {
+    "where": "Readiness test results table: column",
+    "element": "label",
+    "maxLength": 20
+  },
+  "bench.title": {
+    "where": "Settings > Agent: title of the card that tests a model on file tasks",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "bench.why": {
+    "where": "Readiness test results table: column",
+    "element": "label",
+    "maxLength": 21
+  },
   "catalog.chooseFile": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "button",
@@ -1562,6 +1687,16 @@
   "errors.BACKUP_TOO_NEW": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.BENCH_BUSY": {
+    "where": "Readiness test error",
+    "element": "message",
+    "maxLength": 240
+  },
+  "errors.BENCH_FAILED": {
+    "where": "Readiness test error",
+    "element": "message",
     "maxLength": 240
   },
   "errors.CANNOT_BRANCH": {

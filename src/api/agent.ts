@@ -138,6 +138,61 @@ export function useAgentCalls(filters: CallFilters, limit = 100) {
 
 export const exportCalls = (filters: CallFilters) => api<FilePayload>(`/api/agent/calls/export${query(filters)}`);
 
+export interface BenchResult {
+  id: string;
+  passed: boolean;
+  reason: string;
+  steps: number;
+  seconds: number;
+  answer: string;
+}
+
+export interface BenchRun {
+  id: string;
+  provider: "ollama" | "lmstudio";
+  model: string;
+  status: "running" | "finished" | "cancelled" | "failed" | "interrupted";
+  passed: number;
+  total: number;
+  results: BenchResult[];
+  error: { code: string; params: Record<string, unknown> } | null;
+  started_at: string;
+  finished_at: string | null;
+}
+
+export interface BenchStatus {
+  runs: BenchRun[];
+  progress: { run_id: string; done: number; total: number; task: string } | null;
+  ready_ratio: number;
+  tasks: string[];
+}
+
+/** The readiness test's runs; polled while one runs. */
+export function useBench() {
+  return useQuery({
+    queryKey: ["agent-bench"],
+    queryFn: () => api<BenchStatus>("/api/agent/bench"),
+    refetchInterval: (q) => (q.state.data?.progress ? 2000 : false),
+  });
+}
+
+export function useStartBench() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { provider: "ollama" | "lmstudio"; model: string }) =>
+      api<{ id: string }>("/api/agent/bench", { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["agent-bench"] }),
+  });
+}
+
+export function useCancelBench() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ cancelling: boolean }>("/api/agent/bench/cancel", { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["agent-bench"] }),
+  });
+}
+
 /** Put back what a finished file change did (a user action; refused if the file changed since). */
 export function useUndoCall() {
   const qc = useQueryClient();

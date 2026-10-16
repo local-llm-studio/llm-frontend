@@ -1899,7 +1899,9 @@
     "UNDO_FILE_CHANGED": "{{path}} changed after this step, so it was not undone (that would lose the newer changes).",
     "UNDO_PRUNED": "The old content of {{path}} was removed to save space, so this change cannot be undone.",
     "UNDO_UNSUPPORTED": "A copied folder can be undone only with the agent extra installed (it goes to the Recycle Bin).",
-    "SNAPSHOT_FAILED": "The current content of {{path}} could not be saved for undo, so the change was not made."
+    "SNAPSHOT_FAILED": "The current content of {{path}} could not be saved for undo, so the change was not made.",
+    "BENCH_BUSY": "A readiness test is already running. Wait for it or stop it.",
+    "BENCH_FAILED": "The readiness test stopped with an error: {{detail}}"
   },
   "folders": {
     "new": "New folder",
@@ -1910,5 +1912,34 @@
     "delete": "Delete folder",
     "deleteHint": "The chats in it are kept; they move out of the folder.",
     "empty": "No chats yet. Use “Move to folder” in a chat's menu."
+  },
+  "bench": {
+    "title": "Readiness test",
+    "intro": "Runs a model through {{count}} simple file tasks in a sandbox folder (find, read, create, edit, move) and checks the results. A model that passes {{percent}}% or more is marked ready for long tasks. Your own files are never touched.",
+    "provider": "Provider",
+    "model": "Model",
+    "pickModel": "Choose a model",
+    "run": "Run the test",
+    "cancel": "Stop the test",
+    "progress": "Readiness test progress",
+    "running": "Task {{done}} of {{total}}: {{task}}",
+    "note": "It loads the model (other chat models may be unloaded) and can take several minutes. Agent mode must be switched on. The score is a guide for simple file work, not a proof that a model is safe.",
+    "history": "Earlier tests",
+    "score": "{{passed}}/{{total}} passed",
+    "ready": "Ready",
+    "notReady": "Not ready",
+    "status": {
+      "running": "Running",
+      "cancelled": "Stopped",
+      "failed": "Failed",
+      "interrupted": "Interrupted",
+      "finished": "Finished"
+    },
+    "task": "Task",
+    "result": "Result",
+    "why": "Why it failed",
+    "steps": "Steps",
+    "pass": "Passed",
+    "fail": "Failed"
   }
 }
