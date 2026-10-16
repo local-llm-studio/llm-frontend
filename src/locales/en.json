@@ -621,7 +621,8 @@
       "items": "Items inside",
       "size_bytes": "Size (bytes)",
       "diff": "Changes",
-      "timeout_seconds": "Time limit (seconds)"
+      "timeout_seconds": "Time limit (seconds)",
+      "names": "Files"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -638,7 +639,8 @@
       "rename": "Rename",
       "delete": "Delete to the Recycle Bin",
       "run_command": "Run a command",
-      "web_fetch": "Fetch a web page"
+      "web_fetch": "Fetch a web page",
+      "grep_files": "Search inside files"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",

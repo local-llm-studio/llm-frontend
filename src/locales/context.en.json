@@ -254,6 +254,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.names": {
+    "where": "Agent approval dialog / tool-call card: which file names a search covers (e.g. *.md)",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.overwrite": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "label",
@@ -458,6 +463,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 20
+  },
+  "agent.tools.grep_files": {
+    "where": "Agent: name of the grep_files tool on tool-call cards and in the approval dialog",
+    "element": "label",
+    "maxLength": 31
   },
   "agent.tools.list_dir": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
