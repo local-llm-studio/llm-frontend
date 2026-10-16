@@ -19,6 +19,8 @@ interface StreamState {
   thinkingSince: number | null;
   /** Older messages are being summarized before the reply starts. */
   summarizing: boolean;
+  /** Web search before the reply (Phase 11): the search text once the model wrote it. */
+  searchingWeb: { query: string } | null;
   /** Lao pivot translation step in progress, if any. */
   translating: "question" | "answer" | null;
   /** Error raised before the stream started (e.g. NO_MODEL_SELECTED). */
@@ -59,6 +61,7 @@ export const useStream = create<StreamState>((set, get) => {
       thinking: false,
       thinkingSince: null,
       summarizing: false,
+      searchingWeb: null,
       translating: null,
       startError: null,
       agent: null,
@@ -85,6 +88,7 @@ export const useStream = create<StreamState>((set, get) => {
           thinking: false,
           thinkingSince: null,
           summarizing: false,
+          searchingWeb: null,
           translating: null,
           agent: null,
           pending: [],
@@ -101,6 +105,7 @@ export const useStream = create<StreamState>((set, get) => {
               userMessage: d.user_message,
               assistant: d.assistant_message,
               summarizing: false,
+              searchingWeb: null,
               translating: null,
               agent: d.agent ?? null,
             }),
@@ -130,6 +135,7 @@ export const useStream = create<StreamState>((set, get) => {
             });
           },
           onSummarizing: () => set({ summarizing: true }),
+          onSearchingWeb: (query) => set({ searchingWeb: { query } }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),
           onTranslating: (step) => set({ translating: step }),
@@ -162,6 +168,7 @@ export const useStream = create<StreamState>((set, get) => {
     thinking: false,
     thinkingSince: null,
     summarizing: false,
+    searchingWeb: null,
     translating: null,
     startError: null,
     agent: null,

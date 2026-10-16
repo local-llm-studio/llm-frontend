@@ -8783,5 +8783,30 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 34
+  },
+  "web.searchedFor": {
+    "where": "Sources list under an answer: the web search text that was used",
+    "element": "label",
+    "maxLength": 50
+  },
+  "web.searching": {
+    "where": "Chat: status pill while the model writes the web search text",
+    "element": "status",
+    "maxLength": 34
+  },
+  "web.searchingFor": {
+    "where": "Chat: status pill while the web search runs, with the search text",
+    "element": "status",
+    "maxLength": 45
+  },
+  "web.useInChat": {
+    "where": "Chat settings panel: switch that searches the web before each answer",
+    "element": "label",
+    "maxLength": 23
+  },
+  "web.useInChatHint": {
+    "where": "Chat settings panel: explanation under the Search the web switch",
+    "element": "description",
+    "maxLength": 221
   }
 }

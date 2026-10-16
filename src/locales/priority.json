@@ -1755,5 +1755,10 @@
   "voice.transcribing": "P1",
   "voice.ttsModel": "P2",
   "voice.vramUsed": "P2",
-  "voice.whisperModel": "P2"
+  "voice.whisperModel": "P2",
+  "web.searchedFor": "P2",
+  "web.searching": "P2",
+  "web.searchingFor": "P2",
+  "web.useInChat": "P2",
+  "web.useInChatHint": "P2"
 }

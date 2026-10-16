@@ -382,22 +382,33 @@ export function MessageItem(props: Props) {
 /** The document excerpts the model was given for this answer. */
 function SourcesList({ sources }: { sources: Sources }) {
   const { t } = useTranslation();
-  if (!sources.items.length && !sources.error) return null;
+  if (!sources.items.length && !sources.error && !sources.web_error) return null;
   return (
     <details className="mt-2 text-[12.5px]">
       <summary className="cursor-pointer text-mute">
         {sources.items.length ? t("knowledge.sources", { count: sources.items.length }) : t("knowledge.noSources")}
       </summary>
       {sources.error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.error)}</p>}
+      {sources.web_query && <p className="mt-1 text-mute wrap-anywhere">{t("web.searchedFor", { query: sources.web_query })}</p>}
+      {sources.web_error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.web_error)}</p>}
       <ol className="mt-1.5 grid gap-1.5">
         {sources.items.map((s) => (
           <li key={`${s.document_id}-${s.part}`} className="rounded-md border border-line px-2.5 py-1.5">
+            {s.kind === "web" && s.url ? (
+              <div className="text-xs">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-acc underline">
+                  [{s.n}] {s.name}
+                </a>
+                <span className="block text-mute wrap-anywhere">{s.url}</span>
+              </div>
+            ) : (
             <div className="text-xs text-mute">
               <span className="font-semibold text-ink">
                 [{s.n}] {s.name}
               </span>{" "}
               · {t("knowledge.part", { n: s.part })}
             </div>
+            )}
             <div className="max-h-32 overflow-auto whitespace-pre-wrap wrap-anywhere">{s.text}</div>
           </li>
         ))}

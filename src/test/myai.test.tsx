@@ -114,6 +114,14 @@ describe("provider My AI in chat", () => {
     await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ agent_auto: true }));
   });
 
+  it("switches web search on for the chat", async () => {
+    act(() => useUi.setState({ selectedChatId: "c1" }));
+    const calls = stub({ ...CHAT, use_web: false }, []);
+    renderWith(<ChatSettingsPanel />);
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Search the web/ }));
+    await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ use_web: true }));
+  });
+
   it("has no Auto mode switch while Agent mode is off", async () => {
     act(() => useUi.setState({ selectedChatId: "c1" }));
     stub(CHAT, []);

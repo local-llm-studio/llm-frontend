@@ -2051,5 +2051,12 @@
     "report": "Report",
     "steps": "Steps",
     "noSteps": "No steps yet."
+  },
+  "web": {
+    "useInChat": "Search the web",
+    "useInChatHint": "Before answering, the model writes a search, reads the first pages found and cites them [1]. Only the search text is sent (to DuckDuckGo).",
+    "searching": "Writing a web search…",
+    "searchingFor": "Searching the web: {{query}}",
+    "searchedFor": "Searched the web for: {{query}}"
   }
 }

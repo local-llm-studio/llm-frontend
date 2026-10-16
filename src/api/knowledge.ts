@@ -31,6 +31,9 @@ export interface KnowledgeDoc {
 /** An excerpt given to the model; also what the search test returns. */
 export interface SourceItem {
   n: number;
+  /** Phase 11: "web" for a page found on the web (with its url); absent for a document part. */
+  kind?: "web";
+  url?: string;
   document_id: string;
   name: string;
   part: number;
@@ -42,6 +45,9 @@ export interface Sources {
   items: SourceItem[];
   /** Why no excerpts could be found (e.g. EMBED_MODEL_NOT_SET); the reply still ran. */
   error: string | null;
+  /** Phase 11 web search: the search text the model wrote, and why the search failed. */
+  web_query?: string;
+  web_error?: string;
 }
 
 export const ACCEPT = ".pdf,.txt,.md,.docx";

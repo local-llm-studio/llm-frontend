@@ -118,6 +118,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <fieldset disabled={locked} className="contents">
       <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
+      <WebSwitch chatId={chat.id} on={!!chat.use_web} />
 
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
@@ -157,6 +158,21 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
         </p>
       )}
     </>
+  );
+}
+
+/** "Search the web" (Phase 11 item 83): only the search text leaves the PC. */
+function WebSwitch({ chatId, on }: { chatId: string; on: boolean }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chatId);
+  return (
+    <label className="flex items-start gap-2 text-[12.5px]">
+      <input type="checkbox" className="mt-0.5" checked={on} onChange={(e) => update.mutate({ use_web: e.target.checked })} />
+      <span>
+        {t("web.useInChat")}
+        <span className="block text-mute wrap-anywhere">{t("web.useInChatHint")}</span>
+      </span>
+    </label>
   );
 }
 

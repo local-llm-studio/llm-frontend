@@ -34,6 +34,7 @@ export interface ChatPatch {
   pinned?: boolean;
   use_corrections?: boolean;
   use_knowledge?: boolean;
+  use_web?: boolean;
   agent_mode?: boolean;
   /** Auto mode: reading and opening run without asking (needs Agent mode). */
   agent_auto?: boolean;

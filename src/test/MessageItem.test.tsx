@@ -287,6 +287,28 @@ describe("sources", () => {
     expect(screen.getByText("Harvest in October.")).toBeInTheDocument();
   });
 
+  it("lists web pages as links, with the search text and why a search failed (Phase 11)", () => {
+    renderItem({
+      content: "See [1].",
+      sources: {
+        items: [
+          { n: 1, kind: "web", url: "https://vet.example.la/", document_id: "https://vet.example.la/", name: "Cat clinic", part: 0, text: "We spay cats.", score: 0 },
+        ],
+        error: null,
+        web_query: "cat clinic Vientiane",
+      },
+    });
+    fireEvent.click(screen.getByText("1 source"));
+    expect(screen.getByRole("link", { name: "[1] Cat clinic" })).toHaveAttribute("href", "https://vet.example.la/");
+    expect(screen.getByRole("link", { name: "[1] Cat clinic" })).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByText("Searched the web for: cat clinic Vientiane")).toBeInTheDocument();
+  });
+
+  it("says when the web search failed", () => {
+    renderItem({ content: "x", sources: { items: [], error: null, web_error: "WEB_SEARCH_FAILED" } });
+    expect(screen.getByText(/The web search did not work/)).toBeInTheDocument();
+  });
+
   it("explains why no parts were found", () => {
     renderItem({ content: "x", sources: { items: [], error: "EMBED_MODEL_NOT_SET" } });
     expect(screen.getByText("No document parts were used")).toBeInTheDocument();

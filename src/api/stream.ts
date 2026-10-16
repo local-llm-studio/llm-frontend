@@ -12,6 +12,7 @@ export interface StreamHandlers {
   onError: (code: string, params: Record<string, unknown>, result?: StreamResult) => void;
   /** Older messages are being summarized before the reply starts (long chats). */
   onSummarizing?: () => void;
+  onSearchingWeb?: (query: string) => void;
   /** Sent after "done" when the model named a new chat. */
   onTitle?: (title: string) => void;
   /** After "done": facts the model suggested remembering (the saved answer no longer has the tags). */
@@ -77,6 +78,7 @@ function dispatch(block: string, h: StreamHandlers) {
   else if (event === "done") h.onDone(payload.message);
   else if (event === "error") h.onError(payload.code, payload.params ?? {}, payload.message);
   else if (event === "summarizing") h.onSummarizing?.();
+  else if (event === "searching_web") h.onSearchingWeb?.(payload.query ?? "");
   else if (event === "title") h.onTitle?.(payload.title);
   else if (event === "memory") h.onMemory?.();
   else if (event === "translating") h.onTranslating?.(payload.step);

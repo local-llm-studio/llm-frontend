@@ -248,6 +248,11 @@ export function ChatPage() {
             {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
           </Pill>
         )}
+        {streamingHere && stream.searchingWeb && (
+          <Pill tone="warn" className="self-start" role="status">
+            {stream.searchingWeb.query ? t("web.searchingFor", { query: stream.searchingWeb.query }) : t("web.searching")}
+          </Pill>
+        )}
         {streamingHere && stream.summarizing && (
           <Pill tone="warn" className="self-start" role="status">
             {t("chat.summarizing")}
