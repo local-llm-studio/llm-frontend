@@ -700,7 +700,6 @@
     "readyPercentValue": "ready at {{value}}%",
     "taskLimitsHint": "Limits for one task on the Tasks page, and how much of the readiness test a model must pass before tasks run on it (a rule of thumb).",
     "auto": "Auto mode: act without asking",
-    "autoHint": "Reading files in the allowed folders and opening apps, web pages, searches and songs run at once, also by voice. Changing or deleting files and running commands still ask, and so does opening anything after the model has read a file or a web result.",
     "spotify": "Spotify",
     "spotifyId": "Client ID",
     "spotifySecret": "Client Secret",

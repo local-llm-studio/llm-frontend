@@ -22,7 +22,6 @@
   "agent.apps": "P2",
   "agent.arguments": "P1",
   "agent.auto": "P2",
-  "agent.autoHint": "P2",
   "agent.callsLabel": "P1",
   "agent.confirmBody": "P1",
   "agent.confirmTitle": "P1",

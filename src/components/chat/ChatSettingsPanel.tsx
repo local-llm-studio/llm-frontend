@@ -245,10 +245,7 @@ function AutoSwitch({ chat }: { chat: ChatDetail }) {
         checked={on}
         onChange={(e) => update.mutate({ agent_auto: e.target.checked })}
       />
-      <span>
-        {t("agent.auto")}
-        <span className={on ? "block text-warn wrap-anywhere" : "block text-mute wrap-anywhere"}>{t("agent.autoHint")}</span>
-      </span>
+      <span className={on ? "text-warn" : undefined}>{t("agent.auto")}</span>
     </label>
   );
 }

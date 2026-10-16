@@ -114,11 +114,6 @@
     "element": "label",
     "maxLength": 47
   },
-  "agent.autoHint": {
-    "where": "Chat settings panel: explanation under the Auto mode switch",
-    "element": "description",
-    "maxLength": 399
-  },
   "agent.callsLabel": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "aria",
