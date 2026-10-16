@@ -107,7 +107,11 @@
     "branchedFrom": "แยกมาจาก: {{title}}",
     "summarizing": "กำลังสรุปข้อความก่อนหน้า…",
     "summaryDivider": "ข้อความด้านบนถูกสรุปให้โมเดลแล้ว ดูสรุป",
-    "toBottom": "ไปที่ข้อความล่าสุด"
+    "toBottom": "ไปที่ข้อความล่าสุด",
+    "diagram": "แผนภาพ",
+    "diagramCode": "แสดงโค้ด",
+    "diagramShow": "แสดงแผนภาพ",
+    "diagramError": "วาดแผนภาพนี้ไม่ได้: {{error}}"
   },
   "composer": {
     "label": "ข้อความ",

@@ -13,6 +13,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
+import { Diagram } from "./Diagram";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -43,7 +44,9 @@ const components: Components = {
     const code = textOf(children).replace(/\n$/, "");
     const isBlock = !!match || code.includes("\n");
     if (!isBlock) return <code className="rounded bg-acc-soft px-1 font-mono text-[0.92em]">{children}</code>;
-    return <CodeBlock language={match?.[1] ?? null} code={code} />;
+    const language = match?.[1] ?? null;
+    if (language === "mermaid") return <Diagram code={code} codeBlock={<CodeBlock language={null} code={code} />} />;
+    return <CodeBlock language={language} code={code} />;
   },
   a: ({ href, children }) => (
     <a href={href} target="_blank" rel="noopener noreferrer" className="text-acc underline">

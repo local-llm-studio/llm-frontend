@@ -1,7 +1,12 @@
-import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n";
 import { Markdown } from "@/components/chat/Markdown";
 import { prepareMath } from "@/lib/mathText";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("en");
+});
 
 describe("math in answers (Phase 11 item 80)", () => {
   it("draws inline and block formulas with KaTeX", () => {
@@ -27,5 +32,26 @@ describe("math in answers (Phase 11 item 80)", () => {
     const { container } = render(<Markdown text={"$\\frac{1}{$ and $\\href{javascript:alert(1)}{x}$"} />);
     expect(container.querySelector("a[href^='javascript']")).toBeNull();
     expect(container.textContent).toContain("\\frac{1}{");
+  });
+});
+
+const mermaidRender = vi.fn();
+vi.mock("mermaid", () => ({ default: { initialize: vi.fn(), render: (...a: unknown[]) => mermaidRender(...a) } }));
+
+describe("diagrams in answers (Phase 11 item 81)", () => {
+  it("draws a mermaid block, and the code is one click away", async () => {
+    mermaidRender.mockResolvedValue({ svg: '<svg data-testid="drawn"><text>A</text></svg>' });
+    render(<Markdown text={"```mermaid\ngraph TD; A-->B\n```"} />);
+    expect(await screen.findByTestId("drawn", {}, { timeout: 2000 })).toBeInTheDocument();
+    expect(mermaidRender.mock.calls[0][1]).toBe("graph TD; A-->B");
+    fireEvent.click(screen.getByRole("button", { name: "Show code" }));
+    expect(screen.getByText("graph TD; A-->B")).toBeInTheDocument();
+  });
+
+  it("shows the code and the error when the diagram does not parse", async () => {
+    mermaidRender.mockRejectedValue(new Error("Parse error on line 1"));
+    render(<Markdown text={"```mermaid\nnot a diagram\n```"} />);
+    expect(await screen.findByText(/could not be drawn: Parse error on line 1/, {}, { timeout: 2000 })).toBeInTheDocument();
+    expect(screen.getByText("not a diagram")).toBeInTheDocument();
   });
 });

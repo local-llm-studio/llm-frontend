@@ -110,7 +110,11 @@
     "branchedFrom": "Branched from: {{title}}",
     "summarizing": "Summarizing older messages…",
     "summaryDivider": "Messages above are summarized for the model. Show summary",
-    "toBottom": "Go to the latest message"
+    "toBottom": "Go to the latest message",
+    "diagram": "Diagram",
+    "diagramCode": "Show code",
+    "diagramShow": "Show diagram",
+    "diagramError": "This diagram could not be drawn: {{error}}"
   },
   "composer": {
     "label": "Message",

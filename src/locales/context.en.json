@@ -1229,6 +1229,26 @@
     "element": "label",
     "maxLength": 40
   },
+  "chat.diagram": {
+    "where": "Chat answer: screen-reader name of a diagram drawn from a mermaid code block",
+    "element": "label",
+    "maxLength": 20
+  },
+  "chat.diagramCode": {
+    "where": "Chat answer: button above a diagram that shows its mermaid source",
+    "element": "button",
+    "maxLength": 20
+  },
+  "chat.diagramError": {
+    "where": "Chat answer: under a mermaid code block that does not parse",
+    "element": "error",
+    "maxLength": 68
+  },
+  "chat.diagramShow": {
+    "where": "Chat answer: button above a diagram's source that shows the diagram again",
+    "element": "button",
+    "maxLength": 20
+  },
   "chat.emptyBody": {
     "where": "Chat page, header and empty state",
     "element": "message",

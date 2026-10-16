@@ -107,7 +107,11 @@
     "branchedFrom": "ແຍກມາຈາກ: {{title}}",
     "summarizing": "ກຳລັງສະຫຼຸບຂໍ້ຄວາມກ່ອນໜ້າ…",
     "summaryDivider": "ຂໍ້ຄວາມດ້ານເທິງຖືກສະຫຼຸບໃຫ້ໂມເດວແລ້ວ. ເບິ່ງສະຫຼຸບ",
-    "toBottom": "ໄປຫາຂໍ້ຄວາມລ່າສຸດ"
+    "toBottom": "ໄປຫາຂໍ້ຄວາມລ່າສຸດ",
+    "diagram": "ແຜນພາບ",
+    "diagramCode": "ສະແດງໂຄດ",
+    "diagramShow": "ສະແດງແຜນພາບ",
+    "diagramError": "ແຕ້ມແຜນພາບນີ້ບໍ່ໄດ້: {{error}}"
   },
   "composer": {
     "label": "ຂໍ້ຄວາມ",
