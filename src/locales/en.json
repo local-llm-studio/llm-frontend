@@ -1982,7 +1982,9 @@
     "WEB_SEARCH_OFF": "Turn on \"Search the web\" for this chat first (chat settings).",
     "PYTHON_DOWNLOAD_FAILED": "Python could not be downloaded. {{reasonText}}",
     "PYTHON_DOWNLOAD_BUSY": "Python is already being downloaded.",
-    "PYTHON_NOT_INSTALLED": "Python is not downloaded yet (Settings > System)."
+    "PYTHON_NOT_INSTALLED": "Python is not downloaded yet (Settings > System).",
+    "PROMPT_NOT_FOUND": "This prompt no longer exists.",
+    "PROMPTS_FULL": "The prompt library is full ({{limit}} prompts). Delete some first."
   },
   "folders": {
     "new": "New folder",
@@ -2132,5 +2134,17 @@
   "think": {
     "on": "Thinks first (slower, deeper). Click to answer at once",
     "off": "Answers at once (faster). Click to let it think first"
+  },
+  "prompts": {
+    "title": "Prompt library",
+    "intro": "Prompts you use often. Type / at the start of the message box (or press the book button) to put one in.",
+    "open": "Prompt library",
+    "none": "No saved prompts yet. Add them in Settings > General.",
+    "noMatch": "No prompt matches.",
+    "add": "Add a prompt",
+    "edit": "Edit",
+    "name": "Name",
+    "text": "Prompt",
+    "textPlaceholder": "e.g. Translate the text below into Lao, keeping names as they are:"
   }
 }

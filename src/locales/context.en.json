@@ -2414,6 +2414,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PROMPT_NOT_FOUND": {
+    "where": "Error: a saved prompt was deleted meanwhile",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PROMPTS_FULL": {
+    "where": "Error: too many saved prompts",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PROVIDER_HTTP_ERROR": {
     "where": "Error banners and messages",
     "element": "error",
@@ -5687,6 +5697,56 @@
   "project.title": {
     "where": "Project settings dialog: title with the folder name",
     "element": "title",
+    "maxLength": 40
+  },
+  "prompts.add": {
+    "where": "Settings > General: button that starts a new saved prompt",
+    "element": "button",
+    "maxLength": 20
+  },
+  "prompts.edit": {
+    "where": "Settings > General: button that edits one saved prompt",
+    "element": "button",
+    "maxLength": 20
+  },
+  "prompts.intro": {
+    "where": "Settings > General: explanation in the prompt library card",
+    "element": "description",
+    "maxLength": 240
+  },
+  "prompts.name": {
+    "where": "Settings > General: field for the name of a saved prompt",
+    "element": "placeholder",
+    "maxLength": 20
+  },
+  "prompts.noMatch": {
+    "where": "Prompt list above the message box when nothing matches what was typed after /",
+    "element": "label",
+    "maxLength": 29
+  },
+  "prompts.none": {
+    "where": "Prompt list above the message box when the library is empty",
+    "element": "label",
+    "maxLength": 85
+  },
+  "prompts.open": {
+    "where": "Chat composer: book icon button that opens the prompt list",
+    "element": "button",
+    "maxLength": 23
+  },
+  "prompts.text": {
+    "where": "Settings > General: field for the text of a saved prompt (screen-reader name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "prompts.textPlaceholder": {
+    "where": "Settings > General: example in the empty prompt text field",
+    "element": "placeholder",
+    "maxLength": 106
+  },
+  "prompts.title": {
+    "where": "Settings > General card title, and screen-reader name of the prompt list above the message box",
+    "element": "label",
     "maxLength": 40
   },
   "providers.huggingface": {

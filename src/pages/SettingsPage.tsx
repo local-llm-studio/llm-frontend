@@ -8,6 +8,7 @@ import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { PromptsCard } from "@/components/settings/PromptsCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
@@ -170,6 +171,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
               {check("s-web", "chat.web_search", "settings.webSearchHint")}
             </Row>
           </Card>
+          <PromptsCard />
           <DesktopCard />
         </>
       );

@@ -1,4 +1,4 @@
-import { ArrowDown, Brain, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
+import { ArrowDown, BookText, Brain, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +12,8 @@ import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/com
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
 import { Followups } from "@/components/chat/Followups";
+import { PICKER_ROWS, PromptPicker, pickerKey, slashQuery } from "@/components/chat/PromptPicker";
+import { matchPrompts, type SavedPrompt, usePrompts } from "@/api/prompts";
 import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
@@ -53,6 +55,8 @@ export function ChatPage() {
   const stream = useStream();
   const [draft, setDraft] = useState("");
   const [research, setResearch] = useState(false); // Phase 11: the next question is a deep research
+  const [promptsOpen, setPromptsOpen] = useState(false); // Phase 12: the prompt library list
+  const [picker, setPicker] = useState({ query: "", active: 0 }); // the chosen row, for this query
   // The text came (partly) from speech: Agent mode treats such turns more strictly.
   const [fromVoice, setFromVoice] = useState(false);
   const files = useComposerFiles();
@@ -78,6 +82,20 @@ export function ChatPage() {
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
   const lastText = messages.at(-1)?.content;
+  const slash = slashQuery(draft);
+  const pickerOpen = slash !== null || promptsOpen;
+  const savedPrompts = usePrompts(pickerOpen).data ?? [];
+  const pickerItems = matchPrompts(savedPrompts, slash ?? "").slice(0, PICKER_ROWS);
+  const pickerActive = picker.query === (slash ?? "") ? Math.min(picker.active, Math.max(pickerItems.length - 1, 0)) : 0;
+  const pickPrompt = (p: SavedPrompt) => {
+    setDraft(p.text);
+    setPromptsOpen(false);
+    composer.current?.focus();
+  };
+  const closePicker = () => {
+    setPromptsOpen(false);
+    if (slash !== null) setDraft("");
+  };
 
   // A temporary chat is deleted as soon as another chat is opened (Phase 12 item 94).
   const temporaryOpen = useRef<string | null>(null);
@@ -352,7 +370,8 @@ export function ChatPage() {
           </p>
         )}
         {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
-        <div className="flex items-end gap-2">
+        <div className="relative flex items-end gap-2">
+          {pickerOpen && <PromptPicker items={pickerItems} total={savedPrompts.length} active={pickerActive} onPick={pickPrompt} />}
           <Textarea
             ref={composer}
             rows={1}
@@ -372,6 +391,15 @@ export function ChatPage() {
               files.add(pasted);
             }}
             onKeyDown={(e) => {
+              // while the prompt list is open these keys move in it (Phase 12 item 95)
+              const move = pickerOpen && !e.nativeEvent.isComposing ? pickerKey(e.key, pickerActive, pickerItems.length) : null;
+              if (move !== null) {
+                e.preventDefault();
+                if (move === "pick") pickPrompt(pickerItems[pickerActive]);
+                else if (move === "close") closePicker();
+                else setPicker({ query: slash ?? "", active: move });
+                return;
+              }
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 send();
@@ -379,6 +407,9 @@ export function ChatPage() {
             }}
           />
           <AttachButton onFiles={files.add} disabled={!chatId} />
+          <IconButton label={t("prompts.open")} pressed={promptsOpen} className="size-9" onClick={() => setPromptsOpen((v) => !v)}>
+            <BookText aria-hidden />
+          </IconButton>
           {data && <ThinkToggle chatId={data.id} params={data.params} />}
           {data?.use_web && (
             <IconButton
