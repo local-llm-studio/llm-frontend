@@ -1,11 +1,17 @@
 // Renders model output as Markdown. Raw HTML in the text is never rendered (react-markdown
 // ignores it without rehype-raw), unsafe link schemes are dropped by its default urlTransform,
 // and images are shown as links so no remote request is made without the user clicking.
+// Math (Phase 11 item 80): KaTeX builds the formula itself; \href and other trusted commands
+// stay off (trust: false), and a formula that does not parse is shown as its source.
 import hljs from "highlight.js/lib/common";
 import "highlight.js/styles/github-dark.css";
+import "katex/dist/katex.min.css";
 import { memo, type ReactNode } from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
+import ReactMarkdown, { type Components, type Options } from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 
 function textOf(node: ReactNode): string {
@@ -60,11 +66,14 @@ const components: Components = {
   ),
 };
 
+const REMARK: Options["remarkPlugins"] = [remarkGfm, remarkMath];
+const REHYPE: Options["rehypePlugins"] = [[rehypeKatex, { throwOnError: false, trust: false, strict: "ignore", errorColor: "var(--rec)" }]];
+
 export const Markdown = memo(function Markdown({ text }: { text: string }) {
   return (
     <div className="prose-chat wrap-anywhere">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
-        {text}
+      <ReactMarkdown remarkPlugins={REMARK} rehypePlugins={REHYPE} components={components}>
+        {prepareMath(text)}
       </ReactMarkdown>
     </div>
   );
