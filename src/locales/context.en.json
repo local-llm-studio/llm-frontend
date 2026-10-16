@@ -2919,6 +2919,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.SCHEDULE_FAILED": {
+    "where": "Error kept on a schedule after a failed run",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SCHEDULE_NOT_FOUND": {
+    "where": "Error: the schedule was deleted",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SCHEDULES_FULL": {
+    "where": "Error: schedule limit reached",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.SNAPSHOT_FAILED": {
     "where": "Agent tool error",
     "element": "message",
@@ -6399,6 +6414,101 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "schedules.add": {
+    "where": "Settings > Scheduled: button that starts a new schedule",
+    "element": "button",
+    "maxLength": 36
+  },
+  "schedules.daily": {
+    "where": "Settings > Scheduled: frequency choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "schedules.dailyAt": {
+    "where": "Settings > Scheduled: when a daily schedule runs",
+    "element": "label",
+    "maxLength": 34
+  },
+  "schedules.day": {
+    "where": "Settings > Scheduled: weekday menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "schedules.enabled": {
+    "where": "Settings > Scheduled: checkbox that turns a schedule on",
+    "element": "label",
+    "maxLength": 20
+  },
+  "schedules.every": {
+    "where": "Settings > Scheduled: frequency menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "schedules.hourly": {
+    "where": "Settings > Scheduled: frequency choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "schedules.intro": {
+    "where": "Settings > Scheduled: explanation",
+    "element": "description",
+    "maxLength": 346
+  },
+  "schedules.lastRun": {
+    "where": "Settings > Scheduled: when the prompt last ran",
+    "element": "label",
+    "maxLength": 29
+  },
+  "schedules.namePlaceholder": {
+    "where": "Settings > Scheduled: name field placeholder",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "schedules.neverRun": {
+    "where": "Settings > Scheduled: a schedule that never ran",
+    "element": "label",
+    "maxLength": 20
+  },
+  "schedules.off": {
+    "where": "Settings > Scheduled: marks a schedule that is turned off",
+    "element": "status",
+    "maxLength": 20
+  },
+  "schedules.openChat": {
+    "where": "Settings > Scheduled: button that opens the chat with the answers",
+    "element": "button",
+    "maxLength": 21
+  },
+  "schedules.promptPlaceholder": {
+    "where": "Settings > Scheduled: prompt field placeholder",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "schedules.runNow": {
+    "where": "Settings > Scheduled: button that runs the prompt at once",
+    "element": "button",
+    "maxLength": 20
+  },
+  "schedules.time": {
+    "where": "Settings > Scheduled: time field (screen-reader name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "schedules.title": {
+    "where": "Settings > Scheduled: card title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "schedules.weekly": {
+    "where": "Settings > Scheduled: frequency choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "schedules.weeklyAt": {
+    "where": "Settings > Scheduled: when a weekly schedule runs (day name from the system)",
+    "element": "label",
+    "maxLength": 40
+  },
   "search.count": {
     "where": "Chat list, search results",
     "element": "button",
@@ -6577,6 +6687,11 @@
   "settings.tabs.providers": {
     "where": "Settings page",
     "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.schedules": {
+    "where": "Settings: tab for scheduled prompts",
+    "element": "tab",
     "maxLength": 20
   },
   "settings.tabs.system": {

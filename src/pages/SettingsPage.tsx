@@ -10,6 +10,7 @@ import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { ConnectorsCard } from "@/components/settings/ConnectorsCard";
 import { PromptsCard } from "@/components/settings/PromptsCard";
+import { SchedulesCard } from "@/components/settings/SchedulesCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
@@ -23,7 +24,7 @@ import { ActivityPage } from "@/pages/ActivityPage";
 import { type SettingsTab, useUi } from "@/stores/ui";
 
 const THEMES: Theme[] = ["system", "light", "dark"];
-const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "connectors", "data", "updates"];
+const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "connectors", "schedules", "data", "updates"];
 type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
@@ -204,6 +205,8 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
       );
     case "connectors":
       return <ConnectorsCard />;
+    case "schedules":
+      return <SchedulesCard />;
     case "data":
       return (
         <>

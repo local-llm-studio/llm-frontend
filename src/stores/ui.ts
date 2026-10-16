@@ -7,7 +7,7 @@ export const MODES: Mode[] = ["chat", "studio"];
 export type ChatPageName = "chat" | "memory" | "knowledge" | "review" | "models";
 export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "tasks";
 export type Page = ChatPageName | StudioPageName | "settings";
-export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "connectors" | "data" | "updates";
+export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "connectors" | "schedules" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
 export const CHAT_PAGES: Page[] = ["chat", "memory", "knowledge", "review", "models"];

@@ -287,7 +287,8 @@
       "agent": "Agent",
       "data": "Data and backup",
       "updates": "Updates and about",
-      "connectors": "Connectors"
+      "connectors": "Connectors",
+      "schedules": "Scheduled"
     },
     "agentSettings": "Settings",
     "about": "About",
@@ -2007,7 +2008,10 @@
     "PYTHON_NO_BROWSER": "Python runs in the open app, and no app window was there to run it.",
     "PYTHON_TIMEOUT": "The Python code did not finish within {{seconds}} seconds.",
     "CANVAS_NOT_FOUND": "This canvas no longer exists.",
-    "CANVAS_EMPTY_REPLY": "The model wrote nothing; the canvas is unchanged. Try again."
+    "CANVAS_EMPTY_REPLY": "The model wrote nothing; the canvas is unchanged. Try again.",
+    "SCHEDULE_NOT_FOUND": "This scheduled prompt no longer exists.",
+    "SCHEDULE_FAILED": "The scheduled prompt could not run.",
+    "SCHEDULES_FULL": "Too many scheduled prompts ({{limit}}). Delete some first."
   },
   "folders": {
     "new": "New folder",
@@ -2197,5 +2201,26 @@
     "ask": "Ask AI to change",
     "askPlaceholder": "e.g. make it shorter, add a table, fix the bug…",
     "writing": "Writing a new version…"
+  },
+  "schedules": {
+    "title": "Scheduled prompts",
+    "intro": "A prompt that runs by itself every hour, day or week, into its own chat (e.g. a news summary each morning). It runs only while this app is open; a time missed while the PC was off is skipped. No agent tools are used.",
+    "add": "Add a scheduled prompt",
+    "namePlaceholder": "Name, e.g. Morning news",
+    "promptPlaceholder": "e.g. Summarize today's news in Laos in 5 points.",
+    "every": "How often",
+    "hourly": "Every hour",
+    "daily": "Every day",
+    "weekly": "Every week",
+    "dailyAt": "Every day at {{time}}",
+    "weeklyAt": "Every {{day}} at {{time}}",
+    "day": "Day",
+    "time": "Time",
+    "enabled": "On",
+    "off": "Off",
+    "lastRun": "Last run: {{when}}",
+    "neverRun": "Not run yet",
+    "runNow": "Run now",
+    "openChat": "Open its chat"
   }
 }
