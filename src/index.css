@@ -169,6 +169,14 @@
 .prose-chat h2 {
   font-size: 1.12em;
 }
+.prose-chat h3 {
+  font-size: 1.04em;
+}
+.prose-chat hr {
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
 .prose-chat blockquote {
   border-left: 3px solid var(--line);
   padding-left: 0.8em;

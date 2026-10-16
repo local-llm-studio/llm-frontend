@@ -51,8 +51,9 @@ const components: Components = {
       </a>
     ) : null,
   table: ({ children }) => (
-    <div className="my-2 overflow-auto">
-      <table className="border-collapse text-[13px] [&_td]:border [&_td]:border-line [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-line [&_th]:px-2 [&_th]:py-1">
+    // rounded frame, shaded header, lines between rows only (wide tables scroll inside the frame)
+    <div className="my-3 overflow-auto rounded-lg border border-line">
+      <table className="w-full border-collapse text-[13px] [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_th]:bg-panel [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:align-bottom">
         {children}
       </table>
     </div>
