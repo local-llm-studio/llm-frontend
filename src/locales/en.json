@@ -2005,7 +2005,9 @@
     "NOTION_FAILED": "Notion did not answer. {{reasonText}}",
     "NOTION_BAD_ID": "This is not a Notion page id or link: {{value}}",
     "PYTHON_NO_BROWSER": "Python runs in the open app, and no app window was there to run it.",
-    "PYTHON_TIMEOUT": "The Python code did not finish within {{seconds}} seconds."
+    "PYTHON_TIMEOUT": "The Python code did not finish within {{seconds}} seconds.",
+    "CANVAS_NOT_FOUND": "This canvas no longer exists.",
+    "CANVAS_EMPTY_REPLY": "The model wrote nothing; the canvas is unchanged. Try again."
   },
   "folders": {
     "new": "New folder",
@@ -2179,5 +2181,21 @@
     "test": "Test connection",
     "testOk": "Connected as {{name}} in the workspace {{workspace}}.",
     "notionPrivacy": "What the AI reads from Notion and writes to it leaves this PC (to Notion). The secret stays in this app and is never shown to the model."
+  },
+  "canvas": {
+    "title": "Canvas: {{title}}",
+    "open": "Open in canvas",
+    "short": "Canvas",
+    "version": "Version",
+    "versionN": "Version {{n}}",
+    "close": "Close canvas",
+    "save": "Save as new version",
+    "changes": "Changes",
+    "download": "Download",
+    "unsaved": "Not saved yet",
+    "editor": "Canvas text",
+    "ask": "Ask AI to change",
+    "askPlaceholder": "e.g. make it shorter, add a table, fix the bug…",
+    "writing": "Writing a new version…"
   }
 }

@@ -16,6 +16,7 @@ import { CiteContext, rehypeCitations } from "@/lib/citations";
 import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 import { Diagram } from "./Diagram";
+import { CanvasButton } from "./CanvasPanel";
 import { canPreview, PreviewPanel, previewDocument } from "./PreviewPanel";
 import { PythonRun } from "./PythonRun";
 import { Button } from "@/components/ui/button";
@@ -43,11 +44,12 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
             {t("chat.preview")}
           </Button>
         )}
+        <CanvasButton text={code} language={language ?? ""} title={language ? `${language} code` : "code"} />
         <CopyButton text={code} variant="code" className="px-2 py-0 text-[11px]" />
       </div>
       {preview && <PreviewPanel html={previewDocument(language ?? "", code)} onClose={() => setPreview(false)} />}
       <pre
-        className={`overflow-auto rounded-md bg-code px-3 py-2.5 font-mono text-[12.5px] leading-normal text-code-ink ${previewable ? "pr-36" : "pr-16"}`}
+        className={`overflow-auto rounded-md bg-code px-3 py-2.5 font-mono text-[12.5px] leading-normal text-code-ink ${previewable ? "pr-52" : "pr-36"}`}
       >
         {html ? <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
       </pre>

@@ -1994,7 +1994,9 @@
     "NOTION_FAILED": "Notion ไม่ตอบ {{reasonText}}",
     "NOTION_BAD_ID": "นี่ไม่ใช่ id หรือลิงก์ของหน้า Notion: {{value}}",
     "PYTHON_NO_BROWSER": "Python รันในแอปที่เปิดอยู่ และไม่มีหน้าต่างแอปให้รัน",
-    "PYTHON_TIMEOUT": "โค้ด Python ไม่เสร็จภายใน {{seconds}} วินาที"
+    "PYTHON_TIMEOUT": "โค้ด Python ไม่เสร็จภายใน {{seconds}} วินาที",
+    "CANVAS_NOT_FOUND": "Canvas นี้ไม่มีแล้ว",
+    "CANVAS_EMPTY_REPLY": "โมเดลไม่ได้เขียนอะไร Canvas ไม่เปลี่ยน ลองใหม่"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",
@@ -2164,5 +2166,21 @@
     "test": "ทดสอบการเชื่อมต่อ",
     "testOk": "เชื่อมต่อแล้วในชื่อ {{name}} ใน workspace {{workspace}}",
     "notionPrivacy": "สิ่งที่ AI อ่านจากและเขียนไป Notion จะออกจากเครื่องนี้ (ไปที่ Notion) Secret เก็บไว้ในแอปนี้และไม่แสดงให้โมเดลเห็น"
+  },
+  "canvas": {
+    "title": "Canvas: {{title}}",
+    "open": "เปิดใน Canvas",
+    "short": "Canvas",
+    "version": "เวอร์ชัน",
+    "versionN": "เวอร์ชัน {{n}}",
+    "close": "ปิด Canvas",
+    "save": "บันทึกเป็นเวอร์ชันใหม่",
+    "changes": "สิ่งที่เปลี่ยน",
+    "download": "ดาวน์โหลด",
+    "unsaved": "ยังไม่ได้บันทึก",
+    "editor": "ข้อความใน Canvas",
+    "ask": "ให้ AI แก้ไข",
+    "askPlaceholder": "เช่น ทำให้สั้นลง เพิ่มตาราง แก้บั๊ก…",
+    "writing": "กำลังเขียนเวอร์ชันใหม่…"
   }
 }

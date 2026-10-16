@@ -11,6 +11,7 @@ import { useVision } from "@/api/attachments";
 import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
+import { CanvasHost } from "@/components/chat/CanvasPanel";
 import { Followups } from "@/components/chat/Followups";
 import { PICKER_ROWS, PromptPicker, pickerKey, slashQuery } from "@/components/chat/PromptPicker";
 import { matchPrompts, type SavedPrompt, usePrompts } from "@/api/prompts";
@@ -215,6 +216,7 @@ export function ChatPage() {
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <CanvasHost />
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-base font-semibold">{data?.title || t("chat.untitled")}</h2>

@@ -1134,6 +1134,76 @@
     "element": "label",
     "maxLength": 21
   },
+  "canvas.ask": {
+    "where": "Canvas side panel: button that sends the change request (and the field's name)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "canvas.askPlaceholder": {
+    "where": "Canvas side panel: example in the change request field",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "canvas.changes": {
+    "where": "Canvas side panel: toggle that shows this version compared with the one before",
+    "element": "button",
+    "maxLength": 20
+  },
+  "canvas.close": {
+    "where": "Canvas side panel: close icon button",
+    "element": "button",
+    "maxLength": 20
+  },
+  "canvas.download": {
+    "where": "Canvas side panel: saves the text as a file",
+    "element": "button",
+    "maxLength": 20
+  },
+  "canvas.editor": {
+    "where": "Canvas side panel: screen-reader name of the editor",
+    "element": "label",
+    "maxLength": 20
+  },
+  "canvas.open": {
+    "where": "Under an answer: icon button that opens the answer in the canvas editor",
+    "element": "button",
+    "maxLength": 23
+  },
+  "canvas.save": {
+    "where": "Canvas side panel: saves the edited text as the next version",
+    "element": "button",
+    "maxLength": 31
+  },
+  "canvas.short": {
+    "where": "Code block toolbar: button that opens the code in the canvas editor",
+    "element": "button",
+    "maxLength": 20
+  },
+  "canvas.title": {
+    "where": "Canvas side panel: screen-reader name with the document title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "canvas.unsaved": {
+    "where": "Canvas side panel: shown while the text has unsaved edits",
+    "element": "status",
+    "maxLength": 21
+  },
+  "canvas.version": {
+    "where": "Canvas side panel: version menu (screen-reader name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "canvas.versionN": {
+    "where": "Canvas side panel: one choice in the version menu",
+    "element": "option",
+    "maxLength": 21
+  },
+  "canvas.writing": {
+    "where": "Canvas side panel: while the AI writes the new version",
+    "element": "status",
+    "maxLength": 36
+  },
   "catalog.chooseFile": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "button",
@@ -2071,6 +2141,16 @@
   },
   "errors.CANNOT_REGENERATE": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CANVAS_EMPTY_REPLY": {
+    "where": "Error: Ask AI to change returned nothing",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CANVAS_NOT_FOUND": {
+    "where": "Error: the canvas was deleted",
     "element": "error",
     "maxLength": 240
   },

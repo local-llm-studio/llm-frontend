@@ -15,6 +15,8 @@ import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
 import { DownloadMenu } from "./DownloadMenu";
+import { CanvasButton } from "./CanvasPanel";
+import { baseName } from "@/lib/exportAnswer";
 import { MemoryProposals } from "./MemoryProposals";
 import { ThinkingBlock } from "./ThinkingBlock";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
@@ -329,6 +331,7 @@ export function MessageItem(props: Props) {
               )}
               {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} iconOnly />}
               {m.content && <DownloadMenu text={shown} body={body} />}
+              {m.content && <CanvasButton variant="icon" text={shown} language="md" title={baseName(shown)} />}
               {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
               {m.content && onReadAloud && (
                 <IconButton label={t("voice.readAloudOne")} onClick={() => onReadAloud(m.content)}>

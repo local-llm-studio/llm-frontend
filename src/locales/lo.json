@@ -1994,7 +1994,9 @@
     "NOTION_FAILED": "Notion ບໍ່ຕອບ. {{reasonText}}",
     "NOTION_BAD_ID": "ນີ້ບໍ່ແມ່ນ id ຫຼື ລິ້ງຂອງໜ້າ Notion: {{value}}",
     "PYTHON_NO_BROWSER": "Python ແລ່ນໃນແອັບທີ່ເປີດຢູ່, ແລະ ບໍ່ມີໜ້າຕ່າງແອັບໃຫ້ແລ່ນ.",
-    "PYTHON_TIMEOUT": "ໂຄດ Python ບໍ່ສຳເລັດພາຍໃນ {{seconds}} ວິນາທີ."
+    "PYTHON_TIMEOUT": "ໂຄດ Python ບໍ່ສຳເລັດພາຍໃນ {{seconds}} ວິນາທີ.",
+    "CANVAS_NOT_FOUND": "Canvas ນີ້ບໍ່ມີແລ້ວ.",
+    "CANVAS_EMPTY_REPLY": "ໂມເດວບໍ່ໄດ້ຂຽນຫຍັງ; Canvas ບໍ່ປ່ຽນ. ລອງໃໝ່."
   },
   "folders": {
     "new": "ໂຟນເດີໃໝ່",
@@ -2164,5 +2166,21 @@
     "test": "ທົດສອບການເຊື່ອມຕໍ່",
     "testOk": "ເຊື່ອມຕໍ່ແລ້ວໃນນາມ {{name}} ໃນ workspace {{workspace}}.",
     "notionPrivacy": "ສິ່ງທີ່ AI ອ່ານຈາກ ແລະ ຂຽນໄປ Notion ຈະອອກຈາກເຄື່ອງນີ້ (ໄປ Notion). Secret ເກັບໄວ້ໃນແອັບນີ້ ແລະ ບໍ່ສະແດງໃຫ້ໂມເດວເຫັນ."
+  },
+  "canvas": {
+    "title": "Canvas: {{title}}",
+    "open": "ເປີດໃນ Canvas",
+    "short": "Canvas",
+    "version": "ເວີຊັນ",
+    "versionN": "ເວີຊັນ {{n}}",
+    "close": "ປິດ Canvas",
+    "save": "ບັນທຶກເປັນເວີຊັນໃໝ່",
+    "changes": "ການປ່ຽນແປງ",
+    "download": "ດາວໂຫຼດ",
+    "unsaved": "ຍັງບໍ່ໄດ້ບັນທຶກ",
+    "editor": "ຂໍ້ຄວາມໃນ Canvas",
+    "ask": "ໃຫ້ AI ແກ້ໄຂ",
+    "askPlaceholder": "ເຊັ່ນ: ໃຫ້ສັ້ນລົງ, ເພີ່ມຕາຕະລາງ, ແກ້ບັກ…",
+    "writing": "ກຳລັງຂຽນເວີຊັນໃໝ່…"
   }
 }
