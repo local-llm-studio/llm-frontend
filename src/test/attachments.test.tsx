@@ -1,14 +1,17 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { AttachButton, MessageAttachments, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
+import { AttachButton, MessageAttachments, PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import i18n from "@/i18n";
+
+const LONG = "line\n".repeat(50);
 
 function Composer() {
   const files = useComposerFiles();
   return (
     <div>
       <AttachButton onFiles={files.add} />
-      <PendingChips files={files.files} onRemove={files.remove} />
+      <PendingChips files={files.files} onRemove={files.remove} onEdit={files.editPasted} />
+      <button type="button" onClick={() => files.addPasted(LONG)}>paste</button>
       <output data-testid="ids">{files.ids.join(",")}</output>
       <output data-testid="busy">{String(files.uploading)}</output>
     </div>
@@ -81,5 +84,42 @@ describe("paste into the composer", () => {
     expect(pastedFiles(clipboard([new File(["x"], "image.png", { type: "image/png" })], "Hello"))).toEqual([]);
     expect(pastedFiles(clipboard([]))).toEqual([]);
     expect(pastedFiles(null)).toEqual([]);
+  });
+});
+
+describe("long pasted text", () => {
+  it("is long from 2000 characters or 40 lines", () => {
+    expect(isLongPaste("x".repeat(1999))).toBe(false);
+    expect(isLongPaste("x".repeat(2000))).toBe(true);
+    expect(isLongPaste("a\n".repeat(39))).toBe(true);
+    expect(isLongPaste("short")).toBe(false);
+  });
+
+  it("becomes a Pasted card sent as a .txt file, and editing it uploads the new text", async () => {
+    const calls: { url: string; method: string; body: unknown }[] = [];
+    let n = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, method: init?.method ?? "GET", body: init?.body });
+        if (init?.method === "DELETE") return new Response(JSON.stringify({ deleted: "x" }));
+        n += 1;
+        return new Response(JSON.stringify({ id: `p${n}`, kind: "document", filename: "pasted.txt", mime: "text/plain", size: 9, text_chars: 9, message_id: null }));
+      }),
+    );
+    render(<Composer />);
+    fireEvent.click(screen.getByRole("button", { name: "paste" }));
+    expect(await screen.findByText("Pasted")).toBeInTheDocument();
+    expect(screen.getByTestId("ids").textContent).toBe("p1");
+    expect(calls[0].url).toMatch(/filename=pasted-\d{14}-\d+\.txt$/);
+    expect(await (calls[0].body as File).text()).toBe(LONG);
+
+    fireEvent.click(screen.getByRole("button", { name: "Edit pasted text" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Pasted text" }), { target: { value: "edited" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(screen.getByTestId("ids").textContent).toBe("p2"));
+    expect(calls.some((c) => c.method === "DELETE" && c.url === "/api/attachments/p1")).toBe(true);
+    expect(await (calls.at(-1)!.body as File).text()).toBe("edited");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

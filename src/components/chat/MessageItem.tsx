@@ -296,6 +296,12 @@ export function MessageItem(props: Props) {
       )}
 
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
+        {/* Phase 13: the skill the model followed for this answer */}
+        {m.skills?.map((name) => (
+          <Pill key={name} title={t("skills.usedHint")}>
+            {t("skills.used", { name })}
+          </Pill>
+        ))}
         {isStreaming ? (
           <>
             <Pill tone="warn">{t(thinking && !m.content ? "message.thinking" : "message.streaming")}</Pill>

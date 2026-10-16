@@ -8,13 +8,14 @@ import { useChatPanel } from "@/api/settings";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { ChatParams, Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
-import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
+import { AttachButton, PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
 import { CanvasHost } from "@/components/chat/CanvasPanel";
 import { Followups } from "@/components/chat/Followups";
-import { PICKER_ROWS, PromptPicker, pickerKey, slashQuery } from "@/components/chat/PromptPicker";
-import { matchPrompts, type SavedPrompt, usePrompts } from "@/api/prompts";
+import { PICKER_ROWS, type PickerItem, PromptPicker, pickerItems as makePickerItems, pickerKey, skillCommand, slashQuery } from "@/components/chat/PromptPicker";
+import { usePrompts } from "@/api/prompts";
+import { usableSkills, useSkills } from "@/api/skills";
 import { useImageStatus, useMakeImage } from "@/api/images";
 import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
 import { MessageItem } from "@/components/chat/MessageItem";
@@ -87,13 +88,15 @@ export function ChatPage() {
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
   const lastText = messages.at(-1)?.content;
-  const slash = slashQuery(draft);
+  // Phase 13: "/name " with a skill's name closes the list; the message then uses that skill
+  const skills = usableSkills(useSkills(draft.startsWith("/") || promptsOpen).data ?? []);
+  const slash = skillCommand(draft, new Set(skills.map((s) => s.name))) ? null : slashQuery(draft);
   const pickerOpen = slash !== null || promptsOpen;
   const savedPrompts = usePrompts(pickerOpen).data ?? [];
-  const pickerItems = matchPrompts(savedPrompts, slash ?? "").slice(0, PICKER_ROWS);
+  const pickerItems = makePickerItems(skills, savedPrompts, slash ?? "").slice(0, PICKER_ROWS);
   const pickerActive = picker.query === (slash ?? "") ? Math.min(picker.active, Math.max(pickerItems.length - 1, 0)) : 0;
-  const pickPrompt = (p: SavedPrompt) => {
-    setDraft(p.text);
+  const pickPrompt = (p: PickerItem) => {
+    setDraft(p.skill ? `${p.title} ` : p.text);
     setPromptsOpen(false);
     composer.current?.focus();
   };
@@ -386,7 +389,7 @@ export function ChatPage() {
           </p>
         )}
         <VoiceBanner />
-        <PendingChips files={files.files} onRemove={files.remove} />
+        <PendingChips files={files.files} onRemove={files.remove} onEdit={files.editPasted} />
         {imagesBlocked && (
           <p role="alert" className="text-[12.5px] text-warn wrap-anywhere">
             {t("attach.noVision", { model: data?.model ?? "" })}
@@ -394,7 +397,7 @@ export function ChatPage() {
         )}
         {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
         <div className="relative flex items-end gap-2">
-          {pickerOpen && <PromptPicker items={pickerItems} total={savedPrompts.length} active={pickerActive} onPick={pickPrompt} />}
+          {pickerOpen && <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} />}
           <Textarea
             ref={composer}
             rows={1}
@@ -409,9 +412,17 @@ export function ChatPage() {
             onPaste={(e) => {
               // Ctrl+V of a screenshot or copied files attaches them, like 📎 or dropping
               const pasted = chatId ? pastedFiles(e.clipboardData) : [];
-              if (!pasted.length) return;
-              e.preventDefault();
-              files.add(pasted);
+              if (pasted.length) {
+                e.preventDefault();
+                files.add(pasted);
+                return;
+              }
+              // long text becomes a "Pasted" card (sent as a .txt file) instead of filling the box
+              const text = e.clipboardData.getData("text/plain");
+              if (chatId && isLongPaste(text)) {
+                e.preventDefault();
+                files.addPasted(text);
+              }
             }}
             onKeyDown={(e) => {
               // while the prompt list is open these keys move in it (Phase 12 item 95)

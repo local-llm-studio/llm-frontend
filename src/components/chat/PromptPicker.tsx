@@ -3,9 +3,30 @@
 // message box keeps the chosen row (pickerKey below); this only draws the list.
 import { useTranslation } from "react-i18next";
 import type { SavedPrompt } from "@/api/prompts";
+import type { Skill } from "@/api/skills";
 import { cn } from "@/lib/utils";
 
 export const PICKER_ROWS = 8;
+
+/** A row of the list: a saved prompt, or (Phase 13) a skill picked with "/name". */
+export type PickerItem = (SavedPrompt & { skill?: false }) | { id: string; title: string; text: string; skill: true };
+
+/** Skills first (their "/name" matches what is typed), then saved prompts. */
+export function pickerItems(skills: Skill[], prompts: SavedPrompt[], query: string): PickerItem[] {
+  const q = query.toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const fits = (text: string) => words.every((w) => text.toLowerCase().includes(w));
+  const fromSkills: PickerItem[] = skills
+    .filter((s) => s.name.startsWith(q) || fits(`${s.name} ${s.description}`))
+    .map((s) => ({ id: `skill:${s.id}`, title: `/${s.name}`, text: s.description, skill: true }));
+  return [...fromSkills, ...prompts.filter((p) => fits(`${p.title} ${p.text}`))];
+}
+
+/** "/name " with a skill's name: the picker is done, the rest is the message. */
+export function skillCommand(draft: string, names: Set<string>): string | null {
+  const m = /^\/([a-z0-9][a-z0-9-]*)\s/.exec(draft);
+  return m && names.has(m[1]) ? m[1] : null;
+}
 
 /** The query when the draft is a "/" command, else null. */
 export function slashQuery(draft: string): string | null {
@@ -27,11 +48,11 @@ export function PromptPicker({
   active,
   onPick,
 }: {
-  items: SavedPrompt[];
+  items: PickerItem[];
   /** how many prompts are saved (to tell "none yet" from "no match") */
   total: number;
   active: number;
-  onPick: (p: SavedPrompt) => void;
+  onPick: (p: PickerItem) => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -53,7 +74,8 @@ export function PromptPicker({
             onClick={() => onPick(p)}
             className={cn("block w-full rounded px-2 py-1.5 text-left text-[12.5px] hover:bg-acc-soft", i === active && "bg-acc-soft")}
           >
-            <span className="font-semibold">{p.title}</span>
+            <span className={cn("font-semibold", p.skill && "font-mono")}>{p.title}</span>
+            {p.skill && <span className="ml-1.5 rounded-full border border-line px-1.5 text-[10.5px] text-mute">{t("skills.badge")}</span>}
             <span className="block truncate text-mute">{p.text}</span>
           </button>
         ))

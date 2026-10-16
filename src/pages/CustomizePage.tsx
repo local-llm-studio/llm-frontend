@@ -1,10 +1,12 @@
-// Customize (like Claude's): connectors, the prompt library and scheduled prompts in one place.
+// Customize (like Claude's): skills, connectors, plugins, the prompt library and scheduled prompts.
 // Connectors are shown as cards; only the ones built so far can be connected, the others say
 // "Coming soon" (Phase 12, user's choice 2026-10-17).
 import { Calendar, Check, FolderOpen, GitBranch, Kanban, Mail, MessagesSquare, NotebookText, Plus, Search, Table2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent } from "@/api/agent";
+import { PluginsTab } from "@/components/customize/PluginsTab";
+import { SkillsTab } from "@/components/customize/SkillsTab";
 import { ConnectorsCard } from "@/components/settings/ConnectorsCard";
 import { PromptsCard } from "@/components/settings/PromptsCard";
 import { SchedulesCard } from "@/components/settings/SchedulesCard";
@@ -12,8 +14,9 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-type Tab = "connectors" | "prompts" | "schedules";
-const TABS: Tab[] = ["connectors", "prompts", "schedules"];
+// Phase 13: Skills and Plugins first, in the same order as Claude's Customize
+type Tab = "skills" | "connectors" | "plugins" | "prompts" | "schedules";
+const TABS: Tab[] = ["skills", "connectors", "plugins", "prompts", "schedules"];
 
 /** Connectors: `ready` ones can be set up here; the rest are listed as coming. */
 export const CONNECTORS = [
@@ -51,7 +54,9 @@ export function CustomizePage() {
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[960px] gap-3">
+          {tab === "skills" && <SkillsTab />}
           {tab === "connectors" && <Connectors />}
+          {tab === "plugins" && <PluginsTab />}
           {tab === "prompts" && <PromptsCard bare />}
           {tab === "schedules" && <SchedulesCard bare />}
         </div>

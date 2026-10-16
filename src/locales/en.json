@@ -13,7 +13,8 @@
     "copied": "Copied",
     "copyFailed": "Copy failed",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "close": "Close"
   },
   "languages": {
     "en": "English",
@@ -875,7 +876,11 @@
     "remove": "Remove {{name}}",
     "onMessage": "Attached files",
     "kb": "{{value}} KB",
-    "noVision": "{{model}} cannot see images. Remove the image, or choose a model that supports images (vision)."
+    "noVision": "{{model}} cannot see images. Remove the image, or choose a model that supports images (vision).",
+    "pasted": "Pasted",
+    "pastedText": "Pasted text",
+    "editPasted": "Edit pasted text",
+    "failed": "Failed"
   },
   "evals": {
     "title": "Evaluate models",
@@ -1869,7 +1874,18 @@
       "notion_http": "Notion answered {{http}}: {{detail}}",
       "image_timeout": "It took longer than {{seconds}} seconds.",
       "image_program": "The program stopped: {{detail}}",
-      "no_program": "The download did not contain the program."
+      "no_program": "The download did not contain the program.",
+      "skill_name": "The name must use a–z, 0–9 and dashes (at most 64).",
+      "skill_description": "It needs a description (front matter `description:`).",
+      "skill_body": "It has no instructions.",
+      "file_type": "Use a .md or .zip file.",
+      "file_size": "A text file in it is larger than 512 KB.",
+      "zip_entries": "It holds too many files (at most 500).",
+      "file_empty": "The file is empty.",
+      "no_skill": "No SKILL.md was found in it.",
+      "duplicate_skill": "Two skills in it have the same name.",
+      "plugin_manifest": "plugin.json is missing or has no name.",
+      "plugin_empty": "It has no skills and no commands."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -2019,7 +2035,17 @@
     "IMAGE_BUSY": "A picture is already being drawn. Wait for it to finish.",
     "IMAGE_FAILED": "The picture could not be made. {{reasonText}}",
     "IMAGE_SETUP_FAILED": "The picture setup failed. {{reasonText}}",
-    "IMAGE_SETUP_BUSY": "A picture download is already running."
+    "IMAGE_SETUP_BUSY": "A picture download is already running.",
+    "SKILL_NOT_FOUND": "This skill no longer exists.",
+    "SKILL_EXISTS": "A skill named /{{name}} already exists.",
+    "SKILLS_FULL": "You have the most skills allowed ({{limit}}). Remove some first.",
+    "SKILL_IN_PLUGIN": "/{{name}} belongs to a plugin: switch it off, or remove the plugin.",
+    "SKILL_INVALID": "This skill cannot be used. {{reasonText}}",
+    "SKILL_FILE_INVALID": "This file cannot be imported. {{reasonText}}",
+    "SKILL_FILE_TOO_LARGE": "The file is too large (at most {{limit_mb}} MB).",
+    "PLUGIN_FILE_INVALID": "This plugin cannot be imported. {{reasonText}}",
+    "PLUGIN_EXISTS": "{{name}} is already installed.",
+    "PLUGIN_NOT_FOUND": "This plugin no longer exists."
   },
   "folders": {
     "new": "New folder",
@@ -2247,7 +2273,9 @@
     "tabs": {
       "connectors": "Connectors",
       "prompts": "Prompt library",
-      "schedules": "Scheduled"
+      "schedules": "Scheduled",
+      "skills": "Skills",
+      "plugins": "Plugins"
     },
     "search": "Search connectors",
     "noMatch": "No connector matches.",
@@ -2263,6 +2291,90 @@
       "slack": "Read and search Slack channels and messages",
       "m365": "OneDrive, SharePoint and Outlook files and mail",
       "asana": "See and update your tasks and projects"
-    }
+    },
+    "view": "Show",
+    "yours": "Yours",
+    "discover": "Discover",
+    "add": "Add {{name}}",
+    "addShort": "Add",
+    "added": "{{name}} is added"
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "A project groups chats. Its instructions and documents apply to every chat in it.",
+    "new": "New project",
+    "create": "Create",
+    "name": "Project name",
+    "search": "Search projects",
+    "empty": "No projects yet. Create one to keep related chats together.",
+    "noMatch": "No project matches.",
+    "noInstructions": "No instructions yet.",
+    "chats_one": "{{count}} chat",
+    "chats_other": "{{count}} chats",
+    "noChats": "No chats in this project yet.",
+    "newChat": "New chat in this project",
+    "all": "All projects"
+  },
+  "skills": {
+    "intro": "A skill is a set of instructions for one kind of task. When a message fits a skill, the AI follows it. Type /name at the start of a message to use a skill yourself. Skills are text only: nothing in them runs.",
+    "search": "Search skills",
+    "create": "Create skill",
+    "import": "Import…",
+    "auto": "Let the AI choose a fitting skill for each message (one short extra step before the answer)",
+    "empty": "No skills yet. Add some from Discover, create your own, or import a SKILL.md.",
+    "browse": "Browse skills",
+    "noMatch": "No skill matches.",
+    "use": "Use {{name}}",
+    "fromPlugin": "from {{name}}",
+    "pluginOff": "its plugin is off",
+    "category": {
+      "writing": "Writing",
+      "work": "Work",
+      "code": "Code",
+      "language": "Languages and learning",
+      "data": "Data"
+    },
+    "editTitle": "Edit /{{name}}",
+    "editorHint": "The description tells the AI when to use the skill; the instructions tell it what to do.",
+    "name": "Name",
+    "namePlaceholder": "Name, e.g. weekly-report (typed as /weekly-report)",
+    "description": "Description",
+    "descriptionPlaceholder": "When to use it, e.g. Write my weekly status report for the team",
+    "body": "Instructions",
+    "bodyPlaceholder": "Steps and rules the AI should follow (Markdown)",
+    "importTitle_one": "Import {{count}} skill",
+    "importTitle_other": "Import {{count}} skills",
+    "importHint": "Read everything before adding: the AI will follow these instructions as if you wrote them.",
+    "exists": "A skill named /{{name}} is already installed. Rename or remove it first.",
+    "ignored_one": "{{count}} file is left out (not text): it is not saved and never runs.",
+    "ignored_other": "{{count}} files are left out (not text): they are not saved and never run.",
+    "used": "Skill: {{name}}",
+    "usedHint": "The AI followed this skill for the answer (Customize › Skills)",
+    "badge": "skill"
+  },
+  "plugins": {
+    "intro": "A plugin adds several skills and saved prompts at once. Plugins come with the app or from a .zip file (Claude plugin layout); scripts, hooks and servers in a file are left out and never run.",
+    "search": "Search plugins",
+    "import": "Import .zip…",
+    "builtIn": "Comes with the app",
+    "installed": "Added",
+    "all": "All plugins",
+    "noMatch": "No plugin matches.",
+    "contents": "Skills: {{skills}} · Prompts: {{prompts}}",
+    "needs": "needs {{names}}",
+    "needsHint": "Works with {{names}}: connect it in Customize › Connectors and turn on Agent mode in the chat.",
+    "empty": "No plugins yet. Add one from Discover or import a .zip.",
+    "browse": "Browse plugins",
+    "use": "Use {{name}}",
+    "imported": "imported",
+    "skills": "Skills",
+    "prompts": "Saved prompts",
+    "none": "None",
+    "removeTitle": "Remove {{name}}?",
+    "removeHint": "The skills and saved prompts it added are removed too. Skills you had before stay.",
+    "importTitle": "Import plugin: {{name}}",
+    "exists": "{{name}} is already installed. Remove it first to import it again.",
+    "skillShared": "/{{name}} is installed already; the plugin uses that one.",
+    "promptLabel": "Saved prompt: {{title}}"
   }
 }

@@ -1,4 +1,4 @@
-import { FolderPlus, Ghost, Search, SquarePen } from "lucide-react";
+import { FolderKanban, FolderPlus, Ghost, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
@@ -23,12 +23,12 @@ export function ChatList() {
   const { t, i18n } = useTranslation();
   const chats = useChats();
   const create = useCreateChat();
-  const { selectedChatId, selectChat } = useUi();
+  const { selectedChatId, selectChat, page, setPage } = useUi();
 
   // Open the most recent chat on first load.
   useEffect(() => {
-    if (!selectedChatId && chats.data?.length) selectChat(chats.data[0].id);
-  }, [chats.data, selectedChatId, selectChat]);
+    if (page === "chat" && !selectedChatId && chats.data?.length) selectChat(chats.data[0].id);
+  }, [page, chats.data, selectedChatId, selectChat]);
 
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
@@ -55,7 +55,7 @@ export function ChatList() {
 
   const row = (c: ChatSummary) => {
     const title = c.title || t("chat.untitled");
-    const selected = c.id === selectedChatId;
+    const selected = page === "chat" && c.id === selectedChatId;
     return (
       <li
         key={c.id}
@@ -123,6 +123,18 @@ export function ChatList() {
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
           />
         </div>
+        <button
+          type="button"
+          onClick={() => setPage("projects")}
+          aria-current={page === "projects" ? "page" : undefined}
+          className={cn(
+            "flex items-center gap-2 rounded-md px-1.5 py-1 text-left font-medium hover:bg-acc-soft/60",
+            page === "projects" && "bg-acc-soft",
+          )}
+        >
+          <FolderKanban aria-hidden className="size-4 text-mute" />
+          {t("projects.title")}
+        </button>
         <button
           type="button"
           onClick={newFolder}

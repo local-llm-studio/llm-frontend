@@ -794,6 +794,16 @@
     "element": "tooltip",
     "maxLength": 160
   },
+  "attach.editPasted": {
+    "where": "Composer: pencil button on a pasted text card",
+    "element": "button",
+    "maxLength": 26
+  },
+  "attach.failed": {
+    "where": "Composer: badge on a pasted text card when its upload failed (the reason is in the tooltip)",
+    "element": "status",
+    "maxLength": 20
+  },
   "attach.image": {
     "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
     "element": "button",
@@ -813,6 +823,16 @@
     "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
     "element": "button",
     "maxLength": 23
+  },
+  "attach.pasted": {
+    "where": "Composer: badge on the card of a long text pasted into the message box (sent as a text file)",
+    "element": "status",
+    "maxLength": 20
+  },
+  "attach.pastedText": {
+    "where": "Composer: name of a long pasted text card, and title of its editor",
+    "element": "title",
+    "maxLength": 20
   },
   "attach.pending": {
     "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
@@ -1579,6 +1599,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "common.close": {
+    "where": "Dialog footer: closes the dialog without changes",
+    "element": "button",
+    "maxLength": 20
+  },
   "common.copied": {
     "where": "Buttons and labels used everywhere",
     "element": "button",
@@ -1789,6 +1814,21 @@
     "element": "placeholder",
     "maxLength": 48
   },
+  "customize.add": {
+    "where": "Customize page: + button on a skill or plugin card",
+    "element": "button",
+    "maxLength": 20
+  },
+  "customize.added": {
+    "where": "Customize page: check mark on a skill or plugin that is installed",
+    "element": "status",
+    "maxLength": 28
+  },
+  "customize.addShort": {
+    "where": "Customize page: Add button in dialogs and on the featured plugin banner",
+    "element": "button",
+    "maxLength": 20
+  },
   "customize.connect": {
     "where": "Customize page: + button on a connector card",
     "element": "button",
@@ -1834,6 +1874,11 @@
     "element": "description",
     "maxLength": 69
   },
+  "customize.discover": {
+    "where": "Customize page: switch button showing what can be added",
+    "element": "button",
+    "maxLength": 20
+  },
   "customize.manage": {
     "where": "Customize page: check button on a connected connector card",
     "element": "button",
@@ -1859,6 +1904,11 @@
     "element": "tab",
     "maxLength": 20
   },
+  "customize.tabs.plugins": {
+    "where": "Customize page: tab with plugins (bundles of skills and prompts)",
+    "element": "tab",
+    "maxLength": 20
+  },
   "customize.tabs.prompts": {
     "where": "Customize page: tab with saved prompts",
     "element": "tab",
@@ -1867,6 +1917,21 @@
   "customize.tabs.schedules": {
     "where": "Customize page: tab with scheduled prompts",
     "element": "tab",
+    "maxLength": 20
+  },
+  "customize.tabs.skills": {
+    "where": "Customize page: tab with skills (instructions the AI follows)",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "customize.view": {
+    "where": "Customize page: name of the Yours/Discover switch (screen readers)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "customize.yours": {
+    "where": "Customize page: switch button showing what is installed",
+    "element": "button",
     "maxLength": 20
   },
   "dataFolder.change": {
@@ -2704,6 +2769,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PLUGIN_EXISTS": {
+    "where": "Error: the plugin is installed already",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PLUGIN_FILE_INVALID": {
+    "where": "Error: a plugin .zip cannot be read (the reason follows)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PLUGIN_NOT_FOUND": {
+    "where": "Error: the plugin was removed",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PROFILE_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2824,8 +2904,28 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.duplicate_skill": {
+    "where": "Error reason: duplicate skill names in one import",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.empty": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.file_empty": {
+    "where": "Error reason: the uploaded file is empty",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.file_size": {
+    "where": "Error reason: a file inside the zip is too large",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.file_type": {
+    "where": "Error reason: wrong file type for an import",
     "element": "error",
     "maxLength": 240
   },
@@ -2899,6 +2999,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.no_skill": {
+    "where": "Error reason: the zip has no SKILL.md",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.not_absolute": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2949,6 +3054,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.plugin_empty": {
+    "where": "Error reason: the plugin zip has nothing to import",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.plugin_manifest": {
+    "where": "Error reason: the plugin zip has no valid manifest",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.protected": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2976,6 +3091,21 @@
   },
   "errors.reasons.search_nothing": {
     "where": "Error reason: none of the research searches returned a page",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.skill_body": {
+    "where": "Error reason: the skill body is empty",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.skill_description": {
+    "where": "Error reason: the skill has no description",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.skill_name": {
+    "where": "Error reason: invalid skill name",
     "element": "error",
     "maxLength": 240
   },
@@ -3024,6 +3154,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.zip_entries": {
+    "where": "Error reason: too many files in the zip",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.RESTART_BUSY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3051,6 +3186,41 @@
   },
   "errors.SCHEDULES_FULL": {
     "where": "Error: schedule limit reached",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_EXISTS": {
+    "where": "Error: a skill with this name is installed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_FILE_INVALID": {
+    "where": "Error: a skill file cannot be read (the reason follows)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_FILE_TOO_LARGE": {
+    "where": "Error: imported skill or plugin file too large",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_IN_PLUGIN": {
+    "where": "Error: deleting a skill that a plugin added",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_INVALID": {
+    "where": "Error: a skill file or form is missing something (the reason follows)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILL_NOT_FOUND": {
+    "where": "Error: the skill was removed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.SKILLS_FULL": {
+    "where": "Error: too many skills",
     "element": "error",
     "maxLength": 240
   },
@@ -6069,6 +6239,121 @@
     "element": "message",
     "maxLength": 242
   },
+  "plugins.all": {
+    "where": "Customize › Plugins › Discover: heading over the plugin cards",
+    "element": "title",
+    "maxLength": 20
+  },
+  "plugins.browse": {
+    "where": "Customize › Plugins › Yours: button that switches to Discover",
+    "element": "button",
+    "maxLength": 23
+  },
+  "plugins.builtIn": {
+    "where": "Customize › Plugins › Discover: small line above the featured plugin's name",
+    "element": "label",
+    "maxLength": 29
+  },
+  "plugins.contents": {
+    "where": "Customize › Plugins: what a plugin contains (numbers)",
+    "element": "label",
+    "maxLength": 66
+  },
+  "plugins.empty": {
+    "where": "Customize › Plugins › Yours: shown when no plugin is installed",
+    "element": "label",
+    "maxLength": 88
+  },
+  "plugins.exists": {
+    "where": "Plugin import dialog: the same plugin is installed",
+    "element": "status",
+    "maxLength": 106
+  },
+  "plugins.import": {
+    "where": "Customize › Plugins: button to import a plugin .zip",
+    "element": "button",
+    "maxLength": 20
+  },
+  "plugins.imported": {
+    "where": "Customize › Plugins › Yours: the plugin came from a file",
+    "element": "label",
+    "maxLength": 20
+  },
+  "plugins.importTitle": {
+    "where": "Plugin import dialog: title",
+    "element": "title",
+    "maxLength": 40
+  },
+  "plugins.installed": {
+    "where": "Customize › Plugins › Discover: featured banner when the plugin is installed",
+    "element": "status",
+    "maxLength": 20
+  },
+  "plugins.intro": {
+    "where": "Customize › Plugins: explanation at the top",
+    "element": "description",
+    "maxLength": 304
+  },
+  "plugins.needs": {
+    "where": "Customize › Plugins: the connectors a plugin works with (short)",
+    "element": "label",
+    "maxLength": 24
+  },
+  "plugins.needsHint": {
+    "where": "Customize › Plugins: what to set up for a plugin that needs a connector",
+    "element": "description",
+    "maxLength": 151
+  },
+  "plugins.noMatch": {
+    "where": "Customize › Plugins: nothing matches the search",
+    "element": "label",
+    "maxLength": 29
+  },
+  "plugins.none": {
+    "where": "Plugin details: the plugin has no skills or no prompts",
+    "element": "label",
+    "maxLength": 20
+  },
+  "plugins.promptLabel": {
+    "where": "Plugin import dialog: heading of a prompt (from commands/*.md)",
+    "element": "title",
+    "maxLength": 80
+  },
+  "plugins.prompts": {
+    "where": "Plugin details: heading of its saved prompts",
+    "element": "title",
+    "maxLength": 21
+  },
+  "plugins.removeHint": {
+    "where": "Remove plugin dialog: what removing does",
+    "element": "description",
+    "maxLength": 132
+  },
+  "plugins.removeTitle": {
+    "where": "Remove plugin dialog: title",
+    "element": "title",
+    "maxLength": 40
+  },
+  "plugins.search": {
+    "where": "Customize › Plugins: search field",
+    "element": "placeholder",
+    "maxLength": 23
+  },
+  "plugins.skills": {
+    "where": "Plugin details: heading of its skills",
+    "element": "title",
+    "maxLength": 20
+  },
+  "plugins.skillShared": {
+    "where": "Plugin import dialog: a skill in the plugin has the name of one already installed",
+    "element": "status",
+    "maxLength": 92
+  },
+  "plugins.use": {
+    "where": "Customize › Plugins › Yours: on/off checkbox of a plugin",
+    "element": "checkbox",
+    "maxLength": 20
+  },
   "project.allDocuments": {
     "where": "Project settings dialog: choice to search every Knowledge document",
     "element": "radio",
@@ -6114,10 +6399,75 @@
     "element": "menuitem",
     "maxLength": 28
   },
+  "projects.all": {
+    "where": "Project view: back link to the list of projects",
+    "element": "link",
+    "maxLength": 20
+  },
+  "projects.chats": {
+    "where": "Projects page: number of chats in a project (card and heading of its chat list)",
+    "element": "label",
+    "maxLength": 24
+  },
+  "projects.create": {
+    "where": "New project dialog: confirm button",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projects.empty": {
+    "where": "Projects page: shown when there are no projects",
+    "element": "label",
+    "maxLength": 95
+  },
+  "projects.intro": {
+    "where": "Projects page: short explanation under the title",
+    "element": "description",
+    "maxLength": 240
+  },
+  "projects.name": {
+    "where": "New project dialog: name field",
+    "element": "placeholder",
+    "maxLength": 20
+  },
+  "projects.new": {
+    "where": "Projects page: button that creates a project, and the title of its dialog",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projects.newChat": {
+    "where": "Project view: button that starts a chat inside the project",
+    "element": "button",
+    "maxLength": 40
+  },
+  "projects.noChats": {
+    "where": "Project view: shown when the project has no chats",
+    "element": "label",
+    "maxLength": 47
+  },
+  "projects.noInstructions": {
+    "where": "Projects page: card or project view when the project has no instructions",
+    "element": "label",
+    "maxLength": 32
+  },
+  "projects.noMatch": {
+    "where": "Projects page: nothing matches the search",
+    "element": "label",
+    "maxLength": 31
+  },
   "project.someDocuments": {
     "where": "Project settings dialog: choice to search only the ticked documents",
     "element": "radio",
     "maxLength": 20
+  },
+  "projects.search": {
+    "where": "Projects page: search field",
+    "element": "placeholder",
+    "maxLength": 24
+  },
+  "projects.title": {
+    "where": "Chat list row that opens the Projects page, and that page's title",
+    "element": "title",
+    "maxLength": 40
   },
   "project.title": {
     "where": "Project settings dialog: title with the folder name",
@@ -7158,6 +7508,161 @@
     "where": "Share dialog",
     "element": "button",
     "maxLength": 20
+  },
+  "skills.auto": {
+    "where": "Customize › Skills: checkbox for the automatic skill choice (setting skills.auto)",
+    "element": "label",
+    "maxLength": 240
+  },
+  "skills.badge": {
+    "where": "Message box / list: small tag on a skill row (rows without it are saved prompts)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.body": {
+    "where": "Skill editor dialog: the instructions (Markdown)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.bodyPlaceholder": {
+    "where": "Skill editor dialog: placeholder of the instructions field",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "skills.browse": {
+    "where": "Customize › Skills › Yours: button that switches to Discover",
+    "element": "button",
+    "maxLength": 21
+  },
+  "skills.category.code": {
+    "where": "Customize › Skills › Discover: category under a skill",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.category.data": {
+    "where": "Customize › Skills › Discover: category under a skill",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.category.language": {
+    "where": "Customize › Skills › Discover: category under a skill",
+    "element": "label",
+    "maxLength": 36
+  },
+  "skills.category.work": {
+    "where": "Customize › Skills › Discover: category under a skill",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.category.writing": {
+    "where": "Customize › Skills › Discover: category under a skill",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.create": {
+    "where": "Customize › Skills: button that opens an empty skill editor, and its title",
+    "element": "button",
+    "maxLength": 20
+  },
+  "skills.description": {
+    "where": "Skill editor dialog: description field",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.descriptionPlaceholder": {
+    "where": "Skill editor dialog: placeholder of the description field",
+    "element": "placeholder",
+    "maxLength": 101
+  },
+  "skills.editorHint": {
+    "where": "Skill editor dialog: hint under the title",
+    "element": "description",
+    "maxLength": 141
+  },
+  "skills.editTitle": {
+    "where": "Skill editor dialog: title when editing a skill",
+    "element": "title",
+    "maxLength": 40
+  },
+  "skills.empty": {
+    "where": "Customize › Skills › Yours: shown when no skill is installed",
+    "element": "label",
+    "maxLength": 240
+  },
+  "skills.exists": {
+    "where": "Skill import dialog: a skill in the file has the same name as an installed one",
+    "element": "status",
+    "maxLength": 240
+  },
+  "skills.fromPlugin": {
+    "where": "Customize › Skills › Yours: badge naming the plugin that added the skill",
+    "element": "label",
+    "maxLength": 21
+  },
+  "skills.ignored": {
+    "where": "Import dialogs: files in the zip that are not imported (scripts, pictures, agents, hooks)",
+    "element": "status",
+    "maxLength": 240
+  },
+  "skills.import": {
+    "where": "Customize › Skills: button to import a SKILL.md or a .zip",
+    "element": "button",
+    "maxLength": 20
+  },
+  "skills.importHint": {
+    "where": "Import dialogs (skills and plugins): warning to read the content first",
+    "element": "description",
+    "maxLength": 144
+  },
+  "skills.importTitle": {
+    "where": "Import dialog: title, with how many skills the file has",
+    "element": "title",
+    "maxLength": 40
+  },
+  "skills.intro": {
+    "where": "Customize › Skills: explanation at the top",
+    "element": "description",
+    "maxLength": 333
+  },
+  "skills.name": {
+    "where": "Skill editor dialog: name field (becomes /name)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "skills.namePlaceholder": {
+    "where": "Skill editor dialog: placeholder of the name field",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "skills.noMatch": {
+    "where": "Customize › Skills: nothing matches the search",
+    "element": "label",
+    "maxLength": 28
+  },
+  "skills.pluginOff": {
+    "where": "Customize › Skills › Yours: the skill is not used because its plugin is switched off",
+    "element": "status",
+    "maxLength": 28
+  },
+  "skills.search": {
+    "where": "Customize › Skills: search field",
+    "element": "placeholder",
+    "maxLength": 21
+  },
+  "skills.use": {
+    "where": "Customize › Skills › Yours: on/off checkbox of a skill",
+    "element": "checkbox",
+    "maxLength": 20
+  },
+  "skills.used": {
+    "where": "Chat: badge under an answer naming the skill the AI followed",
+    "element": "status",
+    "maxLength": 24
+  },
+  "skills.usedHint": {
+    "where": "Chat: tooltip of the skill badge under an answer",
+    "element": "tooltip",
+    "maxLength": 120
   },
   "stats.clear": {
     "where": "Usage stats page (per model and per day)",

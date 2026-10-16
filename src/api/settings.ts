@@ -28,6 +28,8 @@ export interface SettingsValues {
   "chat.answer_style": "rich" | "plain";
   /** Phase 12: suggested next questions under the last answer */
   "chat.followups": boolean;
+  /** Phase 13: the model picks a fitting skill for each message */
+  "skills.auto": boolean;
   "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;

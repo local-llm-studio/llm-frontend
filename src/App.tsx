@@ -19,6 +19,7 @@ import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { MyAIPage } from "@/pages/MyAIPage";
 import { OverviewPage } from "@/pages/OverviewPage";
+import { ProjectsPage } from "@/pages/ProjectsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
 import { StatsPage } from "@/pages/StatsPage";
@@ -49,6 +50,8 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
+  // the chat list stays beside Projects too (its "Projects" row leads there, like Claude)
+  const withList = isChat || page === "projects";
   const [panelOpen] = useChatPanel();
   return (
     <div
@@ -59,12 +62,14 @@ export function App() {
           ? panelOpen
             ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
             : "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
-          : "grid-cols-[76px_1fr]",
+          : withList
+            ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
+            : "grid-cols-[76px_1fr]",
       )}
     >
       <Header />
       <Rail />
-      {isChat && (
+      {withList && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatList />
         </div>
@@ -97,6 +102,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "voices") return <VoicesPage />;
   if (page === "tasks") return <TasksPage />;
   if (page === "customize") return <CustomizePage />;
+  if (page === "projects") return <ProjectsPage />;
   return <SettingsPage />;
 }
 
