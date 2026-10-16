@@ -6,12 +6,13 @@
 import hljs from "highlight.js/lib/common";
 import "highlight.js/styles/github-dark.css";
 import "katex/dist/katex.min.css";
-import { memo, type ReactNode, useState } from "react";
+import { memo, type ReactNode, useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown, { type Components, type Options } from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { CiteContext, rehypeCitations } from "@/lib/citations";
 import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 import { Diagram } from "./Diagram";
@@ -55,7 +56,28 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
   );
 }
 
+/** [n] in the text: a button to that source when the answer has it (Phase 12 item 92). */
+function Cite({ n, children }: { n: number; children: ReactNode }) {
+  const { t } = useTranslation();
+  const cites = useContext(CiteContext);
+  if (!cites?.has(n)) return <>{children}</>;
+  return (
+    <button
+      type="button"
+      className="mx-px rounded px-0.5 align-super text-[0.75em] font-semibold text-acc hover:bg-acc-soft focus-visible:outline-2 focus-visible:outline-acc"
+      aria-label={t("chat.citation", { n })}
+      onClick={() => cites.open(n)}
+    >
+      [{n}]
+    </button>
+  );
+}
+
 const components: Components = {
+  sup: ({ children, ...props }) => {
+    const n = Number((props as Record<string, unknown>)["data-cite"]);
+    return n ? <Cite n={n}>{children}</Cite> : <sup>{children}</sup>;
+  },
   pre: ({ children }) => <>{children}</>,
   code: ({ className, children }) => {
     const match = /language-([\w+-]+)/.exec(className ?? "");
@@ -88,7 +110,8 @@ const components: Components = {
 };
 
 const REMARK: Options["remarkPlugins"] = [remarkGfm, remarkMath];
-const REHYPE: Options["rehypePlugins"] = [[rehypeKatex, { throwOnError: false, trust: false, strict: "ignore", errorColor: "var(--rec)" }]];
+const REHYPE: Options["rehypePlugins"] = [
+  rehypeCitations,[rehypeKatex, { throwOnError: false, trust: false, strict: "ignore", errorColor: "var(--rec)" }]];
 
 export const Markdown = memo(function Markdown({ text }: { text: string }) {
   return (

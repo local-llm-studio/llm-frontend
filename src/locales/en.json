@@ -118,7 +118,8 @@
     "preview": "Preview",
     "previewHint": "Runs apart from the app, offline",
     "previewReload": "Reload",
-    "previewClose": "Close preview"
+    "previewClose": "Close preview",
+    "citation": "Source {{n}}"
   },
   "composer": {
     "label": "Message",

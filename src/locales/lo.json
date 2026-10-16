@@ -115,7 +115,8 @@
     "preview": "ເບິ່ງຕົວຢ່າງ",
     "previewHint": "ແລ່ນແຍກຈາກແອັບ, ບໍ່ໃຊ້ເນັດ",
     "previewReload": "ໂຫຼດໃໝ່",
-    "previewClose": "ປິດຕົວຢ່າງ"
+    "previewClose": "ປິດຕົວຢ່າງ",
+    "citation": "ແຫຼ່ງທີ່ {{n}}"
   },
   "composer": {
     "label": "ຂໍ້ຄວາມ",

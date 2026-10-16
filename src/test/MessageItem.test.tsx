@@ -304,6 +304,25 @@ describe("sources", () => {
     expect(screen.getByText("Searched the web for: cat clinic Vientiane")).toBeInTheDocument();
   });
 
+  it("[n] in the answer opens that source; numbers without a source stay text (Phase 12)", () => {
+    const { container } = renderItem({
+      content: "Clinic [1], also [5]. Code: `[1]`",
+      sources: {
+        items: [{ n: 1, kind: "web", url: "https://vet.example.la/", document_id: "u", name: "Vet", part: 0, text: "x", score: 0 }],
+        error: null,
+      },
+    });
+    const cite = screen.getByRole("button", { name: "Source 1" });
+    expect(screen.queryByRole("button", { name: "Source 5" })).toBeNull();
+    expect(container.textContent).toContain("[5]");
+    expect(container.querySelector("code")?.textContent).toBe("[1]"); // code is left alone
+    const details = container.querySelector("details") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+    fireEvent.click(cite);
+    expect(details.open).toBe(true);
+    expect(document.activeElement?.id).toBe("src-a1-1");
+  });
+
   it("says when the web search failed", () => {
     renderItem({ content: "x", sources: { items: [], error: null, web_error: "WEB_SEARCH_FAILED" } });
     expect(screen.getByText(/The web search did not work/)).toBeInTheDocument();

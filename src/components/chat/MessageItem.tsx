@@ -21,6 +21,7 @@ import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { IconButton, revealOnHover } from "./IconButton";
 import { Markdown } from "./Markdown";
+import { CiteContext } from "@/lib/citations";
 
 interface Props {
   message: Message;
@@ -214,6 +215,9 @@ export function MessageItem(props: Props) {
   );
   if (m.role === "user") return <UserMessage m={m} {...props} />;
   const shown = showPivot && m.pivot?.original ? m.pivot.original : m.content;
+  // [n] in the answer opens the sources list at source n (Phase 12 item 92)
+  const sourceNs = new Set((m.sources?.items ?? []).map((s) => s.n));
+  const cites = sourceNs.size ? { has: (n: number) => sourceNs.has(n), open: (n: number) => openSource(m.id, n) } : null;
 
   const { onCorrect } = props;
   const saveCorrection = async (draft: CorrectionDraft) => {
@@ -253,7 +257,11 @@ export function MessageItem(props: Props) {
           ))}
         </div>
       )}
-      {m.content && <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>}
+      {m.content && (
+        <CiteContext.Provider value={cites}>
+          <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>
+        </CiteContext.Provider>
+      )}
       {!isStreaming && m.pivot?.original && (
         <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />
       )}
@@ -358,7 +366,7 @@ export function MessageItem(props: Props) {
           </>
         )}
       </div>
-      {m.sources && <SourcesList sources={m.sources} />}
+      {m.sources && <SourcesList sources={m.sources} messageId={m.id} />}
       {!isStreaming && !!m.memory_proposals?.length && (
         <MemoryProposals messageId={m.id} chatId={m.chat_id} proposals={m.memory_proposals} />
       )}
@@ -383,7 +391,19 @@ export function MessageItem(props: Props) {
 }
 
 /** The document excerpts the model was given for this answer. */
-function SourcesList({ sources }: { sources: Sources }) {
+/** Open the sources list and bring source n into view, briefly marked. */
+function openSource(messageId: string, n: number) {
+  const item = document.getElementById(`src-${messageId}-${n}`);
+  if (!item) return;
+  const details = item.closest("details");
+  if (details) details.open = true;
+  item.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  item.focus({ preventScroll: true });
+  item.classList.add("ring-2", "ring-acc");
+  setTimeout(() => item.classList.remove("ring-2", "ring-acc"), 1500);
+}
+
+function SourcesList({ sources, messageId }: { sources: Sources; messageId: string }) {
   const { t } = useTranslation();
   if (!sources.items.length && !sources.error && !sources.web_error) return null;
   return (
@@ -396,7 +416,12 @@ function SourcesList({ sources }: { sources: Sources }) {
       {sources.web_error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.web_error)}</p>}
       <ol className="mt-1.5 grid gap-1.5">
         {sources.items.map((s) => (
-          <li key={`${s.document_id}-${s.part}`} className="rounded-md border border-line px-2.5 py-1.5">
+          <li
+            key={`${s.document_id}-${s.part}`}
+            id={`src-${messageId}-${s.n}`}
+            tabIndex={-1}
+            className="rounded-md border border-line px-2.5 py-1.5 outline-none"
+          >
             {s.kind === "web" && s.url ? (
               <div className="text-xs">
                 <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-acc underline">

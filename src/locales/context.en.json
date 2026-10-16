@@ -1229,6 +1229,11 @@
     "element": "label",
     "maxLength": 40
   },
+  "chat.citation": {
+    "where": "Chat answer: screen-reader name of a [n] citation button that opens that source",
+    "element": "button",
+    "maxLength": 20
+  },
   "chat.diagram": {
     "where": "Chat answer: screen-reader name of a diagram drawn from a mermaid code block",
     "element": "label",
