@@ -63,6 +63,16 @@ export interface AgentSettings {
   spotify_client_id: string;
   spotify_client_secret: string;
   spotify_secret_set?: boolean;
+  /** Protected folders the user added, and built-in ones turned off (never the locked ones). */
+  protected_extra: string[];
+  protected_off: string[];
+}
+
+/** locked: never off (the app's data and code, Windows); builtin: can be turned off; user: added. */
+export interface ProtectedItem {
+  path: string;
+  kind: "locked" | "builtin" | "user";
+  on: boolean;
 }
 
 export interface AgentStatus {
@@ -70,6 +80,7 @@ export interface AgentStatus {
   settings: AgentSettings;
   /** Folders no tool may touch, even inside an allowed folder. */
   protected: string[];
+  protected_items?: ProtectedItem[];
   approval_seconds: number;
   tools: { name: string; tier: Tier; enabled: boolean }[];
   /** Characters of tool descriptions sent with every Agent message. */

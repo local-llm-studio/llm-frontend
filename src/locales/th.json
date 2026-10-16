@@ -693,7 +693,13 @@
     "spotifyId": "Client ID",
     "spotifySecret": "Client Secret",
     "spotifySecretSet": "บันทึก Secret แล้ว (พิมพ์เพื่อเปลี่ยน)",
-    "spotifyHint": "สำหรับ \"เล่นใน Spotify\": สร้างแอปที่ developer.spotify.com แล้วคัดลอก Client ID และ Client Secret มาใส่ที่นี่ ส่งไป Spotify แค่คำค้นหาเท่านั้น Secret เก็บไว้ในแอปนี้และไม่แสดงให้โมเดลเห็น"
+    "spotifyHint": "สำหรับ \"เล่นใน Spotify\": สร้างแอปที่ developer.spotify.com แล้วคัดลอก Client ID และ Client Secret มาใส่ที่นี่ ส่งไป Spotify แค่คำค้นหาเท่านั้น Secret เก็บไว้ในแอปนี้และไม่แสดงให้โมเดลเห็น",
+    "protectedLocked": "เสมอ",
+    "protectedOnLabel": "ป้องกัน",
+    "protectedOn": "ป้องกัน {{path}}",
+    "protectedOffWarning": "บางโฟลเดอร์ของระบบไม่ถูกป้องกันแล้ว: เครื่องมือไฟล์ในโฟลเดอร์ที่อนุญาตอ่านสิ่งที่อยู่ในนั้นได้ เช่น รหัสผ่านและกุญแจที่บันทึกไว้",
+    "protectedAdd": "โฟลเดอร์ที่จะป้องกัน",
+    "protectedPlaceholder": "ที่อยู่โฟลเดอร์ เช่น E:\\Work\\Private"
   },
   "activity": {
     "title": "กิจกรรมของ Agent",
@@ -1799,7 +1805,8 @@
       "regex": "รูปแบบไม่ใช่ regular expression ที่ถูกต้อง",
       "spotify_login": "ตรวจ Client ID และ Client Secret ใน การตั้งค่า > Agent",
       "spotify_network": "เชื่อมต่อ Spotify ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
-      "spotify_http": "Spotify ตอบกลับด้วยข้อผิดพลาด {{http}}"
+      "spotify_http": "Spotify ตอบกลับด้วยข้อผิดพลาด {{http}}",
+      "locked": "โฟลเดอร์นี้ถูกป้องกันเสมอ"
     },
     "NOT_A_FOLDER": "นี่ไม่ใช่โฟลเดอร์: {{path}}",
     "NOT_A_FILE": "นี่ไม่ใช่ไฟล์: {{path}}",

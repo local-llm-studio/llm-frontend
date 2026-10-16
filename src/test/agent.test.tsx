@@ -213,6 +213,8 @@ const status = (o: Partial<AgentStatus> = {}): AgentStatus => ({
     spotify_client_id: "",
     spotify_client_secret: "",
     spotify_secret_set: false,
+    protected_extra: [],
+    protected_off: [],
   },
   protected: ["C:\\Windows"],
   approval_seconds: 120,
@@ -237,7 +239,7 @@ describe("Settings → Agent mode", () => {
     );
     withQuery(<AgentCard />);
     expect(await screen.findByText("None yet: file tools are refused.")).toBeInTheDocument();
-    fireEvent.change(screen.getByPlaceholderText(/Folder path/), { target: { value: "C:\\" } });
+    fireEvent.change(screen.getAllByPlaceholderText(/Folder path/)[0], { target: { value: "C:\\" } });
     fireEvent.click(screen.getAllByRole("button", { name: "Add" })[0]);
     expect(await screen.findByRole("alert")).toHaveTextContent("A whole drive cannot be allowed");
     expect(put).toBe(1);
@@ -271,6 +273,37 @@ describe("Settings → Agent mode", () => {
     expect(errorText(i18n.t, "SPOTIFY_FAILED", { reason: "spotify_http", http: 429 })).toBe(
       "Spotify did not answer the search. Spotify answered with error 429.",
     );
+  });
+
+  it("protected folders: locked ones stay, built-in ones turn off, own ones are added and removed", async () => {
+    const puts: unknown[] = [];
+    const s = status({
+      protected: ["C:\\Windows", "C:\\Users\\me\\AppData", "E:\\Work\\Private"],
+      protected_items: [
+        { path: "C:\\Windows", kind: "locked", on: true },
+        { path: "C:\\Users\\me\\AppData", kind: "builtin", on: true },
+        { path: "E:\\Work\\Private", kind: "user", on: true },
+      ],
+    });
+    s.settings = { ...s.settings, protected_extra: ["E:\\Work\\Private"] };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (init?.method === "PUT") puts.push(JSON.parse(String(init.body)));
+        return new Response(JSON.stringify(url.startsWith("/api/agent") ? s : {}));
+      }),
+    );
+    withQuery(<AgentCard />);
+    expect(await screen.findByText("Always")).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Protect C:\\Windows" })).toBeNull();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Protect C:\\Users\\me\\AppData" }));
+    await waitFor(() => expect(puts[0]).toEqual({ protected_off: ["C:\\Users\\me\\AppData"] }));
+    const row = screen.getByText("E:\\Work\\Private").closest("li") as HTMLElement;
+    fireEvent.click(within(row).getByRole("button", { name: "Remove" }));
+    await waitFor(() => expect(puts[1]).toEqual({ protected_extra: [] }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Folder to protect" }), { target: { value: "D:\\Taxes" } });
+    fireEvent.submit(screen.getByRole("textbox", { name: "Folder to protect" }).closest("form") as HTMLFormElement);
+    await waitFor(() => expect(puts[2]).toEqual({ protected_extra: ["E:\\Work\\Private", "D:\\Taxes"] }));
   });
 
   it("explains why Agent mode cannot be turned on as Administrator", async () => {

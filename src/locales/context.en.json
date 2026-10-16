@@ -319,10 +319,40 @@
     "element": "button",
     "maxLength": 28
   },
+  "agent.protectedAdd": {
+    "where": "Settings > Agent: protected folders row, screen-reader name of the field to add a folder",
+    "element": "label",
+    "maxLength": 28
+  },
   "agent.protectedHint": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "agent.protectedLocked": {
+    "where": "Settings > Agent: protected folder list, marks a folder that can never be turned off (the app's data and code, Windows)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "agent.protectedOffWarning": {
+    "where": "Settings > Agent: warning under the protected folder list while a built-in folder is turned off",
+    "element": "description",
+    "maxLength": 240
+  },
+  "agent.protectedOn": {
+    "where": "Settings > Agent: protected folder list, screen-reader name of the checkbox for one folder",
+    "element": "label",
+    "maxLength": 26
+  },
+  "agent.protectedOnLabel": {
+    "where": "Settings > Agent: protected folder list, checkbox next to a built-in folder that the user may turn off",
+    "element": "label",
+    "maxLength": 80
+  },
+  "agent.protectedPlaceholder": {
+    "where": "Settings > Agent: protected folders row, placeholder of the field to add a folder",
+    "element": "placeholder",
+    "maxLength": 80
   },
   "agent.readyPercent": {
     "where": "Settings > Agent: tasks row, readiness menu (screen-reader name)",
@@ -2361,6 +2391,11 @@
   },
   "errors.reasons.local": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.locked": {
+    "where": "Error reason: the user tried to turn off a locked protected folder",
     "element": "error",
     "maxLength": 240
   },

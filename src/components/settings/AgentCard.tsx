@@ -6,6 +6,7 @@ import { TierPill } from "@/components/agent/parts";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 const STEPS = [2, 4, 8, 12, 16, 20];
 const POLICY_CHOICES = { T0: ["ask", "auto"], T1: ["ask", "chat"], T2: ["ask", "chat_folder"] } as const;
@@ -32,6 +33,7 @@ export function AgentCard() {
   const [appPath, setAppPath] = useState("");
   const [spotifyId, setSpotifyId] = useState<string | null>(null);
   const [spotifySecret, setSpotifySecret] = useState("");
+  const [guarded, setGuarded] = useState("");
   const data = agent.data;
   if (!data) return null;
   const s = data.settings;
@@ -278,17 +280,68 @@ export function AgentCard() {
         </Row>
       )}
 
-      <Row label={t("agent.protected")}>
-        <details className="text-[12.5px]">
-          <summary className="cursor-pointer text-mute">{t("agent.protectedHint", { count: data.protected.length })}</summary>
-          <ul className="mt-1 grid gap-0.5">
-            {data.protected.map((p) => (
-              <li key={p}>
-                <code className="text-xs wrap-anywhere">{p}</code>
-              </li>
-            ))}
-          </ul>
-        </details>
+      <Row label={t("agent.protected")} htmlFor="ag-protect">
+        <div className="grid gap-1.5 text-[12.5px]">
+          <details>
+            <summary className="cursor-pointer text-mute">{t("agent.protectedHint", { count: data.protected.length })}</summary>
+            <ul className="mt-1 grid gap-1">
+              {(data.protected_items ?? data.protected.map((path) => ({ path, kind: "locked" as const, on: true }))).map((item) => (
+                <li key={item.path} className="flex items-center gap-2">
+                  <code className={cn("min-w-0 flex-1 text-xs wrap-anywhere", !item.on && "text-mute line-through")}>
+                    {item.path}
+                  </code>
+                  {item.kind === "locked" && <span className="text-mute">{t("agent.protectedLocked")}</span>}
+                  {item.kind === "builtin" && (
+                    <label className="flex items-center gap-1">
+                      <input
+                        type="checkbox"
+                        checked={item.on}
+                        aria-label={t("agent.protectedOn", { path: item.path })}
+                        onChange={(e) =>
+                          save({
+                            protected_off: e.target.checked
+                              ? (s.protected_off ?? []).filter((p) => p !== item.path)
+                              : [...(s.protected_off ?? []), item.path],
+                          })
+                        }
+                      />
+                      {t("agent.protectedOnLabel")}
+                    </label>
+                  )}
+                  {item.kind === "user" && (
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      onClick={() => save({ protected_extra: (s.protected_extra ?? []).filter((p) => p !== item.path) })}
+                    >
+                      {t("agent.remove")}
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+          {(s.protected_off ?? []).length > 0 && <span className="text-warn wrap-anywhere">{t("agent.protectedOffWarning")}</span>}
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (guarded.trim()) save({ protected_extra: [...(s.protected_extra ?? []), guarded.trim()] }, () => setGuarded(""));
+            }}
+          >
+            <Input
+              id="ag-protect"
+              className="min-w-0 flex-1"
+              aria-label={t("agent.protectedAdd")}
+              placeholder={t("agent.protectedPlaceholder")}
+              value={guarded}
+              onChange={(e) => setGuarded(e.target.value)}
+            />
+            <Button type="submit" disabled={!guarded.trim() || update.isPending}>
+              {t("agent.add")}
+            </Button>
+          </form>
+        </div>
       </Row>
 
       {update.isError && (

@@ -693,7 +693,13 @@
     "spotifyId": "Client ID",
     "spotifySecret": "Client Secret",
     "spotifySecretSet": "ບັນທຶກ Secret ແລ້ວ (ພິມເພື່ອປ່ຽນ)",
-    "spotifyHint": "ສຳລັບ \"ຫຼິ້ນໃນ Spotify\": ສ້າງແອັບທີ່ developer.spotify.com ແລ້ວສຳເນົາ Client ID ແລະ Client Secret ມາໃສ່ບ່ອນນີ້. ສົ່ງໄປ Spotify ແຕ່ຄຳຄົ້ນຫາເທົ່ານັ້ນ; Secret ເກັບໄວ້ໃນແອັບນີ້ ແລະ ບໍ່ສະແດງໃຫ້ໂມເດວເຫັນ."
+    "spotifyHint": "ສຳລັບ \"ຫຼິ້ນໃນ Spotify\": ສ້າງແອັບທີ່ developer.spotify.com ແລ້ວສຳເນົາ Client ID ແລະ Client Secret ມາໃສ່ບ່ອນນີ້. ສົ່ງໄປ Spotify ແຕ່ຄຳຄົ້ນຫາເທົ່ານັ້ນ; Secret ເກັບໄວ້ໃນແອັບນີ້ ແລະ ບໍ່ສະແດງໃຫ້ໂມເດວເຫັນ.",
+    "protectedLocked": "ຕະຫຼອດ",
+    "protectedOnLabel": "ປ້ອງກັນ",
+    "protectedOn": "ປ້ອງກັນ {{path}}",
+    "protectedOffWarning": "ບາງໂຟນເດີຂອງລະບົບບໍ່ຖືກປ້ອງກັນແລ້ວ: ເຄື່ອງມືໄຟລ໌ໃນໂຟນເດີທີ່ອະນຸຍາດ ສາມາດອ່ານສິ່ງທີ່ຢູ່ໃນນັ້ນໄດ້ ເຊັ່ນ ລະຫັດຜ່ານ ແລະ ກະແຈທີ່ບັນທຶກໄວ້.",
+    "protectedAdd": "ໂຟນເດີທີ່ຈະປ້ອງກັນ",
+    "protectedPlaceholder": "ທີ່ຢູ່ໂຟນເດີ ເຊັ່ນ E:\\Work\\Private"
   },
   "activity": {
     "title": "ກິດຈະກຳຂອງ Agent",
@@ -1799,7 +1805,8 @@
       "regex": "ຮູບແບບບໍ່ແມ່ນ regular expression ທີ່ຖືກຕ້ອງ",
       "spotify_login": "ກວດ Client ID ແລະ Client Secret ໃນ ການຕັ້ງຄ່າ > Agent.",
       "spotify_network": "ເຊື່ອມຕໍ່ Spotify ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
-      "spotify_http": "Spotify ຕອບກັບດ້ວຍຂໍ້ຜິດພາດ {{http}}."
+      "spotify_http": "Spotify ຕອບກັບດ້ວຍຂໍ້ຜິດພາດ {{http}}.",
+      "locked": "ໂຟນເດີນີ້ຖືກປ້ອງກັນຕະຫຼອດ."
     },
     "NOT_A_FOLDER": "ນີ້ບໍ່ແມ່ນໂຟນເດີ: {{path}}",
     "NOT_A_FILE": "ນີ້ບໍ່ແມ່ນໄຟລ໌: {{path}}",

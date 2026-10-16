@@ -704,7 +704,13 @@
     "spotifyId": "Client ID",
     "spotifySecret": "Client Secret",
     "spotifySecretSet": "Secret saved (type to replace)",
-    "spotifyHint": "For \"Play on Spotify\": create an app at developer.spotify.com and copy its Client ID and Client Secret here. Only the search text is sent to Spotify; the secret stays in this app and is never shown to the model."
+    "spotifyHint": "For \"Play on Spotify\": create an app at developer.spotify.com and copy its Client ID and Client Secret here. Only the search text is sent to Spotify; the secret stays in this app and is never shown to the model.",
+    "protectedLocked": "Always",
+    "protectedOnLabel": "Protected",
+    "protectedOn": "Protect {{path}}",
+    "protectedOffWarning": "Some built-in folders are not protected now: file tools inside an allowed folder can read what is there, such as saved passwords and keys.",
+    "protectedAdd": "Folder to protect",
+    "protectedPlaceholder": "Folder path, e.g. E:\\Work\\Private"
   },
   "activity": {
     "title": "Agent activity",
@@ -1810,7 +1816,8 @@
       "regex": "The pattern is not a valid regular expression.",
       "spotify_login": "Check the Client ID and Client Secret in Settings > Agent.",
       "spotify_network": "Spotify could not be reached. Check the internet connection.",
-      "spotify_http": "Spotify answered with error {{http}}."
+      "spotify_http": "Spotify answered with error {{http}}.",
+      "locked": "This folder is always protected."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
