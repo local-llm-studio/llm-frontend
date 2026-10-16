@@ -1831,7 +1831,10 @@
       "locked": "This folder is always protected.",
       "search_network": "The search engine could not be reached. Check the internet connection.",
       "search_http": "The search engine answered with {{http}}; it may be limiting searches. Try again in a few minutes.",
-      "search_nothing": "No search found any page."
+      "search_nothing": "No search found any page.",
+      "checksum": "A downloaded file was not the published one (checksum), so it was not kept. Try again later.",
+      "download_http": "The download server answered with {{http}}.",
+      "download_network": "The download server could not be reached. Check the internet connection."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -1962,7 +1965,10 @@
     "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent.",
     "SPOTIFY_FAILED": "Spotify did not answer the search. {{reasonText}}",
     "WEB_SEARCH_FAILED": "The web search did not work. {{reasonText}}",
-    "WEB_SEARCH_OFF": "Turn on \"Search the web\" for this chat first (chat settings)."
+    "WEB_SEARCH_OFF": "Turn on \"Search the web\" for this chat first (chat settings).",
+    "PYTHON_DOWNLOAD_FAILED": "Python could not be downloaded. {{reasonText}}",
+    "PYTHON_DOWNLOAD_BUSY": "Python is already being downloaded.",
+    "PYTHON_NOT_INSTALLED": "Python is not downloaded yet (Settings > System)."
   },
   "folders": {
     "new": "New folder",
@@ -2064,5 +2070,25 @@
     "researchPlan": "Deep research: planning the searches…",
     "researchSearch": "Deep research: search {{n}} of {{total}}: {{query}}",
     "researchRead": "Deep research: reading page {{n}} of {{total}}: {{title}}"
+  },
+  "python": {
+    "title": "Python for Run",
+    "intro": "Lets you run Python code from answers (with numpy, pandas and matplotlib) inside a sandbox that cannot see your files or the internet; the chat's attached files are given to it. Downloaded once (about 31 MB) and checked; nothing is loaded from the internet when code runs.",
+    "download": "Download Python",
+    "progress": "Downloading file {{done}} of {{total}} ({{mb}} MB)",
+    "installed": "Installed (Pyodide {{version}})",
+    "remove": "Remove",
+    "run": "Run",
+    "loading": "Starting Python…",
+    "running": "Running…",
+    "hint": "Runs in a sandbox: no access to your files or the internet",
+    "output": "Output",
+    "figure": "Figure {{n}}",
+    "noOutput": "Done, with no output.",
+    "timeout": "Stopped: it ran for more than {{seconds}} seconds.",
+    "sendToChat": "Send to chat",
+    "outputForChat": "Output of the code:\n```\n{{output}}\n```",
+    "notInstalled": "To run this code, download Python first.",
+    "openSettings": "Open Settings"
   }
 }

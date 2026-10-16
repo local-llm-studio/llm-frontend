@@ -16,6 +16,7 @@ import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 import { Diagram } from "./Diagram";
 import { canPreview, PreviewPanel, previewDocument } from "./PreviewPanel";
+import { PythonRun } from "./PythonRun";
 import { Button } from "@/components/ui/button";
 
 function textOf(node: ReactNode): string {
@@ -49,6 +50,7 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
       >
         {html ? <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
       </pre>
+      {(language === "python" || language === "py") && <PythonRun code={code} />}
     </div>
   );
 }

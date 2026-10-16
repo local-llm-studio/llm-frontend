@@ -2374,8 +2374,23 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PYTHON_DOWNLOAD_BUSY": {
+    "where": "Error: a second Python download was asked",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PYTHON_DOWNLOAD_FAILED": {
+    "where": "Settings > System: Python download failed",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PYTHON_FOR_TRAINING_MISSING": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PYTHON_NOT_INSTALLED": {
+    "where": "Error: a Python file was asked before the download",
     "element": "error",
     "maxLength": 240
   },
@@ -2386,6 +2401,11 @@
   },
   "errors.RAG_EXTRA_MISSING": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.checksum": {
+    "where": "Error reason: a Python file failed its SHA-256 check",
     "element": "error",
     "maxLength": 240
   },
@@ -2401,6 +2421,16 @@
   },
   "errors.reasons.device": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.download_http": {
+    "where": "Error reason: the Python download server answered with an HTTP code",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.download_network": {
+    "where": "Error reason: no connection to the Python download server",
     "element": "error",
     "maxLength": 240
   },
@@ -5568,6 +5598,96 @@
     "where": "Provider names",
     "element": "button",
     "maxLength": 20
+  },
+  "python.download": {
+    "where": "Settings > System: button that downloads Pyodide",
+    "element": "button",
+    "maxLength": 24
+  },
+  "python.figure": {
+    "where": "Chat answer: alt text of a chart drawn by the Python code",
+    "element": "label",
+    "maxLength": 20
+  },
+  "python.hint": {
+    "where": "Chat answer: note next to the Run button",
+    "element": "label",
+    "maxLength": 120
+  },
+  "python.installed": {
+    "where": "Settings > System: Python card when Python is ready",
+    "element": "status",
+    "maxLength": 50
+  },
+  "python.intro": {
+    "where": "Settings > System: explanation in the Python card",
+    "element": "description",
+    "maxLength": 436
+  },
+  "python.loading": {
+    "where": "Chat answer: Run button while Python starts (first run takes a few seconds)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "python.noOutput": {
+    "where": "Chat answer: Python run that printed nothing",
+    "element": "status",
+    "maxLength": 34
+  },
+  "python.notInstalled": {
+    "where": "Chat answer: under a Python block while Python is not downloaded",
+    "element": "label",
+    "maxLength": 64
+  },
+  "python.openSettings": {
+    "where": "Chat answer: link to Settings to download Python",
+    "element": "button",
+    "maxLength": 21
+  },
+  "python.output": {
+    "where": "Chat answer: screen-reader name of the output area under a Python block",
+    "element": "label",
+    "maxLength": 20
+  },
+  "python.outputForChat": {
+    "where": "Message box: text added by Send to chat (keep the code fence lines)",
+    "element": "text",
+    "maxLength": 61
+  },
+  "python.progress": {
+    "where": "Settings > System: progress of the Python download",
+    "element": "status",
+    "maxLength": 80
+  },
+  "python.remove": {
+    "where": "Settings > System: button that deletes the downloaded Python files",
+    "element": "button",
+    "maxLength": 20
+  },
+  "python.run": {
+    "where": "Chat answer: button under a Python code block that runs it",
+    "element": "button",
+    "maxLength": 20
+  },
+  "python.running": {
+    "where": "Chat answer: Run button while the code runs",
+    "element": "button",
+    "maxLength": 20
+  },
+  "python.sendToChat": {
+    "where": "Chat answer: button that adds the Python output to the message box",
+    "element": "button",
+    "maxLength": 20
+  },
+  "python.timeout": {
+    "where": "Chat answer: a Python run stopped by the time limit",
+    "element": "error",
+    "maxLength": 80
+  },
+  "python.title": {
+    "where": "Settings > System: title of the card that downloads Python for running code in answers",
+    "element": "label",
+    "maxLength": 40
   },
   "restart.busy": {
     "where": "Other",

@@ -8,6 +8,7 @@ import { BackupCard } from "@/components/settings/BackupCard";
 import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
+import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
@@ -166,7 +167,12 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
     case "voice":
       return <VoiceCard />;
     case "system":
-      return <SystemCard />;
+      return (
+        <>
+          <SystemCard />
+          <PythonCard />
+        </>
+      );
     case "agent":
       return (
         <>

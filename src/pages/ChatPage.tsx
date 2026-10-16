@@ -10,6 +10,7 @@ import { useVision } from "@/api/attachments";
 import { AttachButton, PendingChips, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
+import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
 import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -127,6 +128,17 @@ export function ChatPage() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   });
+
+  // "Send to chat" under a Python output (Phase 11 item 85) adds that text to the message box
+  useEffect(() => {
+    const onInsert = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === "string") setDraft((d) => (d ? `${d}\n\n${text}` : text));
+      composer.current?.focus();
+    };
+    window.addEventListener(COMPOSER_INSERT, onInsert);
+    return () => window.removeEventListener(COMPOSER_INSERT, onInsert);
+  }, []);
 
   const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
