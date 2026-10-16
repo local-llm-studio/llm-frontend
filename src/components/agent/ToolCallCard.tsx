@@ -5,11 +5,13 @@ import { errorMessage, errorText } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
+import { useStream } from "@/stores/stream";
 import { ArgsBlock, PreviewList, StatusPill, TierPill, toolName } from "./parts";
 
 /** A tool call under an answer (or in the Activity log): collapsed to tool, tier and status. */
 export function ToolCallCard({ call, header }: { call: ToolCallRecord; header?: React.ReactNode }) {
   const { t, i18n } = useTranslation();
+  const images = useStream((s) => s.clientImages[call.id]); // run_python charts, this session
   return (
     <details className="rounded-md border border-line text-[12.5px]">
       <summary className="flex cursor-pointer flex-wrap items-center gap-2 px-2.5 py-1.5">
@@ -32,6 +34,9 @@ export function ToolCallCard({ call, header }: { call: ToolCallRecord; header?: 
             </pre>
           </div>
         )}
+        {images?.map((png, i) => (
+          <img key={i} alt={t("python.figure", { n: i + 1 })} src={`data:image/png;base64,${png}`} className="max-w-full rounded bg-white" />
+        ))}
         {call.undo === "available" && <UndoButton callId={call.id} />}
         {call.undo === "unavailable" && <p className="text-xs text-mute wrap-anywhere">{t("agent.undoPruned")}</p>}
         <div className="flex flex-wrap gap-x-3 text-xs text-mute">

@@ -229,6 +229,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.code": {
+    "where": "Agent approval / tool-call card: row label, the Python code to run",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.command": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
@@ -342,6 +347,11 @@
   "agent.preview.url": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.where": {
+    "where": "Agent approval / tool-call card: row label, where the code runs (sandbox)",
+    "element": "label",
     "maxLength": 20
   },
   "agent.protected": {
@@ -683,6 +693,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 21
+  },
+  "agent.tools.run_python": {
+    "where": "Agent mode: tool name on cards, the approval dialog and Settings",
+    "element": "button",
+    "maxLength": 20
   },
   "agent.tools.spotify_play": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -2559,8 +2574,18 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PYTHON_NO_BROWSER": {
+    "where": "Error on a run_python tool card: no browser was there to run the code",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PYTHON_NOT_INSTALLED": {
     "where": "Error: a Python file was asked before the download",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PYTHON_TIMEOUT": {
+    "where": "Error on a run_python tool card: time limit",
     "element": "error",
     "maxLength": 240
   },

@@ -650,7 +650,9 @@
       "parent": "ภายใต้หน้า",
       "title": "ชื่อเรื่อง",
       "content": "ข้อความที่จะส่ง",
-      "page": "หน้า"
+      "page": "หน้า",
+      "code": "โค้ด",
+      "where": "รันใน"
     },
     "tools": {
       "list_dir": "ดูรายการในโฟลเดอร์",
@@ -678,7 +680,8 @@
       "notion_search": "ค้นหาใน Notion",
       "notion_read_page": "อ่านหน้า Notion",
       "notion_create_page": "สร้างหน้า Notion",
-      "notion_append": "เพิ่มลงหน้า Notion"
+      "notion_append": "เพิ่มลงหน้า Notion",
+      "run_python": "รัน Python"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",
@@ -1989,7 +1992,9 @@
     "PROMPT_NOT_FOUND": "คำสั่งนี้ไม่มีแล้ว",
     "PROMPTS_FULL": "คลังคำสั่งเต็มแล้ว ({{limit}} คำสั่ง) ลบบางอันก่อน",
     "NOTION_FAILED": "Notion ไม่ตอบ {{reasonText}}",
-    "NOTION_BAD_ID": "นี่ไม่ใช่ id หรือลิงก์ของหน้า Notion: {{value}}"
+    "NOTION_BAD_ID": "นี่ไม่ใช่ id หรือลิงก์ของหน้า Notion: {{value}}",
+    "PYTHON_NO_BROWSER": "Python รันในแอปที่เปิดอยู่ และไม่มีหน้าต่างแอปให้รัน",
+    "PYTHON_TIMEOUT": "โค้ด Python ไม่เสร็จภายใน {{seconds}} วินาที"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",

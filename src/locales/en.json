@@ -659,7 +659,9 @@
       "parent": "Under page",
       "title": "Title",
       "content": "Text that will be sent",
-      "page": "Page"
+      "page": "Page",
+      "code": "Code",
+      "where": "Runs in"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -687,7 +689,8 @@
       "notion_search": "Search Notion",
       "notion_read_page": "Read a Notion page",
       "notion_create_page": "Create a Notion page",
-      "notion_append": "Add to a Notion page"
+      "notion_append": "Add to a Notion page",
+      "run_python": "Run Python"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -2000,7 +2003,9 @@
     "PROMPT_NOT_FOUND": "This prompt no longer exists.",
     "PROMPTS_FULL": "The prompt library is full ({{limit}} prompts). Delete some first.",
     "NOTION_FAILED": "Notion did not answer. {{reasonText}}",
-    "NOTION_BAD_ID": "This is not a Notion page id or link: {{value}}"
+    "NOTION_BAD_ID": "This is not a Notion page id or link: {{value}}",
+    "PYTHON_NO_BROWSER": "Python runs in the open app, and no app window was there to run it.",
+    "PYTHON_TIMEOUT": "The Python code did not finish within {{seconds}} seconds."
   },
   "folders": {
     "new": "New folder",

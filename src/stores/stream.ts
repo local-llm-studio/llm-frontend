@@ -4,12 +4,32 @@ import { create } from "zustand";
 import { ApiError } from "@/api/client";
 import { postStream } from "@/api/stream";
 import type { ChatAgentState, PendingCall, ToolCallRecord } from "@/api/agent";
-import type { Message } from "@/api/types";
+import type { ChatDetail, Message } from "@/api/types";
+import { chatFiles } from "@/lib/pythonFiles";
+import { runPython } from "@/lib/pythonSandbox";
 import type { SettingsResponse } from "@/api/settings";
 import { queryClient } from "@/lib/queryClient";
 import { useVoice } from "./voice";
 
+/** run_python (Phase 12 item 97): run the model's code in the sandbox, post the output back. */
+async function runForAgent(
+  p: { id: string; nonce: string; args: { code?: string } },
+  chatId: string | null,
+  onImages: (images: string[]) => void,
+) {
+  const messages = queryClient.getQueryData<ChatDetail>(["chat", chatId])?.messages ?? [];
+  const out = await runPython(String(p.args.code ?? ""), await chatFiles(messages));
+  if (out.images.length) onImages(out.images);
+  await fetch(`/api/agent/calls/${p.id}/client-result`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ nonce: p.nonce, ...out, images: out.images.slice(0, 5) }),
+  }).catch(() => undefined); // the backend then reports a timeout
+}
+
 interface StreamState {
+  /** Phase 12 run_python: charts drawn for a tool call (shown on its card this session) */
+  clientImages: Record<string, string[]>;
   chatId: string | null;
   userMessage: Message | null;
   assistant: Message | null;
@@ -120,6 +140,9 @@ export const useStream = create<StreamState>((set, get) => {
               translating: null,
               agent: d.agent ?? null,
             }),
+          onClientExec: (p) => void runForAgent(p, get().chatId, (images) =>
+            set({ clientImages: { ...get().clientImages, [p.id]: images } }),
+          ),
           onToolPending: (call) => {
             putCall(call);
             set({ pending: [...get().pending.filter((p) => p.id !== call.id), call] });
@@ -187,6 +210,7 @@ export const useStream = create<StreamState>((set, get) => {
     agent: null,
     pending: [],
     controller: null,
+    clientImages: {},
     send: (chatId, content, source = "text", attachmentIds = [], research = false) =>
       run(chatId, `/api/chats/${chatId}/messages`, {
         content,

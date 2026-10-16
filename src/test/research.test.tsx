@@ -51,3 +51,31 @@ describe("deep research (Phase 11 item 84)", () => {
     expect(seen[0]).toEqual({ step: "search", query: "cat clinic", n: 1, total: 3 });
   });
 });
+
+vi.mock("@/lib/pythonSandbox", () => ({
+  runPython: vi.fn(async (code: string) => ({ stdout: `ran ${code}`, stderr: "", images: ["png1"], error: "" })),
+}));
+
+describe("run_python from the agent (Phase 12 item 97)", () => {
+  it("runs the code in the sandbox and posts the output back with the nonce", async () => {
+    const posts: { url: string; body: unknown }[] = [];
+    const events = 'event: tool_client_exec\ndata: {"id":"tc9","nonce":"n0nce-123456","tool":"run_python","args":{"code":"print(1)"}}\n\n';
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.includes("client-result")) {
+          posts.push({ url, body: JSON.parse(String(init?.body)) });
+          return new Response("{}");
+        }
+        return new Response(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(events)), c.close()) }));
+      }),
+    );
+    await useStream.getState().send("c1", "chart please");
+    await vi.waitFor(() => expect(posts).toHaveLength(1));
+    expect(posts[0]).toEqual({
+      url: "/api/agent/calls/tc9/client-result",
+      body: { nonce: "n0nce-123456", stdout: "ran print(1)", stderr: "", images: ["png1"], error: "" },
+    });
+    expect(useStream.getState().clientImages.tc9).toEqual(["png1"]);
+  });
+});

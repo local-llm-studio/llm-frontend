@@ -4,14 +4,12 @@
 import { QueryClientContext } from "@tanstack/react-query";
 import { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { attachmentUrl } from "@/api/attachments";
 import { useChat } from "@/api/chats";
 import { usePythonStatus } from "@/api/python";
 import { Button } from "@/components/ui/button";
-import { type PythonFile, type PythonResult, runPython } from "@/lib/pythonSandbox";
+import { chatFiles } from "@/lib/pythonFiles";
+import { type PythonResult, runPython } from "@/lib/pythonSandbox";
 import { useUi } from "@/stores/ui";
-
-const MAX_FILE_BYTES = 20_000_000;
 
 /** The message box listens for this (ChatPage) and adds the text to what is typed. */
 export const COMPOSER_INSERT = "composer-insert";
@@ -49,16 +47,7 @@ function PythonRunInner({ code }: { code: string }) {
   const run = async () => {
     setState("loading");
     setResult(null);
-    const files: PythonFile[] = [];
-    for (const a of (chat?.messages ?? []).flatMap((m) => m.attachments ?? [])) {
-      if (a.size > MAX_FILE_BYTES || files.some((f) => f.name === a.filename)) continue;
-      try {
-        const r = await fetch(attachmentUrl(a.id));
-        if (r.ok) files.push({ name: a.filename, data: await r.arrayBuffer() });
-      } catch {
-        /* a file that cannot be read is left out */
-      }
-    }
+    const files = await chatFiles(chat?.messages ?? []);
     const out = await runPython(code, files, (s) => setState(s));
     setResult(out);
     setState("idle");

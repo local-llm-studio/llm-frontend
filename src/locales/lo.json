@@ -650,7 +650,9 @@
       "parent": "ພາຍໃຕ້ໜ້າ",
       "title": "ຫົວຂໍ້",
       "content": "ຂໍ້ຄວາມທີ່ຈະສົ່ງ",
-      "page": "ໜ້າ"
+      "page": "ໜ້າ",
+      "code": "ໂຄດ",
+      "where": "ແລ່ນໃນ"
     },
     "tools": {
       "list_dir": "ເບິ່ງລາຍການໃນໂຟນເດີ",
@@ -678,7 +680,8 @@
       "notion_search": "ຄົ້ນຫາໃນ Notion",
       "notion_read_page": "ອ່ານໜ້າ Notion",
       "notion_create_page": "ສ້າງໜ້າ Notion",
-      "notion_append": "ເພີ່ມໃສ່ໜ້າ Notion"
+      "notion_append": "ເພີ່ມໃສ່ໜ້າ Notion",
+      "run_python": "ແລ່ນ Python"
     },
     "settingsTitle": "ໂໝດ Agent",
     "settingsIntro": "ໃຫ້ໂມເດວເຮັດວຽກໃນເຄື່ອງນີ້ໄດ້ ໂມເດວເຮັດໄດ້ພຽງສະເໜີ ແອັບຈະກວດທຸກການເຮັດວຽກ ແລະ ຖາມທ່ານກ່ອນເຮັດສິ່ງສຳຄັນ",
@@ -1989,7 +1992,9 @@
     "PROMPT_NOT_FOUND": "ຄຳສັ່ງນີ້ບໍ່ມີແລ້ວ.",
     "PROMPTS_FULL": "ຄັງຄຳສັ່ງເຕັມແລ້ວ ({{limit}} ຄຳສັ່ງ). ລຶບບາງອັນກ່ອນ.",
     "NOTION_FAILED": "Notion ບໍ່ຕອບ. {{reasonText}}",
-    "NOTION_BAD_ID": "ນີ້ບໍ່ແມ່ນ id ຫຼື ລິ້ງຂອງໜ້າ Notion: {{value}}"
+    "NOTION_BAD_ID": "ນີ້ບໍ່ແມ່ນ id ຫຼື ລິ້ງຂອງໜ້າ Notion: {{value}}",
+    "PYTHON_NO_BROWSER": "Python ແລ່ນໃນແອັບທີ່ເປີດຢູ່, ແລະ ບໍ່ມີໜ້າຕ່າງແອັບໃຫ້ແລ່ນ.",
+    "PYTHON_TIMEOUT": "ໂຄດ Python ບໍ່ສຳເລັດພາຍໃນ {{seconds}} ວິນາທີ."
   },
   "folders": {
     "new": "ໂຟນເດີໃໝ່",
