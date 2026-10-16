@@ -621,7 +621,8 @@
       "replacements": "จำนวนจุดที่เปลี่ยน",
       "done": "เสร็จแล้ว",
       "first_video": "เปิดวิดีโอแรกที่เจอ",
-      "first_track": "เปิดเพลงแรกที่เจอ"
+      "first_track": "เปิดเพลงแรกที่เจอ",
+      "engine": "เสิร์ชเอนจิน"
     },
     "tools": {
       "list_dir": "ดูรายการในโฟลเดอร์",
@@ -643,7 +644,8 @@
       "edit_file": "แก้บางส่วนของไฟล์",
       "update_plan": "อัปเดตแผน",
       "youtube_play": "เล่นใน YouTube",
-      "spotify_play": "เล่นใน Spotify"
+      "spotify_play": "เล่นใน Spotify",
+      "web_results": "หาลิงก์ในเว็บ"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",
@@ -1806,7 +1808,9 @@
       "spotify_login": "ตรวจ Client ID และ Client Secret ใน การตั้งค่า > Agent",
       "spotify_network": "เชื่อมต่อ Spotify ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
       "spotify_http": "Spotify ตอบกลับด้วยข้อผิดพลาด {{http}}",
-      "locked": "โฟลเดอร์นี้ถูกป้องกันเสมอ"
+      "locked": "โฟลเดอร์นี้ถูกป้องกันเสมอ",
+      "search_network": "เชื่อมต่อเสิร์ชเอนจินไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
+      "search_http": "เสิร์ชเอนจินตอบกลับด้วย {{http}} อาจกำลังจำกัดการค้นหา ลองใหม่ในอีกสักครู่"
     },
     "NOT_A_FOLDER": "นี่ไม่ใช่โฟลเดอร์: {{path}}",
     "NOT_A_FILE": "นี่ไม่ใช่ไฟล์: {{path}}",
@@ -1935,7 +1939,8 @@
     "TASK_NOT_PAUSED": "ทำต่อได้เฉพาะงานที่หยุดชั่วคราว หยุด หรือล้มเหลว",
     "TASK_NOT_RUNNING": "งานนี้ไม่ได้ทำอยู่",
     "TASK_TIME_LIMIT": "งานถึงเวลาที่กำหนดและถูกหยุดชั่วคราว ทำต่อ หรือเพิ่มขีดจำกัดใน Settings > Agent",
-    "SPOTIFY_FAILED": "Spotify ไม่ตอบการค้นหา {{reasonText}}"
+    "SPOTIFY_FAILED": "Spotify ไม่ตอบการค้นหา {{reasonText}}",
+    "WEB_SEARCH_FAILED": "ค้นหาในเว็บไม่สำเร็จ {{reasonText}}"
   },
   "folders": {
     "new": "โฟลเดอร์ใหม่",

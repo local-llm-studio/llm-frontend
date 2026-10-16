@@ -254,6 +254,11 @@
     "element": "label",
     "maxLength": 20
   },
+  "agent.preview.engine": {
+    "where": "Agent approval / tool-call card: row label, which search engine gets the search text",
+    "element": "label",
+    "maxLength": 21
+  },
   "agent.preview.first_track": {
     "where": "Agent approval / tool-call card: row label, the Spotify track found first is opened",
     "element": "label",
@@ -643,6 +648,11 @@
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
     "maxLength": 26
+  },
+  "agent.tools.web_results": {
+    "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
+    "element": "button",
+    "maxLength": 23
   },
   "agent.tools.web_search": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
@@ -2464,6 +2474,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.search_http": {
+    "where": "Error reason: the search engine answered with an HTTP code",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.search_network": {
+    "where": "Error reason: the search engine was not reachable",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.slow_pattern": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2911,6 +2931,11 @@
   },
   "errors.VOICE_TRIM_INVALID": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.WEB_SEARCH_FAILED": {
+    "where": "Error text on a failed Find web links tool card",
     "element": "error",
     "maxLength": 240
   },

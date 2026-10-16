@@ -630,7 +630,8 @@
       "replacements": "Places changed",
       "done": "Done",
       "first_video": "Opens the first video found",
-      "first_track": "Opens the first track found"
+      "first_track": "Opens the first track found",
+      "engine": "Search engine"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -652,7 +653,8 @@
       "edit_file": "Edit part of a file",
       "update_plan": "Update the plan",
       "youtube_play": "Play on YouTube",
-      "spotify_play": "Play on Spotify"
+      "spotify_play": "Play on Spotify",
+      "web_results": "Find web links"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",
@@ -1817,7 +1819,9 @@
       "spotify_login": "Check the Client ID and Client Secret in Settings > Agent.",
       "spotify_network": "Spotify could not be reached. Check the internet connection.",
       "spotify_http": "Spotify answered with error {{http}}.",
-      "locked": "This folder is always protected."
+      "locked": "This folder is always protected.",
+      "search_network": "The search engine could not be reached. Check the internet connection.",
+      "search_http": "The search engine answered with {{http}}; it may be limiting searches. Try again in a few minutes."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -1946,7 +1950,8 @@
     "TASK_NOT_PAUSED": "Only a paused, stopped or failed task can continue.",
     "TASK_NOT_RUNNING": "This task is not running.",
     "TASK_TIME_LIMIT": "The task reached its time limit and was paused. Continue it, or raise the limit in Settings > Agent.",
-    "SPOTIFY_FAILED": "Spotify did not answer the search. {{reasonText}}"
+    "SPOTIFY_FAILED": "Spotify did not answer the search. {{reasonText}}",
+    "WEB_SEARCH_FAILED": "The web search did not work. {{reasonText}}"
   },
   "folders": {
     "new": "New folder",

@@ -621,7 +621,8 @@
       "replacements": "ຈຳນວນບ່ອນທີ່ປ່ຽນ",
       "done": "ສຳເລັດ",
       "first_video": "ເປີດວິດີໂອທຳອິດທີ່ພົບ",
-      "first_track": "ເປີດເພງທຳອິດທີ່ພົບ"
+      "first_track": "ເປີດເພງທຳອິດທີ່ພົບ",
+      "engine": "ເຄື່ອງມືຄົ້ນຫາ"
     },
     "tools": {
       "list_dir": "ເບິ່ງລາຍການໃນໂຟນເດີ",
@@ -643,7 +644,8 @@
       "edit_file": "ແກ້ບາງສ່ວນຂອງໄຟລ໌",
       "update_plan": "ອັບເດດແຜນ",
       "youtube_play": "ຫຼິ້ນໃນ YouTube",
-      "spotify_play": "ຫຼິ້ນໃນ Spotify"
+      "spotify_play": "ຫຼິ້ນໃນ Spotify",
+      "web_results": "ຊອກລິ້ງໃນເວັບ"
     },
     "settingsTitle": "ໂໝດ Agent",
     "settingsIntro": "ໃຫ້ໂມເດວເຮັດວຽກໃນເຄື່ອງນີ້ໄດ້ ໂມເດວເຮັດໄດ້ພຽງສະເໜີ ແອັບຈະກວດທຸກການເຮັດວຽກ ແລະ ຖາມທ່ານກ່ອນເຮັດສິ່ງສຳຄັນ",
@@ -1806,7 +1808,9 @@
       "spotify_login": "ກວດ Client ID ແລະ Client Secret ໃນ ການຕັ້ງຄ່າ > Agent.",
       "spotify_network": "ເຊື່ອມຕໍ່ Spotify ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
       "spotify_http": "Spotify ຕອບກັບດ້ວຍຂໍ້ຜິດພາດ {{http}}.",
-      "locked": "ໂຟນເດີນີ້ຖືກປ້ອງກັນຕະຫຼອດ."
+      "locked": "ໂຟນເດີນີ້ຖືກປ້ອງກັນຕະຫຼອດ.",
+      "search_network": "ເຊື່ອມຕໍ່ເຄື່ອງມືຄົ້ນຫາບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ອິນເຕີເນັດ.",
+      "search_http": "ເຄື່ອງມືຄົ້ນຫາຕອບກັບດ້ວຍ {{http}}; ອາດຈຳກັດການຄົ້ນຫາຢູ່. ລອງໃໝ່ໃນອີກສອງສາມນາທີ."
     },
     "NOT_A_FOLDER": "ນີ້ບໍ່ແມ່ນໂຟນເດີ: {{path}}",
     "NOT_A_FILE": "ນີ້ບໍ່ແມ່ນໄຟລ໌: {{path}}",
@@ -1935,7 +1939,8 @@
     "TASK_NOT_PAUSED": "ເຮັດຕໍ່ໄດ້ສະເພາະວຽກທີ່ຢຸດຊົ່ວຄາວ, ຢຸດ ຫຼື ລົ້ມເຫຼວ.",
     "TASK_NOT_RUNNING": "ວຽກນີ້ບໍ່ໄດ້ເຮັດຢູ່.",
     "TASK_TIME_LIMIT": "ວຽກຮອດຂີດຈຳກັດເວລາ ແລະ ຖືກຢຸດຊົ່ວຄາວ. ເຮັດຕໍ່ ຫຼື ເພີ່ມຂີດຈຳກັດໃນ Settings > Agent.",
-    "SPOTIFY_FAILED": "Spotify ບໍ່ຕອບການຄົ້ນຫາ. {{reasonText}}"
+    "SPOTIFY_FAILED": "Spotify ບໍ່ຕອບການຄົ້ນຫາ. {{reasonText}}",
+    "WEB_SEARCH_FAILED": "ການຄົ້ນຫາໃນເວັບບໍ່ສຳເລັດ. {{reasonText}}"
   },
   "folders": {
     "new": "ໂຟນເດີໃໝ່",
