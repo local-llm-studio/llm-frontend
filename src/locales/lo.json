@@ -2090,5 +2090,14 @@
     "someDocuments": "ສະເພາະເຫຼົ່ານີ້:",
     "noDocuments": "ຍັງບໍ່ມີເອກະສານ (ໜ້າຄວາມຮູ້).",
     "documentsHint": "ໃຊ້ເມື່ອເປີດ \"ໃຊ້ເອກະສານຂອງຂ້ອຍ\" ໃນແຊັດ."
+  },
+  "download": {
+    "menu": "ດາວໂຫຼດ",
+    "markdown": "Markdown (.md)",
+    "word": "Word (.docx)",
+    "html": "ໜ້າເວັບ (.html)",
+    "pdf": "PDF (ພິມ)…",
+    "excel_other": "{{count}} ຕາຕະລາງເປັນ Excel (.xlsx)",
+    "csv_other": "{{count}} ຕາຕະລາງເປັນ CSV"
   }
 }

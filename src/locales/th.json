@@ -2090,5 +2090,14 @@
     "someDocuments": "เฉพาะเหล่านี้:",
     "noDocuments": "ยังไม่มีเอกสาร (หน้าความรู้)",
     "documentsHint": "ใช้เมื่อเปิด \"ใช้เอกสารของฉัน\" ในแชท"
+  },
+  "download": {
+    "menu": "ดาวน์โหลด",
+    "markdown": "Markdown (.md)",
+    "word": "Word (.docx)",
+    "html": "หน้าเว็บ (.html)",
+    "pdf": "PDF (พิมพ์)…",
+    "excel_other": "{{count}} ตารางเป็น Excel (.xlsx)",
+    "csv_other": "{{count}} ตารางเป็น CSV"
   }
 }

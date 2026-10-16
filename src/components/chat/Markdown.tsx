@@ -36,7 +36,7 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
   const previewable = canPreview(language, code);
   return (
     <div className="relative my-2">
-      <div className="absolute top-1.5 right-1.5 flex gap-1">
+      <div data-export-skip className="absolute top-1.5 right-1.5 flex gap-1">
         {previewable && (
           <Button size="sm" variant="default" className="py-0 text-[11px]" onClick={() => setPreview(true)}>
             {t("chat.preview")}

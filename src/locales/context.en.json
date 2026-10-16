@@ -1754,6 +1754,41 @@
     "element": "heading",
     "maxLength": 40
   },
+  "download.csv": {
+    "where": "Download menu under an answer: save each table as a CSV file",
+    "element": "menuitem",
+    "maxLength": 40
+  },
+  "download.excel": {
+    "where": "Download menu under an answer: save its tables in one Excel file (one sheet each)",
+    "element": "menuitem",
+    "maxLength": 53
+  },
+  "download.html": {
+    "where": "Download menu under an answer: save the answer as an HTML page",
+    "element": "menuitem",
+    "maxLength": 26
+  },
+  "download.markdown": {
+    "where": "Download menu under an answer: save the answer as Markdown",
+    "element": "menuitem",
+    "maxLength": 23
+  },
+  "download.menu": {
+    "where": "Under an answer: icon button that opens the download menu (also its tooltip)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "download.pdf": {
+    "where": "Download menu under an answer: opens the print dialog to save as PDF",
+    "element": "menuitem",
+    "maxLength": 20
+  },
+  "download.word": {
+    "where": "Download menu under an answer: save the answer as a Word document",
+    "element": "menuitem",
+    "maxLength": 20
+  },
   "errors.ADAPTER_MISSING": {
     "where": "Error banners and messages",
     "element": "error",

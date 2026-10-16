@@ -1,5 +1,5 @@
 import { GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
 import type { Sources } from "@/api/knowledge";
@@ -14,6 +14,7 @@ import { useThrottled } from "@/lib/useThrottled";
 import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
+import { DownloadMenu } from "./DownloadMenu";
 import { MemoryProposals } from "./MemoryProposals";
 import { ThinkingBlock } from "./ThinkingBlock";
 import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
@@ -204,6 +205,7 @@ export function MessageItem(props: Props) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
+  const body = useRef<HTMLDivElement>(null); // the drawn answer, for Download
   // While streaming, Markdown is drawn from a copy taken at most every 200 ms (not every token).
   // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
   const liveText = useThrottled(
@@ -251,7 +253,7 @@ export function MessageItem(props: Props) {
           ))}
         </div>
       )}
-      {m.content && (isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />)}
+      {m.content && <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>}
       {!isStreaming && m.pivot?.original && (
         <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />
       )}
@@ -318,6 +320,7 @@ export function MessageItem(props: Props) {
                 </IconButton>
               )}
               {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} iconOnly />}
+              {m.content && <DownloadMenu text={shown} body={body} />}
               {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
               {m.content && onReadAloud && (
                 <IconButton label={t("voice.readAloudOne")} onClick={() => onReadAloud(m.content)}>

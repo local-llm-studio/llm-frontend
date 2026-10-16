@@ -59,7 +59,7 @@ export function Diagram({ code, codeBlock }: { code: string; codeBlock: React.Re
   }
   return (
     <div className="my-2 rounded-lg border border-line">
-      <div className="flex justify-end border-b border-line px-2 py-1">
+      <div data-export-skip className="flex justify-end border-b border-line px-2 py-1">
         <Button size="sm" variant="ghost" onClick={() => setShowCode((v) => !v)}>
           {t(showCode ? "chat.diagramShow" : "chat.diagramCode")}
         </Button>

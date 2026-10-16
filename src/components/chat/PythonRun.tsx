@@ -37,7 +37,7 @@ function PythonRunInner({ code }: { code: string }) {
   if (!status) return null;
   if (!status.installed) {
     return (
-      <p className="mt-1 text-[12px] text-mute">
+      <p data-export-skip className="mt-1 text-[12px] text-mute">
         {t("python.notInstalled")}{" "}
         <button type="button" className="text-acc underline" onClick={() => setPage("settings")}>
           {t("python.openSettings")}
@@ -67,7 +67,7 @@ function PythonRunInner({ code }: { code: string }) {
   const busy = state !== "idle";
   const error = result?.error.startsWith("TIMEOUT") ? t("python.timeout", { seconds: result.error.split(" ")[1] }) : result?.error;
   return (
-    <div className="mt-1 grid gap-1.5 text-[12.5px]">
+    <div data-export-skip className="mt-1 grid gap-1.5 text-[12.5px]">
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="primary" disabled={busy} onClick={() => void run()}>
           {busy ? t(state === "loading" ? "python.loading" : "python.running") : t("python.run")}

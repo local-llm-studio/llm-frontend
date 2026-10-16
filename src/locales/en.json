@@ -2103,5 +2103,16 @@
     "someDocuments": "Only these:",
     "noDocuments": "No documents yet (Knowledge page).",
     "documentsHint": "Used when \"Use my documents\" is on in a chat."
+  },
+  "download": {
+    "menu": "Download",
+    "markdown": "Markdown (.md)",
+    "word": "Word (.docx)",
+    "html": "Web page (.html)",
+    "pdf": "PDF (print)…",
+    "excel_one": "Table as Excel (.xlsx)",
+    "excel_other": "{{count}} tables as Excel (.xlsx)",
+    "csv_one": "Table as CSV",
+    "csv_other": "{{count}} tables as CSV"
   }
 }
