@@ -150,6 +150,19 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             <Row label={t("settings.autoTitle")} htmlFor="s-title">
               {check("s-title", "chat.auto_title", "settings.autoTitleHint")}
             </Row>
+            <Row label={t("settings.answerStyle")} htmlFor="s-style">
+              <div className="flex flex-wrap items-center gap-2">
+                <Select
+                  id="s-style"
+                  value={v["chat.answer_style"] ?? "rich"}
+                  onChange={(e) => save({ "chat.answer_style": e.target.value as "rich" | "plain" })}
+                >
+                  <option value="rich">{t("settings.answerStyles.rich")}</option>
+                  <option value="plain">{t("settings.answerStyles.plain")}</option>
+                </Select>
+                <span className="text-[12.5px] text-mute wrap-anywhere">{t("settings.answerStyleHint")}</span>
+              </div>
+            </Row>
             <Row label={t("settings.webSearch")} htmlFor="s-web">
               {check("s-web", "chat.web_search", "settings.webSearchHint")}
             </Row>

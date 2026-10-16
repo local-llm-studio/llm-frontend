@@ -24,6 +24,8 @@ export interface SettingsValues {
   "chat.auto_title": boolean;
   /** Phase 11: new chats start with "Search the web" on (the model decides per question) */
   "chat.web_search": boolean;
+  /** how answers are laid out: rich (tables, lists, headings when they help) or plain */
+  "chat.answer_style": "rich" | "plain";
   "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;

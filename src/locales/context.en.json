@@ -6129,6 +6129,26 @@
     "element": "button",
     "maxLength": 20
   },
+  "settings.answerStyle": {
+    "where": "Settings > General: row label for how answers are laid out",
+    "element": "label",
+    "maxLength": 20
+  },
+  "settings.answerStyleHint": {
+    "where": "Settings > General: explanation next to the answer style choice",
+    "element": "description",
+    "maxLength": 175
+  },
+  "settings.answerStyles.plain": {
+    "where": "Settings > General: answer style choice without layout rules",
+    "element": "option",
+    "maxLength": 47
+  },
+  "settings.answerStyles.rich": {
+    "where": "Settings > General: answer style choice (default)",
+    "element": "option",
+    "maxLength": 76
+  },
   "settings.autoTitle": {
     "where": "Settings page",
     "element": "heading",

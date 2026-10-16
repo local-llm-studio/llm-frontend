@@ -288,7 +288,13 @@
     "about": "About",
     "aboutText": "Local LLM Studio {{version}}. Everything runs on this PC; nothing is sent elsewhere except what you start yourself (model downloads, searches, update checks).",
     "webSearch": "Search the web",
-    "webSearchHint": "On in new chats: the model searches only when a question needs it (shops, news, prices, links…). Only the search text is sent (to DuckDuckGo). Each chat can turn it off."
+    "webSearchHint": "On in new chats: the model searches only when a question needs it (shops, news, prices, links…). Only the search text is sent (to DuckDuckGo). Each chat can turn it off.",
+    "answerStyle": "Answer style",
+    "answerStyles": {
+      "rich": "Rich: tables, lists and headings when they help",
+      "plain": "Plain: as the model writes it"
+    },
+    "answerStyleHint": "The model chooses the form itself: a table to compare, steps as a list, short plain sentences for small talk."
   },
   "system": {
     "title": "System",
