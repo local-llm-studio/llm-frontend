@@ -50,7 +50,7 @@ export interface Sources {
   web_error?: string;
 }
 
-export const ACCEPT = ".pdf,.txt,.md,.docx";
+export const ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx";
 
 export function useKnowledgeStatus() {
   return useQuery({ queryKey: ["knowledge", "status"], queryFn: () => api<KnowledgeStatus>("/api/knowledge/status") });

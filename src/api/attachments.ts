@@ -14,7 +14,7 @@ export interface AttachmentInfo {
 }
 
 export const ATTACH_ACCEPT =
-  "image/png,image/jpeg,image/webp,image/gif,.pdf,.docx,.txt,.md,.csv,.json,.py,.js,.ts,.tsx,.java,.c,.cpp,.cs,.go,.rs,.sql,.html,.css,.xml,.yaml,.yml";
+  "image/png,image/jpeg,image/webp,image/gif,.pdf,.docx,.xlsx,.pptx,.txt,.md,.csv,.json,.py,.js,.ts,.tsx,.java,.c,.cpp,.cs,.go,.rs,.sql,.html,.css,.xml,.yaml,.yml";
 
 export const attachmentUrl = (id: string) => `/api/attachments/${id}`;
 
