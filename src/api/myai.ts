@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, api } from "./client";
-import type { FilePayload } from "./io";
 import type { ChatDetail, ChatParams } from "./types";
 
 /** How the model is made: from zero, from a downloaded model, or taught by another AI. */
@@ -115,11 +114,6 @@ export function useDeleteAI() {
       void qc.invalidateQueries({ queryKey: ["chat"] });
     },
   });
-}
-
-export async function exportAIs(): Promise<FilePayload> {
-  const data = await api<unknown>("/api/myai/export");
-  return { filename: "my-ai.json", mime: "application/json", content: JSON.stringify(data, null, 2) };
 }
 
 export function useImportAIs() {

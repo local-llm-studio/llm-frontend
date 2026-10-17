@@ -1164,7 +1164,6 @@
     "createButton": "Create",
     "import": "Import",
     "imported": "Imported {{imported}}, skipped {{skipped}}. Imported AIs start as drafts with Agent mode off.",
-    "export": "Export",
     "intro": "Your own models. Each AI has its own folder for its data and its trained versions. After training, choose the provider My AI in chat to use it.",
     "empty": "No AI yet.",
     "folderTitle": "Folder for new AIs",

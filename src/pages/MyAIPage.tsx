@@ -2,11 +2,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { saveFile } from "@/api/io";
 import {
   type AIDraft,
   deletePreview,
-  exportAIs,
   importPackage,
   type MyAI,
   packageUrl,
@@ -87,9 +85,6 @@ export function MyAIPage() {
             );
           }}
         />
-        <Button disabled={!items.length} onClick={() => void exportAIs().then(saveFile, (e) => setNotice(errorMessage(t, e)))}>
-          {t("myai.export")}
-        </Button>
       </header>
 
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">

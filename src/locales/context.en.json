@@ -5044,11 +5044,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "myai.export": {
-    "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
-    "element": "button",
-    "maxLength": 20
-  },
   "myai.exportsTitle": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "heading",
