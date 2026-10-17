@@ -320,7 +320,11 @@
       "2h": "2 hours",
       "24h": "24 hours"
     },
-    "keepAliveHint": "Loading the model again is often most of the wait before the first word. Longer keeps graphics memory in use; making a picture still unloads it first. For LM Studio, its own settings decide when a model is unloaded."
+    "keepAliveHint": "Loading the model again is often most of the wait before the first word. Longer keeps graphics memory in use; making a picture still unloads it first. For LM Studio, its own settings decide when a model is unloaded.",
+    "thinkFirst": "Think first",
+    "thinkFirstHint": "New chats let the model think before answering (slower). Off: they answer at once. Each chat can switch it with Think.",
+    "useMemory": "Use memory",
+    "useMemoryHint": "New chats add the memories you approved to the prompt. Each chat can switch it in the + menu."
   },
   "system": {
     "title": "System",
@@ -2452,5 +2456,13 @@
     "context": "Context: {{value}} tokens.",
     "noContext": "Context size unknown: nothing was cut.",
     "estimate": "The split is estimated from characters; the total is the model's own count."
+  },
+  "pictures": {
+    "open": "Open the picture",
+    "edit": "Edit",
+    "download": "Download",
+    "viewer": "Picture",
+    "describeEdits": "Describe edits",
+    "applyEdit": "Make the change"
   }
 }

@@ -32,6 +32,7 @@ import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { IconButton, revealOnHover } from "./IconButton";
 import { Markdown } from "./Markdown";
+import { PictureAnswer } from "./Pictures";
 import { PromptBreakdown } from "./PromptBreakdown";
 import { CiteContext } from "@/lib/citations";
 
@@ -52,6 +53,8 @@ interface Props {
   onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
   /** Copy the conversation up to this message into a new chat. */
   onBranch?: (messageId: string) => void;
+  /** Phase 13: change a picture made here ("Describe edits"): its attachment id and the change */
+  onEditImage?: (attachmentId: string, change: string) => void;
   /** The last message of the chat (Alt+R answers it again). */
   isLast?: boolean;
   /** Streaming reply: when its thinking started, for the live count of seconds. */
@@ -214,6 +217,8 @@ export function MessageItem(props: Props) {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
   const [showParts, setShowParts] = useState(false);
+  // a picture answer: made by the picture model (no chat provider), with the picture attached
+  const picture = !m.provider && m.status !== "error" && !!m.attachments?.some((x) => x.kind === "image");
   const body = useRef<HTMLDivElement>(null); // the drawn answer, for Download
   // While streaming, Markdown is drawn from a copy taken at most every 200 ms (not every token).
   // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
@@ -265,8 +270,13 @@ export function MessageItem(props: Props) {
           ))}
         </div>
       )}
-      {!!m.attachments?.length && <MessageAttachments items={m.attachments} />}
-      {m.content && (
+      {picture ? (
+        // Phase 13: a picture made on this PC, shown large like ChatGPT's
+        <PictureAnswer m={m} onEdit={props.onEditImage} />
+      ) : (
+        !!m.attachments?.length && <MessageAttachments items={m.attachments} />
+      )}
+      {m.content && !picture && (
         <CiteContext.Provider value={cites}>
           <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>
         </CiteContext.Provider>

@@ -37,7 +37,8 @@ export function useImageSetup() {
 export function useMakeImage(chatId: string | null) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (body: { prompt: string; model: string; size?: number }) =>
+    // edit_of: change that earlier picture of the chat (image to image) instead of starting anew
+    mutationFn: (body: { prompt: string; model: string; size?: number; edit_of?: string; strength?: number }) =>
       api<ChatDetail>(`/api/chats/${chatId}/images`, { method: "POST", body: JSON.stringify(body) }),
     onSuccess: (chat) => {
       qc.setQueryData(["chat", chat.id], chat);

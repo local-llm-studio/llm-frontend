@@ -6239,6 +6239,36 @@
     "element": "button",
     "maxLength": 20
   },
+  "pictures.applyEdit": {
+    "where": "Picture viewer: send button of 'Describe edits' (makes a new version from this picture)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "pictures.describeEdits": {
+    "where": "Picture viewer: field for the change to make to this picture",
+    "element": "placeholder",
+    "maxLength": 23
+  },
+  "pictures.download": {
+    "where": "On a picture (in an answer and in the viewer): save the PNG",
+    "element": "button",
+    "maxLength": 20
+  },
+  "pictures.edit": {
+    "where": "On a picture in an answer: opens the viewer with 'Describe edits'",
+    "element": "button",
+    "maxLength": 20
+  },
+  "pictures.open": {
+    "where": "A picture in an answer: clicking it opens the full-screen viewer",
+    "element": "button",
+    "maxLength": 26
+  },
+  "pictures.viewer": {
+    "where": "Full-screen picture viewer: its name (screen readers)",
+    "element": "title",
+    "maxLength": 20
+  },
   "pivot.download": {
     "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
     "element": "label",
@@ -7504,10 +7534,30 @@
     "element": "option",
     "maxLength": 40
   },
+  "settings.thinkFirst": {
+    "where": "Settings › General: row label for whether new chats think before answering",
+    "element": "label",
+    "maxLength": 20
+  },
+  "settings.thinkFirstHint": {
+    "where": "Settings › General: checkbox for the default of Think in new chats",
+    "element": "checkbox",
+    "maxLength": 189
+  },
   "settings.title": {
     "where": "Settings page",
     "element": "heading",
     "maxLength": 40
+  },
+  "settings.useMemory": {
+    "where": "Settings › General: row label for whether new chats use memories",
+    "element": "label",
+    "maxLength": 20
+  },
+  "settings.useMemoryHint": {
+    "where": "Settings › General: checkbox for the default of memories in new chats",
+    "element": "checkbox",
+    "maxLength": 149
   },
   "settings.webSearch": {
     "where": "Settings > General: row label for the web search default of new chats",

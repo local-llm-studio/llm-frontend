@@ -347,6 +347,15 @@ export function ChatPage() {
                 : undefined
             }
             onEdit={(id, content) => void stream.edit(chatId, id, content)}
+            onEditImage={
+              imageReady
+                ? (attachmentId, change) => {
+                    setAtBottom(true);
+                    setDrawingFor(chatId);
+                    makeImage.mutate({ prompt: change, model: imageStatus?.models[0] ?? "sd15", edit_of: attachmentId });
+                  }
+                : undefined
+            }
             onSwitchVersion={(id) => activate.mutate(id)}
             onChooseModel={chooseModel}
             onReadAloud={(text) => void useVoice.getState().speak(text)}

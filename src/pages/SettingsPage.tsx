@@ -110,7 +110,11 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
   const update = useUpdateSettings();
   const version = useHealth().data?.version;
   const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
-  const check = (id: string, key: "chat.auto_title" | "chat.web_search" | "chat.followups" | "storage.save_to_files", hint: string) => (
+  const check = (
+    id: string,
+    key: "chat.auto_title" | "chat.web_search" | "chat.followups" | "chat.think_first" | "chat.use_memory" | "storage.save_to_files",
+    hint: string,
+  ) => (
     <label className="flex items-center gap-1.5">
       <input id={id} type="checkbox" checked={v[key]} onChange={(e) => save({ [key]: e.target.checked })} />
       <span className="wrap-anywhere">{t(hint)}</span>
@@ -169,6 +173,13 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             </Row>
             <Row label={t("settings.webSearch")} htmlFor="s-web">
               {check("s-web", "chat.web_search", "settings.webSearchHint")}
+            </Row>
+            {/* Phase 13: what new chats start with (each chat switches them in the message box) */}
+            <Row label={t("settings.thinkFirst")} htmlFor="s-think">
+              {check("s-think", "chat.think_first", "settings.thinkFirstHint")}
+            </Row>
+            <Row label={t("settings.useMemory")} htmlFor="s-memory">
+              {check("s-memory", "chat.use_memory", "settings.useMemoryHint")}
             </Row>
           </Card>
           <DesktopCard />
