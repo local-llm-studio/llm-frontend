@@ -2126,7 +2126,7 @@
   },
   "tasks": {
     "title": "Agent tasks",
-    "intro": "Give the agent a goal in one folder, like Claude Code: it plans, works step by step with the file tools and reports. Changes to files ask first (unless you allow edits below), and every change can be undone.",
+    "intro": "Give the agent a goal in one folder: it plans, works step by step with the file tools and reports. Changes to files ask first (unless you allow edits below), and every change can be undone.",
     "agentOff": "Agent mode is off. Switch it on and choose the folders it may use in Settings > Agent.",
     "openAgentSettings": "Open Agent settings",
     "noRoots": "No allowed folders yet. Add one in Settings > Agent first.",
@@ -2409,7 +2409,7 @@
     "badge": "skill"
   },
   "plugins": {
-    "intro": "A plugin adds several skills and saved prompts at once. Plugins come with the app or from a .zip file (Claude plugin layout); scripts, hooks and servers in a file are left out and never run.",
+    "intro": "A plugin adds several skills and saved prompts at once. Plugins come with the app or from a .zip file (with plugin.json, a skills folder and a commands folder); scripts, hooks and servers in a file are left out and never run.",
     "search": "Search plugins",
     "import": "Import .zip…",
     "builtIn": "Comes with the app",
