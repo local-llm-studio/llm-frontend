@@ -1,15 +1,15 @@
 // The wake phrase (Phase 13, rule V-1): while the app runs and the setting is on, short
 // utterances are transcribed on this PC and dropped unless they start with the phrase ("Hey" by
 // default). Then the window comes to the front, the app greets in the chosen voice language and a
-// voice conversation starts. Off by default; off stays off after a restart. Nothing is saved.
+// voice conversation starts in a small box in the corner (VoiceBubble), on whatever page is open,
+// in its own "Voice chat". Off by default; off stays off after a restart. Nothing else is saved.
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { api } from "@/api/client";
+import { useTranslation } from "react-i18next";
 import { useSettings } from "@/api/settings";
-import type { ChatDetail } from "@/api/types";
 import { useStream } from "@/stores/stream";
-import { useUi } from "@/stores/ui";
 import { useVoice } from "@/stores/voice";
+import { ensureVoiceChat } from "./VoiceBubble";
 
 /** How the speech model may write the English "hey" in Thai or Lao script. */
 const HEY_SPELLINGS = ["hey", "hay", "hei", "hi", "hai", "เฮ้", "เฮ", "เฮย์", "เฮย", "ไฮ", "ເຮ້", "ເຮ", "ເຮີ", "ໄຮ"];
@@ -43,8 +43,9 @@ export function greeting(voiceLang: string | undefined, uiLang: string | undefin
 }
 
 export function WakeListener() {
-  const values = useSettings().data?.values;
+  const { t } = useTranslation();
   const qc = useQueryClient();
+  const values = useSettings().data?.values;
   const { mic, conversation } = useVoice();
   const on = values?.["voice.wake_word"] === true;
   const phrase = values?.["voice.wake_phrase"] || "Hey";
@@ -52,9 +53,9 @@ export function WakeListener() {
   const handsFree = values?.["voice.mic_mode"] === "always";
   const failed = useRef(false); // the mic or the speech model failed: wait for the switch to change
   const listening = useRef(false); // wake listening was started (so a stop with an error is ours)
-  const live = useRef({ phrase, values });
+  const live = useRef({ phrase, values, t });
   useEffect(() => {
-    live.current = { phrase, values };
+    live.current = { phrase, values, t };
   });
 
   useEffect(() => {
@@ -78,20 +79,14 @@ export function WakeListener() {
       listening.current = false;
       v.stopMic();
       await window.desktop?.show?.().catch(() => false);
-      const ui = useUi.getState();
-      if (!ui.selectedChatId) {
-        // a voice conversation needs a chat: start one
-        const chat = await api<ChatDetail>("/api/chats", { method: "POST" }).catch(() => null);
-        if (chat) {
-          qc.setQueryData(["chat", chat.id], chat);
-          void qc.invalidateQueries({ queryKey: ["chats"] });
-          ui.selectChat(chat.id);
-        }
-      } else if (ui.page !== "chat") ui.selectChat(ui.selectedChatId);
-      v.startConversation();
+      // the page you are on stays open: the conversation goes into its own chat
+      const vals = live.current.values;
+      const chatId = await ensureVoiceChat(vals?.["voice.wake_chat"] || undefined, live.current.t("voiceMode.chatTitle"), qc);
+      if (!chatId) return;
+      useVoice.setState({ voiceChatId: chatId });
+      v.startConversation("bubble");
       // hold the mic until the greeting is spoken: starting to listen stops any speech
       useVoice.setState({ handsFreeStopped: true });
-      const vals = live.current.values;
       await useVoice
         .getState()
         .speak(greeting(vals?.["voice.language"], vals?.["ui.language"]))

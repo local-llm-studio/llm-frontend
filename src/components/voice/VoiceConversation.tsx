@@ -48,22 +48,28 @@ export function conversationStatus(v: {
  * was said last, mute and end. Leaving the chat page ends it. */
 export function VoiceConversation() {
   const { t } = useTranslation();
-  const { conversation, mic, speaking, needsGesture, handsFreeStopped, micLevel, micThreshold, endConversation, stopMic, unclearAt } =
+  const { conversation, conversationView, mic, speaking, needsGesture, handsFreeStopped, micLevel, micThreshold, endConversation, stopMic, unclearAt } =
     useVoice();
   const busy = useStream((s) => s.controller !== null);
   const said = useStream((s) => s.userMessage?.content);
   const reply = useStream((s) => s.assistant?.content);
 
   // leaving the chat page (or closing the app's window) ends the conversation
-  useEffect(() => () => useVoice.getState().endConversation(), []);
+  useEffect(
+    () => () => {
+      // a bubble conversation (the wake phrase) goes on when you leave the chat page
+      if (useVoice.getState().conversationView === "full") useVoice.getState().endConversation();
+    },
+    [],
+  );
   useEffect(() => {
-    if (!conversation) return;
+    if (!conversation || conversationView !== "full") return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && !speaking && endConversation();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [conversation, speaking, endConversation]);
+  }, [conversation, conversationView, speaking, endConversation]);
 
-  if (!conversation) return null;
+  if (!conversation || conversationView !== "full") return null;
   const status = conversationStatus({ mic, speaking, needsGesture, handsFreeStopped, busy });
   // the orb grows with the voice while listening (square root: quiet speech still shows)
   const level = status === "hearing" || status === "listening" ? Math.min(1, Math.sqrt(micLevel / Math.max(micThreshold * 4, 0.02))) : 0;

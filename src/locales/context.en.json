@@ -9214,6 +9214,11 @@
     "element": "button",
     "maxLength": 28
   },
+  "voiceMode.chatTitle": {
+    "where": "Title of the dedicated chat that wake-phrase voice conversations are saved in (chat list)",
+    "element": "title",
+    "maxLength": 40
+  },
   "voiceMode.end": {
     "where": "Voice conversation: end button (red x)",
     "element": "button",
@@ -9228,6 +9233,11 @@
     "where": "Voice conversation: mute button",
     "element": "button",
     "maxLength": 40
+  },
+  "voiceMode.openChat": {
+    "where": "Small voice box in the corner (wake phrase): button that opens the voice chat it talks in",
+    "element": "button",
+    "maxLength": 20
   },
   "voice.modes.always": {
     "where": "Chat page voice controls / Settings > Voice",

@@ -2462,7 +2462,9 @@
     "end": "End the voice conversation",
     "hint": "Speak, then pause: it sends by itself and answers aloud. Everything stays on this PC. Esc stops the reading; Esc again ends.",
     "settings": "Voice settings…",
-    "unclear": "I could not make that out, so nothing was sent. Please say it again. If you speak another language than the one set in Voice settings, choose Automatic there."
+    "unclear": "I could not make that out, so nothing was sent. Please say it again. If you speak another language than the one set in Voice settings, choose Automatic there.",
+    "openChat": "Open in chat",
+    "chatTitle": "Voice chat"
   },
   "promptParts": {
     "title": "What the prompt was made of",

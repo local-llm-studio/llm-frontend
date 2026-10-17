@@ -5,6 +5,7 @@ import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { SetupWizard } from "@/components/dialogs/SetupWizard";
+import { VoiceBubble } from "@/components/voice/VoiceBubble";
 import { WakeListener } from "@/components/voice/WakeListener";
 import { ChatList } from "@/components/shell/ChatList";
 import { Header } from "@/components/shell/Header";
@@ -86,6 +87,7 @@ export function App() {
       <ApprovalDialog />
       <SetupWizard />
       <WakeListener />
+      <VoiceBubble />
     </div>
   );
 }

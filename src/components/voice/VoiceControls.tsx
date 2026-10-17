@@ -41,7 +41,9 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;
   // a voice conversation listens hands-free whatever the saved mode is (nothing is saved)
-  const mode: MicMode = conversation ? "always" : (values?.["voice.mic_mode"] ?? "press");
+  // (a bubble conversation keeps its own mic: see VoiceBubble)
+  const full = conversation && voice.conversationView === "full";
+  const mode: MicMode = full ? "always" : (values?.["voice.mic_mode"] ?? "press");
 
   const toggle = () =>
     void toggleMic({

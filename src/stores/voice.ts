@@ -88,7 +88,12 @@ interface VoiceState {
   /** Phase 13 voice conversation (like ChatGPT's): hands-free listening, sending after each
    * pause and reading replies aloud, whatever the saved voice settings say; nothing is saved. */
   conversation: boolean;
-  startConversation: () => void;
+  /** "full": the screen over the chat (the voice button); "bubble": a small box in the corner of
+   * any page (the wake phrase), so the page you are on stays open. */
+  conversationView: "full" | "bubble";
+  /** The chat a bubble conversation writes into (made once, then reused while the app runs). */
+  voiceChatId: string | null;
+  startConversation: (view?: "full" | "bubble") => void;
   endConversation: () => void;
 }
 
@@ -327,6 +332,8 @@ export const useVoice = create<VoiceState>((set, get) => {
     error: null,
     speaking: false,
     conversation: false,
+    conversationView: "full",
+    voiceChatId: null,
 
     toggleMic: async (opts) => {
       const { mic, mode } = get();
@@ -426,9 +433,9 @@ export const useVoice = create<VoiceState>((set, get) => {
 
     clearError: () => set({ error: null }),
     // the mic button sees `conversation` and starts hands-free listening by itself
-    startConversation: () => {
+    startConversation: (view = "full") => {
       get().stopMic();
-      set({ conversation: true, handsFreeStopped: false, idleStopped: null });
+      set({ conversation: true, conversationView: view, handsFreeStopped: false, idleStopped: null });
     },
     endConversation: () => {
       get().stopMic();
