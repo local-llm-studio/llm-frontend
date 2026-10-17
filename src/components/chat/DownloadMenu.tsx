@@ -10,11 +10,6 @@ const office = () => import("@/lib/exportOffice");
 
 export function DownloadMenu({ text, body }: { text: string; body: React.RefObject<HTMLDivElement | null> }) {
   const { t } = useTranslation();
-  const name = baseName(text);
-  const tables = () => [...(body.current?.querySelectorAll("table") ?? [])];
-  const withBody = (fn: (el: HTMLDivElement) => void | Promise<void>) => () => {
-    if (body.current) void fn(body.current);
-  };
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -25,6 +20,22 @@ export function DownloadMenu({ text, body }: { text: string; body: React.RefObje
         <Download aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
+        <DownloadItems text={text} body={body} />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+/** The formats, as menu rows (also the "Download" submenu of an answer's ⋯ menu). */
+export function DownloadItems({ text, body }: { text: string; body: React.RefObject<HTMLDivElement | null> }) {
+  const { t } = useTranslation();
+  const name = baseName(text);
+  const tables = () => [...(body.current?.querySelectorAll("table") ?? [])];
+  const withBody = (fn: (el: HTMLDivElement) => void | Promise<void>) => () => {
+    if (body.current) void fn(body.current);
+  };
+  return (
+    <>
         <DropdownMenuItem onSelect={() => saveBlob(new Blob([text], { type: "text/markdown;charset=utf-8" }), `${name}.md`)}>
           {t("download.markdown")}
         </DropdownMenuItem>
@@ -49,7 +60,6 @@ export function DownloadMenu({ text, body }: { text: string; body: React.RefObje
             </DropdownMenuItem>
           </>
         )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    </>
   );
 }

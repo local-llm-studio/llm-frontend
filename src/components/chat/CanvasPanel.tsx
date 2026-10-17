@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { type CanvasDoc, useCanvas, useCanvasActions, useCanvasPanel, useOpenInCanvas } from "@/api/canvas";
 import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/button";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { saveBlob } from "@/lib/exportAnswer";
 import { lineDiff } from "@/lib/lineDiff";
@@ -143,16 +144,23 @@ function Editor({ canvas, index }: { canvas: CanvasDoc; index: number }) {
 }
 
 /** "Canvas" on a code block or an answer: opens it in a new canvas of the open chat. */
-export function CanvasButton({ text, language, title, variant = "button" }: { text: string; language: string; title: string; variant?: "button" | "icon" }) {
+export function CanvasButton({ text, language, title, variant = "button" }: { text: string; language: string; title: string; variant?: "button" | "icon" | "item" }) {
   // an answer drawn outside the app (no query client), e.g. alone in a test: no button
   return useContext(QueryClientContext) ? <CanvasButtonInner text={text} language={language} title={title} variant={variant} /> : null;
 }
 
-function CanvasButtonInner({ text, language, title, variant }: { text: string; language: string; title: string; variant: "button" | "icon" }) {
+function CanvasButtonInner({ text, language, title, variant }: { text: string; language: string; title: string; variant: "button" | "icon" | "item" }) {
   const { t } = useTranslation();
   const chatId = useUi((s) => s.selectedChatId);
   const open = useOpenInCanvas();
   const go = () => open({ chat_id: chatId, title, language, text });
+  if (variant === "item")
+    return (
+      <DropdownMenuItem className="flex items-center gap-2" onSelect={go}>
+        <PanelsTopLeft aria-hidden className="size-4 text-mute" />
+        {t("canvas.open")}
+      </DropdownMenuItem>
+    );
   if (variant === "icon")
     return (
       <IconButton label={t("canvas.open")} onClick={go}>

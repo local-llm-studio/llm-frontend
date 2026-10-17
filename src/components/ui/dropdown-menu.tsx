@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { DropdownMenu as M } from "radix-ui";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
@@ -58,4 +58,33 @@ export function DropdownMenuCheckboxItem({ className, children, ...props }: Reac
 
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof M.Separator>) {
   return <M.Separator className={cn("my-1 h-px bg-line", className)} {...props} />;
+}
+
+export const DropdownMenuSub = M.Sub;
+
+export function DropdownMenuSubTrigger({ className, children, ...props }: React.ComponentProps<typeof M.SubTrigger>) {
+  return (
+    <M.SubTrigger
+      className={cn(
+        "flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none data-[highlighted]:bg-acc-soft data-[state=open]:bg-acc-soft",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronRight aria-hidden className="ml-auto size-4 text-mute" />
+    </M.SubTrigger>
+  );
+}
+
+export function DropdownMenuSubContent({ className, ...props }: React.ComponentProps<typeof M.SubContent>) {
+  return (
+    <M.Portal>
+      <M.SubContent
+        sideOffset={4}
+        className={cn("z-50 grid min-w-[180px] rounded-lg border border-line bg-panel p-1 text-ink shadow-lg", className)}
+        {...props}
+      />
+    </M.Portal>
+  );
 }

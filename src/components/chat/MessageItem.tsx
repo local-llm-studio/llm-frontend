@@ -1,4 +1,4 @@
-import { GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Download, Ellipsis, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
@@ -6,6 +6,16 @@ import type { Sources } from "@/api/knowledge";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
@@ -14,7 +24,7 @@ import { useThrottled } from "@/lib/useThrottled";
 import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
-import { DownloadMenu } from "./DownloadMenu";
+import { DownloadItems } from "./DownloadMenu";
 import { CanvasButton } from "./CanvasPanel";
 import { baseName } from "@/lib/exportAnswer";
 import { MemoryProposals } from "./MemoryProposals";
@@ -51,7 +61,7 @@ interface Props {
 }
 
 /** 👍 / 👎 and "Correct the answer" under a finished reply. */
-function ReviewActions({ m, onRate, onEdit }: { m: Message; onRate?: Props["onRate"]; onEdit?: () => void }) {
+function ReviewActions({ m, onRate }: { m: Message; onRate?: Props["onRate"] }) {
   const { t } = useTranslation();
   const rate = (value: -1 | 1) => onRate?.(m.id, m.rating === value ? null : value);
   return (
@@ -66,11 +76,37 @@ function ReviewActions({ m, onRate, onEdit }: { m: Message; onRate?: Props["onRa
           </IconButton>
         </span>
       )}
-      {onEdit && (
-        <IconButton label={t(m.correction ? "review.editCorrection" : "review.correct")} onClick={onEdit}>
-          <Pencil aria-hidden />
-        </IconButton>
-      )}
+    </>
+  );
+}
+
+/** The answer's numbers at the bottom of its ⋯ menu: who wrote it, how long it took, how fast. */
+function AnswerDetails({ m }: { m: Message }) {
+  const { t, i18n } = useTranslation();
+  const n = (v: number, digits?: number) => formatNumber(v, i18n.language, digits);
+  const rows = [
+    m.provider && m.model ? `${t(`providers.${m.provider}`)} · ${m.model}` : m.provider ? t(`providers.${m.provider}`) : null,
+    m.duration_ms != null ? t("message.seconds", { value: n(m.duration_ms / 1000) }) : null,
+    m.tokens_per_sec != null ? t("message.tokensPerSec", { value: n(m.tokens_per_sec) }) : null,
+    // where the wait went: loading the model and reading a long prompt show up here
+    m.first_token_ms != null ? [t("message.firstToken", { value: n(m.first_token_ms / 1000) }), t("message.firstTokenHint")] : null,
+    m.prompt_tokens != null ? [t("message.promptTokens", { value: n(m.prompt_tokens, 0) }), t("message.promptTokensHint")] : null,
+  ].filter(Boolean) as (string | [string, string])[];
+  if (!rows.length) return null;
+  return (
+    <>
+      <DropdownMenuSeparator />
+      <div className="grid gap-0.5 px-2.5 py-1 text-xs text-mute" aria-label={t("message.details")}>
+        {rows.map((r) =>
+          Array.isArray(r) ? (
+            <span key={r[0]} title={r[1]}>
+              {r[0]}
+            </span>
+          ) : (
+            <span key={r}>{r}</span>
+          ),
+        )}
+      </div>
     </>
   );
 }
@@ -203,7 +239,7 @@ function UserMessage({
 
 export function MessageItem(props: Props) {
   const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel, onReadAloud } = props;
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [correcting, setCorrecting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -337,41 +373,47 @@ export function MessageItem(props: Props) {
                 </IconButton>
               )}
               {m.content && <CopyButton text={m.content} label={t("message.copyMarkdown")} iconOnly />}
-              {m.content && <DownloadMenu text={shown} body={body} />}
-              {m.content && <CanvasButton variant="icon" text={shown} language="md" title={baseName(shown)} />}
-              {m.status !== "error" && <BranchButton m={m} busy={busy} onBranch={props.onBranch} />}
               {m.content && onReadAloud && (
                 <IconButton label={t("voice.readAloudOne")} onClick={() => onReadAloud(m.content)}>
                   <Volume2 aria-hidden />
                 </IconButton>
               )}
-              {reviewable && (
-                <ReviewActions
-                  m={m}
-                  onRate={props.onRate}
-                  onEdit={onCorrect && !correcting ? () => setCorrecting(true) : undefined}
-                />
-              )}
-              <span className="ml-1.5 flex flex-wrap gap-x-2">
-                {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
-                {m.duration_ms != null && (
-                  <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
-                )}
-                {m.tokens_per_sec != null && (
-                  <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
-                )}
-                {/* where the wait went: loading the model and reading a long prompt show up here */}
-                {m.first_token_ms != null && (
-                  <span title={t("message.firstTokenHint")}>
-                    {t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) })}
-                  </span>
-                )}
-                {m.prompt_tokens != null && (
-                  <span title={t("message.promptTokensHint")}>
-                    {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
-                  </span>
-                )}
-              </span>
+              {reviewable && <ReviewActions m={m} onRate={props.onRate} />}
+              {/* less used: in ⋯ (download, canvas, branch, correct, and the answer's numbers) */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <IconButton label={t("message.more")}>
+                    <Ellipsis aria-hidden />
+                  </IconButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="min-w-56">
+                  {m.content && (
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger>
+                        <Download aria-hidden className="size-4 text-mute" />
+                        {t("download.menu")}
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <DownloadItems text={shown} body={body} />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                  )}
+                  {m.content && <CanvasButton variant="item" text={shown} language="md" title={baseName(shown)} />}
+                  {m.status !== "error" && props.onBranch && (
+                    <DropdownMenuItem className="flex items-center gap-2" disabled={busy} onSelect={() => props.onBranch?.(m.id)}>
+                      <GitBranch aria-hidden className="size-4 text-mute" />
+                      {t("message.branch")}
+                    </DropdownMenuItem>
+                  )}
+                  {reviewable && onCorrect && !correcting && (
+                    <DropdownMenuItem className="flex items-center gap-2" onSelect={() => setCorrecting(true)}>
+                      <Pencil aria-hidden className="size-4 text-mute" />
+                      {t(m.correction ? "review.editCorrection" : "review.correct")}
+                    </DropdownMenuItem>
+                  )}
+                  <AnswerDetails m={m} />
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </>
         )}

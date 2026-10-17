@@ -51,11 +51,16 @@ beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
 
+// less used actions and the answer's numbers are in the ⋯ menu (radix opens it on pointerdown)
+const openMore = (i = 0) => fireEvent.pointerDown(screen.getAllByRole("button", { name: "More" })[i], { button: 0, ctrlKey: false });
+
 describe("assistant message", () => {
   it("shows provider, model, duration and tokens/sec", () => {
     renderItem({ content: "Hello" });
     expect(screen.getByText("Hello")).toBeInTheDocument();
-    expect(screen.getByText("Ollama")).toBeInTheDocument();
+    expect(screen.queryByText("41 tok/s")).toBeNull(); // not on the row any more
+    openMore();
+    expect(screen.getByText(/^Ollama/)).toBeInTheDocument();
     expect(screen.getByText("3.2 s")).toBeInTheDocument();
     expect(screen.getByText("41 tok/s")).toBeInTheDocument();
   });
@@ -135,6 +140,7 @@ describe("assistant message", () => {
 
   it("shows the wait before the first token and the prompt size, with what they mean", () => {
     renderItem({ content: "Answer", first_token_ms: 16200, prompt_tokens: 1816 });
+    openMore();
     expect(screen.getByText("first token 16.2 s")).toHaveAttribute("title", expect.stringContaining("loading the model"));
     expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
   });
@@ -240,7 +246,8 @@ describe("rating and correcting", () => {
 
   it("saves a corrected answer with its kind and note", async () => {
     const p = renderItem({ content: "Paris" });
-    fireEvent.click(screen.getByRole("button", { name: "Correct the answer" }));
+    openMore();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Correct the answer" }));
     const answer = screen.getByRole("textbox", { name: "Correct answer" });
     expect(answer).toHaveValue("Paris");
     fireEvent.change(answer, { target: { value: "Vientiane" } });
@@ -263,7 +270,8 @@ describe("rating and correcting", () => {
     });
     expect(screen.getByText("Corrected")).toBeInTheDocument();
     expect(screen.getByText("Used 2 corrections")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Edit correction" }));
+    openMore();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit correction" }));
     expect(screen.getByRole("textbox", { name: "Correct answer" })).toHaveValue("Vientiane");
   });
 
@@ -347,18 +355,22 @@ describe("sources", () => {
 describe("branch", () => {
   it("branches from an answer and from a question", () => {
     const p = renderItem({ content: "answer" });
-    fireEvent.click(screen.getByRole("button", { name: "Branch" }));
+    openMore();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Branch" }));
     expect(p.onBranch).toHaveBeenCalledWith("a1");
     const q = renderItem({ id: "u9", role: "user", content: "question" });
-    fireEvent.click(screen.getAllByRole("button", { name: "Branch" })[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Branch" })); // a question keeps its button
     expect(q.onBranch).toHaveBeenCalledWith("u9");
   });
 
   it("does not branch from a failed reply or while a reply streams", () => {
     renderItem({ status: "error", error_code: "PROVIDER_UNREACHABLE" });
-    expect(screen.queryByRole("button", { name: "Branch" })).toBeNull();
+    openMore();
+    expect(screen.queryByRole("menuitem", { name: "Branch" })).toBeNull();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" });
     renderItem({ id: "a2", content: "x" }, { busy: true });
-    expect(screen.getByRole("button", { name: "Branch" })).toBeDisabled();
+    openMore(1);
+    expect(screen.getByRole("menuitem", { name: "Branch" })).toHaveAttribute("data-disabled");
   });
 });
 

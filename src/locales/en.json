@@ -166,7 +166,9 @@
     "promptTokens": "{{value}} prompt tokens",
     "promptTokensHint": "Everything the model read for this answer, as the provider counted it: system prompt, earlier messages, documents and tool definitions.",
     "thinkingFor": "Thinking… {{value}} s",
-    "continue": "Continue this answer"
+    "continue": "Continue this answer",
+    "more": "More",
+    "details": "About this answer"
   },
   "panel": {
     "label": "Chat settings",
