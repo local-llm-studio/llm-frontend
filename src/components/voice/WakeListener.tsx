@@ -89,8 +89,14 @@ export function WakeListener() {
         }
       } else if (ui.page !== "chat") ui.selectChat(ui.selectedChatId);
       v.startConversation();
+      // hold the mic until the greeting is spoken: starting to listen stops any speech
+      useVoice.setState({ handsFreeStopped: true });
       const vals = live.current.values;
-      void useVoice.getState().speak(greeting(vals?.["voice.language"], vals?.["ui.language"]));
+      await useVoice
+        .getState()
+        .speak(greeting(vals?.["voice.language"], vals?.["ui.language"]))
+        .catch(() => {});
+      if (useVoice.getState().conversation) useVoice.setState({ handsFreeStopped: false });
     };
     listening.current = true;
     void voice

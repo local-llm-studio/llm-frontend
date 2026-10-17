@@ -82,6 +82,8 @@ describe("listening for the wake phrase", () => {
     await act(async () => started[0].onText("Hey"));
     await waitFor(() => expect(useVoice.getState().startConversation).toHaveBeenCalled());
     expect(useVoice.getState().speak).toHaveBeenCalledWith("ສະບາຍດີ");
+    // the mic was held for the greeting and is free again once it is spoken
+    await waitFor(() => expect(useVoice.getState().handsFreeStopped).toBe(false));
     expect(show).toHaveBeenCalled();
     window.desktop = undefined;
   });
