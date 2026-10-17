@@ -17,6 +17,8 @@ export interface SettingsValues {
   "myai.folder": string;
   "providers.ollama.base_url": string;
   "providers.lmstudio.base_url": string;
+  /** Phase 13: how long Ollama keeps the chat model loaded after a reply */
+  "providers.ollama.keep_alive": "5m" | "30m" | "2h" | "24h";
   "storage.save_to_files": boolean;
   "chat.last_system_prompt": string;
   "chat.last_provider": string;

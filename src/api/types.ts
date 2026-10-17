@@ -39,6 +39,10 @@ export interface Message {
   reasoning_ms?: number | null;
   /** From the request to the model's first piece: loading the model and reading the prompt. */
   first_token_ms?: number | null;
+  /** Phase 13: loading the model, when the provider says (Ollama) */
+  load_ms?: number | null;
+  /** Phase 13: characters per part of the prompt, whether reference text was cut, the context size */
+  prompt_parts?: PromptParts | null;
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */
@@ -179,4 +183,10 @@ export interface ReviewQueueItem {
   question: string;
   chat_id: string;
   chat_title: string;
+}
+
+export interface PromptParts {
+  parts: Record<string, number>;
+  trimmed: boolean;
+  context: number | null;
 }

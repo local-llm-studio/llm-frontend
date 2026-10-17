@@ -142,6 +142,21 @@ describe("assistant message", () => {
     expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
   });
 
+  it("shows what the prompt was made of on a click, and when reference text was cut", () => {
+    renderItem({
+      content: "Answer",
+      prompt_tokens: 1000,
+      load_ms: 4200,
+      prompt_parts: { parts: { system: 100, conversation: 300, web: 600, style: 0 }, trimmed: true, context: 8192 },
+    });
+    expect(screen.getByText("model load 4.2 s")).toBeInTheDocument();
+    expect(screen.getByText("Shortened to fit")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "1,000 prompt tokens" }));
+    const rows = screen.getAllByRole("listitem").map((li) => li.textContent);
+    expect(rows).toEqual(["Web pages≈600 tokens", "Conversation≈300 tokens", "Instructions≈100 tokens"]);
+    expect(screen.getByText(/Context: 8,192 tokens/)).toBeInTheDocument();
+  });
+
   it("counts the seconds while the model thinks", () => {
     vi.useFakeTimers();
     try {

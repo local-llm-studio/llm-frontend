@@ -32,6 +32,7 @@ import { type CorrectionDraft, CorrectionEditor } from "./CorrectionEditor";
 import { ErrorBanner } from "./ErrorBanner";
 import { IconButton, revealOnHover } from "./IconButton";
 import { Markdown } from "./Markdown";
+import { PromptBreakdown } from "./PromptBreakdown";
 import { CiteContext } from "@/lib/citations";
 
 interface Props {
@@ -212,6 +213,7 @@ export function MessageItem(props: Props) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
+  const [showParts, setShowParts] = useState(false);
   const body = useRef<HTMLDivElement>(null); // the drawn answer, for Download
   // While streaming, Markdown is drawn from a copy taken at most every 200 ms (not every token).
   // A <remember> suggestion is moved out of the answer when it is saved; hide it meanwhile.
@@ -322,6 +324,11 @@ export function MessageItem(props: Props) {
               <Pill title={t("review.usedHint")}>{t("review.used", { count: m.corrections_used })}</Pill>
             )}
             {m.correction && <Pill tone="ok">{t("review.corrected")}</Pill>}
+            {m.prompt_parts?.trimmed && (
+              <Pill tone="warn" title={t("promptParts.trimmed")}>
+                {t("promptParts.trimmedPill")}
+              </Pill>
+            )}
             {/* on hover or keyboard focus, like LM Studio */}
             <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
               {props.onContinue && !!m.content && (m.status === "stopped" || m.status === "interrupted") && (
@@ -395,16 +402,32 @@ export function MessageItem(props: Props) {
                     {t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) })}
                   </span>
                 )}
-                {m.prompt_tokens != null && (
-                  <span title={t("message.promptTokensHint")}>
-                    {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
-                  </span>
+                {m.load_ms != null && m.load_ms >= 500 && (
+                  <span title={t("message.loadHint")}>{t("message.load", { value: formatNumber(m.load_ms / 1000, i18n.language) })}</span>
                 )}
+                {m.prompt_tokens != null &&
+                  (m.prompt_parts ? (
+                    // Phase 13: a click shows what the prompt was made of
+                    <button
+                      type="button"
+                      aria-expanded={showParts}
+                      title={t("message.promptTokensHint")}
+                      onClick={() => setShowParts((v) => !v)}
+                      className="underline decoration-dotted underline-offset-2 hover:text-ink"
+                    >
+                      {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
+                    </button>
+                  ) : (
+                    <span title={t("message.promptTokensHint")}>
+                      {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
+                    </span>
+                  ))}
               </span>
             </div>
           </>
         )}
       </div>
+      {showParts && m.prompt_parts && <PromptBreakdown info={m.prompt_parts} promptTokens={m.prompt_tokens} />}
       {m.sources && <SourcesList sources={m.sources} messageId={m.id} />}
       {!isStreaming && !!m.memory_proposals?.length && (
         <MemoryProposals messageId={m.id} chatId={m.chat_id} proposals={m.memory_proposals} />

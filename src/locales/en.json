@@ -167,7 +167,9 @@
     "promptTokensHint": "Everything the model read for this answer, as the provider counted it: system prompt, earlier messages, documents and tool definitions.",
     "thinkingFor": "Thinking… {{value}} s",
     "continue": "Continue this answer",
-    "more": "More"
+    "more": "More",
+    "load": "model load {{value}} s",
+    "loadHint": "The model was not in memory and had to be loaded first. Keep it loaded longer in Settings › Providers."
   },
   "panel": {
     "label": "Chat settings",
@@ -310,7 +312,15 @@
     },
     "answerStyleHint": "The model chooses the form itself: a table to compare, steps as a list, short plain sentences for small talk.",
     "followups": "Suggested questions",
-    "followupsHint": "After an answer, show 3 questions you may want to ask next (one more short model call)."
+    "followupsHint": "After an answer, show 3 questions you may want to ask next (one more short model call).",
+    "keepAlive": "Keep the Ollama model loaded",
+    "keepAliveValues": {
+      "5m": "5 minutes (Ollama's default)",
+      "30m": "30 minutes",
+      "2h": "2 hours",
+      "24h": "24 hours"
+    },
+    "keepAliveHint": "Loading the model again is often most of the wait before the first word. Longer keeps graphics memory in use; making a picture still unloads it first. For LM Studio, its own settings decide when a model is unloaded."
   },
   "system": {
     "title": "System",
@@ -2415,5 +2425,27 @@
     "end": "End the voice conversation",
     "hint": "Speak, then pause: it sends by itself and answers aloud. Everything stays on this PC. Esc stops the reading; Esc again ends.",
     "settings": "Voice settings…"
+  },
+  "promptParts": {
+    "title": "What the prompt was made of",
+    "parts": {
+      "conversation": "Conversation",
+      "attachments": "Attached files",
+      "system": "Instructions",
+      "memory": "Memories",
+      "corrections": "Corrected answers",
+      "documents": "My documents",
+      "web": "Web pages",
+      "style": "Answer layout",
+      "skill": "Skill",
+      "agent": "Agent mode"
+    },
+    "tokens": "≈{{value}} tokens",
+    "chars": "{{value}} characters",
+    "trimmed": "Web pages or document text were cut so the prompt fits the model's context.",
+    "trimmedPill": "Shortened to fit",
+    "context": "Context: {{value}} tokens.",
+    "noContext": "Context size unknown: nothing was cut.",
+    "estimate": "The split is estimated from characters; the total is the model's own count."
   }
 }

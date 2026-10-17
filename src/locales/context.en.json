@@ -4499,6 +4499,16 @@
     "element": "message",
     "maxLength": 240
   },
+  "message.load": {
+    "where": "Under an answer: how long loading the model took (Ollama reports it)",
+    "element": "label",
+    "maxLength": 36
+  },
+  "message.loadHint": {
+    "where": "Under an answer: tooltip of the model load time",
+    "element": "tooltip",
+    "maxLength": 164
+  },
   "message.more": {
     "where": "Under an answer: the ⋯ button with download, canvas, branch, correct and the answer's numbers",
     "element": "button",
@@ -6569,6 +6579,96 @@
     "element": "title",
     "maxLength": 40
   },
+  "promptParts.chars": {
+    "where": "Prompt breakdown: size of a part when the token count is unknown",
+    "element": "label",
+    "maxLength": 32
+  },
+  "promptParts.context": {
+    "where": "Prompt breakdown: the chat's context size",
+    "element": "label",
+    "maxLength": 42
+  },
+  "promptParts.estimate": {
+    "where": "Prompt breakdown: how the numbers are made",
+    "element": "description",
+    "maxLength": 240
+  },
+  "promptParts.noContext": {
+    "where": "Prompt breakdown: the context size is not known",
+    "element": "label",
+    "maxLength": 61
+  },
+  "promptParts.parts.agent": {
+    "where": "Prompt breakdown: the Agent's instructions (tool descriptions are not counted here)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.attachments": {
+    "where": "Prompt breakdown: text of attached documents",
+    "element": "label",
+    "maxLength": 23
+  },
+  "promptParts.parts.conversation": {
+    "where": "Prompt breakdown: the chat's messages",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.corrections": {
+    "where": "Prompt breakdown: corrected answers given as examples",
+    "element": "label",
+    "maxLength": 28
+  },
+  "promptParts.parts.documents": {
+    "where": "Prompt breakdown: document excerpts or whole project documents",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.memory": {
+    "where": "Prompt breakdown: remembered facts",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.skill": {
+    "where": "Prompt breakdown: the chosen skill's instructions",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.style": {
+    "where": "Prompt breakdown: the answer layout rules",
+    "element": "label",
+    "maxLength": 21
+  },
+  "promptParts.parts.system": {
+    "where": "Prompt breakdown: system prompt, project instructions and the chat summary",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.parts.web": {
+    "where": "Prompt breakdown: web search results",
+    "element": "label",
+    "maxLength": 20
+  },
+  "promptParts.title": {
+    "where": "Under an answer (click on prompt tokens): title of the breakdown",
+    "element": "title",
+    "maxLength": 44
+  },
+  "promptParts.tokens": {
+    "where": "Prompt breakdown: estimated tokens of a part",
+    "element": "label",
+    "maxLength": 28
+  },
+  "promptParts.trimmed": {
+    "where": "Prompt breakdown and its badge: reference text was shortened",
+    "element": "status",
+    "maxLength": 240
+  },
+  "promptParts.trimmedPill": {
+    "where": "Badge under an answer: reference text was shortened to fit the context",
+    "element": "status",
+    "maxLength": 26
+  },
   "prompts.add": {
     "where": "Settings > General: button that starts a new saved prompt",
     "element": "button",
@@ -7248,6 +7348,36 @@
     "where": "Settings page",
     "element": "button",
     "maxLength": 20
+  },
+  "settings.keepAlive": {
+    "where": "Settings › Providers: how long Ollama keeps the chat model in memory after a reply",
+    "element": "label",
+    "maxLength": 45
+  },
+  "settings.keepAliveHint": {
+    "where": "Settings › Providers: what keeping the model loaded does",
+    "element": "description",
+    "maxLength": 327
+  },
+  "settings.keepAliveValues.24h": {
+    "where": "Settings › Providers: keep loaded choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "settings.keepAliveValues.2h": {
+    "where": "Settings › Providers: keep loaded choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "settings.keepAliveValues.30m": {
+    "where": "Settings › Providers: keep loaded choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "settings.keepAliveValues.5m": {
+    "where": "Settings › Providers: keep loaded choice",
+    "element": "option",
+    "maxLength": 45
   },
   "settings.language": {
     "where": "Settings page",

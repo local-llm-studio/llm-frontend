@@ -180,6 +180,23 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <CardTitle className="col-span-full">{t("settings.providers")}</CardTitle>
           <UrlField id="s-ollama" label={t("settings.ollamaUrl")} settingKey="providers.ollama.base_url" value={v["providers.ollama.base_url"]} />
           <UrlField id="s-lms" label={t("settings.lmstudioUrl")} settingKey="providers.lmstudio.base_url" value={v["providers.lmstudio.base_url"]} />
+          {/* Phase 13: loading the model again is often most of the wait before the first word */}
+          <Row label={t("settings.keepAlive")} htmlFor="s-keep">
+            <div className="grid gap-1">
+              <Select
+                id="s-keep"
+                value={v["providers.ollama.keep_alive"] ?? "30m"}
+                onChange={(e) => save({ "providers.ollama.keep_alive": e.target.value as SettingsValues["providers.ollama.keep_alive"] })}
+              >
+                {(["5m", "30m", "2h", "24h"] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {t(`settings.keepAliveValues.${k}`)}
+                  </option>
+                ))}
+              </Select>
+              <span className="text-[12.5px] text-mute wrap-anywhere">{t("settings.keepAliveHint")}</span>
+            </div>
+          </Row>
           <span />
           <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
         </Card>
