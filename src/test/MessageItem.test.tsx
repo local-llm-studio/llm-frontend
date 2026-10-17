@@ -157,6 +157,13 @@ describe("assistant message", () => {
     expect(screen.getByText(/Context: 8,192 tokens/)).toBeInTheDocument();
   });
 
+  it("shows why a picture failed, and never a bare {{reasonText}}", () => {
+    renderItem({ status: "error", error_code: "IMAGE_FAILED", error_params: { reason: "image_program", detail: "out of memory" } });
+    expect(screen.getByText("The picture could not be made. The program stopped: out of memory")).toBeInTheDocument();
+    renderItem({ id: "a3", status: "error", error_code: "IMAGE_FAILED" });
+    expect(screen.queryByText(/reasonText/)).toBeNull();
+  });
+
   it("counts the seconds while the model thinks", () => {
     vi.useFakeTimers();
     try {

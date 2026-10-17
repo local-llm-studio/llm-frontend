@@ -4079,6 +4079,11 @@
     "element": "label",
     "maxLength": 40
   },
+  "images.unloadHint": {
+    "where": "A failed picture answer: the chat model could not be unloaded by the app",
+    "element": "status",
+    "maxLength": 239
+  },
   "io.exportAll": {
     "where": "Chat list, Import and Export",
     "element": "button",

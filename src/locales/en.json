@@ -2292,7 +2292,8 @@
     "autoDrawn": "You asked for a picture, so it was drawn on this PC.",
     "answerInstead": "Answer in text instead",
     "notReadyHint": "To draw pictures here, download the picture maker first (Settings › System › Images).",
-    "openSetup": "Open picture setup"
+    "openSetup": "Open picture setup",
+    "unloadHint": "The chat model {{model}} may still be in graphics memory. Eject it in LM Studio (or close other programs using the GPU), then send the request again."
   },
   "customize": {
     "tabs": {

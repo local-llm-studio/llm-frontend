@@ -243,7 +243,7 @@ export function MessageItem(props: Props) {
   };
   const isStreaming = streaming(m);
   const reviewable = !isStreaming && !!m.content && m.status !== "error";
-  const params = { provider: m.provider ?? "", model: m.model ?? "", url: providerUrl ?? "" };
+  const params = { ...(m.error_params ?? {}), provider: m.provider ?? "", model: m.model ?? "", url: providerUrl ?? "" };
   const retry = (
     <Button size="sm" onClick={() => onRegenerate(m.id)} disabled={busy}>
       {t("common.retry")}
@@ -293,6 +293,10 @@ export function MessageItem(props: Props) {
           }
         >
           {errorText(t, m.error_code, params)}
+          {typeof m.error_params?.chat_model === "string" && (
+            // the picture model needs the graphics memory the chat model still holds
+            <span className="mt-1 block">{t("images.unloadHint", { model: m.error_params.chat_model })}</span>
+          )}
         </ErrorBanner>
       )}
       {m.status === "interrupted" && (

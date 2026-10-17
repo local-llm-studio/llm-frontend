@@ -39,6 +39,8 @@ export interface Message {
   reasoning_ms?: number | null;
   /** From the request to the model's first piece: loading the model and reading the prompt. */
   first_token_ms?: number | null;
+  /** The error's details (e.g. what the picture program said), with error_code */
+  error_params?: Record<string, unknown> | null;
   /** Phase 13: loading the model, when the provider says (Ollama) */
   load_ms?: number | null;
   /** Phase 13: characters per part of the prompt, whether reference text was cut, the context size */

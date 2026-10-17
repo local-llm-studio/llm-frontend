@@ -315,7 +315,16 @@ export function ChatPage() {
             thinking={streamingHere && stream.thinking && m.id === stream.assistant?.id}
             thinkingSince={streamingHere && m.id === stream.assistant?.id ? stream.thinkingSince : null}
             onStop={() => void stream.stop()}
-            onRegenerate={(id) => void stream.regenerate(chatId, id)}
+            onRegenerate={(id) => {
+              // a picture answer has no chat provider: draw it again, never ask the chat model
+              const reply = messages.find((x) => x.id === id);
+              const question = reply && !reply.provider ? messages.find((x) => x.id === reply.parent_id) : undefined;
+              if (question && imageReady && !makeImage.isPending) {
+                setAtBottom(true);
+                makeImage.mutate({ prompt: question.content, model: imageStatus?.models[0] ?? "sd15" });
+              } else if (question) setDrawHint(true);
+              else void stream.regenerate(chatId, id);
+            }}
             onContinue={
               // tested with LM Studio only; not in Agent mode or for pivot-translated answers
               providers.data?.find((p) => p.name === m.provider)?.capabilities.continue_reply && !data?.agent_mode && !m.pivot
