@@ -38,7 +38,16 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
   const input = useRef<HTMLInputElement>(null);
   const thinks = chat.params.think !== "off";
   const locked = !!chat.ai_id; // My AI fixes these settings
-  const knowledgeReady = !!knowledge?.installed && !!knowledge.embed_model && !!knowledge.documents;
+  // why "Use my documents" cannot be switched on yet (null: it can)
+  const knowledgeWhy = !knowledge
+    ? null
+    : !knowledge.installed
+      ? t("knowledge.switchNotInstalled")
+      : !knowledge.embed_model
+        ? t("knowledge.chooseModelFirst")
+        : !knowledge.documents
+          ? t("knowledge.switchNoDocuments")
+          : null;
   // a switch keeps the menu open, so several can be changed in one go
   const keepOpen = (e: Event) => e.preventDefault();
 
@@ -73,6 +82,7 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
           <DropdownMenuCheckboxItem
             checked={!!chat.use_web}
             disabled={locked}
+            title={t("web.useInChatHint")}
             onCheckedChange={(on) => {
               update.mutate({ use_web: on });
               if (!on) onResearch(false);
@@ -95,8 +105,8 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
           <DropdownMenuSeparator />
           <DropdownMenuCheckboxItem
             checked={chat.use_knowledge}
-            disabled={locked || (!knowledgeReady && !chat.use_knowledge)}
-            title={knowledgeReady ? undefined : t("knowledge.chooseModelFirst")}
+            disabled={locked || (!!knowledgeWhy && !chat.use_knowledge)}
+            title={knowledgeWhy ?? t("knowledge.useInChatHint")}
             onCheckedChange={(on) => update.mutate({ use_knowledge: on })}
             onSelect={keepOpen}
           >
@@ -106,6 +116,7 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
           <DropdownMenuCheckboxItem
             checked={chat.use_memory}
             disabled={locked}
+            title={t("memory.useInChatHint")}
             onCheckedChange={(on) => update.mutate({ use_memory: on })}
             onSelect={keepOpen}
           >

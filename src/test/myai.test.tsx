@@ -114,14 +114,6 @@ describe("provider My AI in chat", () => {
     await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ agent_auto: true }));
   });
 
-  it("switches web search on for the chat", async () => {
-    act(() => useUi.setState({ selectedChatId: "c1" }));
-    const calls = stub({ ...CHAT, use_web: false }, []);
-    renderWith(<ChatSettingsPanel />);
-    fireEvent.click(await screen.findByRole("checkbox", { name: /Search the web/ }));
-    await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ use_web: true }));
-  });
-
   it("has no Auto mode switch while Agent mode is off", async () => {
     act(() => useUi.setState({ selectedChatId: "c1" }));
     stub(CHAT, []);
@@ -137,7 +129,8 @@ describe("provider My AI in chat", () => {
     expect(await screen.findByRole("combobox", { name: "Provider" })).toHaveValue("myai");
     expect(await screen.findByText(/Its settings come from the AI/)).toBeInTheDocument();
     for (const box of screen.getAllByRole("textbox")) expect(box).toBeDisabled();
-    expect(screen.getByRole("checkbox", { name: /Use memory/ })).toBeDisabled();
+    // web search, documents and memory are in the message box's + menu now (composerMenu.test)
+    expect(screen.queryByRole("checkbox", { name: /Use memory/ })).toBeNull();
   });
 });
 

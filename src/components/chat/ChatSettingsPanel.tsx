@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent, useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
-import { useKnowledgeStatus } from "@/api/knowledge";
 import { useMyAIs } from "@/api/myai";
 import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
@@ -116,23 +115,8 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <ContextMeter messages={chat.messages} limit={contextLimit} />
 
+      {/* Phase 13: my documents, web search and memory are switched in the message box's + menu */}
       <fieldset disabled={locked} className="contents">
-      <KnowledgeSwitch chatId={chat.id} on={chat.use_knowledge} />
-      <WebSwitch chatId={chat.id} on={!!chat.use_web} />
-
-      <label className="flex items-start gap-2 text-[12.5px]">
-        <input
-          type="checkbox"
-          className="mt-0.5"
-          checked={chat.use_memory}
-          onChange={(e) => update.mutate({ use_memory: e.target.checked })}
-        />
-        <span>
-          {t("memory.useInChat")}
-          <span className="block text-mute">{t("memory.useInChatHint")}</span>
-        </span>
-      </label>
-
       <PivotSetting chat={chat} />
       </fieldset>
 
@@ -158,52 +142,6 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
         </p>
       )}
     </>
-  );
-}
-
-/** "Search the web" (Phase 11 item 83): only the search text leaves the PC. */
-function WebSwitch({ chatId, on }: { chatId: string; on: boolean }) {
-  const { t } = useTranslation();
-  const update = useUpdateChat(chatId);
-  return (
-    <label className="flex items-start gap-2 text-[12.5px]">
-      <input type="checkbox" className="mt-0.5" checked={on} onChange={(e) => update.mutate({ use_web: e.target.checked })} />
-      <span>
-        {t("web.useInChat")}
-        <span className="block text-mute wrap-anywhere">{t("web.useInChatHint")}</span>
-      </span>
-    </label>
-  );
-}
-
-/** "Use my documents": off until the rag extra and an embedding model are set up. */
-function KnowledgeSwitch({ chatId, on }: { chatId: string; on: boolean }) {
-  const { t } = useTranslation();
-  const update = useUpdateChat(chatId);
-  const status = useKnowledgeStatus().data;
-  const why = !status
-    ? null
-    : !status.installed
-      ? t("knowledge.switchNotInstalled")
-      : !status.embed_model
-        ? t("knowledge.chooseModelFirst")
-        : !status.documents
-          ? t("knowledge.switchNoDocuments")
-          : null;
-  return (
-    <label className="flex items-start gap-2 text-[12.5px]">
-      <input
-        type="checkbox"
-        className="mt-0.5"
-        checked={on}
-        disabled={!!why && !on}
-        onChange={(e) => update.mutate({ use_knowledge: e.target.checked })}
-      />
-      <span>
-        {t("knowledge.useInChat")}
-        <span className="block text-mute">{why ?? t("knowledge.useInChatHint")}</span>
-      </span>
-    </label>
   );
 }
 

@@ -46,7 +46,8 @@ describe("composer + menu", () => {
     open();
     expect(await screen.findByRole("menuitem", { name: "Add files or photos" })).toBeInTheDocument();
     expect(screen.getByRole("menuitemcheckbox", { name: "Search the web" })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("menuitemcheckbox", { name: "Use my documents" })).toHaveAttribute("data-disabled");
+    // documents need the Knowledge setup first (the reason is the hover text)
+    await waitFor(() => expect(screen.getByRole("menuitemcheckbox", { name: "Use my documents" })).toHaveAttribute("data-disabled"));
     // a switch keeps the menu open and saves on the chat
     fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Think first/ }));
     await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
@@ -67,5 +68,19 @@ describe("composer + menu", () => {
     fireEvent.click(screen.getByRole("button", { name: "Turn off: Picture" }));
     expect(screen.queryByText("Picture")).toBeNull();
     expect(screen.getByText("Research")).toBeInTheDocument();
+  });
+
+  it("switches web search off for the chat, and locks the switches for a My AI chat", async () => {
+    const calls = stub();
+    const { unmount } = wrap(<Host />);
+    open();
+    fireEvent.click(await screen.findByRole("menuitemcheckbox", { name: "Search the web" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.method === "PATCH")!.body!)).toEqual({ use_web: false });
+    unmount();
+    wrap(<ComposerMenu chat={{ ...chat, ai_id: "a1" } as ChatDetail} onFiles={() => {}} onPrompts={() => {}} research={false} onResearch={() => {}} imageMode={null} onImageMode={() => {}} />);
+    open();
+    expect(await screen.findByRole("menuitemcheckbox", { name: "Use memory" })).toHaveAttribute("data-disabled");
+    expect(screen.queryByRole("menuitemcheckbox", { name: /Draw a picture/ })).toBeNull();
   });
 });
