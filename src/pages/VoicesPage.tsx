@@ -1,3 +1,4 @@
+import { ArrowLeft, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
@@ -25,12 +26,15 @@ export function VoicesPage() {
         <h2 className="text-base font-semibold">{open ? open.name : t("nav.voices")}</h2>
         <div className="ml-auto flex gap-2">
           {open ? (
-            <Button size="sm" onClick={() => setOpenId(null)}>
+            <Button onClick={() => setOpenId(null)}>
+              <ArrowLeft aria-hidden className="size-4" />
               {t("voices.back")}
             </Button>
           ) : (
             !creating && (
-              <Button size="sm" variant="primary" onClick={() => setCreating(true)}>
+              // the same size as the other pages' create buttons, with a + so it is easy to find
+              <Button variant="primary" onClick={() => setCreating(true)}>
+                <Plus aria-hidden className="size-4" />
                 {t("voices.new")}
               </Button>
             )
