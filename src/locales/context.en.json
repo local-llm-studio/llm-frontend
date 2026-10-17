@@ -4009,6 +4009,16 @@
     "element": "label",
     "maxLength": 55
   },
+  "images.answerInstead": {
+    "where": "Above the message box: send the same message to the chat model instead of drawing",
+    "element": "button",
+    "maxLength": 36
+  },
+  "images.autoDrawn": {
+    "where": "Above the message box after a message like 'draw a cat' was turned into a picture",
+    "element": "status",
+    "maxLength": 84
+  },
   "images.download": {
     "where": "Settings > System: downloads the program and the chosen picture model",
     "element": "button",
@@ -4043,6 +4053,16 @@
     "where": "Settings > System: model menu (screen-reader name)",
     "element": "label",
     "maxLength": 21
+  },
+  "images.notReadyHint": {
+    "where": "Above the message box: a drawing request was sent while the picture maker is not downloaded",
+    "element": "status",
+    "maxLength": 136
+  },
+  "images.openSetup": {
+    "where": "Above the message box: opens Settings › System where pictures are set up",
+    "element": "button",
+    "maxLength": 29
   },
   "images.progress": {
     "where": "Settings > System: picture setup download progress",

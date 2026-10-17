@@ -28,6 +28,7 @@ import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConv
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
+import { isDrawRequest } from "@/lib/drawIntent";
 import { useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
@@ -64,6 +65,11 @@ export function ChatPage() {
   const [imageMode, setImageMode] = useState(false); // Phase 12: the next message draws a picture
   const imageStatus = useImageStatus().data;
   const makeImage = useMakeImage(chatId);
+  const imageReady = !!imageStatus?.engine && !!imageStatus.models.length;
+  // Phase 13: "draw a cat" as a normal message makes a picture (the text, to answer it instead)
+  const [autoDrawn, setAutoDrawn] = useState<string | null>(null);
+  const [drawHint, setDrawHint] = useState(false);
+  const openSettings = useUi((s) => s.openSettings);
   const [picker, setPicker] = useState({ query: "", active: 0 }); // the chosen row, for this query
   // the "/" list was closed (Esc, x, a click outside) for this text; it opens again when it changes
   const [dismissedFor, setDismissedFor] = useState<string | null>(null);
@@ -198,13 +204,18 @@ export function ChatPage() {
 
   const send = (override?: string, voice = false) => {
     const text = (override ?? draft).trim();
-    if (imageMode && text && chatId && !makeImage.isPending) {
+    const auto = !imageMode && !voice && !files.files.length && isDrawRequest(text);
+    if ((imageMode || (auto && imageReady)) && text && chatId && !makeImage.isPending) {
       // Phase 12 item 99: draw a picture on this PC instead of asking the chat model
       setDraft("");
       setAtBottom(true);
+      setDrawHint(false);
+      setAutoDrawn(auto ? text : null);
       makeImage.mutate({ prompt: text, model: imageStatus?.models[0] ?? "sd15" });
       return;
     }
+    setAutoDrawn(null);
+    setDrawHint(auto && !imageReady && !!text);
     if (!text || !chatId || busy || files.uploading || imagesBlocked) return;
     setDraft("");
     setFromVoice(false);
@@ -329,6 +340,47 @@ export function ChatPage() {
           <Pill tone="warn" className="self-start" role="status">
             {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
           </Pill>
+        )}
+        {autoDrawn && !makeImage.isPending && (
+          <ErrorBanner
+            tone="info"
+            actions={
+              <>
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    const text = autoDrawn;
+                    setAutoDrawn(null);
+                    if (chatId) void stream.send(chatId, text, "text", [], false);
+                  }}
+                >
+                  {t("images.answerInstead")}
+                </Button>
+                <Button size="sm" onClick={() => setAutoDrawn(null)}>
+                  {t("common.dismiss")}
+                </Button>
+              </>
+            }
+          >
+            {t("images.autoDrawn")}
+          </ErrorBanner>
+        )}
+        {drawHint && (
+          <ErrorBanner
+            tone="info"
+            actions={
+              <>
+                <Button size="sm" onClick={() => openSettings("system")}>
+                  {t("images.openSetup")}
+                </Button>
+                <Button size="sm" onClick={() => setDrawHint(false)}>
+                  {t("common.dismiss")}
+                </Button>
+              </>
+            }
+          >
+            {t("images.notReadyHint")}
+          </ErrorBanner>
         )}
         {makeImage.isPending && (
           <Pill tone="warn" className="self-start" role="status">
