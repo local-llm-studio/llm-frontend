@@ -1,15 +1,16 @@
 // Projects (like Claude's): every chat folder as a card. A project keeps its own instructions and
 // documents (Phase 11 item 86); opening one lists its chats and starts new chats inside it.
-import { ArrowLeft, FolderCog, FolderOpen, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
-import { useState } from "react";
+import { ArrowLeft, FolderCog, FolderOpen, FolderPlus, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
-import { type ChatFolder, useCreateFolder, useFolders } from "@/api/folders";
+import { type ChatFolder, useCreateFolder, useFolders, useUpdateProject } from "@/api/folders";
+import { ACCEPT, uploadDocument, useKnowledgeStatus } from "@/api/knowledge";
 import { ProjectDialog } from "@/components/shell/ProjectDialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { Input, Textarea } from "@/components/ui/input";
 import { formatListDate } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 import { useQueryClient } from "@tanstack/react-query";
@@ -95,40 +96,128 @@ export function ProjectsPage() {
   );
 }
 
+const MAX_FOLDER_FILES = 200;
+
+/** Files of a chosen folder that Knowledge can read (by extension), at most MAX_FOLDER_FILES. */
+export function readableFiles(files: File[]): { use: File[]; skipped: number } {
+  const ok = new Set(ACCEPT.split(","));
+  const readable = files.filter((f) => ok.has(f.name.slice(f.name.lastIndexOf(".")).toLowerCase()));
+  const use = readable.slice(0, MAX_FOLDER_FILES);
+  return { use, skipped: files.length - use.length };
+}
+
+/** "Create a project" (like Claude): a name, what it is for (the project's instructions), and
+ * optionally a folder on this PC whose files become the project's documents. The browser reads
+ * the chosen files and they are copied into Knowledge; the app never reads paths on its own. */
 function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
   const { t } = useTranslation();
   const create = useCreateFolder();
+  const update = useUpdateProject();
+  const knowledge = useKnowledgeStatus().data;
+  const folderInput = useRef<HTMLInputElement>(null);
   const [name, setName] = useState("");
-  const submit = () =>
-    name.trim() &&
-    create.mutate(name.trim(), {
-      onSuccess: (f) => {
-        onCreated(f.id);
-        onClose();
-      },
-    });
+  const [goal, setGoal] = useState("");
+  const [picked, setPicked] = useState<{ folder: string; use: File[]; skipped: number } | null>(null);
+  const [step, setStep] = useState<{ done: number; total: number } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const knowledgeWhy = !knowledge
+    ? null
+    : !knowledge.installed
+      ? t("knowledge.switchNotInstalled")
+      : !knowledge.embed_model
+        ? t("knowledge.chooseModelFirst")
+        : null;
+  const busy = create.isPending || update.isPending || step !== null;
+
+  const submit = async () => {
+    if (!name.trim() || busy) return;
+    setError(null);
+    try {
+      const folder = await create.mutateAsync(name.trim());
+      const ids: string[] = [];
+      if (picked?.use.length) {
+        setStep({ done: 0, total: picked.use.length });
+        for (const [i, file] of picked.use.entries()) {
+          ids.push((await uploadDocument(file)).id);
+          setStep({ done: i + 1, total: picked.use.length });
+        }
+      }
+      if (goal.trim() || ids.length) {
+        await update.mutateAsync({ id: folder.id, instructions: goal.trim(), ...(ids.length ? { document_ids: ids } : { all_documents: true }) });
+      }
+      onCreated(folder.id);
+      onClose();
+    } catch (e) {
+      setError(errorMessage(t, e));
+      setStep(null);
+    }
+  };
+
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
       <DialogContent
-        title={t("projects.new")}
+        title={t("projects.createTitle")}
+        className="w-[min(560px,94vw)]"
         footer={
           <>
-            <Button onClick={onClose}>{t("common.cancel")}</Button>
-            <Button variant="primary" disabled={!name.trim() || create.isPending} onClick={submit}>
-              {t("projects.create")}
+            <Button disabled={busy} onClick={onClose}>
+              {t("common.cancel")}
+            </Button>
+            <Button variant="primary" disabled={!name.trim() || busy} onClick={() => void submit()}>
+              {step ? t("projects.adding", step) : t("projects.create")}
             </Button>
           </>
         }
       >
         <form
-          className="grid gap-2 px-[18px] py-3"
+          className="grid gap-3 px-[18px] py-3 text-[12.5px]"
           onSubmit={(e) => {
             e.preventDefault();
-            submit();
+            void submit();
           }}
         >
-          <Input autoFocus aria-label={t("projects.name")} placeholder={t("projects.name")} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
-          {create.isError && <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, create.error)}</p>}
+          <label className="grid gap-1">
+            <span className="text-[13px] font-semibold">{t("projects.whatLabel")}</span>
+            <Input autoFocus placeholder={t("projects.name")} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+          <label className="grid gap-1">
+            <span className="text-[13px] font-semibold">{t("projects.goalLabel")}</span>
+            <Textarea rows={4} placeholder={t("projects.goalPlaceholder")} maxLength={8000} value={goal} onChange={(e) => setGoal(e.target.value)} />
+            <span className="text-mute wrap-anywhere">{t("projects.goalHint")}</span>
+          </label>
+          <div className="grid justify-items-start gap-1">
+            <Button type="button" disabled={!!knowledgeWhy || busy} title={knowledgeWhy ?? undefined} onClick={() => folderInput.current?.click()}>
+              <FolderPlus aria-hidden className="size-4" />
+              {t("projects.useFolder")}
+            </Button>
+            <input
+              ref={folderInput}
+              type="file"
+              multiple
+              className="hidden"
+              aria-label={t("projects.useFolder")}
+              // the browser's folder picker: it lists the files, the app only gets their content
+              {...{ webkitdirectory: "", directory: "" }}
+              onChange={(e) => {
+                const files = Array.from(e.target.files ?? []);
+                e.target.value = "";
+                if (!files.length) return;
+                const top = (files[0].webkitRelativePath || files[0].name).split("/")[0];
+                setPicked({ folder: top, ...readableFiles(files) });
+              }}
+            />
+            <span className="text-mute wrap-anywhere">
+              {knowledgeWhy ??
+                (picked
+                  ? t("projects.folderPicked", { folder: picked.folder, count: picked.use.length, skipped: picked.skipped })
+                  : t("projects.useFolderHint"))}
+            </span>
+          </div>
+          {error && (
+            <p role="alert" className="text-rec wrap-anywhere">
+              {error}
+            </p>
+          )}
         </form>
       </DialogContent>
     </Dialog>
@@ -149,7 +238,9 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
     create.mutate(undefined, {
       onSuccess: async (c) => {
         try {
-          await api(`/api/chats/${c.id}`, { method: "PATCH", body: JSON.stringify({ folder_id: folder.id }) });
+          // a project with its own documents: its new chats search them
+          const docs = !!folder.document_ids?.length;
+          await api(`/api/chats/${c.id}`, { method: "PATCH", body: JSON.stringify({ folder_id: folder.id, ...(docs ? { use_knowledge: true } : {}) }) });
           void qc.invalidateQueries({ queryKey: ["chats"] });
           selectChat(c.id);
         } catch (e) {

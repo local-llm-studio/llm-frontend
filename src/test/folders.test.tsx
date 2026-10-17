@@ -66,16 +66,12 @@ describe("chat folders", () => {
     expect(within(folder).queryByText("In the folder")).toBeNull();
   });
 
-  it("a new folder starts in its name field, and Enter saves the name", async () => {
-    const calls = stub();
+  it("has no New folder button: projects are made on the Projects page", async () => {
+    stub();
     renderList();
     await screen.findByRole("region", { name: "Lao work" });
-    fireEvent.click(screen.getByRole("button", { name: "New folder" }));
-    const name = await screen.findByRole("textbox", { name: "Folder name" });
-    expect(calls.find((c) => c.url === "/api/folders" && c.method === "POST")?.body).toEqual({ name: "New folder" });
-    fireEvent.change(name, { target: { value: "Thai docs" } });
-    fireEvent.keyDown(name, { key: "Enter" });
-    await waitFor(() => expect(calls.find((c) => c.url === "/api/folders/f2")?.body).toEqual({ name: "Thai docs" }));
+    expect(screen.queryByRole("button", { name: "New folder" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Projects" })).toBeInTheDocument();
   });
 });
 

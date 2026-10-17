@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
-import { ProjectsPage } from "@/pages/ProjectsPage";
+import { ProjectsPage, readableFiles } from "@/pages/ProjectsPage";
 import { useUi } from "@/stores/ui";
 
 beforeAll(async () => {
@@ -67,8 +67,18 @@ describe("Projects page", () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: "New project" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Project name" }), { target: { value: "Farm" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "What are you working on?" }), { target: { value: "Farm" } });
+    fireEvent.change(screen.getByRole("textbox", { name: /What are you trying to achieve/ }), { target: { value: "Plan the rice harvest." } });
     fireEvent.click(screen.getByRole("button", { name: "Create" }));
-    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders" && c.method === "POST")).toBe(true));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f2" && c.method === "PATCH")).toBe(true));
+    expect(calls.find((c) => c.url === "/api/folders" && c.method === "POST")?.body).toBe(JSON.stringify({ name: "Farm" }));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f2")!.body!)).toEqual({ instructions: "Plan the rice harvest.", all_documents: true });
+  });
+
+  it("keeps only files Knowledge can read from a chosen folder", () => {
+    const f = (name: string) => new File(["x"], name);
+    const { use, skipped } = readableFiles([f("a.pdf"), f("b.DOCX"), f("c.exe"), f("d.png"), f("e.md")]);
+    expect(use.map((x) => x.name)).toEqual(["a.pdf", "b.DOCX", "e.md"]);
+    expect(skipped).toBe(2);
   });
 });

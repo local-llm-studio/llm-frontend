@@ -84,8 +84,8 @@
     "share": "Share",
     "exportJson": "Export as JSON",
     "exportMd": "Export as Markdown",
-    "moveTo": "Move to folder",
-    "noFolder": "Out of the folder"
+    "moveTo": "Move to project",
+    "noFolder": "Out of the project"
   },
   "search": {
     "results": "Search results",
@@ -2054,14 +2054,12 @@
     "PLUGIN_NOT_FOUND": "This plugin no longer exists."
   },
   "folders": {
-    "new": "New folder",
-    "newName": "New folder",
-    "nameLabel": "Folder name",
-    "menu": "Folder menu: {{name}}",
+    "nameLabel": "Project name",
+    "menu": "Project menu: {{name}}",
     "rename": "Rename",
-    "delete": "Delete folder",
-    "deleteHint": "The chats in it are kept; they move out of the folder.",
-    "empty": "No chats yet. Use “Move to folder” in a chat's menu."
+    "delete": "Delete project",
+    "deleteHint": "The chats in it are kept; they move out of the project.",
+    "empty": "No chats yet. Use “Move to project” in a chat's menu."
   },
   "bench": {
     "title": "Readiness test",
@@ -2178,7 +2176,7 @@
     "open": "Project settings…",
     "badge": "Project",
     "title": "Project: {{name}}",
-    "intro": "Every chat in this folder follows these instructions and searches these documents.",
+    "intro": "Every chat in this project follows these instructions and searches these documents.",
     "instructions": "Instructions for the project's chats",
     "instructionsPlaceholder": "e.g. You help with our rice farm in Vientiane. Answer in Lao, briefly.",
     "documents": "Documents its chats search",
@@ -2320,7 +2318,16 @@
     "chats_other": "{{count}} chats",
     "noChats": "No chats in this project yet.",
     "newChat": "New chat in this project",
-    "all": "All projects"
+    "all": "All projects",
+    "createTitle": "Create a project",
+    "whatLabel": "What are you working on?",
+    "goalLabel": "What are you trying to achieve?",
+    "goalPlaceholder": "Describe your project, goals, subject, how the AI should answer…",
+    "goalHint": "Every chat in the project follows this (you can change it later in Project settings).",
+    "useFolder": "Use a folder",
+    "useFolderHint": "Optional: the files of a folder on this PC (PDF, Word, Excel, PowerPoint, text) are copied into the project's documents, and its chats search them.",
+    "folderPicked": "{{folder}}: {{count}} files will be added ({{skipped}} other files are skipped).",
+    "adding": "Adding files {{done}}/{{total}}…"
   },
   "skills": {
     "intro": "A skill is a set of instructions for one kind of task. When a message fits a skill, the AI follows it. Type /name at the start of a message to use a skill yourself. Skills are text only: nothing in them runs.",

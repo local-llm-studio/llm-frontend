@@ -3959,16 +3959,6 @@
     "element": "label",
     "maxLength": 80
   },
-  "folders.new": {
-    "where": "Chat list (left column): button under the search box that makes a folder",
-    "element": "button",
-    "maxLength": 20
-  },
-  "folders.newName": {
-    "where": "Chat list: the name a new folder starts with (the user types over it)",
-    "element": "label",
-    "maxLength": 20
-  },
   "folders.rename": {
     "where": "Chat list: folder menu item",
     "element": "button",
@@ -6429,6 +6419,11 @@
     "element": "menuitem",
     "maxLength": 28
   },
+  "projects.adding": {
+    "where": "Create project dialog: the Create button while the folder's files are uploaded",
+    "element": "status",
+    "maxLength": 52
+  },
   "projects.all": {
     "where": "Project view: back link to the list of projects",
     "element": "link",
@@ -6444,10 +6439,35 @@
     "element": "button",
     "maxLength": 20
   },
+  "projects.createTitle": {
+    "where": "Create project dialog: title",
+    "element": "title",
+    "maxLength": 40
+  },
   "projects.empty": {
     "where": "Projects page: shown when there are no projects",
     "element": "label",
     "maxLength": 95
+  },
+  "projects.folderPicked": {
+    "where": "Create project dialog: what the chosen folder adds (types Knowledge cannot read, or over 200 files, are skipped)",
+    "element": "status",
+    "maxLength": 240
+  },
+  "projects.goalHint": {
+    "where": "Create project dialog: hint under the goal field",
+    "element": "description",
+    "maxLength": 136
+  },
+  "projects.goalLabel": {
+    "where": "Create project dialog: label of the goal field (becomes the project's instructions)",
+    "element": "label",
+    "maxLength": 80
+  },
+  "projects.goalPlaceholder": {
+    "where": "Create project dialog: placeholder of the goal field",
+    "element": "placeholder",
+    "maxLength": 103
   },
   "projects.intro": {
     "where": "Projects page: short explanation under the title",
@@ -6498,6 +6518,21 @@
     "where": "Chat list row that opens the Projects page, and that page's title",
     "element": "title",
     "maxLength": 40
+  },
+  "projects.useFolder": {
+    "where": "Create project dialog: button that picks a folder on this PC; its files become the project's documents",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projects.useFolderHint": {
+    "where": "Create project dialog: explanation under Use a folder",
+    "element": "description",
+    "maxLength": 236
+  },
+  "projects.whatLabel": {
+    "where": "Create project dialog: label of the name field",
+    "element": "label",
+    "maxLength": 80
   },
   "project.title": {
     "where": "Project settings dialog: title with the folder name",

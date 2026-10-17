@@ -1,9 +1,9 @@
-import { FolderKanban, FolderPlus, Ghost, Search, SquarePen } from "lucide-react";
+import { FolderKanban, Ghost, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
-import { useCreateFolder, useFolders } from "@/api/folders";
+import { useFolders } from "@/api/folders";
 import type { ChatSummary } from "@/api/types";
 import { IconButton } from "@/components/chat/IconButton";
 import { Input } from "@/components/ui/input";
@@ -38,10 +38,6 @@ export function ChatList() {
   const newChat = () => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
   const newTemporary = () => create.mutate({ temporary: true }, { onSuccess: (c) => selectChat(c.id) });
   const folders = useFolders();
-  const createFolder = useCreateFolder();
-  const [renamingFolder, setRenamingFolder] = useState<string | null>(null);
-  // a new folder starts with a default name, ready to be typed over
-  const newFolder = () => createFolder.mutate(t("folders.newName"), { onSuccess: (f) => setRenamingFolder(f.id) });
 
   const list = chats.data ?? [];
   const folderIds = new Set((folders.data ?? []).map((f) => f.id));
@@ -135,15 +131,6 @@ export function ChatList() {
           <FolderKanban aria-hidden className="size-4 text-mute" />
           {t("projects.title")}
         </button>
-        <button
-          type="button"
-          onClick={newFolder}
-          disabled={createFolder.isPending}
-          className="flex items-center gap-2 rounded-md px-1.5 py-1 text-left font-medium hover:bg-acc-soft/60 disabled:opacity-45"
-        >
-          <FolderPlus aria-hidden className="size-4 text-mute" />
-          {t("folders.new")}
-        </button>
         {notice && (
           <p role="status" className="text-[12.5px] wrap-anywhere">
             {notice}
@@ -170,8 +157,8 @@ export function ChatList() {
             folder={f}
             chats={list.filter((c) => c.folder_id === f.id)}
             row={row}
-            renaming={renamingFolder === f.id}
-            onRenamed={() => setRenamingFolder(null)}
+            renaming={false}
+            onRenamed={() => {}}
           />
         ))}
         {section("pinned", t("chatList.groups.pinned"), pinned)}
