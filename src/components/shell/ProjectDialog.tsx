@@ -5,7 +5,7 @@ import { useDocuments } from "@/api/knowledge";
 import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/input";
+import { Input, Textarea } from "@/components/ui/input";
 
 /** A chat folder as a project (Phase 11 item 86): instructions for all its chats, and the
  * Knowledge documents its chats search when "Use my documents" is on. */
@@ -16,10 +16,16 @@ export function ProjectDialog({ folder, onClose }: { folder: ChatFolder; onClose
   const [instructions, setInstructions] = useState(folder.instructions ?? "");
   const [all, setAll] = useState(folder.document_ids == null);
   const [chosen, setChosen] = useState<string[]>(folder.document_ids ?? []);
+  const [root, setRoot] = useState(folder.root_path ?? "");
 
   const save = () =>
     update.mutate(
-      { id: folder.id, instructions, ...(all ? { all_documents: true } : { document_ids: chosen }) },
+      {
+        id: folder.id,
+        instructions,
+        ...(all ? { all_documents: true } : { document_ids: chosen }),
+        ...(root.trim() !== (folder.root_path ?? "") ? { root_path: root.trim() } : {}),
+      },
       { onSuccess: onClose },
     );
 
@@ -78,6 +84,12 @@ export function ProjectDialog({ folder, onClose }: { folder: ChatFolder; onClose
             )}
             <span className="text-mute wrap-anywhere">{t("project.documentsHint")}</span>
           </fieldset>
+          {/* Phase 13 (T-20): a live folder for Agent mode, checked like the Agent's allowed folders */}
+          <label className="grid gap-1">
+            <span className="font-semibold">{t("project.folder")}</span>
+            <Input placeholder={t("project.folderPlaceholder")} value={root} maxLength={1000} onChange={(e) => setRoot(e.target.value)} />
+            <span className="text-mute wrap-anywhere">{t("project.folderHint")}</span>
+          </label>
           {update.isError && (
             <p role="alert" className="text-rec wrap-anywhere">
               {errorMessage(t, update.error)}

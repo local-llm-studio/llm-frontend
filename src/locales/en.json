@@ -2185,7 +2185,10 @@
     "allDocuments": "All my documents",
     "someDocuments": "Only these:",
     "noDocuments": "No documents yet (Knowledge page).",
-    "documentsHint": "Used when \"Use my documents\" is on in a chat."
+    "documentsHint": "Used when \"Use my documents\" is on in a chat.",
+    "folder": "Project folder on this PC (Agent mode)",
+    "folderPlaceholder": "e.g. E:\\Work\\Farm (empty: none)",
+    "folderHint": "In this project's chats with Agent mode on, the AI can read the files there when it needs them (always up to date). Changing or deleting a file always asks you first. Protected folders and drive roots are refused."
   },
   "download": {
     "menu": "Download",

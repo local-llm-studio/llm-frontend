@@ -10,6 +10,8 @@ export interface ChatFolder {
   instructions?: string;
   /** the Knowledge documents its chats search; null: all of them */
   document_ids?: string[] | null;
+  /** Phase 13 (T-20): a folder on this PC its Agent-mode chats may read (and, with approval, change) */
+  root_path?: string | null;
 }
 
 export function useFolders() {
@@ -36,7 +38,17 @@ export function useRenameFolder() {
 export function useUpdateProject() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...body }: { id: string; instructions: string; document_ids?: string[]; all_documents?: boolean }) =>
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      instructions: string;
+      document_ids?: string[];
+      all_documents?: boolean;
+      /** "" removes it */
+      root_path?: string;
+    }) =>
       api<ChatFolder>(`/api/folders/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["folders"] }),
   });

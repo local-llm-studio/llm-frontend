@@ -6404,6 +6404,21 @@
     "element": "description",
     "maxLength": 120
   },
+  "project.folder": {
+    "where": "Project settings: field for a folder path its Agent-mode chats may use",
+    "element": "label",
+    "maxLength": 61
+  },
+  "project.folderHint": {
+    "where": "Project settings: what the project folder does (threat model T-20)",
+    "element": "description",
+    "maxLength": 341
+  },
+  "project.folderPlaceholder": {
+    "where": "Project settings: placeholder of the folder path",
+    "element": "placeholder",
+    "maxLength": 80
+  },
   "project.instructions": {
     "where": "Project settings dialog: label of the instructions field",
     "element": "label",

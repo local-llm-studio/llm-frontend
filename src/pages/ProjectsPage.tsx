@@ -269,6 +269,14 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
       <div className="rounded-lg border border-line bg-panel p-3 text-[12.5px]">
         <h3 className="mb-1 font-semibold">{t("project.instructions")}</h3>
         <p className="whitespace-pre-wrap text-mute wrap-anywhere">{folder.instructions?.trim() || t("projects.noInstructions")}</p>
+        {folder.root_path && (
+          <p className="mt-2 flex items-center gap-1.5 text-mute wrap-anywhere">
+            <FolderOpen aria-hidden className="size-4 shrink-0" />
+            <span>
+              <span className="font-semibold text-ink">{t("project.folder")}:</span> <span className="font-mono">{folder.root_path}</span>
+            </span>
+          </p>
+        )}
       </div>
       {(error || create.isError) && (
         <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">

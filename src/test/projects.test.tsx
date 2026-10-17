@@ -81,4 +81,15 @@ describe("Projects page", () => {
     expect(use.map((x) => x.name)).toEqual(["a.pdf", "b.DOCX", "e.md"]);
     expect(skipped).toBe(2);
   });
+
+  it("sets the project folder in Project settings and shows it", async () => {
+    const calls = stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Project settings…" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /Project folder on this PC/ }), { target: { value: "E:/Work/Farm" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toMatchObject({ root_path: "E:/Work/Farm" });
+  });
 });
