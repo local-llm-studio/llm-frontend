@@ -31,7 +31,12 @@ function MicIcon({ state, paused }: { state: string; paused: boolean }) {
  */
 export function MicButton({ onTranscript, className }: { onTranscript: (text: string, autoSend: boolean) => void; className?: string }) {
   const { t } = useTranslation();
-  const { mic, mode: activeMode, needsGesture, paused, speaking, handsFreeStopped, toggleMic, stopMic, conversation } = useVoice();
+  const voice = useVoice();
+  const { mode: activeMode, paused, speaking, handsFreeStopped, toggleMic, stopMic, conversation } = voice;
+  // listening for the wake phrase shows only on the status bar: the button stays as it is
+  const wake = activeMode === "wake";
+  const mic = wake ? "idle" : voice.mic;
+  const needsGesture = wake ? false : voice.needsGesture;
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;

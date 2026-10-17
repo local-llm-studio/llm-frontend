@@ -89,3 +89,36 @@ describe("listening for the wake phrase", () => {
     expect(started).toEqual([]);
   });
 });
+
+describe("the mic button while the wake phrase is listened for", () => {
+  it("looks as usual (only the status bar shows it) and a press still records", async () => {
+    const { default: i18n } = await import("@/i18n");
+    await i18n.changeLanguage("en");
+    const { MicButton } = await import("@/components/voice/VoiceControls");
+    const { fireEvent, screen } = await import("@testing-library/react");
+    const asked: MicOptions[] = [];
+    act(() =>
+      useVoice.setState({
+        mic: "listening",
+        mode: "wake",
+        needsGesture: true,
+        conversation: false,
+        toggleMic: async (opts) => {
+          asked.push(opts);
+        },
+      }),
+    );
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ values: { "voice.mic_mode": "press" } }))));
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MicButton onTranscript={() => {}} />
+      </QueryClientProvider>,
+    );
+    const button = screen.getByRole("button", { name: "Speak" });
+    expect(button).toHaveAttribute("data-state", "idle");
+    expect(button).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(button);
+    expect(asked[0].mode).toBe("press");
+    vi.unstubAllGlobals();
+  });
+});
