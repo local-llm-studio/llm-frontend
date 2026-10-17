@@ -39,6 +39,13 @@ describe("prompt library (Phase 12 item 95)", () => {
     expect(screen.getByText(/No saved prompts yet/)).toBeInTheDocument();
   });
 
+  it("closes with the x in its header", () => {
+    const onClose = vi.fn();
+    render(<PromptPicker items={LIB} total={2} active={0} onPick={vi.fn()} onClose={onClose} />);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalled();
+  });
+
   it("adds a prompt in Settings", async () => {
     const bodies: unknown[] = [];
     vi.stubGlobal(

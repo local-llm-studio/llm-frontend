@@ -1308,6 +1308,7 @@
   "prompts.noMatch": "P2",
   "prompts.none": "P2",
   "prompts.open": "P2",
+  "prompts.pickerHint": "P2",
   "prompts.text": "P2",
   "prompts.textPlaceholder": "P2",
   "prompts.title": "P2",

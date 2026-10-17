@@ -6544,6 +6544,11 @@
     "element": "button",
     "maxLength": 23
   },
+  "prompts.pickerHint": {
+    "where": "Message box: key hint at the top of the skills and prompts list",
+    "element": "label",
+    "maxLength": 120
+  },
   "prompts.text": {
     "where": "Settings > General: field for the text of a saved prompt (screen-reader name)",
     "element": "label",

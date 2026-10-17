@@ -2213,7 +2213,8 @@
     "edit": "Edit",
     "name": "Name",
     "text": "Prompt",
-    "textPlaceholder": "e.g. Translate the text below into Lao, keeping names as they are:"
+    "textPlaceholder": "e.g. Translate the text below into Lao, keeping names as they are:",
+    "pickerHint": "↑↓ choose · Enter put in · Esc close"
   },
   "connectors": {
     "title": "Connectors",

@@ -64,6 +64,9 @@ export function ChatPage() {
   const imageStatus = useImageStatus().data;
   const makeImage = useMakeImage(chatId);
   const [picker, setPicker] = useState({ query: "", active: 0 }); // the chosen row, for this query
+  // the "/" list was closed (Esc, x, a click outside) for this text; it opens again when it changes
+  const [dismissedFor, setDismissedFor] = useState<string | null>(null);
+  const pickerBox = useRef<HTMLDivElement>(null);
   // The text came (partly) from speech: Agent mode treats such turns more strictly.
   const [fromVoice, setFromVoice] = useState(false);
   const files = useComposerFiles();
@@ -92,7 +95,7 @@ export function ChatPage() {
   // Phase 13: "/name " with a skill's name closes the list; the message then uses that skill
   const skills = usableSkills(useSkills(draft.startsWith("/") || promptsOpen).data ?? []);
   const slash = skillCommand(draft, new Set(skills.map((s) => s.name))) ? null : slashQuery(draft);
-  const pickerOpen = slash !== null || promptsOpen;
+  const pickerOpen = (slash !== null && dismissedFor !== draft) || promptsOpen;
   const savedPrompts = usePrompts(pickerOpen).data ?? [];
   const pickerItems = makePickerItems(skills, savedPrompts, slash ?? "").slice(0, PICKER_ROWS);
   const pickerActive = picker.query === (slash ?? "") ? Math.min(picker.active, Math.max(pickerItems.length - 1, 0)) : 0;
@@ -103,8 +106,17 @@ export function ChatPage() {
   };
   const closePicker = () => {
     setPromptsOpen(false);
-    if (slash !== null) setDraft("");
+    if (slash !== null) setDismissedFor(draft); // keeps what was typed
   };
+  // a click anywhere outside the list and the message box closes the list
+  useEffect(() => {
+    if (!pickerOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!pickerBox.current?.contains(e.target as Node)) closePicker();
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  });
 
   // A temporary chat is deleted as soon as another chat is opened (Phase 12 item 94).
   const temporaryOpen = useRef<string | null>(null);
@@ -398,7 +410,10 @@ export function ChatPage() {
         )}
         {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
         <div className="relative grid gap-1.5">
-          {pickerOpen && <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} />}
+          <div ref={pickerBox} className="relative grid">
+          {pickerOpen && (
+            <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} onClose={closePicker} />
+          )}
           <Textarea
             ref={composer}
             rows={1}
@@ -441,13 +456,18 @@ export function ChatPage() {
               }
             }}
           />
+          </div>
           {/* Phase 13: one "+" menu instead of a row of buttons (like Claude) */}
           <div className="flex flex-wrap items-center gap-1.5">
             {data && (
               <ComposerMenu
                 chat={data}
                 onFiles={files.add}
-                onPrompts={() => setPromptsOpen(true)}
+                onPrompts={() => {
+                  setPromptsOpen(true);
+                  // the list's keys (Up/Down/Enter/Esc) work from the message box
+                  requestAnimationFrame(() => composer.current?.focus());
+                }}
                 research={research}
                 onResearch={setResearch}
                 imageMode={imageStatus?.engine && imageStatus.models.length ? imageMode : null}

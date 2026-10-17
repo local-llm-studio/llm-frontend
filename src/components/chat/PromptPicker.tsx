@@ -1,6 +1,7 @@
 // The prompt library in the message box (Phase 12 item 95): typing "/" at the start opens a list
 // filtered by what follows; Up/Down choose, Enter or a click puts the prompt in the box. The
 // message box keeps the chosen row (pickerKey below); this only draws the list.
+import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { SavedPrompt } from "@/api/prompts";
 import type { Skill } from "@/api/skills";
@@ -47,12 +48,15 @@ export function PromptPicker({
   total,
   active,
   onPick,
+  onClose,
 }: {
   items: PickerItem[];
   /** how many prompts are saved (to tell "none yet" from "no match") */
   total: number;
   active: number;
   onPick: (p: PickerItem) => void;
+  /** the x in the list's header (Esc and a click outside close it too) */
+  onClose?: () => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -61,6 +65,21 @@ export function PromptPicker({
       aria-label={t("prompts.title")}
       className="absolute right-0 bottom-full left-0 z-20 mb-1 max-h-64 overflow-auto rounded-md border border-line bg-panel p-1 shadow-lg"
     >
+      {onClose && (
+        <div className="sticky top-0 z-10 flex items-center justify-between bg-panel px-2 py-1 text-xs text-mute">
+          <span>{t("prompts.pickerHint")}</span>
+          <button
+            type="button"
+            aria-label={t("common.close")}
+            title={t("common.close")}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={onClose}
+            className="rounded p-0.5 hover:bg-acc-soft hover:text-ink"
+          >
+            <X aria-hidden className="size-4" />
+          </button>
+        </div>
+      )}
       {items.length === 0 ? (
         <p className="px-2 py-1.5 text-[12.5px] text-mute">{total ? t("prompts.noMatch") : t("prompts.none")}</p>
       ) : (
