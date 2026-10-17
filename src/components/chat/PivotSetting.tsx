@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { useUpdateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import { useDownloadTranslator, useTranslateStatus } from "@/api/translate";
@@ -36,9 +37,10 @@ export function PivotSetting({ chat }: { chat: ChatDetail }) {
       </label>
       {chat.pivot_lang && <span className="text-warn">{t("pivot.warning")}</span>}
       {s && !s.installed && (
-        <span className="text-mute wrap-anywhere">
-          {t("pivot.notInstalled")} <code className="select-all">{s.install_command}</code>
-        </span>
+        <div className="grid gap-1">
+          <span className="text-mute wrap-anywhere">{t("pivot.notInstalledShort")}</span>
+          <ExtraInstall name="translate" command={s.install_command} />
+        </div>
       )}
       {s?.installed && !s.downloaded && dl?.state !== "running" && (
         <div className="grid gap-1">

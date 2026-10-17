@@ -3610,7 +3610,7 @@
     "maxLength": 240
   },
   "errors.VOICE_EXTRA_MISSING": {
-    "where": "Error banners and messages",
+    "where": "Error: speaking or reading aloud needs the speech extra (an Install button follows)",
     "element": "error",
     "maxLength": 240
   },
@@ -4240,8 +4240,8 @@
     "maxLength": 42
   },
   "knowledge.notInstalledBody": {
-    "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
-    "element": "message",
+    "where": "Knowledge page: the rag extra is not installed (an Install button follows)",
+    "element": "description",
     "maxLength": 240
   },
   "knowledge.part": {
@@ -6389,6 +6389,11 @@
     "element": "label",
     "maxLength": 69
   },
+  "pivot.notInstalledShort": {
+    "where": "Chat panel, Lao through another language: the translation extra is missing (an Install button follows)",
+    "element": "status",
+    "maxLength": 53
+  },
   "pivot.off": {
     "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
     "element": "label",
@@ -7653,6 +7658,11 @@
     "where": "Settings > General: explanation next to the web search default checkbox",
     "element": "description",
     "maxLength": 271
+  },
+  "setup.byCommand": {
+    "where": "Install button of an optional part: a fold with the pip command for experts",
+    "element": "label",
+    "maxLength": 40
   },
   "setup.confirm": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
@@ -9278,6 +9288,11 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 20
+  },
+  "voice.notInstalled": {
+    "where": "Settings › Voice: the speech extra is not installed (an Install button follows)",
+    "element": "description",
+    "maxLength": 253
   },
   "voice.notLoaded": {
     "where": "Chat page voice controls / Settings > Voice",

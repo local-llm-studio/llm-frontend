@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
 import { useVoiceStatus } from "@/api/voice";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
@@ -25,9 +26,10 @@ export function VoiceCard() {
       <CardTitle className="col-span-full">{t("voice.title")}</CardTitle>
       <SpeakerChoice />
       {voice && !w?.installed && (
-        <p className="col-span-full wrap-anywhere">
-          {t("errors.VOICE_EXTRA_MISSING")} <code className="rounded bg-acc-soft px-1">pip install -e ".[voice]"</code>
-        </p>
+        <div className="col-span-full grid gap-1">
+          <p className="wrap-anywhere">{t("voice.notInstalled")}</p>
+          <ExtraInstall name="voice" />
+        </div>
       )}
 
       <label htmlFor="v-size" className="wrap-anywhere">

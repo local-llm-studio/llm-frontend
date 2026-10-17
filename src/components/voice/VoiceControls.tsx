@@ -10,6 +10,7 @@ import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useStream } from "@/stores/stream";
 import { type MicMode, useVoice } from "@/stores/voice";
+import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { ModelDownload } from "./ModelDownload";
 import { VoiceErrorText } from "./VoiceErrorText";
 
@@ -321,6 +322,16 @@ export function VoiceBanner() {
       {t("common.dismiss")}
     </Button>
   );
+  if (error.code === "VOICE_EXTRA_MISSING" || error.code === "TTS_UROMAN_REQUIRED")
+    // the app installs the speech parts itself (its own Python); the command is there for experts
+    return (
+      <ErrorBanner tone="info" actions={dismiss}>
+        <VoiceErrorText error={error} hideCommand />
+        <div className="mt-1.5">
+          <ExtraInstall name="voice" command={typeof error.params.command === "string" ? error.params.command : undefined} />
+        </div>
+      </ErrorBanner>
+    );
   return (
     <ErrorBanner
       tone={error.code === "VOICE_MODEL_MISSING" ? "info" : "error"}

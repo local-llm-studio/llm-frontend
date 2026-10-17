@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { errorMessage, errorText } from "@/api/client";
 import {
   ACCEPT,
@@ -18,7 +19,6 @@ import {
 import { useProviders } from "@/api/chats";
 import { type SettingsValues, useUpdateSettings } from "@/api/settings";
 import type { ProviderName } from "@/api/types";
-import { CopyButton } from "@/components/chat/CopyButton";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
@@ -63,10 +63,7 @@ function NotInstalled({ status }: { status: KnowledgeStatus }) {
     <Card className="grid gap-2">
       <CardTitle>{t("knowledge.notInstalled")}</CardTitle>
       <p className="text-[12.5px] wrap-anywhere">{t("knowledge.notInstalledBody")}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <code className="rounded bg-acc-soft px-2 py-1 text-[12.5px] break-all">{status.install_command}</code>
-        <CopyButton text={status.install_command} />
-      </div>
+      <ExtraInstall name="rag" command={status.install_command} />
       <p className="text-[12.5px] text-mute">{t("knowledge.restartAfterInstall")}</p>
     </Card>
   );

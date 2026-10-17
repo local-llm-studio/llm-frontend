@@ -440,7 +440,8 @@
       "engine": "The voice engine failed; the backend's log has the details.",
       "not_ready": "The voice is not ready to use. Check it on the Voices page.",
       "other": "See the Voices page."
-    }
+    },
+    "notInstalled": "The speech parts (speech to text) are not installed yet. Install them here; it takes a few minutes, then restart the app if Speak still says they are missing."
   },
   "dataFolder": {
     "change": "Change folder",
@@ -573,7 +574,7 @@
     "title": "Knowledge",
     "intro": "Add your own documents (PDF, Word, text). They are split into parts and indexed with a local embedding model; in a chat with \"Use my documents\" on, the parts that match the question are given to the model, and the answer lists them as sources. Everything stays on this PC.",
     "notInstalled": "Knowledge is not installed",
-    "notInstalledBody": "This optional feature needs a few extra Python packages (sqlite-vec, pypdf, defusedxml). Run this command, then restart the app:",
+    "notInstalledBody": "Searching your documents needs a small extra part (about 10 MB). Install it here.",
     "restartAfterInstall": "After installing, close and start the app again.",
     "embedding": "Embedding model",
     "embedModel": "Model",
@@ -983,7 +984,8 @@
     "translatingQuestion": "Translating the question…",
     "translatingAnswer": "Translating the answer to Lao…",
     "showPivot": "Show what the model saw ({{lang}})",
-    "showLao": "Show the Lao text"
+    "showLao": "Show the Lao text",
+    "notInstalledShort": "Translation is not installed yet."
   },
   "desktop": {
     "title": "Desktop app",
@@ -1028,7 +1030,8 @@
       "error": "The installation failed; see the messages below."
     },
     "later": "You can do all of this later in Settings.",
-    "done": "Start"
+    "done": "Start",
+    "byCommand": "Or install it by command"
   },
   "updates": {
     "title": "Updates",
@@ -1801,7 +1804,7 @@
     "IMPORT_TOO_LARGE": "This file is too large to import.",
     "NOTHING_SELECTED": "Select at least one message to share.",
     "INVALID_FORMAT": "This file format is not supported.",
-    "VOICE_EXTRA_MISSING": "Speech features are not installed. Run this in llm-backend, then restart the app:",
+    "VOICE_EXTRA_MISSING": "Speech features are not installed yet.",
     "VOICE_MODEL_MISSING": "The speech model is not downloaded yet.",
     "MIC_DENIED": "The microphone is blocked. Allow microphone access for this app, then press Speak again.",
     "MIC_NOT_FOUND": "No microphone was found. Connect one, then press Speak again.",
@@ -1811,7 +1814,7 @@
     "TRANSCRIBE_FAILED": "Speech could not be turned into text. Try again, or choose a smaller speech recognition size in Settings.",
     "TTS_FAILED": "The reply could not be read aloud. Try again.",
     "TTS_EMPTY": "There is no text to read aloud.",
-    "TTS_UROMAN_REQUIRED": "The Lao voice needs the uroman package. Run \"pip install uroman\" in llm-backend, then restart the app.",
+    "TTS_UROMAN_REQUIRED": "The Lao voice needs one more speech package (uroman). Install the speech parts below, then restart the app.",
     "TTS_NO_VOICE": "No {{language}} voice is installed in Windows. Add one in Settings > Time & language > Speech.",
     "DOWNLOAD_FAILED": "The download failed. Check the internet connection, then try again.",
     "DISK_SPACE_LOW": "Not enough free disk space for this download.",

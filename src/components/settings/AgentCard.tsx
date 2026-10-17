@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { type AgentSettings, useAgent, useUpdateAgent } from "@/api/agent";
 import { errorMessage } from "@/api/client";
 import { TierPill } from "@/components/agent/parts";
@@ -275,7 +276,7 @@ export function AgentCard() {
         <Row label={t("agent.tools.delete")}>
           <div className="grid gap-1 text-[12.5px]">
             <span className="text-warn">{t("agent.extraMissing")}</span>
-            <code className="text-xs select-all wrap-anywhere">{data.extra.install_command}</code>
+            <ExtraInstall name="agent" command={data.extra.install_command} />
           </div>
         </Row>
       )}
