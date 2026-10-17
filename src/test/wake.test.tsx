@@ -9,6 +9,8 @@ describe("wake phrase", () => {
   it("matches the phrase at the start, also when Hey comes out in Thai or Lao", () => {
     for (const said of ["Hey", "hey!", "Hey, what's up", "เฮ้", "เฮ้ ช่วยหน่อย", "ເຮ້", "ເຮ້ ສະບາຍດີ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     for (const said of ["hello", "they said", "okay hey", ""]) expect(wakeMatch(said, "Hey"), said).toBe(false);
+    // the speech model often writes a short "hey" as "Hi"
+    for (const said of ["Hi.", "ไฮ", "ໄຮ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     expect(wakeMatch("Hey Studio, open", "Hey Studio")).toBe(true);
     expect(wakeMatch("เฮ้ studio", "Hey Studio")).toBe(true);
     expect(wakeMatch("hey there", "Hey Studio")).toBe(false);
@@ -74,8 +76,9 @@ describe("listening for the wake phrase", () => {
     await waitFor(() => expect(started).toHaveLength(1));
     expect(started[0].mode).toBe("wake");
     expect(started[0].idleMinutes).toBe(0);
-    started[0].onText("what time is it"); // not the phrase: nothing
+    act(() => started[0].onText("what time is it")); // not the phrase: shown briefly, nothing else
     expect(useVoice.getState().startConversation).not.toHaveBeenCalled();
+    expect(useVoice.getState().wakeHeard?.text).toBe("what time is it");
     await act(async () => started[0].onText("Hey"));
     await waitFor(() => expect(useVoice.getState().startConversation).toHaveBeenCalled());
     expect(useVoice.getState().speak).toHaveBeenCalledWith("ສະບາຍດີ");

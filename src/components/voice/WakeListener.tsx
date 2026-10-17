@@ -12,7 +12,7 @@ import { useUi } from "@/stores/ui";
 import { useVoice } from "@/stores/voice";
 
 /** How the speech model may write the English "hey" in Thai or Lao script. */
-const HEY_SPELLINGS = ["hey", "hay", "hei", "เฮ้", "เฮ", "เฮย์", "เฮย", "ເຮ້", "ເຮ", "ເຮີ"];
+const HEY_SPELLINGS = ["hey", "hay", "hei", "hi", "hai", "เฮ้", "เฮ", "เฮย์", "เฮย", "ไฮ", "ເຮ້", "ເຮ", "ເຮີ", "ໄຮ"];
 
 const normalize = (s: string) =>
   s
@@ -99,7 +99,10 @@ export function WakeListener() {
         lang: "auto", // a wake phrase may be in any language
         sensitivity: live.current.values?.["voice.mic_sensitivity"] ?? "medium",
         onText: (text) => {
-          if (wakeMatch(text, live.current.phrase)) void wake();
+          if (wakeMatch(text, live.current.phrase)) {
+            useVoice.setState({ wakeHeard: null });
+            void wake();
+          } else useVoice.setState({ wakeHeard: { text: text.slice(0, 40), at: Date.now() } });
         },
         isBusy: () => useStream.getState().controller !== null,
         idleMinutes: 0, // runs while the app runs; the switch turns it off

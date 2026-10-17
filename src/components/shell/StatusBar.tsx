@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Mic } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/api/client";
 import { useTraining } from "@/api/myai";
@@ -11,6 +12,8 @@ import { cn } from "@/lib/utils";
 import { ResourceReadouts } from "./ResourceReadouts";
 import { useUi } from "@/stores/ui";
 import { useVoice } from "@/stores/voice";
+
+const WAKE_HEARD_MS = 6000;
 
 function Dot({ tone }: { tone: "ok" | "down" | "pending" }) {
   return (
@@ -39,13 +42,21 @@ function WorkChips() {
   const voice = useVoice();
   const wakeListening = voice.mode === "wake" && voice.mic !== "idle";
   const wakePhrase = useSettings().data?.values["voice.wake_phrase"] || "Hey";
+  // what it heard instead of the phrase, for a few seconds (so you can tell it hears you)
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!voice.wakeHeard) return;
+    const timer = setTimeout(() => setNow(Date.now()), WAKE_HEARD_MS + 50);
+    return () => clearTimeout(timer);
+  }, [voice.wakeHeard]);
+  const heard = voice.wakeHeard && Math.max(now, voice.wakeHeard.at) - voice.wakeHeard.at < WAKE_HEARD_MS ? voice.wakeHeard.text : null;
   return (
     <>
       {wakeListening && (
         // rule V-1: always visible while the mic listens for the wake phrase
         <span className="flex items-center gap-1 rounded-sm bg-white/10 px-1.5" title={t("status.wakeHint")}>
           <Mic aria-hidden className="size-3" />
-          {t("status.wake", { phrase: wakePhrase })}
+          {heard ? t("status.wakeHeard", { text: heard }) : t("status.wake", { phrase: wakePhrase })}
         </span>
       )}
       {downloading > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.downloading", { count: downloading })}</span>}

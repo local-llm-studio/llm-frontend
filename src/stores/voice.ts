@@ -24,6 +24,8 @@ export const MIN_UTTERANCE_MS = 400;
 /** Wake listening transcribes only short utterances (a wake phrase is short); longer speech is
  * dropped without being transcribed. */
 export const WAKE_MAX_SPEECH_MS = 3500;
+/** "Hey" said once is often shorter than MIN_UTTERANCE_MS: wake listening keeps shorter sounds. */
+export const WAKE_MIN_SPEECH_MS = 150;
 
 /**
  * A transcript that is not real speech: broken characters (U+FFFD), or one letter repeated many
@@ -71,6 +73,9 @@ interface VoiceState {
   idleStopped: number | null;
   /** The last utterance came out garbled and was not sent (when, for the "say it again" note). */
   unclearAt: number | null;
+  /** Wake listening: the last short utterance that was not the phrase, shown briefly on the status
+   * bar so you can tell it hears you (never saved). */
+  wakeHeard: { text: string; at: number } | null;
   /** The chosen voice was not used for the last reading; the default one read it (why: a kind). */
   fellBack: string | null;
   error: ApiError | null;
@@ -272,7 +277,8 @@ export const useVoice = create<VoiceState>((set, get) => {
       onSilence: (speechMs) => {
         // Too short to be a sentence (a cough, a bump): drop it and keep listening. Wake
         // listening also drops anything longer than a wake phrase, untranscribed.
-        if (speechMs < MIN_UTTERANCE_MS || (opts.mode === "wake" && speechMs > WAKE_MAX_SPEECH_MS)) {
+        const min = opts.mode === "wake" ? WAKE_MIN_SPEECH_MS : MIN_UTTERANCE_MS;
+        if (speechMs < min || (opts.mode === "wake" && speechMs > WAKE_MAX_SPEECH_MS)) {
           discardRecorder();
           set({ mic: "listening" });
         } else cut();
@@ -316,6 +322,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     handsFreeStopped: false,
     idleStopped: null,
     unclearAt: null,
+    wakeHeard: null,
     fellBack: null,
     error: null,
     speaking: false,

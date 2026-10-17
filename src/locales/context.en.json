@@ -8284,6 +8284,11 @@
     "element": "status",
     "maxLength": 42
   },
+  "status.wakeHeard": {
+    "where": "Status bar, wake listening: for a few seconds, what it heard instead of the wake phrase (shown only, never saved)",
+    "element": "status",
+    "maxLength": 28
+  },
   "status.wakeHint": {
     "where": "Status bar: tooltip of the wake listening chip",
     "element": "tooltip",

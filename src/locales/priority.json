@@ -1656,6 +1656,7 @@
   "status.voice": "P1",
   "status.vram": "P1",
   "status.wake": "P1",
+  "status.wakeHeard": "P1",
   "status.wakeHint": "P1",
   "system.copySpecs": "P3",
   "system.coresThreads": "P3",

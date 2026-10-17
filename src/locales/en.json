@@ -266,7 +266,8 @@
     "agentAuto": "AGENT AUTO",
     "agentAutoHint": "Agent mode with Auto mode is on for this chat: the model reads and opens things without asking.",
     "wake": "Listening for \"{{phrase}}\"",
-    "wakeHint": "The microphone is on for the wake phrase only; nothing is saved. Turn it off in Settings › Voice."
+    "wakeHint": "The microphone is on for the wake phrase only; nothing is saved. Turn it off in Settings › Voice.",
+    "wakeHeard": "Heard: \"{{text}}\""
   },
   "settings": {
     "title": "Settings",
