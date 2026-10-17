@@ -414,7 +414,7 @@ export function ChatPage() {
           {pickerOpen && (
             <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} onClose={closePicker} />
           )}
-          <div className="flex items-end gap-1 rounded-[24px] border border-line bg-panel px-2 py-1.5 focus-within:border-acc">
+          <div className="flex items-end gap-1 rounded-md border border-line bg-panel px-2 py-1.5 focus-within:border-acc">
             {data && (
               <ComposerMenu
                 chat={data}
@@ -474,11 +474,11 @@ export function ChatPage() {
               }}
             />
             {data && <ThinkButton chat={data} />}
-            <MicButton onTranscript={onTranscript} className="rounded-full border-0" />
+            <MicButton onTranscript={onTranscript} className="border-0" />
             {streamingHere ? (
               // in the send button's place: a square stop icon
               <Button
-                className="size-9 shrink-0 rounded-full p-0"
+                className="size-9 shrink-0 p-0"
                 aria-label={t("message.stop")}
                 title={t("message.stop")}
                 onClick={() => void stream.stop()}
@@ -487,7 +487,7 @@ export function ChatPage() {
               </Button>
             ) : (
               <Button
-                className="size-9 shrink-0 rounded-full p-0"
+                className="size-9 shrink-0 p-0"
                 variant="primary"
                 aria-label={t("composer.send")}
                 title={t("composer.send")}

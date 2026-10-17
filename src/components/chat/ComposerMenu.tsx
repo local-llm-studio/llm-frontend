@@ -161,7 +161,7 @@ export function ThinkButton({ chat }: { chat: ChatDetail }) {
         delete rest.think;
         update.mutate({ params: thinks ? { ...rest, think: "off" } : rest });
       }}
-      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] text-mute hover:bg-acc-soft hover:text-ink aria-pressed:text-acc"
+      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md px-2.5 text-[13px] text-mute hover:bg-acc-soft hover:text-ink aria-pressed:text-acc"
     >
       <Brain aria-hidden className="size-4" />
       {t("composer.thinkShort")}
