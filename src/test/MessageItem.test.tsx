@@ -58,9 +58,7 @@ describe("assistant message", () => {
   it("shows provider, model, duration and tokens/sec", () => {
     renderItem({ content: "Hello" });
     expect(screen.getByText("Hello")).toBeInTheDocument();
-    expect(screen.queryByText("41 tok/s")).toBeNull(); // not on the row any more
-    openMore();
-    expect(screen.getByText(/^Ollama/)).toBeInTheDocument();
+    expect(screen.getByText("Ollama")).toBeInTheDocument();
     expect(screen.getByText("3.2 s")).toBeInTheDocument();
     expect(screen.getByText("41 tok/s")).toBeInTheDocument();
   });
@@ -140,7 +138,6 @@ describe("assistant message", () => {
 
   it("shows the wait before the first token and the prompt size, with what they mean", () => {
     renderItem({ content: "Answer", first_token_ms: 16200, prompt_tokens: 1816 });
-    openMore();
     expect(screen.getByText("first token 16.2 s")).toHaveAttribute("title", expect.stringContaining("loading the model"));
     expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
   });

@@ -10,7 +10,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -76,37 +75,6 @@ function ReviewActions({ m, onRate }: { m: Message; onRate?: Props["onRate"] }) 
           </IconButton>
         </span>
       )}
-    </>
-  );
-}
-
-/** The answer's numbers at the bottom of its ⋯ menu: who wrote it, how long it took, how fast. */
-function AnswerDetails({ m }: { m: Message }) {
-  const { t, i18n } = useTranslation();
-  const n = (v: number, digits?: number) => formatNumber(v, i18n.language, digits);
-  const rows = [
-    m.provider && m.model ? `${t(`providers.${m.provider}`)} · ${m.model}` : m.provider ? t(`providers.${m.provider}`) : null,
-    m.duration_ms != null ? t("message.seconds", { value: n(m.duration_ms / 1000) }) : null,
-    m.tokens_per_sec != null ? t("message.tokensPerSec", { value: n(m.tokens_per_sec) }) : null,
-    // where the wait went: loading the model and reading a long prompt show up here
-    m.first_token_ms != null ? [t("message.firstToken", { value: n(m.first_token_ms / 1000) }), t("message.firstTokenHint")] : null,
-    m.prompt_tokens != null ? [t("message.promptTokens", { value: n(m.prompt_tokens, 0) }), t("message.promptTokensHint")] : null,
-  ].filter(Boolean) as (string | [string, string])[];
-  if (!rows.length) return null;
-  return (
-    <>
-      <DropdownMenuSeparator />
-      <div className="grid gap-0.5 px-2.5 py-1 text-xs text-mute" aria-label={t("message.details")}>
-        {rows.map((r) =>
-          Array.isArray(r) ? (
-            <span key={r[0]} title={r[1]}>
-              {r[0]}
-            </span>
-          ) : (
-            <span key={r}>{r}</span>
-          ),
-        )}
-      </div>
     </>
   );
 }
@@ -239,7 +207,7 @@ function UserMessage({
 
 export function MessageItem(props: Props) {
   const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel, onReadAloud } = props;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [correcting, setCorrecting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -379,7 +347,7 @@ export function MessageItem(props: Props) {
                 </IconButton>
               )}
               {reviewable && <ReviewActions m={m} onRate={props.onRate} />}
-              {/* less used: in ⋯ (download, canvas, branch, correct, and the answer's numbers) */}
+              {/* less used: in ⋯ (download, canvas, branch, correct) */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <IconButton label={t("message.more")}>
@@ -411,9 +379,28 @@ export function MessageItem(props: Props) {
                       {t(m.correction ? "review.editCorrection" : "review.correct")}
                     </DropdownMenuItem>
                   )}
-                  <AnswerDetails m={m} />
                 </DropdownMenuContent>
               </DropdownMenu>
+              <span className="ml-1.5 flex flex-wrap gap-x-2">
+                {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
+                {m.duration_ms != null && (
+                  <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
+                )}
+                {m.tokens_per_sec != null && (
+                  <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
+                )}
+                {/* where the wait went: loading the model and reading a long prompt show up here */}
+                {m.first_token_ms != null && (
+                  <span title={t("message.firstTokenHint")}>
+                    {t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) })}
+                  </span>
+                )}
+                {m.prompt_tokens != null && (
+                  <span title={t("message.promptTokensHint")}>
+                    {t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) })}
+                  </span>
+                )}
+              </span>
             </div>
           </>
         )}

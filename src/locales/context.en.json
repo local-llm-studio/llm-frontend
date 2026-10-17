@@ -4474,11 +4474,6 @@
     "element": "button",
     "maxLength": 26
   },
-  "message.details": {
-    "where": "Answer ⋯ menu: the section with provider, model, time and speed (screen readers)",
-    "element": "label",
-    "maxLength": 28
-  },
   "message.editAndResend": {
     "where": "Chat page, message and its buttons",
     "element": "button",
