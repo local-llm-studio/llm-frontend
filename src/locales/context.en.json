@@ -4179,6 +4179,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "knowledge.readWhole": {
+    "where": "Sources list under an answer: shown when the project's documents went to the model in full",
+    "element": "status",
+    "maxLength": 106
+  },
   "knowledge.ready": {
     "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
     "element": "button",
@@ -4283,6 +4288,11 @@
     "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "knowledge.wholeFile": {
+    "where": "Sources list under an answer: the whole document was given to the model (instead of 'part N')",
+    "element": "label",
+    "maxLength": 20
   },
   "languages.en": {
     "where": "Language names (Settings, voice language)",

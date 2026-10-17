@@ -596,7 +596,9 @@
     "switchNoDocuments": "Add documents on the Knowledge page first.",
     "sources_one": "{{count}} source",
     "sources_other": "{{count}} sources",
-    "noSources": "No document parts were used"
+    "noSources": "No document parts were used",
+    "wholeFile": "whole file",
+    "readWhole": "The project's files are small enough, so the AI read them in full."
   },
   "agent": {
     "useInChat": "Agent mode",

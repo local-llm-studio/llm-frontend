@@ -422,6 +422,7 @@ function SourcesList({ sources, messageId }: { sources: Sources; messageId: stri
         {sources.items.length ? t("knowledge.sources", { count: sources.items.length }) : t("knowledge.noSources")}
       </summary>
       {sources.error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.error)}</p>}
+      {sources.whole && <p className="mt-1 text-mute wrap-anywhere">{t("knowledge.readWhole")}</p>}
       {sources.web_query && <p className="mt-1 text-mute wrap-anywhere">{t("web.searchedFor", { query: sources.web_query })}</p>}
       {sources.web_error && <p className="mt-1 text-warn wrap-anywhere">{errorText(t, sources.web_error)}</p>}
       <ol className="mt-1.5 grid gap-1.5">
@@ -444,7 +445,7 @@ function SourcesList({ sources, messageId }: { sources: Sources; messageId: stri
               <span className="font-semibold text-ink">
                 [{s.n}] {s.name}
               </span>{" "}
-              · {t("knowledge.part", { n: s.part })}
+              · {s.part === 0 ? t("knowledge.wholeFile") : t("knowledge.part", { n: s.part })}
             </div>
             )}
             <div className="max-h-32 overflow-auto whitespace-pre-wrap wrap-anywhere">{s.text}</div>

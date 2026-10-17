@@ -48,6 +48,8 @@ export interface Sources {
   /** Phase 11 web search: the search text the model wrote, and why the search failed. */
   web_query?: string;
   web_error?: string;
+  /** Phase 13: a project's own documents were read in full (they fit the context); part 0 = whole file */
+  whole?: boolean;
 }
 
 export const ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx";

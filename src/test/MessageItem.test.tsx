@@ -328,6 +328,15 @@ describe("sources", () => {
     expect(screen.getByText(/The web search did not work/)).toBeInTheDocument();
   });
 
+  it("says when a project's files were read in full", () => {
+    renderItem({
+      content: "May [1].",
+      sources: { items: [{ n: 1, document_id: "d", name: "farm.txt", part: 0, text: "Plant in May.", score: 1 }], error: null, whole: true },
+    });
+    expect(screen.getByText(/read them in full/)).toBeInTheDocument();
+    expect(screen.getByText(/whole file/)).toBeInTheDocument();
+  });
+
   it("explains why no parts were found", () => {
     renderItem({ content: "x", sources: { items: [], error: "EMBED_MODEL_NOT_SET" } });
     expect(screen.getByText("No document parts were used")).toBeInTheDocument();
