@@ -1754,11 +1754,6 @@
     "element": "menuitem",
     "maxLength": 31
   },
-  "composer.fastChip": {
-    "where": "Message box: chip shown while thinking is off",
-    "element": "status",
-    "maxLength": 24
-  },
   "composer.imageChip": {
     "where": "Message box: chip shown while the next message draws a picture",
     "element": "status",
@@ -1789,10 +1784,10 @@
     "element": "button",
     "maxLength": 20
   },
-  "composer.think": {
-    "where": "Message box + menu: switch; off answers at once (faster)",
-    "element": "menuitem",
-    "maxLength": 45
+  "composer.thinkShort": {
+    "where": "Message box: button on the bar; pressed = the model thinks first (slower, deeper), not pressed = answers at once",
+    "element": "button",
+    "maxLength": 20
   },
   "composer.turnOff": {
     "where": "Message box: x button on a mode chip",

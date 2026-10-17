@@ -1,6 +1,6 @@
-// One "+" button in the message box (like Claude's): attach files, the prompt library, and the
-// switches for this chat and the next message. Modes that change only the next message
-// (deep research, drawing a picture) and "answer at once" show as chips beside it.
+// One "+" button in the message box (like Claude's and ChatGPT's): attach files, the prompt
+// library, and the switches for this chat and the next message. Modes that change only the next
+// message (deep research, drawing a picture) show as chips beside it. Think is its own button.
 import { BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -36,7 +36,6 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
   const update = useUpdateChat(chat.id);
   const knowledge = useKnowledgeStatus().data;
   const input = useRef<HTMLInputElement>(null);
-  const thinks = chat.params.think !== "off";
   const locked = !!chat.ai_id; // My AI fixes these settings
   // why "Use my documents" cannot be switched on yet (null: it can)
   const knowledgeWhy = !knowledge
@@ -50,12 +49,6 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
           : null;
   // a switch keeps the menu open, so several can be changed in one go
   const keepOpen = (e: Event) => e.preventDefault();
-
-  const setThink = (on: boolean) => {
-    const rest = { ...chat.params };
-    delete rest.think;
-    update.mutate({ params: on ? rest : { ...rest, think: "off" } });
-  };
 
   return (
     <>
@@ -75,10 +68,6 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
             {t("prompts.open")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuCheckboxItem checked={thinks} onCheckedChange={setThink} onSelect={keepOpen}>
-            <Brain aria-hidden className={icon} />
-            {t("composer.think")}
-          </DropdownMenuCheckboxItem>
           <DropdownMenuCheckboxItem
             checked={!!chat.use_web}
             disabled={locked}
@@ -139,7 +128,6 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
       />
       {research && <Chip icon={Telescope} label={t("composer.researchChip")} onOff={() => onResearch(false)} />}
       {imageMode && <Chip icon={ImageIcon} label={t("composer.imageChip")} onOff={() => onImageMode(false)} />}
-      {!thinks && <Chip icon={Brain} label={t("composer.fastChip")} onOff={() => setThink(true)} />}
     </>
   );
 }
@@ -154,5 +142,29 @@ function Chip({ icon: Icon, label, onOff }: { icon: typeof Plus; label: string; 
         <X aria-hidden className="size-3.5" />
       </button>
     </span>
+  );
+}
+
+/** Think first or answer at once (Phase 12 item 90), on the bar like ChatGPT's "Think": "off"
+ * asks the model not to think, which is much faster on a small GPU. */
+export function ThinkButton({ chat }: { chat: ChatDetail }) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const thinks = chat.params.think !== "off";
+  return (
+    <button
+      type="button"
+      aria-pressed={thinks}
+      title={t(thinks ? "think.on" : "think.off")}
+      onClick={() => {
+        const rest = { ...chat.params };
+        delete rest.think;
+        update.mutate({ params: thinks ? { ...rest, think: "off" } : rest });
+      }}
+      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] text-mute hover:bg-acc-soft hover:text-ink aria-pressed:text-acc"
+    >
+      <Brain aria-hidden className="size-4" />
+      {t("composer.thinkShort")}
+    </button>
   );
 }

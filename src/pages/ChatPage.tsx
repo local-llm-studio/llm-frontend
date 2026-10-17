@@ -1,4 +1,4 @@
-import { ArrowDown, PanelRight, PanelRightClose, Square } from "lucide-react";
+import { ArrowDown, ArrowUp, PanelRight, PanelRightClose, Square } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +9,7 @@ import { useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
 import { PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
-import { ComposerMenu } from "@/components/chat/ComposerMenu";
+import { ComposerMenu, ThinkButton } from "@/components/chat/ComposerMenu";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
 import { CanvasHost } from "@/components/chat/CanvasPanel";
@@ -82,7 +82,7 @@ export function ChatPage() {
     const box = composer.current;
     if (!box) return;
     box.style.height = "auto";
-    box.style.height = `${Math.min(box.scrollHeight + 2, COMPOSER_MAX_PX)}px`; // +2: top and bottom border
+    box.style.height = `${Math.min(box.scrollHeight, COMPOSER_MAX_PX)}px`;
   }, [draft]);
 
   const streamingHere = stream.controller !== null && stream.chatId === chatId;
@@ -408,57 +408,13 @@ export function ChatPage() {
             {t("attach.noVision", { model: data?.model ?? "" })}
           </p>
         )}
-        {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
-        <div className="relative grid gap-1.5">
-          <div ref={pickerBox} className="relative grid">
+        {/* One bar like ChatGPT: + (files and options), the text, Think, mic, send. The text is
+            one line high and grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
+        <div ref={pickerBox} className="relative">
           {pickerOpen && (
             <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} onClose={closePicker} />
           )}
-          <Textarea
-            ref={composer}
-            rows={1}
-            className="h-9 leading-5"
-            aria-label={t("composer.label")}
-            placeholder={t("composer.placeholder")}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value);
-              if (!e.target.value) setFromVoice(false);
-            }}
-            onPaste={(e) => {
-              // Ctrl+V of a screenshot or copied files attaches them, like 📎 or dropping
-              const pasted = chatId ? pastedFiles(e.clipboardData) : [];
-              if (pasted.length) {
-                e.preventDefault();
-                files.add(pasted);
-                return;
-              }
-              // long text becomes a "Pasted" card (sent as a .txt file) instead of filling the box
-              const text = e.clipboardData.getData("text/plain");
-              if (chatId && isLongPaste(text)) {
-                e.preventDefault();
-                files.addPasted(text);
-              }
-            }}
-            onKeyDown={(e) => {
-              // while the prompt list is open these keys move in it (Phase 12 item 95)
-              const move = pickerOpen && !e.nativeEvent.isComposing ? pickerKey(e.key, pickerActive, pickerItems.length) : null;
-              if (move !== null) {
-                e.preventDefault();
-                if (move === "pick") pickPrompt(pickerItems[pickerActive]);
-                else if (move === "close") closePicker();
-                else setPicker({ query: slash ?? "", active: move });
-                return;
-              }
-              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                e.preventDefault();
-                send();
-              }
-            }}
-          />
-          </div>
-          {/* Phase 13: one "+" menu instead of a row of buttons (like Claude) */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex items-end gap-1 rounded-[24px] border border-line bg-panel px-2 py-1.5 focus-within:border-acc">
             {data && (
               <ComposerMenu
                 chat={data}
@@ -474,28 +430,73 @@ export function ChatPage() {
                 onImageMode={setImageMode}
               />
             )}
-            <span className="flex-1" />
-          <MicButton onTranscript={onTranscript} />
-          {streamingHere ? (
-            // in the send button's place, like LM Studio: a square stop icon
-            <Button
-              className="h-9 min-w-[72px]"
-              aria-label={t("message.stop")}
-              title={t("message.stop")}
-              onClick={() => void stream.stop()}
-            >
-              <Square aria-hidden className="size-4" fill="currentColor" />
-            </Button>
-          ) : (
-            <Button
-              className="h-9 min-w-[72px]"
-              variant="primary"
-              onClick={() => send()}
-              disabled={busy || !draft.trim() || files.uploading || imagesBlocked}
-            >
-              {t("composer.send")}
-            </Button>
-          )}
+            <Textarea
+              ref={composer}
+              rows={1}
+              // no frame of its own: the rounded bar around it is the frame
+              className="h-9 min-w-0 flex-1 self-center border-0 bg-transparent px-1 py-2 leading-5 outline-none"
+              aria-label={t("composer.label")}
+              placeholder={t("composer.placeholder")}
+              value={draft}
+              onChange={(e) => {
+                setDraft(e.target.value);
+                if (!e.target.value) setFromVoice(false);
+              }}
+              onPaste={(e) => {
+                // Ctrl+V of a screenshot or copied files attaches them, like 📎 or dropping
+                const pasted = chatId ? pastedFiles(e.clipboardData) : [];
+                if (pasted.length) {
+                  e.preventDefault();
+                  files.add(pasted);
+                  return;
+                }
+                // long text becomes a "Pasted" card (sent as a .txt file) instead of filling the box
+                const text = e.clipboardData.getData("text/plain");
+                if (chatId && isLongPaste(text)) {
+                  e.preventDefault();
+                  files.addPasted(text);
+                }
+              }}
+              onKeyDown={(e) => {
+                // while the prompt list is open these keys move in it (Phase 12 item 95)
+                const move = pickerOpen && !e.nativeEvent.isComposing ? pickerKey(e.key, pickerActive, pickerItems.length) : null;
+                if (move !== null) {
+                  e.preventDefault();
+                  if (move === "pick") pickPrompt(pickerItems[pickerActive]);
+                  else if (move === "close") closePicker();
+                  else setPicker({ query: slash ?? "", active: move });
+                  return;
+                }
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  send();
+                }
+              }}
+            />
+            {data && <ThinkButton chat={data} />}
+            <MicButton onTranscript={onTranscript} className="rounded-full border-0" />
+            {streamingHere ? (
+              // in the send button's place: a square stop icon
+              <Button
+                className="size-9 shrink-0 rounded-full p-0"
+                aria-label={t("message.stop")}
+                title={t("message.stop")}
+                onClick={() => void stream.stop()}
+              >
+                <Square aria-hidden className="size-4" fill="currentColor" />
+              </Button>
+            ) : (
+              <Button
+                className="size-9 shrink-0 rounded-full p-0"
+                variant="primary"
+                aria-label={t("composer.send")}
+                title={t("composer.send")}
+                onClick={() => send()}
+                disabled={busy || !draft.trim() || files.uploading || imagesBlocked}
+              >
+                <ArrowUp aria-hidden className="size-5" />
+              </Button>
+            )}
           </div>
         </div>
         <div className="pt-1.5">

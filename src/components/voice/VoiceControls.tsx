@@ -28,7 +28,7 @@ function MicIcon({ state, paused }: { state: string; paused: boolean }) {
  * "always" mode: click once to keep listening; each pause sends what you said.
  * Ctrl+Space does the same as a click; Esc stops speech.
  */
-export function MicButton({ onTranscript }: { onTranscript: (text: string, autoSend: boolean) => void }) {
+export function MicButton({ onTranscript, className }: { onTranscript: (text: string, autoSend: boolean) => void; className?: string }) {
   const { t } = useTranslation();
   const { mic, mode: activeMode, needsGesture, paused, speaking, handsFreeStopped, toggleMic, stopMic } = useVoice();
   const values = useSettings().data?.values;
@@ -115,6 +115,7 @@ export function MicButton({ onTranscript }: { onTranscript: (text: string, autoS
         mic === "listening" && !paused && "border-ok text-ok",
         mic === "listening" && paused && "border-line text-mute",
         mic === "transcribing" && "border-warn text-warn disabled:opacity-100",
+        className,
       )}
     >
       {mic === "listening" && !paused && (

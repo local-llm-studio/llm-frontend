@@ -133,11 +133,10 @@
     "send": "Send",
     "more": "Add files and options",
     "addFiles": "Add files or photos",
-    "think": "Think first (slower, deeper)",
     "researchChip": "Research",
     "imageChip": "Picture",
-    "fastChip": "Answers at once",
-    "turnOff": "Turn off: {{name}}"
+    "turnOff": "Turn off: {{name}}",
+    "thinkShort": "Think"
   },
   "message": {
     "stop": "Stop",

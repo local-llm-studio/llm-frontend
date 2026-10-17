@@ -130,11 +130,10 @@
     "send": "ສົ່ງ",
     "more": "ເພີ່ມໄຟລ໌ ແລະ ຕົວເລືອກ",
     "addFiles": "ເພີ່ມໄຟລ໌ ຫຼື ຮູບ",
-    "think": "ຄິດກ່ອນຕອບ (ຊ້າກວ່າ, ເລິກກວ່າ)",
     "researchChip": "ຄົ້ນຄວ້າ",
     "imageChip": "ຮູບ",
-    "fastChip": "ຕອບທັນທີ",
-    "turnOff": "ປິດ: {{name}}"
+    "turnOff": "ປິດ: {{name}}",
+    "thinkShort": "ຄິດ"
   },
   "message": {
     "stop": "ຢຸດ",

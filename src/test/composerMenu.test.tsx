@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { ChatDetail } from "@/api/types";
-import { ComposerMenu } from "@/components/chat/ComposerMenu";
+import { ComposerMenu, ThinkButton } from "@/components/chat/ComposerMenu";
 import i18n from "@/i18n";
 
 beforeAll(async () => {
@@ -49,9 +49,9 @@ describe("composer + menu", () => {
     // documents need the Knowledge setup first (the reason is the hover text)
     await waitFor(() => expect(screen.getByRole("menuitemcheckbox", { name: "Use my documents" })).toHaveAttribute("data-disabled"));
     // a switch keeps the menu open and saves on the chat
-    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: /Think first/ }));
+    fireEvent.click(screen.getByRole("menuitemcheckbox", { name: "Use memory" }));
     await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
-    expect(JSON.parse(calls.find((c) => c.method === "PATCH")!.body!)).toEqual({ params: { think: "off" } });
+    expect(JSON.parse(calls.find((c) => c.method === "PATCH")!.body!)).toEqual({ use_memory: false });
     expect(screen.getByRole("menu")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("menuitem", { name: "Prompt library" }));
     expect(onPrompts).toHaveBeenCalled();
@@ -82,5 +82,15 @@ describe("composer + menu", () => {
     open();
     expect(await screen.findByRole("menuitemcheckbox", { name: "Use memory" })).toHaveAttribute("data-disabled");
     expect(screen.queryByRole("menuitemcheckbox", { name: /Draw a picture/ })).toBeNull();
+  });
+
+  it("Think on the bar: pressed thinks first, a click asks to answer at once", async () => {
+    const calls = stub();
+    wrap(<ThinkButton chat={chat} />);
+    const think = screen.getByRole("button", { name: "Think" });
+    expect(think).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(think);
+    await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.method === "PATCH")!.body!)).toEqual({ params: { think: "off" } });
   });
 });
