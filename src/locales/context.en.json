@@ -9219,6 +9219,16 @@
     "element": "title",
     "maxLength": 40
   },
+  "voiceMode.closeHint": {
+    "where": "Small voice box (wake phrase), under the status: saying this word on its own closes the voice conversation",
+    "element": "hint",
+    "maxLength": 120
+  },
+  "voiceMode.dragHint": {
+    "where": "Small voice box (wake phrase): tooltip saying the box can be dragged anywhere on screen",
+    "element": "tooltip",
+    "maxLength": 120
+  },
   "voiceMode.end": {
     "where": "Voice conversation: end button (red x)",
     "element": "button",

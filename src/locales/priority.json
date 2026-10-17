@@ -1843,6 +1843,8 @@
   "voice.micMode": "P1",
   "voice.minutes": "P2",
   "voiceMode.chatTitle": "P2",
+  "voiceMode.closeHint": "P2",
+  "voiceMode.dragHint": "P2",
   "voiceMode.end": "P2",
   "voiceMode.hint": "P2",
   "voiceMode.mute": "P2",

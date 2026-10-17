@@ -83,3 +83,55 @@ describe("hands-free", () => {
     expect(useVoice.getState().speaking).toBe(false);
   });
 });
+
+describe("starting the mic", () => {
+  it("a press while wake listening waits for the microphone is not taken over by it", async () => {
+    // getUserMedia resolves only when the test says so
+    const waiting: ((s: unknown) => void)[] = [];
+    const stops: string[] = [];
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      mediaDevices: {
+        getUserMedia: vi.fn(
+          () =>
+            new Promise((resolve) => {
+              const n = waiting.length;
+              waiting.push(() => resolve({ getTracks: () => [{ stop: () => stops.push(`s${n}`) }] }));
+            }),
+        ),
+      },
+    });
+    const press = useVoice.getState().toggleMic(opts({ mode: "press" }));
+    // wake listening sees the mic idle meanwhile: it must not start
+    const wake = useVoice.getState().toggleMic(opts({ mode: "wake", idleMinutes: 0 }));
+    await wake;
+    expect(waiting).toHaveLength(1);
+    waiting[0](null);
+    await press;
+    expect(useVoice.getState()).toMatchObject({ mic: "recording", mode: "press" });
+    useVoice.getState().stopMic();
+
+    // a wake start still waiting is cancelled by a press: its microphone is closed again
+    const wake2 = useVoice.getState().toggleMic(opts({ mode: "wake", idleMinutes: 0 }));
+    const press2 = useVoice.getState().toggleMic(opts({ mode: "press" }));
+    waiting[1](null);
+    waiting[2](null);
+    await Promise.all([wake2, press2]);
+    expect(stops).toContain("s1");
+    expect(useVoice.getState()).toMatchObject({ mic: "recording", mode: "press" });
+  });
+
+  it("asking again for the same start while it waits keeps the first (no loop of restarts)", async () => {
+    const waiting: (() => void)[] = [];
+    const getUserMedia = vi.fn(
+      () => new Promise((resolve) => waiting.push(() => resolve({ getTracks: () => [{ stop() {} }] }))),
+    );
+    vi.stubGlobal("navigator", { ...navigator, mediaDevices: { getUserMedia } });
+    const first = useVoice.getState().toggleMic(opts());
+    for (let i = 0; i < 5; i++) await useVoice.getState().toggleMic(opts());
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    waiting[0]();
+    await first;
+    expect(useVoice.getState()).toMatchObject({ mic: "listening", mode: "always" });
+  });
+});

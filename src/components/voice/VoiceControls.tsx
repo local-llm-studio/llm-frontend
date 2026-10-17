@@ -6,6 +6,7 @@ import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/setti
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
+import { farewell, isClosePhrase, sayGoodbyeAndEnd } from "@/lib/closePhrase";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useStream } from "@/stores/stream";
@@ -33,10 +34,12 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
   const { t } = useTranslation();
   const voice = useVoice();
   const { mode: activeMode, paused, speaking, handsFreeStopped, toggleMic, stopMic, conversation } = voice;
-  // listening for the wake phrase shows only on the status bar: the button stays as it is
-  const wake = activeMode === "wake";
-  const mic = wake ? "idle" : voice.mic;
-  const needsGesture = wake ? false : voice.needsGesture;
+  // the mic of wake listening (status bar) and of the small voice box (VoiceBubble) is not this
+  // button's: the button stays as it is
+  const bubble = conversation && voice.conversationView === "bubble";
+  const elsewhere = activeMode === "wake" || bubble;
+  const mic = elsewhere ? "idle" : voice.mic;
+  const needsGesture = elsewhere ? false : voice.needsGesture;
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;
@@ -45,17 +48,24 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
   const full = conversation && voice.conversationView === "full";
   const mode: MicMode = full ? "always" : (values?.["voice.mic_mode"] ?? "press");
 
-  const toggle = () =>
+  const toggle = () => {
+    // a press while the small voice box runs closes it and uses the mic here
+    if (useVoice.getState().conversation && useVoice.getState().conversationView === "bubble") useVoice.getState().endConversation();
     void toggleMic({
       mode,
       lang,
       sensitivity: values?.["voice.mic_sensitivity"] ?? "medium",
       // Hands-free mode always sends; press mode follows "Send after speaking".
-      onText: (text) => onTranscript(text, mode === "always" || autoSend),
+      onText: (text) => {
+        // in a voice conversation, "bye" (or "ลาก่อน", "ພໍແລ້ວ", …) on its own ends it
+        if (full && isClosePhrase(text)) return void sayGoodbyeAndEnd(farewell(lang, values?.["ui.language"]));
+        onTranscript(text, mode === "always" || autoSend);
+      },
       isBusy: () => useStream.getState().controller !== null,
       idleMinutes: values?.["voice.handsfree_idle_minutes"] ?? 10,
       bargeIn: values?.["voice.barge_in"] ?? false,
     });
+  };
 
   // Desktop app: the global mic shortcut (Settings > Desktop) works like a click.
   useEffect(() => window.desktop?.onMicToggle(() => toggle()));
@@ -74,7 +84,13 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
   });
 
   // Leaving the chat page closes the microphone.
-  useEffect(() => () => stopMic(), [stopMic]);
+  useEffect(
+    () => () => {
+      const v = useVoice.getState();
+      if (!(v.conversation && v.conversationView === "bubble")) stopMic();
+    },
+    [stopMic],
+  );
 
   // Hands-free: start listening by itself (on opening the chat or choosing the mode), unless the
   // user stopped it or the microphone was refused.
@@ -85,7 +101,7 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded, mode, mic, handsFreeStopped]);
 
-  const always = (activeMode ?? mode) === "always";
+  const always = ((elsewhere ? null : activeMode) ?? mode) === "always";
   const label =
     needsGesture
       ? t("voice.clickToStart")

@@ -105,6 +105,10 @@ let recorderStartedAt = 0;
 let poller: ReturnType<typeof setInterval> | null = null;
 let sendNow: (() => void) | null = null; // hands-free: end the current utterance now
 let session = 0; // bumps on stop, so late callbacks from an old session do nothing
+// A start waiting for the microphone: a newer start cancels it, and wake listening does not start
+// meanwhile (it would take the mic from a press of the mic button).
+let starting = 0;
+let startingMode: MicMode | null = null;
 
 let player: HTMLAudioElement | null = null;
 let speechToken = 0;
@@ -354,18 +358,32 @@ export const useVoice = create<VoiceState>((set, get) => {
         }
         return;
       }
+      // the same start is already waiting (asked again by a re-render): keep that one
+      if (startingMode && (opts.mode === "wake" || opts.mode === startingMode)) return;
+      const myStart = ++starting;
+      startingMode = opts.mode;
       get().stopSpeech();
+      let got: MediaStream;
       try {
         // Ask the browser to clean the signal: less background noise, and no echo of the reply
         // being read aloud.
-        stream = await navigator.mediaDevices.getUserMedia({
+        got = await navigator.mediaDevices.getUserMedia({
           audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: true },
         });
       } catch (e) {
+        if (myStart !== starting) return;
+        startingMode = null;
         // Do not retry by itself after a refusal: that would loop on a blocked microphone.
         set({ error: micError(e), handsFreeStopped: true });
         return;
       }
+      if (myStart !== starting) {
+        // a newer start took over while this one waited
+        got.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      startingMode = null;
+      stream = got;
       const mySession = ++session;
       set({ mode: opts.mode, error: null, handsFreeStopped: false, idleStopped: null });
       if (opts.mode === "always" || opts.mode === "wake") startAlways(opts, mySession);
@@ -373,6 +391,9 @@ export const useVoice = create<VoiceState>((set, get) => {
     },
 
     stopMic: () => {
+      // also cancels a start still waiting for the microphone
+      starting++;
+      startingMode = null;
       closeSession();
       set({ mic: "idle", mode: null, needsGesture: false, paused: false, micLevel: 0, micThreshold: 0 });
     },
