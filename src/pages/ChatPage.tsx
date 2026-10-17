@@ -69,6 +69,18 @@ export function ChatPage() {
   // Phase 13: "draw a cat" as a normal message makes a picture (the text, to answer it instead)
   const [autoDrawn, setAutoDrawn] = useState<string | null>(null);
   const [drawHint, setDrawHint] = useState(false);
+  // the chat a picture is being drawn for: its status shows only there
+  const [drawingFor, setDrawingFor] = useState<string | null>(null);
+  const drawingHere = drawingFor !== null && drawingFor === chatId;
+  // next-message modes belong to the chat they were chosen in: another chat starts without them
+  const [modesFor, setModesFor] = useState(chatId);
+  if (modesFor !== chatId) {
+    setModesFor(chatId);
+    setImageMode(false);
+    setResearch(false);
+    setAutoDrawn(null);
+    setDrawHint(false);
+  }
   const openSettings = useUi((s) => s.openSettings);
   const [picker, setPicker] = useState({ query: "", active: 0 }); // the chosen row, for this query
   // the "/" list was closed (Esc, x, a click outside) for this text; it opens again when it changes
@@ -211,6 +223,8 @@ export function ChatPage() {
       setAtBottom(true);
       setDrawHint(false);
       setAutoDrawn(auto ? text : null);
+      setImageMode(false); // "Draw a picture" is for the next message only
+      setDrawingFor(chatId);
       makeImage.mutate({ prompt: text, model: imageStatus?.models[0] ?? "sd15" });
       return;
     }
@@ -321,6 +335,7 @@ export function ChatPage() {
               const question = reply && !reply.provider ? messages.find((x) => x.id === reply.parent_id) : undefined;
               if (question && imageReady && !makeImage.isPending) {
                 setAtBottom(true);
+                setDrawingFor(chatId);
                 makeImage.mutate({ prompt: question.content, model: imageStatus?.models[0] ?? "sd15" });
               } else if (question) setDrawHint(true);
               else void stream.regenerate(chatId, id);
@@ -350,7 +365,7 @@ export function ChatPage() {
             {t(stream.translating === "question" ? "pivot.translatingQuestion" : "pivot.translatingAnswer")}
           </Pill>
         )}
-        {autoDrawn && !makeImage.isPending && (
+        {autoDrawn && drawingHere && !makeImage.isPending && (
           <ErrorBanner
             tone="info"
             actions={
@@ -391,12 +406,12 @@ export function ChatPage() {
             {t("images.notReadyHint")}
           </ErrorBanner>
         )}
-        {makeImage.isPending && (
+        {makeImage.isPending && drawingHere && (
           <Pill tone="warn" className="self-start" role="status">
             {t("images.drawing")}
           </Pill>
         )}
-        {makeImage.isError && (
+        {makeImage.isError && drawingHere && (
           <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
             {errorMessage(t, makeImage.error)}
           </p>
