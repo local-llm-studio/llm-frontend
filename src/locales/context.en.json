@@ -1749,20 +1749,55 @@
     "element": "button",
     "maxLength": 20
   },
+  "composer.addFiles": {
+    "where": "Message box + menu: attach files",
+    "element": "menuitem",
+    "maxLength": 31
+  },
+  "composer.fastChip": {
+    "where": "Message box: chip shown while thinking is off",
+    "element": "status",
+    "maxLength": 24
+  },
+  "composer.imageChip": {
+    "where": "Message box: chip shown while the next message draws a picture",
+    "element": "status",
+    "maxLength": 20
+  },
   "composer.label": {
     "where": "Chat page, message box",
     "element": "aria",
     "maxLength": 80
+  },
+  "composer.more": {
+    "where": "Message box: the + button that opens the menu (files, prompts, switches)",
+    "element": "button",
+    "maxLength": 34
   },
   "composer.placeholder": {
     "where": "Chat page, message box",
     "element": "placeholder",
     "maxLength": 93
   },
+  "composer.researchChip": {
+    "where": "Message box: chip shown while deep research is on for the next question",
+    "element": "status",
+    "maxLength": 20
+  },
   "composer.send": {
     "where": "Chat page, message box",
     "element": "button",
     "maxLength": 20
+  },
+  "composer.think": {
+    "where": "Message box + menu: switch; off answers at once (faster)",
+    "element": "menuitem",
+    "maxLength": 45
+  },
+  "composer.turnOff": {
+    "where": "Message box: x button on a mode chip",
+    "element": "button",
+    "maxLength": 29
   },
   "connectors.intro": {
     "where": "Settings > Connectors: explanation under the title",

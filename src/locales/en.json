@@ -130,7 +130,14 @@
   "composer": {
     "label": "Message",
     "placeholder": "Type a message. Enter to send, Shift+Enter for a new line.",
-    "send": "Send"
+    "send": "Send",
+    "more": "Add files and options",
+    "addFiles": "Add files or photos",
+    "think": "Think first (slower, deeper)",
+    "researchChip": "Research",
+    "imageChip": "Picture",
+    "fastChip": "Answers at once",
+    "turnOff": "Turn off: {{name}}"
   },
   "message": {
     "stop": "Stop",

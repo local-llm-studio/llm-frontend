@@ -1,0 +1,147 @@
+// One "+" button in the message box (like Claude's): attach files, the prompt library, and the
+// switches for this chat and the next message. Modes that change only the next message
+// (deep research, drawing a picture) and "answer at once" show as chips beside it.
+import { BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
+import { useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { ATTACH_ACCEPT } from "@/api/attachments";
+import { useUpdateChat } from "@/api/chats";
+import { useKnowledgeStatus } from "@/api/knowledge";
+import type { ChatDetail } from "@/api/types";
+import { IconButton } from "@/components/chat/IconButton";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+interface Props {
+  chat: ChatDetail;
+  onFiles: (files: FileList) => void;
+  onPrompts: () => void;
+  research: boolean;
+  onResearch: (on: boolean) => void;
+  /** null: pictures cannot be made (no engine or model downloaded) */
+  imageMode: boolean | null;
+  onImageMode: (on: boolean) => void;
+}
+
+const icon = "size-4 shrink-0 text-mute";
+
+export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, imageMode, onImageMode }: Props) {
+  const { t } = useTranslation();
+  const update = useUpdateChat(chat.id);
+  const knowledge = useKnowledgeStatus().data;
+  const input = useRef<HTMLInputElement>(null);
+  const thinks = chat.params.think !== "off";
+  const locked = !!chat.ai_id; // My AI fixes these settings
+  const knowledgeReady = !!knowledge?.installed && !!knowledge.embed_model && !!knowledge.documents;
+  // a switch keeps the menu open, so several can be changed in one go
+  const keepOpen = (e: Event) => e.preventDefault();
+
+  const setThink = (on: boolean) => {
+    const rest = { ...chat.params };
+    delete rest.think;
+    update.mutate({ params: on ? rest : { ...rest, think: "off" } });
+  };
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <IconButton label={t("composer.more")} className="size-9">
+            <Plus aria-hidden />
+          </IconButton>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" side="top" className="min-w-64">
+          <DropdownMenuItem className="flex items-center gap-2" onSelect={() => input.current?.click()}>
+            <Paperclip aria-hidden className={icon} />
+            {t("composer.addFiles")}
+          </DropdownMenuItem>
+          <DropdownMenuItem className="flex items-center gap-2" onSelect={onPrompts}>
+            <BookText aria-hidden className={icon} />
+            {t("prompts.open")}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuCheckboxItem checked={thinks} onCheckedChange={setThink} onSelect={keepOpen}>
+            <Brain aria-hidden className={icon} />
+            {t("composer.think")}
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem
+            checked={!!chat.use_web}
+            disabled={locked}
+            onCheckedChange={(on) => {
+              update.mutate({ use_web: on });
+              if (!on) onResearch(false);
+            }}
+            onSelect={keepOpen}
+          >
+            <Globe aria-hidden className={icon} />
+            {t("web.useInChat")}
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem checked={research} disabled={!chat.use_web} onCheckedChange={onResearch} onSelect={keepOpen}>
+            <Telescope aria-hidden className={icon} />
+            {t("web.research")}
+          </DropdownMenuCheckboxItem>
+          {imageMode !== null && (
+            <DropdownMenuCheckboxItem checked={imageMode} onCheckedChange={onImageMode} onSelect={keepOpen}>
+              <ImageIcon aria-hidden className={icon} />
+              {t("images.mode")}
+            </DropdownMenuCheckboxItem>
+          )}
+          <DropdownMenuSeparator />
+          <DropdownMenuCheckboxItem
+            checked={chat.use_knowledge}
+            disabled={locked || (!knowledgeReady && !chat.use_knowledge)}
+            title={knowledgeReady ? undefined : t("knowledge.chooseModelFirst")}
+            onCheckedChange={(on) => update.mutate({ use_knowledge: on })}
+            onSelect={keepOpen}
+          >
+            <Database aria-hidden className={icon} />
+            {t("knowledge.useInChat")}
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem
+            checked={chat.use_memory}
+            disabled={locked}
+            onCheckedChange={(on) => update.mutate({ use_memory: on })}
+            onSelect={keepOpen}
+          >
+            <BookOpen aria-hidden className={icon} />
+            {t("memory.useInChat")}
+          </DropdownMenuCheckboxItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <input
+        ref={input}
+        type="file"
+        multiple
+        accept={ATTACH_ACCEPT}
+        className="hidden"
+        aria-label={t("attach.add")}
+        onChange={(e) => {
+          if (e.target.files?.length) onFiles(e.target.files);
+          e.target.value = "";
+        }}
+      />
+      {research && <Chip icon={Telescope} label={t("composer.researchChip")} onOff={() => onResearch(false)} />}
+      {imageMode && <Chip icon={ImageIcon} label={t("composer.imageChip")} onOff={() => onImageMode(false)} />}
+      {!thinks && <Chip icon={Brain} label={t("composer.fastChip")} onOff={() => setThink(true)} />}
+    </>
+  );
+}
+
+function Chip({ icon: Icon, label, onOff }: { icon: typeof Plus; label: string; onOff: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <span className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md border border-acc/50 bg-acc-soft px-2 text-[12.5px]">
+      <Icon aria-hidden className="size-4" />
+      {label}
+      <button type="button" className="rounded p-0.5 text-mute hover:text-ink" aria-label={t("composer.turnOff", { name: label })} onClick={onOff}>
+        <X aria-hidden className="size-3.5" />
+      </button>
+    </span>
+  );
+}

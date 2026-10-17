@@ -127,7 +127,14 @@
   "composer": {
     "label": "ຂໍ້ຄວາມ",
     "placeholder": "ພິມຂໍ້ຄວາມ ກົດ Enter ເພື່ອສົ່ງ, Shift+Enter ເພື່ອຂຶ້ນແຖວໃໝ່",
-    "send": "ສົ່ງ"
+    "send": "ສົ່ງ",
+    "more": "ເພີ່ມໄຟລ໌ ແລະ ຕົວເລືອກ",
+    "addFiles": "ເພີ່ມໄຟລ໌ ຫຼື ຮູບ",
+    "think": "ຄິດກ່ອນຕອບ (ຊ້າກວ່າ, ເລິກກວ່າ)",
+    "researchChip": "ຄົ້ນຄວ້າ",
+    "imageChip": "ຮູບ",
+    "fastChip": "ຕອບທັນທີ",
+    "turnOff": "ປິດ: {{name}}"
   },
   "message": {
     "stop": "ຢຸດ",

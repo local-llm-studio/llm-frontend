@@ -127,7 +127,14 @@
   "composer": {
     "label": "ข้อความ",
     "placeholder": "พิมพ์ข้อความ กด Enter เพื่อส่ง, Shift+Enter เพื่อขึ้นบรรทัดใหม่",
-    "send": "ส่ง"
+    "send": "ส่ง",
+    "more": "เพิ่มไฟล์และตัวเลือก",
+    "addFiles": "เพิ่มไฟล์หรือรูปภาพ",
+    "think": "คิดก่อนตอบ (ช้ากว่า ลึกกว่า)",
+    "researchChip": "ค้นคว้า",
+    "imageChip": "รูปภาพ",
+    "fastChip": "ตอบทันที",
+    "turnOff": "ปิด: {{name}}"
   },
   "message": {
     "stop": "หยุด",

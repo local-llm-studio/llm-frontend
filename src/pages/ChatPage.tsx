@@ -1,14 +1,15 @@
-import { ArrowDown, BookText, Brain, Image as ImageIcon, PanelRight, PanelRightClose, Square, Telescope } from "lucide-react";
+import { ArrowDown, PanelRight, PanelRightClose, Square } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders, useUpdateChat } from "@/api/chats";
+import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { useRateMessage, useSaveCorrection } from "@/api/review";
-import type { ChatParams, Message } from "@/api/types";
+import type { Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
-import { AttachButton, PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
+import { PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
+import { ComposerMenu } from "@/components/chat/ComposerMenu";
 import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { IconButton } from "@/components/chat/IconButton";
 import { CanvasHost } from "@/components/chat/CanvasPanel";
@@ -396,7 +397,7 @@ export function ChatPage() {
           </p>
         )}
         {/* One line high like the buttons; grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
-        <div className="relative flex items-end gap-2">
+        <div className="relative grid gap-1.5">
           {pickerOpen && <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} />}
           <Textarea
             ref={composer}
@@ -440,26 +441,20 @@ export function ChatPage() {
               }
             }}
           />
-          <AttachButton onFiles={files.add} disabled={!chatId} />
-          <IconButton label={t("prompts.open")} pressed={promptsOpen} className="size-9" onClick={() => setPromptsOpen((v) => !v)}>
-            <BookText aria-hidden />
-          </IconButton>
-          {data && <ThinkToggle chatId={data.id} params={data.params} />}
-          {!!imageStatus?.engine && !!imageStatus.models.length && (
-            <IconButton label={t("images.mode")} pressed={imageMode} className="size-9" onClick={() => setImageMode((v) => !v)}>
-              <ImageIcon aria-hidden />
-            </IconButton>
-          )}
-          {data?.use_web && (
-            <IconButton
-              label={t("web.research")}
-              pressed={research}
-              className="size-9"
-              onClick={() => setResearch((v) => !v)}
-            >
-              <Telescope aria-hidden />
-            </IconButton>
-          )}
+          {/* Phase 13: one "+" menu instead of a row of buttons (like Claude) */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {data && (
+              <ComposerMenu
+                chat={data}
+                onFiles={files.add}
+                onPrompts={() => setPromptsOpen(true)}
+                research={research}
+                onResearch={setResearch}
+                imageMode={imageStatus?.engine && imageStatus.models.length ? imageMode : null}
+                onImageMode={setImageMode}
+              />
+            )}
+            <span className="flex-1" />
           <MicButton onTranscript={onTranscript} />
           {streamingHere ? (
             // in the send button's place, like LM Studio: a square stop icon
@@ -481,6 +476,7 @@ export function ChatPage() {
               {t("composer.send")}
             </Button>
           )}
+          </div>
         </div>
         <div className="pt-1.5">
           <VoiceOptions />
@@ -499,27 +495,5 @@ function SummaryDivider({ summary }: { summary: string }) {
       <summary className="cursor-pointer">{t("chat.summaryDivider")}</summary>
       <div className="mt-1.5 whitespace-pre-wrap text-ink wrap-anywhere">{summary}</div>
     </details>
-  );
-}
-
-/** Think first or answer at once (Phase 12 item 90): "off" asks the model not to think, which is
- * much faster on a small GPU; pressed means the model thinks first (its own way). */
-function ThinkToggle({ chatId, params }: { chatId: string; params: ChatParams }) {
-  const { t } = useTranslation();
-  const update = useUpdateChat(chatId);
-  const thinks = params.think !== "off";
-  return (
-    <IconButton
-      label={t(thinks ? "think.on" : "think.off")}
-      pressed={thinks}
-      className="size-9"
-      onClick={() => {
-        const rest = { ...params };
-        delete rest.think;
-        update.mutate({ params: thinks ? { ...rest, think: "off" } : rest });
-      }}
-    >
-      <Brain aria-hidden />
-    </IconButton>
   );
 }
