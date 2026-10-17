@@ -1397,7 +1397,15 @@
       "notEvaluated": "Not evaluated yet",
       "notEvaluatedHint": "Compare this version with the base model on your evaluation set (Compare versions) before you rely on it.",
       "evaluated": "Evaluated"
-    }
+    },
+    "packageDownload": "Download as .zip",
+    "packageTraining": "Include the training runs (to train further on the other PC; much bigger)",
+    "packageSave": "Save .zip",
+    "packageSaveHint": "Settings, training data and the trained models in one file. Making it can take a minute for large models. On the other PC: My AI › Import… and choose the .zip (no need to unzip it).",
+    "packageHint": "To move an AI to another PC: Download as .zip on its card here, then Import… the .zip there.",
+    "packageUploading": "Importing… {{percent}}%",
+    "packageReady": "{{name}} is imported and ready to use.",
+    "packagePending": "{{name}} is imported. Its model is not listed by LM Studio or Ollama yet: open LM Studio (its models folder must hold the My AI folder), then press Register on the AI's trained versions."
   },
   "trainSetup": {
     "title": "Get ready to train",
@@ -1908,7 +1916,13 @@
       "no_skill": "No SKILL.md was found in it.",
       "duplicate_skill": "Two skills in it have the same name.",
       "plugin_manifest": "plugin.json is missing or has no name.",
-      "plugin_empty": "It has no skills and no commands."
+      "plugin_empty": "It has no skills and no commands.",
+      "manifest": "manifest.json is missing or wrong.",
+      "profile": "The AI's settings in it are not valid.",
+      "ratio": "A file in it unpacks to an unusual size (refused for safety).",
+      "entries": "It holds too many files.",
+      "package_path": "A file in it has a name outside the AI's folder (refused for safety).",
+      "package_size": "A file in it is larger than it says."
     },
     "NOT_A_FOLDER": "This is not a folder: {{path}}",
     "NOT_A_FILE": "This is not a file: {{path}}",
@@ -2068,7 +2082,11 @@
     "SKILL_FILE_TOO_LARGE": "The file is too large (at most {{limit_mb}} MB).",
     "PLUGIN_FILE_INVALID": "This plugin cannot be imported. {{reasonText}}",
     "PLUGIN_EXISTS": "{{name}} is already installed.",
-    "PLUGIN_NOT_FOUND": "This plugin no longer exists."
+    "PLUGIN_NOT_FOUND": "This plugin no longer exists.",
+    "AI_PACKAGE_INVALID": "This is not an AI package from Local LLM Studio, or it is damaged. {{reasonText}}",
+    "AI_PACKAGE_TOO_LARGE": "Not enough disk space: it needs {{need_gb}} GB, {{free_gb}} GB are free.",
+    "AI_PACKAGE_FAILED": "The .zip could not be made: {{reason}}",
+    "MYAI_FOLDER_MISSING": "The AI's folder is missing: {{folder}}"
   },
   "folders": {
     "nameLabel": "Project name",

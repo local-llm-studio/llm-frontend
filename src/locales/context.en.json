@@ -2229,6 +2229,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.AI_PACKAGE_FAILED": {
+    "where": "Error: making an AI package failed (e.g. disk full)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_PACKAGE_INVALID": {
+    "where": "Error: importing a .zip that is not a valid AI package",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.AI_PACKAGE_TOO_LARGE": {
+    "where": "Error: importing an AI package larger than the free disk space",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.APP_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2689,6 +2704,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MYAI_FOLDER_MISSING": {
+    "where": "Error: the AI's folder was moved or deleted",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.MYAI_FOLDER_NOT_OWNED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2944,6 +2964,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.entries": {
+    "where": "Error reason: too many files in the AI package",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.file_empty": {
     "where": "Error reason: the uploaded file is empty",
     "element": "error",
@@ -3001,6 +3026,11 @@
   },
   "errors.reasons.locked": {
     "where": "Error reason: the user tried to turn off a locked protected folder",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.manifest": {
+    "where": "Error reason: the AI package has no valid manifest",
     "element": "error",
     "maxLength": 240
   },
@@ -3079,6 +3109,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.package_path": {
+    "where": "Error reason: an AI package entry with an unsafe path",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.package_size": {
+    "where": "Error reason: an AI package entry unpacks larger than declared",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.parent": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3094,8 +3134,18 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.reasons.profile": {
+    "where": "Error reason: the AI package's settings fail the checks",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.reasons.protected": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.reasons.ratio": {
+    "where": "Error reason: a zip entry with a suspicious compression ratio",
     "element": "error",
     "maxLength": 240
   },
@@ -5393,6 +5443,46 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
     "maxLength": 20
+  },
+  "myai.packageDownload": {
+    "where": "My AI card: opens the choices to save this AI as one .zip (to move it to another PC)",
+    "element": "button",
+    "maxLength": 26
+  },
+  "myai.packageHint": {
+    "where": "My AI page: hint under the intro",
+    "element": "description",
+    "maxLength": 148
+  },
+  "myai.packagePending": {
+    "where": "My AI page: imported, but the trained versions could not be registered yet",
+    "element": "status",
+    "maxLength": 298
+  },
+  "myai.packageReady": {
+    "where": "My AI page: an AI .zip was imported and its model registered",
+    "element": "status",
+    "maxLength": 61
+  },
+  "myai.packageSave": {
+    "where": "My AI card, Download as .zip: starts the download",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myai.packageSaveHint": {
+    "where": "My AI card, Download as .zip: what the file holds and how to use it",
+    "element": "description",
+    "maxLength": 290
+  },
+  "myai.packageTraining": {
+    "where": "My AI card, Download as .zip: checkbox for the adapters and checkpoints",
+    "element": "checkbox",
+    "maxLength": 240
+  },
+  "myai.packageUploading": {
+    "where": "My AI page: the Import button while a .zip uploads",
+    "element": "status",
+    "maxLength": 40
   },
   "myai.pick": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",

@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
@@ -6,7 +7,9 @@ import {
   type AIDraft,
   deletePreview,
   exportAIs,
+  importPackage,
   type MyAI,
+  packageUrl,
   useChatWithAI,
   useDeleteAI,
   useDuplicateAI,
@@ -35,7 +38,25 @@ export function MyAIPage() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [creating, setCreating] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [uploading, setUploading] = useState<number | null>(null); // a .zip being imported (0..1)
+  const qc = useQueryClient();
   const items = ais.data?.items ?? [];
+  // Phase 13: a .zip from "Download as .zip" becomes a new AI with its data and trained versions
+  const importZip = (file: File) => {
+    setNotice(null);
+    setUploading(0);
+    importPackage(file, setUploading).then(
+      (r) => {
+        setUploading(null);
+        void qc.invalidateQueries({ queryKey: ["myai"] });
+        setNotice(r.pending.length ? t("myai.packagePending", { name: r.ai.name }) : t("myai.packageReady", { name: r.ai.name }));
+      },
+      (e) => {
+        setUploading(null);
+        setNotice(errorMessage(t, e));
+      },
+    );
+  };
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -44,17 +65,20 @@ export function MyAIPage() {
         <Button variant="primary" onClick={() => setCreating(true)}>
           {t("myai.create")}
         </Button>
-        <Button onClick={() => fileInput.current?.click()}>{t("myai.import")}</Button>
+        <Button disabled={uploading !== null} onClick={() => fileInput.current?.click()}>
+          {uploading !== null ? t("myai.packageUploading", { percent: Math.round(uploading * 100) }) : t("myai.import")}
+        </Button>
         <input
           ref={fileInput}
           type="file"
-          accept=".json,application/json"
+          accept=".json,.zip,application/json,application/zip"
           className="hidden"
           aria-label={t("myai.import")}
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
             if (!file) return;
+            if (file.name.toLowerCase().endsWith(".zip")) return importZip(file);
             void file.text().then((text) =>
               importer.mutate(text, {
                 onSuccess: (r) => setNotice(t("myai.imported", { imported: r.imported, skipped: r.skipped })),
@@ -71,6 +95,7 @@ export function MyAIPage() {
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[1100px] gap-3 text-[12.5px]">
           <p className="text-mute wrap-anywhere">{t("myai.intro")}</p>
+          <p className="text-mute wrap-anywhere">{t("myai.packageHint")}</p>
           {notice && (
             <p role="status" className="wrap-anywhere">
               {notice}
@@ -145,6 +170,8 @@ function AIRow({ ai }: { ai: MyAI }) {
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [training, setTraining] = useState(false);
+  const [packing, setPacking] = useState(false); // the "Download as .zip" choices are open
+  const [withRuns, setWithRuns] = useState(false);
   const error = chat.error ?? duplicate.error ?? status.error;
   const archived = ai.status === "archived";
   const base = ai.base_model ? `${t(`providers.${ai.base_provider}`)} · ${ai.base_model}` : null;
@@ -174,6 +201,9 @@ function AIRow({ ai }: { ai: MyAI }) {
           <Button size="sm" onClick={() => setEditing(!editing)}>
             {t("myai.edit")}
           </Button>
+          <Button size="sm" aria-expanded={packing} onClick={() => setPacking(!packing)}>
+            {t("myai.packageDownload")}
+          </Button>
           <Button size="sm" disabled={duplicate.isPending} onClick={() => duplicate.mutate(ai.id)}>
             {t("myai.duplicate")}
           </Button>
@@ -189,6 +219,23 @@ function AIRow({ ai }: { ai: MyAI }) {
             {t("myai.delete")}
           </Button>
         </div>
+        {packing && (
+          <div className="flex flex-wrap items-center gap-3 rounded-md border border-line p-2">
+            <label className="flex items-center gap-1.5">
+              <input type="checkbox" checked={withRuns} onChange={(e) => setWithRuns(e.target.checked)} />
+              {t("myai.packageTraining")}
+            </label>
+            <a
+              href={packageUrl(ai.id, withRuns)}
+              download
+              onClick={() => setPacking(false)}
+              className="rounded-md bg-acc px-2.5 py-1 font-semibold text-acc-ink hover:opacity-90"
+            >
+              {t("myai.packageSave")}
+            </a>
+            <span className="basis-full text-mute wrap-anywhere">{t("myai.packageSaveHint")}</span>
+          </div>
+        )}
         <dl className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[160px_1fr]">
           {base && (
             <>

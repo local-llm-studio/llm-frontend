@@ -297,3 +297,17 @@ describe("Train panel", () => {
     await waitFor(() => expect(calls.some((c) => c.url === "/api/training/stop")).toBe(true));
   });
 });
+
+describe("moving an AI to another PC", () => {
+  it("downloads the AI as one .zip, with the training runs when asked", async () => {
+    stub(CHAT, [AI({ trained: true, status: "ready" })]);
+    const { MyAIPage } = await import("@/pages/MyAIPage");
+    renderWith(<MyAIPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Download as .zip" }));
+    const save = screen.getByRole("link", { name: "Save .zip" });
+    expect(save).toHaveAttribute("href", "/api/myai/a1/package?training=false");
+    fireEvent.click(screen.getByRole("checkbox", { name: /Include the training runs/ }));
+    expect(save).toHaveAttribute("href", "/api/myai/a1/package?training=true");
+    expect(screen.getByText(/To move an AI to another PC/)).toBeInTheDocument();
+  });
+});

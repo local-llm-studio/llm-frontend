@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "./client";
+import { ApiError, api } from "./client";
 import type { FilePayload } from "./io";
 import type { ChatDetail, ChatParams } from "./types";
 
@@ -520,3 +520,36 @@ export function useFindOriginals() {
 export function useBaseModels() {
   return useQuery({ queryKey: ["training", "base-models"], queryFn: () => api<BaseModel[]>("/api/training/base-models"), staleTime: Infinity });
 }
+
+/** Phase 13: one AI as one .zip (settings, data, trained versions; training runs if asked). */
+export const packageUrl = (id: string, training: boolean) => `/api/myai/${id}/package?training=${training}`;
+
+export interface PackageImport {
+  ai: MyAI;
+  /** runs registered on this PC (the AI can be used) */
+  registered: string[];
+  /** runs not registered yet (e.g. LM Studio does not list the model yet) */
+  pending: { run: string; code: string }[];
+}
+
+/** Uploads a .zip from "Download as .zip"; `onProgress` gets 0..1 (the file can be gigabytes). */
+export function importPackage(file: File, onProgress: (share: number) => void): Promise<PackageImport> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/myai/package");
+    xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
+    xhr.onerror = () => reject(new ApiError("NETWORK"));
+    xhr.onload = () => {
+      let data: { error?: { code?: string; params?: Record<string, unknown> } } | null;
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        data = null;
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && data) resolve(data as unknown as PackageImport);
+      else reject(new ApiError(data?.error?.code ?? "UNKNOWN", data?.error?.params ?? { code: xhr.status }, xhr.status));
+    };
+    xhr.send(file);
+  });
+}
+
