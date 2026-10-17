@@ -1,14 +1,16 @@
 // One "+" button in the message box (like Claude's and ChatGPT's): attach files, the prompt
 // library, and the switches for this chat and the next message. Modes that change only the next
 // message (deep research, drawing a picture) show as chips beside it. Think is its own button.
-import { BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
-import { useRef } from "react";
+import { AudioLines, BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ATTACH_ACCEPT } from "@/api/attachments";
 import { useUpdateChat } from "@/api/chats";
 import { useKnowledgeStatus } from "@/api/knowledge";
 import type { ChatDetail } from "@/api/types";
 import { IconButton } from "@/components/chat/IconButton";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { VoiceOptions } from "@/components/voice/VoiceControls";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -36,6 +38,7 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
   const update = useUpdateChat(chat.id);
   const knowledge = useKnowledgeStatus().data;
   const input = useRef<HTMLInputElement>(null);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   const locked = !!chat.ai_id; // My AI fixes these settings
   // why "Use my documents" cannot be switched on yet (null: it can)
   const knowledgeWhy = !knowledge
@@ -112,6 +115,12 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
             <BookOpen aria-hidden className={icon} />
             {t("memory.useInChat")}
           </DropdownMenuCheckboxItem>
+          <DropdownMenuSeparator />
+          {/* Phase 13: the voice options were a row under the message box */}
+          <DropdownMenuItem className="flex items-center gap-2" onSelect={() => setVoiceOpen(true)}>
+            <AudioLines aria-hidden className={icon} />
+            {t("voiceMode.settings")}
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <input
@@ -126,6 +135,15 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
           e.target.value = "";
         }}
       />
+      {voiceOpen && (
+        <Dialog open onOpenChange={(o) => !o && setVoiceOpen(false)}>
+          <DialogContent title={t("voiceMode.settings")} className="w-[min(560px,94vw)]">
+            <div className="px-[18px] py-3">
+              <VoiceOptions />
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
       {research && <Chip icon={Telescope} label={t("composer.researchChip")} onOff={() => onResearch(false)} />}
       {imageMode && <Chip icon={ImageIcon} label={t("composer.imageChip")} onOff={() => onImageMode(false)} />}
     </>

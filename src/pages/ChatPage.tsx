@@ -23,7 +23,8 @@ import { MessageItem } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
-import { MicButton, VoiceBanner, VoiceOptions } from "@/components/voice/VoiceControls";
+import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
+import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
@@ -242,7 +243,8 @@ export function ChatPage() {
   }
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+      <VoiceConversation />
       <CanvasHost />
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <div className="min-w-0 flex-1">
@@ -485,6 +487,9 @@ export function ChatPage() {
               >
                 <Square aria-hidden className="size-4" fill="currentColor" />
               </Button>
+            ) : !draft.trim() && !files.files.length ? (
+              // empty box: start a voice conversation (like ChatGPT); typing brings Send back
+              <VoiceModeButton disabled={busy} />
             ) : (
               <Button
                 className="size-9 shrink-0 p-0"
@@ -498,9 +503,6 @@ export function ChatPage() {
               </Button>
             )}
           </div>
-        </div>
-        <div className="pt-1.5">
-          <VoiceOptions />
         </div>
       </div>
     </section>

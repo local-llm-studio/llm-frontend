@@ -8894,15 +8894,90 @@
     "element": "button",
     "maxLength": 28
   },
+  "voiceMode.end": {
+    "where": "Voice conversation: end button (red x)",
+    "element": "button",
+    "maxLength": 42
+  },
+  "voiceMode.hint": {
+    "where": "Voice conversation: hint under the buttons",
+    "element": "description",
+    "maxLength": 199
+  },
+  "voiceMode.mute": {
+    "where": "Voice conversation: mute button",
+    "element": "button",
+    "maxLength": 40
+  },
   "voice.modes.always": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "option",
     "maxLength": 50
   },
+  "voiceMode.settings": {
+    "where": "Message box + menu: opens the voice options (language, mic mode, read aloud, speed), and that dialog's title",
+    "element": "menuitem",
+    "maxLength": 24
+  },
   "voice.modes.press": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "option",
     "maxLength": 58
+  },
+  "voiceMode.start": {
+    "where": "Message bar: button (in Send's place while the box is empty) that starts a voice conversation",
+    "element": "button",
+    "maxLength": 21
+  },
+  "voiceMode.status.click": {
+    "where": "Voice conversation: the browser needs one click before the mic may start",
+    "element": "status",
+    "maxLength": 53
+  },
+  "voiceMode.status.hearing": {
+    "where": "Voice conversation: you are speaking (recorded)",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceMode.status.listening": {
+    "where": "Voice conversation: waiting for you to speak",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceMode.status.muted": {
+    "where": "Voice conversation: the mic is off (you muted it, or it stopped after a long silence)",
+    "element": "status",
+    "maxLength": 23
+  },
+  "voiceMode.status.speaking": {
+    "where": "Voice conversation: the reply is read aloud",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceMode.status.thinking": {
+    "where": "Voice conversation: the model is writing the reply",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceMode.status.transcribing": {
+    "where": "Voice conversation: speech is turned into text",
+    "element": "status",
+    "maxLength": 44
+  },
+  "voiceMode.title": {
+    "where": "Voice conversation screen: its name (screen readers)",
+    "element": "title",
+    "maxLength": 40
+  },
+  "voiceMode.unmute": {
+    "where": "Voice conversation: unmute button",
+    "element": "button",
+    "maxLength": 36
+  },
+  "voiceMode.you": {
+    "where": "Voice conversation: what you said last",
+    "element": "label",
+    "maxLength": 21
   },
   "voice.never": {
     "where": "Chat page voice controls / Settings > Voice",

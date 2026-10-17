@@ -2395,5 +2395,24 @@
     "exists": "{{name}} is already installed. Remove it first to import it again.",
     "skillShared": "/{{name}} is installed already; the plugin uses that one.",
     "promptLabel": "Saved prompt: {{title}}"
+  },
+  "voiceMode": {
+    "start": "Talk by voice",
+    "title": "Voice conversation",
+    "status": {
+      "listening": "Listening…",
+      "hearing": "Hearing you…",
+      "transcribing": "Writing down what you said…",
+      "thinking": "Thinking…",
+      "speaking": "Speaking…",
+      "muted": "Microphone off",
+      "click": "Click anywhere to start listening"
+    },
+    "you": "You: {{text}}",
+    "mute": "Turn the microphone off",
+    "unmute": "Turn the microphone on",
+    "end": "End the voice conversation",
+    "hint": "Speak, then pause: it sends by itself and answers aloud. Everything stays on this PC. Esc stops the reading; Esc again ends.",
+    "settings": "Voice settings…"
   }
 }

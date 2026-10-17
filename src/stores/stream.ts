@@ -181,7 +181,9 @@ export const useStream = create<StreamState>((set, get) => {
           onDone: (result) => {
             void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
-            if (settings?.values["voice.read_aloud"] && result.status === "complete" && result.content) {
+            // a voice conversation always reads the reply aloud
+            const aloud = settings?.values["voice.read_aloud"] || useVoice.getState().conversation;
+            if (aloud && result.status === "complete" && result.content) {
               void useVoice.getState().speak(result.content);
             }
           },

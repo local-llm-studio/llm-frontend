@@ -58,6 +58,11 @@ interface VoiceState {
   speak: (markdown: string) => Promise<void>;
   stopSpeech: () => void;
   clearError: () => void;
+  /** Phase 13 voice conversation (like ChatGPT's): hands-free listening, sending after each
+   * pause and reading replies aloud, whatever the saved voice settings say; nothing is saved. */
+  conversation: boolean;
+  startConversation: () => void;
+  endConversation: () => void;
 }
 
 // Session objects live outside the store: they are not UI state.
@@ -283,6 +288,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     fellBack: null,
     error: null,
     speaking: false,
+    conversation: false,
 
     toggleMic: async (opts) => {
       const { mic, mode } = get();
@@ -379,5 +385,15 @@ export const useVoice = create<VoiceState>((set, get) => {
     },
 
     clearError: () => set({ error: null }),
+    // the mic button sees `conversation` and starts hands-free listening by itself
+    startConversation: () => {
+      get().stopMic();
+      set({ conversation: true, handsFreeStopped: false, idleStopped: null });
+    },
+    endConversation: () => {
+      get().stopMic();
+      get().stopSpeech();
+      set({ conversation: false, handsFreeStopped: true });
+    },
   };
 });

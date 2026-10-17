@@ -30,11 +30,12 @@ function MicIcon({ state, paused }: { state: string; paused: boolean }) {
  */
 export function MicButton({ onTranscript, className }: { onTranscript: (text: string, autoSend: boolean) => void; className?: string }) {
   const { t } = useTranslation();
-  const { mic, mode: activeMode, needsGesture, paused, speaking, handsFreeStopped, toggleMic, stopMic } = useVoice();
+  const { mic, mode: activeMode, needsGesture, paused, speaking, handsFreeStopped, toggleMic, stopMic, conversation } = useVoice();
   const values = useSettings().data?.values;
   const lang = values?.["voice.language"] ?? "auto";
   const autoSend = values?.["voice.auto_send"] ?? true;
-  const mode: MicMode = values?.["voice.mic_mode"] ?? "press";
+  // a voice conversation listens hands-free whatever the saved mode is (nothing is saved)
+  const mode: MicMode = conversation ? "always" : (values?.["voice.mic_mode"] ?? "press");
 
   const toggle = () =>
     void toggleMic({
