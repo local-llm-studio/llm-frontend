@@ -8279,6 +8279,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "status.wake": {
+    "where": "Status bar: the microphone listens for the wake phrase (always visible while it does)",
+    "element": "status",
+    "maxLength": 42
+  },
+  "status.wakeHint": {
+    "where": "Status bar: tooltip of the wake listening chip",
+    "element": "tooltip",
+    "maxLength": 156
+  },
   "system.copySpecs": {
     "where": "Settings > System card",
     "element": "button",
@@ -9273,6 +9283,11 @@
     "where": "Voice conversation screen: its name (screen readers)",
     "element": "title",
     "maxLength": 40
+  },
+  "voiceMode.unclear": {
+    "where": "Voice conversation and the voice banner: a garbled transcript (wrong language or too quiet) was dropped instead of sent",
+    "element": "status",
+    "maxLength": 253
   },
   "voiceMode.unmute": {
     "where": "Voice conversation: unmute button",
@@ -10633,6 +10648,31 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "label",
     "maxLength": 40
+  },
+  "voice.wake": {
+    "where": "Settings › Voice: row label for starting a voice conversation by saying a phrase",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voice.wakeHandsFree": {
+    "where": "Settings › Voice: why the wake phrase is off while the mic is hands-free",
+    "element": "description",
+    "maxLength": 240
+  },
+  "voice.wakeHint": {
+    "where": "Settings › Voice: what the wake phrase does and its privacy rules (rule V-1)",
+    "element": "description",
+    "maxLength": 543
+  },
+  "voice.wakeOn": {
+    "where": "Settings › Voice: checkbox (off by default, stays off after a restart)",
+    "element": "checkbox",
+    "maxLength": 85
+  },
+  "voice.wakePhrase": {
+    "where": "Settings › Voice: the wake phrase field (default Hey)",
+    "element": "label",
+    "maxLength": 20
   },
   "voice.whisperModel": {
     "where": "Chat page voice controls / Settings > Voice",

@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Mic } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/api/client";
 import { useTraining } from "@/api/myai";
@@ -35,8 +36,18 @@ function WorkChips() {
   const training = useTraining().data?.job;
   const downloading = pulls.filter((j) => j.status === "running").length;
   const evaluating = (runs ?? []).filter((r) => r.status === "running").length;
+  const voice = useVoice();
+  const wakeListening = voice.mode === "wake" && voice.mic !== "idle";
+  const wakePhrase = useSettings().data?.values["voice.wake_phrase"] || "Hey";
   return (
     <>
+      {wakeListening && (
+        // rule V-1: always visible while the mic listens for the wake phrase
+        <span className="flex items-center gap-1 rounded-sm bg-white/10 px-1.5" title={t("status.wakeHint")}>
+          <Mic aria-hidden className="size-3" />
+          {t("status.wake", { phrase: wakePhrase })}
+        </span>
+      )}
       {downloading > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.downloading", { count: downloading })}</span>}
       {evaluating > 0 && <span className="rounded-sm bg-white/10 px-1.5">{t("status.evaluating", { count: evaluating })}</span>}
       {training && ["running", "stopping"].includes(training.status) && (

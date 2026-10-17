@@ -66,6 +66,9 @@ export interface SettingsValues {
   "voice.mic_sensitivity": "low" | "medium" | "high";
   "voice.handsfree_idle_minutes": 0 | 5 | 10 | 30;
   "voice.barge_in": boolean;
+  /** Phase 13 (rule V-1): listen for the wake phrase while the app runs */
+  "voice.wake_word": boolean;
+  "voice.wake_phrase": string;
   "voices.take_min_s": 1 | 2 | 3;
   "voices.take_max_s": 10 | 15 | 20 | 30;
   "voices.read_chars_per_s": 6 | 8 | 10 | 12 | 15;

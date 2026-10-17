@@ -14,11 +14,31 @@ import { queryClient } from "@/lib/queryClient";
 import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
-export type MicMode = "press" | "always";
+// "wake" (Phase 13, rule V-1): listens only for the wake phrase; short utterances are
+// transcribed in memory and dropped unless they start with it
+export type MicMode = "press" | "always" | "wake";
 export type MicState = "idle" | "listening" | "recording" | "transcribing";
 
 export const ALWAYS_SILENCE_MS = 1200;
 export const MIN_UTTERANCE_MS = 400;
+/** Wake listening transcribes only short utterances (a wake phrase is short); longer speech is
+ * dropped without being transcribed. */
+export const WAKE_MAX_SPEECH_MS = 3500;
+
+/**
+ * A transcript that is not real speech: broken characters (U+FFFD), or one letter repeated many
+ * times ("ລລລລລລ"), which the speech model writes when it is forced into the wrong language or
+ * hears almost nothing. Such text is not sent; the user is asked to say it again.
+ */
+export function isGarbled(text: string): boolean {
+  const t = text.trim();
+  if (!t) return false;
+  if (t.includes("\uFFFD")) return true;
+  if (/(\p{L}\p{M}*)\1{5,}/u.test(t)) return true; // the same letter 6+ times in a row
+  const letters = [...t.replace(/[^\p{L}]/gu, "")];
+  // a long text made of only one or two different letters
+  return letters.length >= 12 && new Set(letters).size <= 2;
+}
 const ALWAYS_MAX_IDLE_MS = 30_000; // restart an idle recording so it never grows large
 const POLL_MS = 300;
 
@@ -49,6 +69,8 @@ interface VoiceState {
   handsFreeStopped: boolean;
   /** Hands-free turned itself off after this many idle minutes (shown once). */
   idleStopped: number | null;
+  /** The last utterance came out garbled and was not sent (when, for the "say it again" note). */
+  unclearAt: number | null;
   /** The chosen voice was not used for the last reading; the default one read it (why: a kind). */
   fellBack: string | null;
   error: ApiError | null;
@@ -157,10 +179,17 @@ export const useVoice = create<VoiceState>((set, get) => {
     set({ mic: "transcribing" });
     try {
       const { text } = await transcribe(audio, opts.lang);
-      if (mySession === session && text) opts.onText(text);
+      if (mySession !== session || !text) return;
+      if (isGarbled(text)) {
+        // wake listening drops it quietly; elsewhere the user is asked to say it again
+        if (opts.mode !== "wake") set({ unclearAt: Date.now() });
+        return;
+      }
+      set({ unclearAt: null });
+      opts.onText(text);
     } catch (e) {
       if (mySession === session) set({ error: e instanceof ApiError ? e : new ApiError("TRANSCRIBE_FAILED") });
-      if (opts.mode === "always") {
+      if (opts.mode === "always" || opts.mode === "wake") {
         // Stop, and do not start again by itself: it would keep failing in a loop.
         get().stopMic();
         set({ handsFreeStopped: true });
@@ -241,8 +270,9 @@ export const useVoice = create<VoiceState>((set, get) => {
         if (recorder) set({ mic: "recording" });
       },
       onSilence: (speechMs) => {
-        // Too short to be a sentence (a cough, a bump): drop it and keep listening.
-        if (speechMs < MIN_UTTERANCE_MS) {
+        // Too short to be a sentence (a cough, a bump): drop it and keep listening. Wake
+        // listening also drops anything longer than a wake phrase, untranscribed.
+        if (speechMs < MIN_UTTERANCE_MS || (opts.mode === "wake" && speechMs > WAKE_MAX_SPEECH_MS)) {
           discardRecorder();
           set({ mic: "listening" });
         } else cut();
@@ -285,6 +315,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     micThreshold: 0,
     handsFreeStopped: false,
     idleStopped: null,
+    unclearAt: null,
     fellBack: null,
     error: null,
     speaking: false,
@@ -292,7 +323,9 @@ export const useVoice = create<VoiceState>((set, get) => {
 
     toggleMic: async (opts) => {
       const { mic, mode } = get();
-      if (mic !== "idle") {
+      // listening for the wake phrase gives way to anything the user asks for
+      if (mic !== "idle" && mode === "wake" && opts.mode !== "wake") get().stopMic();
+      else if (mic !== "idle") {
         // Press mode: a second click ends the utterance now. Hands-free: a click while you are
         // being heard sends it now (useful in a noisy room); otherwise a click stops listening.
         if (mode === "press" && mic === "recording" && recorder) {
@@ -321,7 +354,7 @@ export const useVoice = create<VoiceState>((set, get) => {
       }
       const mySession = ++session;
       set({ mode: opts.mode, error: null, handsFreeStopped: false, idleStopped: null });
-      if (opts.mode === "always") startAlways(opts, mySession);
+      if (opts.mode === "always" || opts.mode === "wake") startAlways(opts, mySession);
       else startPress(opts, mySession);
     },
 

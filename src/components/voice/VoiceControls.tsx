@@ -289,7 +289,7 @@ export function VoiceOptions() {
 /** Voice errors above the composer, each with a fix where there is one. */
 export function VoiceBanner() {
   const { t } = useTranslation();
-  const { error, clearError, idleStopped, fellBack } = useVoice();
+  const { error, clearError, idleStopped, fellBack, unclearAt, conversation } = useVoice();
   if (!error && fellBack)
     return (
       <ErrorBanner
@@ -301,6 +301,20 @@ export function VoiceBanner() {
         }
       >
         {t("voice.fellBack", { why: t(`voice.fellBackWhy.${fellBack}`, { defaultValue: t("voice.fellBackWhy.other") }) })}
+      </ErrorBanner>
+    );
+  if (!error && unclearAt && !conversation)
+    // a garbled transcript was not put in the message box
+    return (
+      <ErrorBanner
+        tone="info"
+        actions={
+          <Button size="sm" onClick={() => useVoice.setState({ unclearAt: null })}>
+            {t("common.dismiss")}
+          </Button>
+        }
+      >
+        {t("voiceMode.unclear")}
       </ErrorBanner>
     );
   if (!error && idleStopped)

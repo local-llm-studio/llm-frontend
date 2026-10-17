@@ -1,14 +1,34 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
 import { useVoiceStatus } from "@/api/voice";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
-import { Select } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { ModelDownload } from "@/components/voice/ModelDownload";
 import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
 import { formatNumber } from "@/lib/format";
 
 const SIZES = ["tiny", "base", "small", "medium", "large-v3"] as const;
+
+/** The wake phrase, saved when the field is left (1 to 40 characters). */
+function WakePhrase({ value, onSave }: { value: string; onSave: (v: string) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = draft ?? value;
+  return (
+    <Input
+      className="w-48"
+      maxLength={40}
+      value={shown}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => {
+        const v = shown.trim();
+        if (v && v !== value) onSave(v);
+        setDraft(null);
+      }}
+    />
+  );
+}
 const IDLE = [5, 15, 60, 0] as const;
 const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
 
@@ -81,6 +101,27 @@ export function VoiceCard() {
           <span className="text-mute">{t("voice.notLoaded")}</span>
         )}
       </span>
+
+      {/* Phase 13 (rule V-1): off by default, and off stays off after a restart */}
+      <span className="wrap-anywhere">{t("voice.wake")}</span>
+      <div className="grid gap-1.5">
+        <label className="flex items-center gap-1.5">
+          <input
+            type="checkbox"
+            checked={values["voice.wake_word"] === true}
+            disabled={values["voice.mic_mode"] === "always"}
+            onChange={(e) => save({ "voice.wake_word": e.target.checked })}
+          />
+          {t("voice.wakeOn")}
+        </label>
+        <label className="flex flex-wrap items-center gap-1.5">
+          {t("voice.wakePhrase")}
+          <WakePhrase value={values["voice.wake_phrase"] || "Hey"} onSave={(v) => save({ "voice.wake_phrase": v })} />
+        </label>
+        <span className="text-mute wrap-anywhere">
+          {values["voice.mic_mode"] === "always" ? t("voice.wakeHandsFree") : t("voice.wakeHint")}
+        </span>
+      </div>
     </Card>
   );
 }

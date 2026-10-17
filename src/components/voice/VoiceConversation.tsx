@@ -48,7 +48,8 @@ export function conversationStatus(v: {
  * was said last, mute and end. Leaving the chat page ends it. */
 export function VoiceConversation() {
   const { t } = useTranslation();
-  const { conversation, mic, speaking, needsGesture, handsFreeStopped, micLevel, micThreshold, endConversation, stopMic } = useVoice();
+  const { conversation, mic, speaking, needsGesture, handsFreeStopped, micLevel, micThreshold, endConversation, stopMic, unclearAt } =
+    useVoice();
   const busy = useStream((s) => s.controller !== null);
   const said = useStream((s) => s.userMessage?.content);
   const reply = useStream((s) => s.assistant?.content);
@@ -82,6 +83,10 @@ export function VoiceConversation() {
       <p role="status" aria-live="polite" className="text-lg font-semibold">
         {t(`voiceMode.status.${status}`)}
       </p>
+      {unclearAt && (status === "listening" || status === "hearing") && (
+        // the last utterance came out garbled (wrong language or too quiet) and was not sent
+        <p className="max-w-xl text-[13px] text-warn wrap-anywhere">{t("voiceMode.unclear")}</p>
+      )}
       <div className="grid max-w-xl gap-1 text-[13px] text-mute">
         {said && <p className="line-clamp-2 wrap-anywhere">{t("voiceMode.you", { text: said })}</p>}
         {reply && <p className="line-clamp-3 wrap-anywhere">{reply}</p>}

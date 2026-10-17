@@ -264,7 +264,9 @@
     "training": "Training {{name}}: {{stage}}",
     "trainingStep": "Training {{name}}: {{step}}/{{total}}",
     "agentAuto": "AGENT AUTO",
-    "agentAutoHint": "Agent mode with Auto mode is on for this chat: the model reads and opens things without asking."
+    "agentAutoHint": "Agent mode with Auto mode is on for this chat: the model reads and opens things without asking.",
+    "wake": "Listening for \"{{phrase}}\"",
+    "wakeHint": "The microphone is on for the wake phrase only; nothing is saved. Turn it off in Settings › Voice."
   },
   "settings": {
     "title": "Settings",
@@ -441,7 +443,12 @@
       "not_ready": "The voice is not ready to use. Check it on the Voices page.",
       "other": "See the Voices page."
     },
-    "notInstalled": "The speech parts (speech to text) are not installed yet. Install them here; it takes a few minutes, then restart the app if Speak still says they are missing."
+    "notInstalled": "The speech parts (speech to text) are not installed yet. Install them here; it takes a few minutes, then restart the app if Speak still says they are missing.",
+    "wake": "Wake phrase",
+    "wakeOn": "Start a voice conversation when I say the wake phrase",
+    "wakePhrase": "Phrase",
+    "wakeHint": "Works only while the app is open (also in the tray). The microphone listens; short pieces of speech are turned into text on this PC and dropped unless they start with the phrase. Nothing is saved or sent. When it hears the phrase, the app greets you in the voice language and listens. A short phrase like \"Hey\" can also wake it by mistake.",
+    "wakeHandsFree": "Not with the hands-free microphone (it already listens). Switch the microphone to press-to-talk to use a wake phrase."
   },
   "dataFolder": {
     "change": "Change folder",
@@ -2453,7 +2460,8 @@
     "unmute": "Turn the microphone on",
     "end": "End the voice conversation",
     "hint": "Speak, then pause: it sends by itself and answers aloud. Everything stays on this PC. Esc stops the reading; Esc again ends.",
-    "settings": "Voice settings…"
+    "settings": "Voice settings…",
+    "unclear": "I could not make that out, so nothing was sent. Please say it again. If you speak another language than the one set in Voice settings, choose Automatic there."
   },
   "promptParts": {
     "title": "What the prompt was made of",
