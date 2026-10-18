@@ -52,8 +52,10 @@ export interface Sources {
   whole?: boolean;
 }
 
-// photos of pages are read by OCR (Phase 14; Settings › System sets it up)
-export const ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx,.png,.jpg,.jpeg,.webp";
+/** Documents (also what a whole folder adds to a project). */
+export const DOCUMENT_ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx";
+/** Files chosen one by one may also be photos of pages, read by OCR (Phase 14; Settings › System). */
+export const ACCEPT = `${DOCUMENT_ACCEPT},.png,.jpg,.jpeg,.webp`;
 
 export function useKnowledgeStatus() {
   return useQuery({ queryKey: ["knowledge", "status"], queryFn: () => api<KnowledgeStatus>("/api/knowledge/status") });

@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
 import { type ChatFolder, useCreateFolder, useFolders, useUpdateProject } from "@/api/folders";
-import { ACCEPT, uploadDocument, useKnowledgeStatus } from "@/api/knowledge";
+import { DOCUMENT_ACCEPT, uploadDocument, useKnowledgeStatus } from "@/api/knowledge";
 import { ProjectDialog } from "@/components/shell/ProjectDialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -100,7 +100,8 @@ const MAX_FOLDER_FILES = 200;
 
 /** Files of a chosen folder that Knowledge can read (by extension), at most MAX_FOLDER_FILES. */
 export function readableFiles(files: File[]): { use: File[]; skipped: number } {
-  const ok = new Set(ACCEPT.split(","));
+  // a whole folder adds documents only: its photos would each need OCR
+  const ok = new Set(DOCUMENT_ACCEPT.split(","));
   const readable = files.filter((f) => ok.has(f.name.slice(f.name.lastIndexOf(".")).toLowerCase()));
   const use = readable.slice(0, MAX_FOLDER_FILES);
   return { use, skipped: files.length - use.length };
