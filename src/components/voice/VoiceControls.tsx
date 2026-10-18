@@ -10,7 +10,7 @@ import { farewell, isClosePhrase, sayGoodbyeAndEnd } from "@/lib/closePhrase";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useStream } from "@/stores/stream";
-import { type MicMode, useVoice } from "@/stores/voice";
+import { CONVERSATION_SILENCE_MS, type MicMode, useVoice } from "@/stores/voice";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { ModelDownload } from "./ModelDownload";
 import { VoiceErrorText } from "./VoiceErrorText";
@@ -63,7 +63,9 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
       },
       isBusy: () => useStream.getState().controller !== null,
       idleMinutes: values?.["voice.handsfree_idle_minutes"] ?? 10,
-      bargeIn: values?.["voice.barge_in"] ?? false,
+      bargeIn: values?.["voice.barge_in"] ?? true,
+      // a voice conversation answers after a shorter pause
+      ...(full ? { silenceMs: CONVERSATION_SILENCE_MS } : {}),
     });
   };
 

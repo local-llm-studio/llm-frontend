@@ -11,7 +11,7 @@ import { ApiError } from "@/api/client";
 import type { SettingsResponse } from "@/api/settings";
 import { laoSpeech, transcribe, voiceSpeech } from "@/api/voice";
 import { queryClient } from "@/lib/queryClient";
-import { BCP47, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
+import { BCP47, type SpeechLang, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
 // "wake" (Phase 13, rule V-1): listens only for the wake phrase; short utterances are
@@ -20,6 +20,8 @@ export type MicMode = "press" | "always" | "wake";
 export type MicState = "idle" | "listening" | "recording" | "transcribing";
 
 export const ALWAYS_SILENCE_MS = 1200;
+/** A voice conversation answers sooner: a shorter pause ends what you said (Phase 14 item 113). */
+export const CONVERSATION_SILENCE_MS = 900;
 export const MIN_UTTERANCE_MS = 400;
 /** Wake listening transcribes only short utterances (a wake phrase is short); longer speech is
  * dropped without being transcribed. */
@@ -55,6 +57,8 @@ export interface MicOptions {
   idleMinutes?: number;
   /** Hands-free: speaking while a reply is read aloud stops the reading (barge-in). */
   bargeIn?: boolean;
+  /** Hands-free: how long a pause ends an utterance (ALWAYS_SILENCE_MS when not given). */
+  silenceMs?: number;
 }
 
 interface VoiceState {
@@ -83,6 +87,11 @@ interface VoiceState {
   toggleMic: (opts: MicOptions) => Promise<void>;
   stopMic: () => void;
   speak: (markdown: string) => Promise<void>;
+  /** Spoken replies while the model writes (Phase 14): stop what is spoken and get a token for
+   * the pieces of one reply; `enqueueSpeech` plays them in order, and does nothing once speech
+   * was stopped (Esc, barge-in, the end of the conversation). */
+  beginSpeech: () => number;
+  enqueueSpeech: (plainText: string, token: number) => void;
   stopSpeech: () => void;
   clearError: () => void;
   /** Phase 13 voice conversation (like ChatGPT's): hands-free listening, sending after each
@@ -112,6 +121,10 @@ let startingMode: MicMode | null = null;
 
 let player: HTMLAudioElement | null = null;
 let speechToken = 0;
+// the queue of `enqueueSpeech`: the last piece being made and the last one being played
+let lastPrepared: Promise<unknown> = Promise.resolve();
+let lastPlayed: Promise<unknown> = Promise.resolve();
+let queued = 0;
 
 function micError(e: unknown): ApiError {
   const name = (e as DOMException)?.name;
@@ -164,7 +177,56 @@ async function waitForVoices(): Promise<SpeechSynthesisVoice[]> {
   });
 }
 
+/** Speech made and ready to play: a WAV from the app, or pieces for the browser's voice. */
+type ReadySpeech = { wav: Blob } | { pieces: string[]; voice: SpeechSynthesisVoice; lang: SpeechLang } | null;
+
 export const useVoice = create<VoiceState>((set, get) => {
+  /** Make the speech for plain text (not played yet). Lao always comes from the app (the chosen
+   * voice or the current one); Thai and English only when a voice was chosen for them in
+   * Settings, otherwise the browser speaks. */
+  async function prepare(text: string, token: number): Promise<ReadySpeech> {
+    const lang = detectLang(text);
+    try {
+      if (lang === "lo") {
+        const lao = await laoSpeech(text);
+        set({ fellBack: lao.fallback }); // say so rather than change voices silently
+        return { wav: lao.wav };
+      }
+      const wav = await voiceSpeech(text, lang);
+      if (wav) return { wav };
+      const voice = pickVoice(await waitForVoices(), lang);
+      if (!voice) {
+        if (token === speechToken) set({ error: new ApiError("TTS_NO_VOICE", { language: lang }) });
+        return null;
+      }
+      // Short pieces, one after the other: Chromium can stop long utterances silently.
+      return { pieces: speechChunks(text), voice, lang };
+    } catch (e) {
+      if (token === speechToken) set({ error: e instanceof ApiError ? e : new ApiError("TTS_FAILED") });
+      return null;
+    }
+  }
+
+  /** Play made speech to the end (or until speech is stopped). */
+  async function play(ready: ReadySpeech, token: number): Promise<void> {
+    if (!ready || token !== speechToken) return;
+    if ("wav" in ready) {
+      const url = URL.createObjectURL(ready.wav);
+      player = new Audio(url);
+      await new Promise<void>((resolve) => {
+        player!.onended = player!.onerror = () => resolve();
+        player!.play().catch(() => resolve());
+      });
+      URL.revokeObjectURL(url);
+      return;
+    }
+    for (const piece of ready.pieces) {
+      if (token !== speechToken) return;
+      const rate = queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.speed"] ?? 1;
+      await speakPiece(piece, ready.voice, BCP47[ready.lang], () => token !== speechToken, rate);
+    }
+  }
+
   /** Start recording one utterance; `onDone` gets the audio, or null if it was discarded. */
   function startRecorder(onDone: (audio: Blob | null) => void) {
     if (!stream) return;
@@ -270,7 +332,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     };
     detector = new SilenceDetector(
       stream!,
-      ALWAYS_SILENCE_MS,
+      opts.silenceMs ?? ALWAYS_SILENCE_MS,
       {
       onNeedsGesture: (waiting) => set({ needsGesture: waiting }),
       onLevel: (level, threshold) => set({ micLevel: level, micThreshold: threshold }),
@@ -403,49 +465,43 @@ export const useVoice = create<VoiceState>((set, get) => {
       const token = ++speechToken;
       const text = stripMarkdown(markdown);
       if (!text) return;
-      const lang = detectLang(text);
       set({ speaking: true });
       try {
-        // Lao always comes from the app (the chosen voice or the current one); Thai and English
-        // only when a voice was chosen for them in Settings, otherwise the browser speaks
-        let wav: Blob | null;
-        if (lang === "lo") {
-          const lao = await laoSpeech(text);
-          wav = lao.wav;
-          set({ fellBack: lao.fallback }); // say so rather than change voices silently
-        } else wav = await voiceSpeech(text, lang);
-        if (token !== speechToken) return;
-        if (wav) {
-          const url = URL.createObjectURL(wav);
-          player = new Audio(url);
-          await new Promise<void>((resolve) => {
-            player!.onended = player!.onerror = () => resolve();
-            player!.play().catch(() => resolve());
-          });
-          URL.revokeObjectURL(url);
-        } else {
-          const voice = pickVoice(await waitForVoices(), lang);
-          if (token !== speechToken) return;
-          if (!voice) {
-            set({ error: new ApiError("TTS_NO_VOICE", { language: lang }) });
-            return;
-          }
-          // Short pieces, one after the other: Chromium can stop long utterances silently.
-          for (const piece of speechChunks(text)) {
-            if (token !== speechToken) return;
-            const rate = queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.speed"] ?? 1;
-            await speakPiece(piece, voice, BCP47[lang], () => token !== speechToken, rate);
-          }
-        }
-      } catch (e) {
-        if (token === speechToken) set({ error: e instanceof ApiError ? e : new ApiError("TTS_FAILED") });
+        await play(await prepare(text, token), token);
       } finally {
         if (token === speechToken) set({ speaking: false });
       }
     },
 
+    beginSpeech: () => {
+      get().stopSpeech();
+      return ++speechToken;
+    },
+
+    enqueueSpeech: (text, token) => {
+      if (token !== speechToken || !text.trim()) return;
+      // made one after the other (the voice engine works on one at a time), each while the one
+      // before is still playing, then played in order
+      const ready = lastPrepared.then(() => prepare(text, token));
+      lastPrepared = ready;
+      const turn = lastPlayed
+        .then(async () => {
+          if (token !== speechToken) return;
+          set({ speaking: true });
+          await play(await ready, token);
+        })
+        .catch(() => {}); // one piece failing must not stop the ones after it
+      lastPlayed = turn;
+      queued++;
+      void turn.finally(() => {
+        queued--;
+        if (queued === 0 && token === speechToken) set({ speaking: false });
+      });
+    },
+
     stopSpeech: () => {
       speechToken++;
+      lastPrepared = lastPlayed = Promise.resolve();
       if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
       player?.pause();
       player = null;

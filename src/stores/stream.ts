@@ -9,6 +9,7 @@ import { chatFiles } from "@/lib/pythonFiles";
 import { runPython } from "@/lib/pythonSandbox";
 import type { SettingsResponse } from "@/api/settings";
 import { queryClient } from "@/lib/queryClient";
+import { takeSentences } from "@/lib/speech";
 import { useVoice } from "./voice";
 
 /** run_python (Phase 12 item 97): run the model's code in the sandbox, post the output back. */
@@ -97,6 +98,19 @@ export const useStream = create<StreamState>((set, get) => {
       pending: [],
       controller,
     });
+    // Spoken replies while the model writes (Phase 14 item 112): finished sentences are queued
+    // as they arrive. A Lao pivot answer is translated after it is written, so it is read at the
+    // end instead, as before.
+    const speech = { token: null as number | null, from: 0, pivot: false };
+    const aloud = () =>
+      !!queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.read_aloud"] || useVoice.getState().conversation;
+    const speakSoFar = (content: string, final: boolean) => {
+      const { speech: text, next } = takeSentences(content, speech.from, final);
+      if (!text) return;
+      speech.from = next;
+      speech.token ??= useVoice.getState().beginSpeech();
+      useVoice.getState().enqueueSpeech(text, speech.token);
+    };
     const refresh = () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ["chat", chatId] }),
@@ -159,6 +173,7 @@ export const useStream = create<StreamState>((set, get) => {
             const since = get().thinkingSince;
             const thought = since != null && !a.content && a.reasoning ? { reasoning_ms: Date.now() - since } : {};
             set({ assistant: { ...a, ...thought, content: a.content + text } });
+            if (!speech.pivot && aloud()) speakSoFar(a.content + text, false);
           },
           onThinking: (text) => {
             const a = get().assistant;
@@ -173,18 +188,24 @@ export const useStream = create<StreamState>((set, get) => {
           onResearching: (step) => set({ researching: step }),
           onTitle: () => void refresh(),
           onMemory: () => void refresh(),
-          onTranslating: (step) => set({ translating: step }),
+          onTranslating: (step) => {
+            speech.pivot = true;
+            set({ translating: step });
+          },
           onTranslated: () => {
             set({ translating: null });
             void refresh();
           },
           onDone: (result) => {
+            const streamed = get().assistant?.content ?? "";
             void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
             // a voice conversation always reads the reply aloud
-            const aloud = settings?.values["voice.read_aloud"] || useVoice.getState().conversation;
-            if (aloud && result.status === "complete" && result.content) {
-              void useVoice.getState().speak(result.content);
+            const readAloud = settings?.values["voice.read_aloud"] || useVoice.getState().conversation;
+            if (readAloud && result.status === "complete" && result.content) {
+              // the rest after the last sentence already spoken (all of it for a pivot answer)
+              if (speech.pivot || speech.token === null) void useVoice.getState().speak(result.content);
+              else speakSoFar(streamed || result.content, true);
             }
           },
           onError: () => {}, // the saved message carries status and error_code

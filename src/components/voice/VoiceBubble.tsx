@@ -13,7 +13,7 @@ import { farewell, isClosePhrase, sayGoodbyeAndEnd } from "@/lib/closePhrase";
 import { cn } from "@/lib/utils";
 import { useStream } from "@/stores/stream";
 import { useUi } from "@/stores/ui";
-import { useVoice } from "@/stores/voice";
+import { CONVERSATION_SILENCE_MS, useVoice } from "@/stores/voice";
 import { conversationStatus } from "./VoiceConversation";
 
 /** The dedicated voice chat: the remembered one (voice.wake_chat) if it still exists, else a new one. */
@@ -111,7 +111,8 @@ export function VoiceBubble() {
       },
       isBusy: () => useStream.getState().controller !== null,
       idleMinutes: values["voice.handsfree_idle_minutes"] ?? 10,
-      bargeIn: values["voice.barge_in"] ?? false,
+      bargeIn: values["voice.barge_in"] ?? true,
+      silenceMs: CONVERSATION_SILENCE_MS,
     });
   }, [on, mic, handsFreeStopped, values]);
 

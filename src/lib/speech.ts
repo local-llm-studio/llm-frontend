@@ -56,3 +56,38 @@ export function speechChunks(text: string, limit = 180): string[] {
   if (cur) out.push(cur);
   return out;
 }
+
+/** Once this much text waits without a sentence end, a space may end the piece (Thai and Lao
+ * often have no full stops, only spaces between sentences). */
+const SOFT_BREAK_CHARS = 80;
+
+/**
+ * Spoken replies while the model writes (Phase 14 item 112): the finished sentences of `text`
+ * after position `from`, as plain speech, and where the next take starts. A sentence ends at
+ * . ! ? … (then a space), at a line break, or at a space once the text is long. Text inside an
+ * unfinished code block waits until it is closed (code is not read), and a memory proposal
+ * (<remember>…, at the end of a reply) is never read. `final`: take the rest.
+ */
+export function takeSentences(text: string, from: number, final = false): { speech: string; next: number } {
+  const rest = text.slice(from);
+  let cut = final ? rest.length : 0;
+  if (!final) {
+    const ends = /[.!?…。]+["'”’)\]]*\s+|\n+/g;
+    for (let m = ends.exec(rest); m; m = ends.exec(rest)) cut = m.index + m[0].length;
+    if (rest.length - cut >= SOFT_BREAK_CHARS) {
+      const space = rest.lastIndexOf(" ", rest.length - 1);
+      if (space > cut) cut = space + 1;
+    }
+    // never cut inside a code block: go back to before an unclosed fence
+    const fences = (s: string) => (s.match(/```/g) ?? []).length;
+    if (fences(text.slice(0, from + cut)) % 2 === 1) {
+      const open = text.lastIndexOf("```", from + cut - 1);
+      cut = Math.max(0, open - from);
+    }
+  }
+  // the memory proposal and everything after it stay silent
+  const remember = text.search(/<remember/i);
+  if (remember >= 0 && remember < from + cut) cut = Math.max(0, remember - from);
+  if (cut <= 0) return { speech: "", next: from };
+  return { speech: stripMarkdown(rest.slice(0, cut)), next: from + cut };
+}
