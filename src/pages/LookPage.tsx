@@ -3,7 +3,7 @@
 // model on this PC (it must be able to see images). The camera or the screen starts only on a
 // click, shows that it is on, and stops on leaving the page. The questions go to a temporary chat
 // ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
-import { Camera, Eye, Monitor, Send, Square } from "lucide-react";
+import { ArrowUp, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -200,14 +200,18 @@ export function LookPage() {
           ))}
         </ol>
         <form
-          className="flex items-end gap-2"
+          // one rounded bar like the chat's message box: text, mic and send inside it
+          className={cn(
+            "flex items-end gap-1 rounded-2xl border border-line bg-panel py-1.5 ps-3 pe-1.5 shadow-sm transition-colors focus-within:border-acc",
+            !source && "opacity-70",
+          )}
           onSubmit={(e) => {
             e.preventDefault();
             void ask(text, "text");
           }}
         >
           <Textarea
-            rows={2}
+            rows={1}
             value={text}
             placeholder={source ? t("look.askPlaceholder") : t("look.startFirst")}
             disabled={!source}
@@ -219,19 +223,29 @@ export function LookPage() {
                 void ask(text, "text");
               }
             }}
-            className="min-w-0 flex-1"
+            // no frame of its own: the rounded bar around it is the frame
+            className="max-h-40 min-h-9 min-w-0 flex-1 resize-none self-center border-0 bg-transparent px-0 py-2 leading-5 outline-none disabled:cursor-not-allowed"
           />
-          <MicButton onTranscript={(said) => source && void ask(said, "voice")} />
-          <Button type="submit" variant="primary" disabled={!source || !text.trim() || streamingHere} aria-label={t("look.ask")}>
-            <Send aria-hidden className="size-4" />
-          </Button>
+          <MicButton className="rounded-full border-0" onTranscript={(said) => source && void ask(said, "voice")} />
+          <button
+            type="submit"
+            disabled={!source || !text.trim() || streamingHere}
+            aria-label={t("look.ask")}
+            title={t("look.ask")}
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-acc text-acc-ink transition-opacity hover:opacity-90 disabled:opacity-35"
+          >
+            <ArrowUp aria-hidden className="size-4.5" />
+          </button>
         </form>
         {error && (
           <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
             {error}
           </p>
         )}
-        <p className="text-xs text-mute wrap-anywhere">{t("look.privacy")}</p>
+        <p className="flex items-start justify-center gap-1.5 px-2 text-center text-[11.5px] leading-snug text-mute wrap-anywhere">
+          <Lock aria-hidden className="mt-0.5 size-3 shrink-0" />
+          {t("look.privacy")}
+        </p>
       </section>
     </div>
   );
