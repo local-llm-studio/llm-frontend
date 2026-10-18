@@ -3714,6 +3714,31 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.VIDEO_FAILED": {
+    "where": "Error: the video worker failed (reason is what it printed, technical)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VIDEO_INTERRUPTED": {
+    "where": "Error: a video was running or queued when the app closed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VIDEO_NO_GPU": {
+    "where": "Error: the video worker found no CUDA GPU",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VIDEO_NOT_INSTALLED": {
+    "where": "Error: a video was asked before setup",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.VIDEO_SETUP_BUSY": {
+    "where": "Error: setup started twice",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VISION_UNSUPPORTED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -6424,6 +6449,11 @@
     "element": "label",
     "maxLength": 20
   },
+  "nav.short.video": {
+    "where": "Left rail short label under the clapperboard icon (Video page)",
+    "element": "label",
+    "maxLength": 20
+  },
   "nav.short.voices": {
     "where": "Left icon rail",
     "element": "button",
@@ -6438,6 +6468,11 @@
     "where": "Navigation rail: full name of the Tasks page",
     "element": "label",
     "maxLength": 20
+  },
+  "nav.video": {
+    "where": "Left rail tooltip for the Video page",
+    "element": "tooltip",
+    "maxLength": 77
   },
   "nav.voices": {
     "where": "Left icon rail",
@@ -9458,6 +9493,181 @@
     "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
     "element": "label",
     "maxLength": 44
+  },
+  "video.addPicture": {
+    "where": "Video page: link that chooses a start picture (picture to video)",
+    "element": "button",
+    "maxLength": 32
+  },
+  "video.best": {
+    "where": "Video page: quality option with the most steps",
+    "element": "option",
+    "maxLength": 23
+  },
+  "video.delete": {
+    "where": "Video page: deletes a video and its file",
+    "element": "button",
+    "maxLength": 26
+  },
+  "video.download": {
+    "where": "Video page: saves the MP4 file",
+    "element": "link",
+    "maxLength": 20
+  },
+  "video.downloadingModel": {
+    "where": "Video page setup: step 2 in progress with size",
+    "element": "status",
+    "maxLength": 76
+  },
+  "video.fast": {
+    "where": "Video page: quality option with fewer steps",
+    "element": "option",
+    "maxLength": 20
+  },
+  "video.fromPicture": {
+    "where": "Video page: the video was made from a start picture",
+    "element": "label",
+    "maxLength": 23
+  },
+  "video.gpuNote": {
+    "where": "Video page setup: hardware requirement and expected time",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "video.installingLibraries": {
+    "where": "Video page setup: step 1 in progress",
+    "element": "status",
+    "maxLength": 40
+  },
+  "video.intro": {
+    "where": "Video page: explanation under the heading",
+    "element": "paragraph",
+    "maxLength": 240
+  },
+  "video.landscape": {
+    "where": "Video page: landscape option",
+    "element": "option",
+    "maxLength": 24
+  },
+  "video.length": {
+    "where": "Video page: label of the duration choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "video.list": {
+    "where": "Video page: accessible name of the list of videos",
+    "element": "label",
+    "maxLength": 20
+  },
+  "video.make": {
+    "where": "Video page: button that starts making the video",
+    "element": "button",
+    "maxLength": 20
+  },
+  "video.meta": {
+    "where": "Video page: details of a video (seconds, size, random seed)",
+    "element": "label",
+    "maxLength": 69
+  },
+  "video.notAPicture": {
+    "where": "Video page error: the chosen file is not an image",
+    "element": "error",
+    "maxLength": 44
+  },
+  "video.portrait": {
+    "where": "Video page: portrait option",
+    "element": "option",
+    "maxLength": 24
+  },
+  "video.prompt": {
+    "where": "Video page: label of the description box",
+    "element": "label",
+    "maxLength": 44
+  },
+  "video.promptPlaceholder": {
+    "where": "Video page: example placeholder in the description box",
+    "element": "placeholder",
+    "maxLength": 112
+  },
+  "video.quality": {
+    "where": "Video page: label of the quality (steps) choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "video.queued": {
+    "where": "Video page: a queued video",
+    "element": "status",
+    "maxLength": 50
+  },
+  "video.removePicture": {
+    "where": "Video page: button that removes the start picture",
+    "element": "button",
+    "maxLength": 29
+  },
+  "video.running": {
+    "where": "Video page: progress of the video being made",
+    "element": "status",
+    "maxLength": 55
+  },
+  "video.seconds": {
+    "where": "Video page: a duration option",
+    "element": "option",
+    "maxLength": 28
+  },
+  "video.setup": {
+    "where": "Video page setup: button that installs the libraries and downloads the model",
+    "element": "button",
+    "maxLength": 31
+  },
+  "video.setupFailed": {
+    "where": "Video page setup error (step is a technical word: libraries or model)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "video.setupIntro": {
+    "where": "Video page setup: what will be downloaded and how big it is",
+    "element": "paragraph",
+    "maxLength": 263
+  },
+  "video.setupTitle": {
+    "where": "Video page: setup card title",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "video.shape": {
+    "where": "Video page: label of the orientation choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "video.slowNote": {
+    "where": "Video page: note under the form",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "video.standard": {
+    "where": "Video page: default quality option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "video.startPicture": {
+    "where": "Video page: the chosen start picture",
+    "element": "label",
+    "maxLength": 28
+  },
+  "video.stop": {
+    "where": "Video page: stops a queued or running video",
+    "element": "button",
+    "maxLength": 20
+  },
+  "video.stopped": {
+    "where": "Video page: a video the user stopped",
+    "element": "status",
+    "maxLength": 20
+  },
+  "video.title": {
+    "where": "Video page heading",
+    "element": "heading",
+    "maxLength": 40
   },
   "voice.autoSend": {
     "where": "Chat page voice controls / Settings > Voice",

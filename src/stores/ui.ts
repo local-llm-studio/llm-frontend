@@ -4,13 +4,13 @@ import { create } from "zustand";
 // ("studio") holds building and testing AIs. Only pages that exist are listed.
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
-export type ChatPageName = "chat" | "look" | "projects" | "memory" | "knowledge" | "review" | "models" | "customize";
+export type ChatPageName = "chat" | "look" | "video" | "projects" | "memory" | "knowledge" | "review" | "models" | "customize";
 export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "tasks";
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
-export const CHAT_PAGES: Page[] = ["chat", "look", "projects", "memory", "knowledge", "review", "models", "customize"];
+export const CHAT_PAGES: Page[] = ["chat", "look", "video", "projects", "memory", "knowledge", "review", "models", "customize"];
 export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "tasks"];
 export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 

@@ -49,14 +49,16 @@
       "voices": "Voices",
       "tasks": "Tasks",
       "customize": "Customize",
-      "look": "Look"
+      "look": "Look",
+      "video": "Video"
     },
     "myai": "My AI",
     "data": "Training data",
     "voices": "Voices",
     "tasks": "Agent tasks",
     "customize": "Customize",
-    "look": "Look: show the camera or a screen and ask about it"
+    "look": "Look: show the camera or a screen and ask about it",
+    "video": "Video: make a short video from text or a picture"
   },
   "chatList": {
     "label": "Chats",
@@ -2133,7 +2135,12 @@
     "BROWSER_UNKNOWN_ITEM": "There is no item {{ref}} on the page. Read the page again.",
     "BROWSER_NOT_A_FIELD": "Item {{ref}} is not a text field.",
     "BROWSER_SECRET_FIELD": "Item {{ref}} is a password or payment field: the agent never types there.",
-    "BROWSER_FAILED": "The agent's browser could not do that: {{reason}}"
+    "BROWSER_FAILED": "The agent's browser could not do that: {{reason}}",
+    "VIDEO_NOT_INSTALLED": "Video is not set up yet. Set it up at the top of the Video page.",
+    "VIDEO_FAILED": "The video could not be made. {{reason}}",
+    "VIDEO_NO_GPU": "No NVIDIA graphics card with CUDA was found, so videos cannot be made on this PC.",
+    "VIDEO_INTERRUPTED": "The app stopped while this video was being made.",
+    "VIDEO_SETUP_BUSY": "Video setup is still running."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2590,5 +2597,43 @@
     "lastSeen": "last used {{when}}",
     "paired": "paired {{when}}",
     "remove": "Remove"
+  },
+  "video": {
+    "title": "Video",
+    "intro": "Describe a scene, or add a picture to bring to life, and the app makes a short video on this PC. Nothing is sent anywhere.",
+    "setupTitle": "Set up video",
+    "setupIntro": "Video uses {{model}} ({{license}}): about {{gb}} GB for the model and about {{libs}} GB for its libraries (PyTorch with CUDA), downloaded once into the data folder.",
+    "gpuNote": "It needs an NVIDIA graphics card with at least 16 GB (for example an RTX 5070 Ti). A 5-second video can take several minutes.",
+    "setup": "Download and set up",
+    "installingLibraries": "Installing the libraries…",
+    "downloadingModel": "Downloading the model: {{done}} of {{total}} GB",
+    "setupFailed": "Setup stopped ({{step}}). Check the internet connection and the free space on the data drive, then try again.",
+    "prompt": "What should the video show?",
+    "promptPlaceholder": "A buffalo walking through green rice fields at sunset, slow camera pan",
+    "shape": "Shape",
+    "landscape": "Wide (1280×704)",
+    "portrait": "Tall (704×1280)",
+    "length": "Length",
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "quality": "Quality",
+    "fast": "Fast",
+    "standard": "Standard",
+    "best": "Best (slowest)",
+    "addPicture": "Start from a picture",
+    "startPicture": "Picture: {{name}}",
+    "removePicture": "Remove the picture",
+    "notAPicture": "That file is not a picture.",
+    "make": "Make video",
+    "slowNote": "Chat models are taken out of graphics memory while a video is made. Videos are made one at a time.",
+    "list": "Videos",
+    "running": "Making… step {{step}} of {{steps}}",
+    "queued": "Waiting for the video before it",
+    "stopped": "Stopped",
+    "meta": "{{seconds}} s · {{w}}×{{h}} · seed {{seed}}",
+    "fromPicture": "from a picture",
+    "stop": "Stop",
+    "download": "Download",
+    "delete": "Delete the video"
   }
 }
