@@ -7,6 +7,7 @@ import { errorMessage } from "@/api/client";
 import { type ExtraName, useExtras, useInstallExtra } from "@/api/extras";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 export function ExtraInstall({ name, command }: { name: ExtraName; command?: string }) {
   const { t } = useTranslation();
@@ -43,9 +44,12 @@ export function ExtraInstall({ name, command }: { name: ExtraName; command?: str
       </div>
       {mine && (
         <div className="grid gap-1">
-          <span className={mine.state === "error" ? "text-rec" : mine.state === "done" ? "text-ok" : "text-warn"}>
-            {t(`setup.job.${mine.state}`)}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={mine.state === "error" ? "text-rec" : mine.state === "done" ? "text-ok" : "text-warn"}>
+              {t(`setup.job.${mine.state}`)}
+            </span>
+            {mine.state === "running" && <CancelDownload url="/api/extras/cancel" refresh={[["extras"]]} />}
+          </div>
           <pre className="max-h-32 overflow-auto rounded-md bg-bg p-2 text-xs whitespace-pre-wrap wrap-anywhere">{mine.log.slice(-8).join("\n")}</pre>
         </div>
       )}

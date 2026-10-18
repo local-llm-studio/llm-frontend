@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Select, Textarea } from "@/components/ui/input";
 import { formatDateTime, formatNumber } from "@/lib/format";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 export function VideoPage() {
   const { t, i18n } = useTranslation();
@@ -71,6 +72,7 @@ export function VideoPage() {
             {setup.state === "model" && (
               <span role="status">{t("video.downloadingModel", { done: gb(setup.model_bytes), total: gb(setup.model_total) })}</span>
             )}
+            {settingUp && <CancelDownload url="/api/video/setup/cancel" refresh={[["video-setup"]]} />}
           </div>
           {settingUp && setup.log.length > 0 && (
             <pre className="max-h-32 overflow-auto rounded-md border border-line bg-bg p-2 text-[11px] whitespace-pre-wrap wrap-anywhere">

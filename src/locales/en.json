@@ -14,7 +14,9 @@
     "copyFailed": "Copy failed",
     "yes": "Yes",
     "no": "No",
-    "close": "Close"
+    "close": "Close",
+    "cancelDownload": "Cancel",
+    "cancelDownloadHint": "Stop the download. What was only half downloaded is deleted to free the space."
   },
   "languages": {
     "en": "English",
@@ -1052,7 +1054,8 @@
     "job": {
       "running": "Installing…",
       "done": "Installed. Restart the app if the feature still says it is missing.",
-      "error": "The installation failed; see the messages below."
+      "error": "The installation failed; see the messages below.",
+      "cancelled": "Cancelled. Packages pip had already finished stay installed."
     },
     "later": "You can do all of this later in Settings.",
     "done": "Start",
@@ -2140,7 +2143,8 @@
     "VIDEO_FAILED": "The video could not be made. {{reason}}",
     "VIDEO_NO_GPU": "No NVIDIA graphics card with CUDA was found, so videos cannot be made on this PC.",
     "VIDEO_INTERRUPTED": "The app stopped while this video was being made.",
-    "VIDEO_SETUP_BUSY": "Video setup is still running."
+    "VIDEO_SETUP_BUSY": "Video setup is still running.",
+    "DOWNLOAD_BUSY": "The cancelled download is still stopping. Try again in a moment."
   },
   "folders": {
     "nameLabel": "Project name",

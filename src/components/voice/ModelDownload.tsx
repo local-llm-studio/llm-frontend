@@ -4,6 +4,7 @@ import { type ModelKind, useStartDownload, useVoiceStatus } from "@/api/voice";
 import { Button } from "@/components/ui/button";
 import { formatGB } from "@/lib/format";
 import { VoiceErrorText } from "./VoiceErrorText";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 /** Download button and progress for a voice model. Downloads start only from this button. */
 export function ModelDownload({ kind }: { kind: ModelKind }) {
@@ -26,6 +27,9 @@ export function ModelDownload({ kind }: { kind: ModelKind }) {
         </span>
         <div className="h-2 overflow-hidden rounded-full bg-line">
           <i className="block h-full bg-acc" style={{ width: `${pct}%` }} />
+        </div>
+        <div>
+          <CancelDownload url="/api/voice/download/cancel" body={{ kind, size: job.size }} refresh={[["voice"]]} />
         </div>
       </div>
     );

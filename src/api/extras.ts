@@ -5,7 +5,7 @@ export type ExtraName = "voice" | "rag" | "translate" | "agent" | "ocr" | "remot
 
 export interface ExtrasStatus {
   extras: Record<ExtraName, { installed: boolean; packages: string[]; approx_mb: number }>;
-  job: { name: ExtraName; state: "running" | "done" | "error"; log: string[]; returncode: number | null } | null;
+  job: { name: ExtraName; state: "running" | "done" | "error" | "cancelled"; log: string[]; returncode: number | null } | null;
 }
 
 export function useExtras(enabled = true) {

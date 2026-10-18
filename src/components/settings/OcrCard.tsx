@@ -4,6 +4,7 @@ import { useOcr, useOcrSetup } from "@/api/ocr";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 /** Settings › System: reading scanned PDFs and photos of pages (Phase 14 item 114). Three parts,
  * each with a button: Tesseract (its own installer), the language files, and the PDF renderer. */
@@ -49,6 +50,11 @@ export function OcrCard() {
           </li>
         )}
       </ul>
+      {busy && (
+        <div>
+          <CancelDownload url="/api/ocr/cancel" refresh={[["ocr"]]} />
+        </div>
+      )}
       {status.setup.state === "installer" && (
         <p role="status" className="text-mute">
           {t("ocr.installerOpening")}

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatDateTime, formatGB } from "@/lib/format";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 /** Settings > Updates: off by default; checking sends only the version number. Never installs
  * silently: a checked download is opened for you after a backup (desktop app). */
@@ -62,12 +63,17 @@ export function UpdatesCard() {
             </a>
           )}
           {!rel.checksums && <p className="text-mute">{t("updates.noChecksum")}</p>}
-          {rel.installer && rel.checksums && (!dl || dl.state === "error") && (
+          {rel.installer && rel.checksums && (!dl || dl.state === "error" || dl.state === "cancelled") && (
             <Button className="justify-self-start" variant="primary" disabled={action.isPending} onClick={() => action.mutate("download")}>
               {t("updates.download", { size: gb(rel.installer.size) })}
             </Button>
           )}
-          {dl?.state === "running" && <span>{t("updates.downloading", { done: gb(dl.done_bytes), total: gb(dl.total_bytes) })}</span>}
+          {dl?.state === "running" && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span>{t("updates.downloading", { done: gb(dl.done_bytes), total: gb(dl.total_bytes) })}</span>
+              <CancelDownload url="/api/updates/cancel" refresh={[["updates"]]} />
+            </div>
+          )}
           {dl?.state === "error" && dl.error_code && <span className="text-rec">{errorText(t, dl.error_code)}</span>}
           {dl?.state === "verified" && (
             <div className="grid gap-1">

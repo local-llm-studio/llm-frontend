@@ -1649,6 +1649,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "common.cancelDownload": {
+    "where": "Button beside any running download or install (models, add-ons, browser, video, OCR, updates): stops it",
+    "element": "button",
+    "maxLength": 20
+  },
+  "common.cancelDownloadHint": {
+    "where": "Tooltip of the Cancel button beside a download",
+    "element": "tooltip",
+    "maxLength": 125
+  },
   "common.close": {
     "where": "Dialog footer: closes the dialog without changes",
     "element": "button",
@@ -2521,6 +2531,11 @@
   },
   "errors.DOCUMENT_NOT_FOUND": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DOWNLOAD_BUSY": {
+    "where": "Error: a download was started again before the cancelled one finished stopping",
     "element": "error",
     "maxLength": 240
   },
@@ -8223,6 +8238,11 @@
     "where": "First-run setup dialog (found model apps, GPU, optional parts)",
     "element": "label",
     "maxLength": 100
+  },
+  "setup.job.cancelled": {
+    "where": "Optional add-on install: the user cancelled pip",
+    "element": "status",
+    "maxLength": 96
   },
   "setup.job.done": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",

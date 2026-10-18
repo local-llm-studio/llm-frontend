@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 const STEPS = [2, 4, 8, 12, 16, 20];
 const POLICY_CHOICES = { T0: ["ask", "auto"], T1: ["ask", "chat"], T2: ["ask", "chat_folder"] } as const;
@@ -399,6 +400,7 @@ function BrowserSetting({
             {t("agent.browserInstall")}
           </Button>
           {busy && <span role="status">{t("agent.browserInstalling")}</span>}
+          {status?.state === "installing" && <CancelDownload url="/api/agent/browser/cancel" refresh={[["agent"]]} />}
         </div>
       )}
       {status?.chromium && <span className="text-ok">{t("agent.browserReady")}</span>}

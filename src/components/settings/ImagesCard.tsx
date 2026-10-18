@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 /** Settings › System: pictures made on this PC (Phase 12 item 99). */
 export function ImagesCard() {
@@ -46,9 +47,12 @@ export function ImagesCard() {
       {chosen && <p className="text-mute wrap-anywhere">{t("images.license", { license: chosen.license })}</p>}
       {model === "sdxl-turbo" && <p className="text-warn wrap-anywhere">{t("images.sdxlWarning")}</p>}
       {downloading && (
-        <p role="status">
-          {t("images.progress", { file: status.file, done: gb(status.bytes), total: status.total ? gb(status.total) : "?" })}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p role="status">
+            {t("images.progress", { file: status.file, done: gb(status.bytes), total: status.total ? gb(status.total) : "?" })}
+          </p>
+          <CancelDownload url="/api/images/cancel" refresh={[["image-status"]]} />
+        </div>
       )}
       {status.state === "failed" && status.error && <p role="alert" className="text-rec wrap-anywhere">{errorText(t, status.error.code, status.error.params)}</p>}
     </Card>

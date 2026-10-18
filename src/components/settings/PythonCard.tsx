@@ -4,6 +4,7 @@ import { usePythonSetup, usePythonStatus } from "@/api/python";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
+import { CancelDownload } from "@/components/ui/CancelDownload";
 
 /** Settings › System: Python for "Run" under code in answers (Phase 11 item 85). */
 export function PythonCard() {
@@ -37,6 +38,7 @@ export function PythonCard() {
               })}
             </span>
           )}
+          {downloading && <CancelDownload url="/api/sandbox/python/cancel" refresh={[["python-status"]]} />}
         </div>
       )}
       {status.state === "failed" && status.error && (

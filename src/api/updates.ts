@@ -14,7 +14,7 @@ export interface UpdateStatus {
   } | null;
   download: {
     version: string;
-    state: "running" | "verified" | "error";
+    state: "running" | "verified" | "error" | "cancelled";
     done_bytes: number;
     total_bytes: number | null;
     path: string | null;
