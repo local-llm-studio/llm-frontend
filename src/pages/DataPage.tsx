@@ -1,11 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { useMyAIs } from "@/api/myai";
 import { DatasetBrowser } from "@/components/myai/DatasetViewer";
+import { GenerateData } from "@/components/myai/GenerateData";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
 import { useUi } from "@/stores/ui";
 
-/** Training data (Create & Train): look through any AI's data, read only. */
+/** Training data (Create & Train): look through any AI's data (read only), and add data written by
+ * a bigger model after reviewing it (Phase 15). */
 export function DataPage() {
   const { t } = useTranslation();
   const { dataAiId, openData, setPage } = useUi();
@@ -33,7 +35,10 @@ export function DataPage() {
         <div className="mx-auto max-w-[1100px]">
           {ai ? (
             // keyed: another AI starts with its own files, search and page
-            <DatasetBrowser key={ai.id} ai={ai} />
+            <>
+              <GenerateData key={`gen-${ai.id}`} ai={ai} />
+              <DatasetBrowser key={ai.id} ai={ai} />
+            </>
           ) : (
             <div className="grid justify-items-start gap-2">
               <p className="text-mute wrap-anywhere">{t("dataPage.noAIs")}</p>

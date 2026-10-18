@@ -321,11 +321,15 @@ export interface TrainBody {
   from_run?: string | null;
   /** the risks shown before training were read and accepted ("start anyway") */
   confirm_risks?: boolean;
+  /** Phase 15: "dpo" learns from the Review page's corrected answers (which answer is better) */
+  method?: "sft" | "dpo";
+  beta?: number;
+  learning_rate?: number;
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
 export interface TrainRisk {
-  code: "FEW_RECORDS" | "MANY_PASSES" | "NO_VALIDATION" | "THINKING_BASE" | "FROM_MEMORIZED";
+  code: "FEW_RECORDS" | "MANY_PASSES" | "NO_VALIDATION" | "THINKING_BASE" | "FROM_MEMORIZED" | "LOW_DISK" | "ON_BATTERY" | "GPU_IN_USE";
   level: "warn" | "high";
   params: Record<string, string | number>;
 }
@@ -339,6 +343,14 @@ export interface TrainCheck {
   /** how many times each training conversation is seen */
   passes?: number | null;
   risks: TrainRisk[];
+  /** Phase 15: settings that usually suit this data on this card (heuristics) */
+  suggested?: {
+    epochs: number;
+    max_seq_length: number;
+    lora_r: number;
+    learning_rate: number;
+    basis: { records: number; p95_chars: number | null; vram_gb: number | null };
+  };
 }
 
 /** What a run would do to the data, and its risks, for the form as it is now. */
@@ -393,6 +405,121 @@ export interface TrainRun {
   memorized?: boolean;
   /** its trained version was in a finished run of the AI's evaluation set (null: not registered) */
   evaluated?: boolean | null;
+  /** Phase 15: the checkpoint the adapter came from (lowest validation loss) */
+  best?: { step: number; eval_loss: number | null } | null;
+  method?: "sft" | "dpo";
+  /** the settings compared between runs (experiment log) */
+  config?: Record<string, string | number | null>;
+  data?: { train?: number; val?: number; test?: number } | null;
+  note?: string;
+  finished_at?: string | null;
+}
+
+/** Experiment log: the user's note on a run. */
+export function useSaveRunNote(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ run, note }: { run: string; note: string }) =>
+      api(`/api/myai/${id}/runs/${run}/note`, { method: "PUT", body: JSON.stringify({ note }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: [...KEY, id, "runs"] }),
+  });
+}
+
+/** How many preference pairs (DPO) the Review page gives this AI. */
+export function useDpoPairs(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "dpo"],
+    queryFn: () => api<{ pairs: number; min_for_validation: number }>(`/api/myai/${id}/dpo`),
+    enabled,
+  });
+}
+
+export interface ForgettingReport {
+  status: string;
+  targets: { provider: string; model: string }[];
+  table: Record<string, Record<string, number>>;
+  drops: { tag: string; before: number; after: number }[];
+  warn_points: number;
+  items: number;
+}
+
+/** Forgetting check: the general set on a trained version and on what it is compared with. */
+export function useForgettingCheck(id: string) {
+  return useMutation({
+    mutationFn: ({ run, provider, model }: { run: string; provider: string; model: string }) =>
+      api<{ eval_run_id: string; set_id: string }>(`/api/myai/${id}/runs/${run}/forgetting`, {
+        method: "POST",
+        body: JSON.stringify({ provider, model }),
+      }),
+  });
+}
+
+export function useForgettingReport(evalRunId: string | null) {
+  return useQuery({
+    queryKey: ["forgetting", evalRunId],
+    queryFn: () => api<ForgettingReport>(`/api/evals/runs/${evalRunId}/forgetting`),
+    enabled: !!evalRunId,
+    refetchInterval: (q) => (q.state.data?.status === "running" || !q.state.data ? 2000 : false),
+  });
+}
+
+/** Training data written by a bigger model: drafts the user accepts one by one. */
+export interface Draft {
+  id: string;
+  question: string;
+  answer: string;
+  meta: { source_model: string; topic: string; language: string; created_at: string };
+}
+
+export interface DraftJob {
+  ai_id: string;
+  topic: string;
+  count: number;
+  language: string;
+  teacher: string;
+  state: "running" | "done" | "failed" | "cancelled";
+  made: number;
+  dropped: number;
+  error: string | null;
+}
+
+export function useDrafts(id: string) {
+  return useQuery({
+    queryKey: [...KEY, id, "drafts"],
+    queryFn: () => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts`),
+    refetchInterval: (q) => (q.state.data?.job?.state === "running" ? 1500 : false),
+  });
+}
+
+export function useDraftActions(id: string) {
+  const qc = useQueryClient();
+  const set = (d: { drafts: Draft[]; job: DraftJob | null }) => {
+    qc.setQueryData([...KEY, id, "drafts"], d);
+    void qc.invalidateQueries({ queryKey: [...KEY, id] });
+  };
+  return {
+    generate: useMutation({
+      mutationFn: (body: { provider: string; model: string; topic: string; count: number; language: string }) =>
+        api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/generate`, { method: "POST", body: JSON.stringify(body) }),
+      onSuccess: set,
+    }),
+    cancel: useMutation({
+      mutationFn: () => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/cancel`, { method: "POST" }),
+      onSuccess: set,
+    }),
+    accept: useMutation({
+      mutationFn: ({ draftId, question, answer }: { draftId: string; question?: string; answer?: string }) =>
+        api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/${draftId}/accept`, {
+          method: "POST",
+          body: JSON.stringify({ question, answer }),
+        }),
+      onSuccess: set,
+    }),
+    reject: useMutation({
+      mutationFn: (draftId: string) => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/${draftId}`, { method: "DELETE" }),
+      onSuccess: set,
+    }),
+  };
 }
 
 export function useRuns(id: string, refresh: unknown) {

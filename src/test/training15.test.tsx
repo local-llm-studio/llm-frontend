@@ -1,0 +1,95 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import type { MyAI, TrainBody, TrainRun } from "@/api/myai";
+import { GenerateData } from "@/components/myai/GenerateData";
+import { CompareRuns, MethodPicker, SuggestedSettings } from "@/components/myai/TrainingExtras";
+import i18n from "@/i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("en");
+});
+afterEach(() => vi.unstubAllGlobals());
+
+const ai = { id: "a1", name: "Lao", folder: "E:/AI/Lao", versions: [] } as unknown as MyAI;
+const base: TrainBody = { base_model: "unsloth/Qwen3-4B", max_steps: 60, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true };
+
+function stub(responses: Record<string, unknown>) {
+  const calls: { url: string; method: string; body?: string }[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url, method: init?.method ?? "GET", body: init?.body as string | undefined });
+      const key = Object.keys(responses).find((k) => url.startsWith(k));
+      return new Response(JSON.stringify(key ? responses[key] : {}));
+    }),
+  );
+  return calls;
+}
+
+const wrap = (node: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}>{node}</QueryClientProvider>);
+
+function Form({ initial, show }: { initial: TrainBody; show: (form: TrainBody, set: (f: TrainBody) => void) => React.ReactNode }) {
+  const [form, setForm] = useState(initial);
+  return (
+    <>
+      {show(form, setForm)}
+      <output data-testid="form">{JSON.stringify(form)}</output>
+    </>
+  );
+}
+
+const formNow = () => JSON.parse(screen.getByTestId("form").textContent ?? "{}") as TrainBody;
+
+describe("training (Phase 15)", () => {
+  it("DPO uses the Review pairs and a low learning rate", async () => {
+    stub({ "/api/myai/a1/dpo": { pairs: 12, min_for_validation: 20 } });
+    wrap(<Form initial={base} show={(f, set) => <MethodPicker ai={ai} form={f} onChange={set} />} />);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "dpo" } });
+    expect(await screen.findByText("12 pairs from the Review page")).toBeInTheDocument();
+    expect(formNow()).toMatchObject({ method: "dpo", learning_rate: 5e-6, beta: 0.1 });
+  });
+
+  it("suggested settings fill the form", () => {
+    const check = { risks: [], suggested: { epochs: 3, max_seq_length: 1024, lora_r: 16, learning_rate: 2e-4, basis: { records: 80, p95_chars: 1500, vram_gb: 16 } } };
+    wrap(<Form initial={base} show={(f, set) => <SuggestedSettings check={check} form={f} onChange={set} />} />);
+    expect(screen.getByText(/Suggested for 80 conversations/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Use these" }));
+    expect(formNow()).toMatchObject({ epochs: 3, max_seq_length: 1024, lora_r: 16, max_steps: -1 });
+    expect(screen.getByRole("button", { name: "In use" })).toBeDisabled();
+  });
+
+  it("two runs side by side, with a warning when several things changed", () => {
+    const run = (name: string, cfg: Record<string, number | string>, note = ""): TrainRun =>
+      ({ run: name, status: "finished", base_model: "b", checkpoints: 0, measured: null, metrics: { train_loss: 1 }, exported: true, error: null, config: cfg, data: { train: 80 }, note }) as TrainRun;
+    const runs = [run("run-002", { base_model: "b", epochs: 3, lora_r: 32 }, "more epochs"), run("run-001", { base_model: "b", epochs: 1, lora_r: 16 })];
+    wrap(<CompareRuns runs={runs} />);
+    fireEvent.click(screen.getByText("Compare two runs"));
+    expect(screen.getByText("2 things changed between these runs: you cannot tell which one made the difference. Change one thing at a time.")).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: "Epochs" }).closest("tr")).toHaveClass("bg-acc-soft");
+    expect(screen.getByRole("rowheader", { name: "Base model" }).closest("tr")).not.toHaveClass("bg-acc-soft");
+  });
+
+  it("a bigger model writes drafts that are accepted or rejected one by one", async () => {
+    const draft = { id: "d1", question: "How do I plant sticky rice?", answer: "Soak the seeds…", meta: { source_model: "lmstudio:qwen3-14b", topic: "rice", language: "en", created_at: "" } };
+    const calls = stub({
+      "/api/providers/lmstudio/models": [{ name: "qwen3-14b", size_bytes: null, context_length: null }],
+      "/api/myai/a1/drafts/generate": { drafts: [], job: { state: "running", made: 0, count: 5, dropped: 0, teacher: "lmstudio:qwen3-14b" } },
+      "/api/myai/a1/drafts/d1/accept": { drafts: [], job: null },
+      "/api/myai/a1/drafts": { drafts: [draft], job: null },
+    });
+    wrap(<GenerateData ai={ai} />);
+    expect(await screen.findByDisplayValue("How do I plant sticky rice?")).toBeInTheDocument();
+    await screen.findByRole("option", { name: "qwen3-14b" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Teacher model" }), { target: { value: "qwen3-14b" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Topic" }), { target: { value: "sticky rice" } });
+    fireEvent.click(screen.getByRole("button", { name: "Write drafts" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/generate"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/drafts/generate"))!.body!)).toEqual({ provider: "lmstudio", model: "qwen3-14b", topic: "sticky rice", count: 20, language: "lo" });
+    fireEvent.change(screen.getByRole("textbox", { name: "Answer" }), { target: { value: "Soak the seeds overnight." } });
+    fireEvent.click(screen.getByRole("button", { name: "Accept" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/d1/accept"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/accept"))!.body!)).toMatchObject({ answer: "Soak the seeds overnight." });
+  });
+});

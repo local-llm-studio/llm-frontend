@@ -2554,6 +2554,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.DPO_BAD_PAIR": {
+    "where": "Error from the DPO script: a bad line in the pairs file",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.DPO_NO_PAIRS": {
+    "where": "Error: DPO training without pairs",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.EDIT_AMBIGUOUS": {
     "where": "Agent tool error",
     "element": "message",
@@ -2658,6 +2668,31 @@
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 344
+  },
+  "errors.FORGET_NOT_DEPLOYED": {
+    "where": "Error: forgetting check on a run that was not registered",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERATE_BUSY": {
+    "where": "Error: a second generation started",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERATE_FAILED": {
+    "where": "Error: generation failed for another reason",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERATE_INVALID": {
+    "where": "Error: bad generation request",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERATE_NO_PAIRS": {
+    "where": "Error: the teacher's replies had no usable JSON pairs",
+    "element": "error",
+    "maxLength": 240
   },
   "errors.HOST_NOT_ALLOWED": {
     "where": "Error banners and messages",
@@ -3559,6 +3594,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TRAINING_DISK_LOW": {
+    "where": "Error: training refused for low disk",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TRAINING_ENV_MISSING": {
     "where": "Error banners and messages",
     "element": "error",
@@ -4218,6 +4258,106 @@
     "where": "Chat list: folder menu item",
     "element": "button",
     "maxLength": 20
+  },
+  "gen.accept": {
+    "where": "Draft: adds it (as edited) to the training data",
+    "element": "button",
+    "maxLength": 20
+  },
+  "gen.answer": {
+    "where": "Draft: accessible name of the answer box",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.count": {
+    "where": "Generate card: number of drafts (1-100)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.drafts": {
+    "where": "Generate card: accessible name of the drafts list",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.draftsCount": {
+    "where": "Generate card: drafts waiting",
+    "element": "heading",
+    "maxLength": 42
+  },
+  "gen.draftsHint": {
+    "where": "Generate card: drafts are not used until accepted",
+    "element": "hint",
+    "maxLength": 120
+  },
+  "gen.dropped": {
+    "where": "Generate card: duplicates dropped",
+    "element": "status",
+    "maxLength": 68
+  },
+  "gen.intro": {
+    "where": "Data page generate card: what it does",
+    "element": "paragraph",
+    "maxLength": 383
+  },
+  "gen.language": {
+    "where": "Generate card: language of the drafts",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.licenseNote": {
+    "where": "Generate card: license reminder",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "gen.model": {
+    "where": "Generate card: accessible name of the model list",
+    "element": "label",
+    "maxLength": 21
+  },
+  "gen.pickModel": {
+    "where": "Generate card: empty option of the model list",
+    "element": "option",
+    "maxLength": 34
+  },
+  "gen.question": {
+    "where": "Draft: accessible name of the question box",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.reject": {
+    "where": "Draft: deletes it",
+    "element": "button",
+    "maxLength": 20
+  },
+  "gen.running": {
+    "where": "Generate card: progress",
+    "element": "status",
+    "maxLength": 48
+  },
+  "gen.start": {
+    "where": "Generate card: starts generating drafts",
+    "element": "button",
+    "maxLength": 20
+  },
+  "gen.teacher": {
+    "where": "Generate card: label of the teacher model choice",
+    "element": "label",
+    "maxLength": 21
+  },
+  "gen.title": {
+    "where": "Data page: card title for generating training data with a teacher model",
+    "element": "heading",
+    "maxLength": 63
+  },
+  "gen.topic": {
+    "where": "Generate card: accessible name of the topic box",
+    "element": "label",
+    "maxLength": 20
+  },
+  "gen.topicPlaceholder": {
+    "where": "Generate card: placeholder of the topic box",
+    "element": "placeholder",
+    "maxLength": 124
   },
   "header.agent": {
     "where": "Top bar: mode switcher (Chat / Create & Train), Agent badge, theme, Settings",
@@ -5834,6 +5974,16 @@
     "element": "message",
     "maxLength": 277
   },
+  "myai.risks.codes.GPU_IN_USE": {
+    "where": "Training risk: other programs use the GPU (names and MB)",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "myai.risks.codes.LOW_DISK": {
+    "where": "Training risk: low disk space",
+    "element": "list item",
+    "maxLength": 240
+  },
   "myai.risks.codes.MANY_PASSES": {
     "where": "My AI, Train panel: risk explanation",
     "element": "message",
@@ -5843,6 +5993,11 @@
     "where": "My AI, Train panel: risk explanation",
     "element": "message",
     "maxLength": 240
+  },
+  "myai.risks.codes.ON_BATTERY": {
+    "where": "Training risk: on battery power",
+    "element": "list item",
+    "maxLength": 103
   },
   "myai.risks.codes.THINKING_BASE": {
     "where": "My AI, Train panel: risk explanation",
@@ -9158,6 +9313,271 @@
     "where": "Tooltip of the Think button when always on",
     "element": "tooltip",
     "maxLength": 87
+  },
+  "train15.best": {
+    "where": "Run list: the checkpoint with the lowest validation loss, which the model came from",
+    "element": "status",
+    "maxLength": 82
+  },
+  "train15.beta": {
+    "where": "Training form, DPO: the beta value input label (technical term, keep)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.betaHint": {
+    "where": "Training form, DPO: what beta means and the learning rate used",
+    "element": "hint",
+    "maxLength": 120
+  },
+  "train15.cmp.base": {
+    "where": "Runs comparison row label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.beta": {
+    "where": "Runs comparison row label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.data": {
+    "where": "Runs comparison row label: number of training records",
+    "element": "label",
+    "maxLength": 36
+  },
+  "train15.cmp.epochs": {
+    "where": "Runs comparison row label (technical term)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.evalLoss": {
+    "where": "Runs comparison row label (technical term)",
+    "element": "label",
+    "maxLength": 24
+  },
+  "train15.cmp.from": {
+    "where": "Runs comparison row label: the run it continued",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.length": {
+    "where": "Runs comparison row label",
+    "element": "label",
+    "maxLength": 24
+  },
+  "train15.cmp.lr": {
+    "where": "Runs comparison row label (technical term)",
+    "element": "label",
+    "maxLength": 21
+  },
+  "train15.cmp.method": {
+    "where": "Runs comparison row label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.note": {
+    "where": "Runs comparison row label",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.rank": {
+    "where": "Runs comparison row label (technical term)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.steps": {
+    "where": "Runs comparison row label: maximum steps",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.cmp.trainLoss": {
+    "where": "Runs comparison row label (technical term)",
+    "element": "label",
+    "maxLength": 21
+  },
+  "train15.compareRun": {
+    "where": "Runs comparison: accessible name of the run choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.compareTitle": {
+    "where": "Runs section: opens the side-by-side comparison of two runs",
+    "element": "summary",
+    "maxLength": 40
+  },
+  "train15.dpo": {
+    "where": "Training method option: preference training from corrected answers",
+    "element": "option",
+    "maxLength": 66
+  },
+  "train15.dpoHint": {
+    "where": "Training form, DPO chosen: where the pairs come from",
+    "element": "hint",
+    "maxLength": 276
+  },
+  "train15.dpoNoPairs": {
+    "where": "Training form, DPO: no corrections with both answers",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "train15.dpoPairs": {
+    "where": "Training form, DPO: how many preference pairs are available",
+    "element": "status",
+    "maxLength": 58
+  },
+  "train15.dpoPill": {
+    "where": "Run list: the run used preference training",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.category": {
+    "where": "Forgetting check result table header",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.compareWith": {
+    "where": "Forgetting check: label before the model to compare with",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.dropped": {
+    "where": "Forgetting check result: categories that dropped, with advice",
+    "element": "alert",
+    "maxLength": 263
+  },
+  "train15.forget.intro": {
+    "where": "Forgetting check: what it does",
+    "element": "paragraph",
+    "maxLength": 335
+  },
+  "train15.forget.model": {
+    "where": "Forgetting check: accessible name of the model choice",
+    "element": "label",
+    "maxLength": 34
+  },
+  "train15.forget.note": {
+    "where": "Forgetting check result: limits of the check",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "train15.forget.ok": {
+    "where": "Forgetting check result: nothing dropped",
+    "element": "status",
+    "maxLength": 82
+  },
+  "train15.forget.pick": {
+    "where": "Forgetting check: empty option of the model list",
+    "element": "option",
+    "maxLength": 77
+  },
+  "train15.forget.running": {
+    "where": "Forgetting check: in progress",
+    "element": "status",
+    "maxLength": 31
+  },
+  "train15.forget.start": {
+    "where": "Forgetting check: starts it",
+    "element": "button",
+    "maxLength": 21
+  },
+  "train15.forget.tags.english": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.tags.instructions": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 36
+  },
+  "train15.forget.tags.knowledge": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 28
+  },
+  "train15.forget.tags.lao": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.tags.math": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.tags.reasoning": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.tags.thai": {
+    "where": "Forgetting check category",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.forget.title": {
+    "where": "Run list: opens the forgetting check of a trained run",
+    "element": "summary",
+    "maxLength": 40
+  },
+  "train15.manyChanges": {
+    "where": "Runs comparison: warning when several settings differ",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "train15.method": {
+    "where": "Training form: label of the training method choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "train15.noteAdd": {
+    "where": "Run list: opens the note editor of a run (experiment log)",
+    "element": "summary",
+    "maxLength": 20
+  },
+  "train15.noteEdit": {
+    "where": "Run list: opens the note editor of a run that has a note",
+    "element": "summary",
+    "maxLength": 21
+  },
+  "train15.noteLabel": {
+    "where": "Run list: accessible name of a run's note box",
+    "element": "label",
+    "maxLength": 80
+  },
+  "train15.notePlaceholder": {
+    "where": "Run list: placeholder of the note box",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "train15.noteSave": {
+    "where": "Run list: saves a run's note",
+    "element": "button",
+    "maxLength": 20
+  },
+  "train15.sft": {
+    "where": "Training method option: supervised fine-tuning on the AI's data",
+    "element": "option",
+    "maxLength": 44
+  },
+  "train15.suggested": {
+    "where": "Training form: suggested settings from the data size and the GPU",
+    "element": "paragraph",
+    "maxLength": 240
+  },
+  "train15.suggestedNote": {
+    "where": "Training form: the suggestions are heuristics",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "train15.suggestedUsed": {
+    "where": "Training form: the suggested settings are already in the form",
+    "element": "button",
+    "maxLength": 20
+  },
+  "train15.useSuggested": {
+    "where": "Training form: button that fills in the suggested settings",
+    "element": "button",
+    "maxLength": 20
   },
   "trainBase.downloaded": {
     "where": "Other",

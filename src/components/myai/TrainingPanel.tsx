@@ -32,6 +32,7 @@ import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
+import { CompareRuns, ForgettingCheck, MethodPicker, RunDetails, SuggestedSettings } from "@/components/myai/TrainingExtras";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 const section = "grid gap-2 rounded-md border border-line p-2.5";
@@ -174,6 +175,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
             value={form.from_run ?? null}
             onChange={(from_run) => setForm({ ...form, from_run })}
           />
+          <MethodPicker ai={ai} form={form} onChange={setForm} />
           <div className="flex flex-wrap gap-3">
             <label className="grid w-28 gap-1">
               {t("myai.job.steps")}
@@ -193,6 +195,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
             </label>
           </div>
           <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
+          <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
             {t("myai.job.unload")}
@@ -361,10 +364,13 @@ function RunsSection({ ai }: { ai: MyAI }) {
                   </Button>
                 ))}
               <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
+              <RunDetails aiId={ai.id} run={r} />
+              <ForgettingCheck ai={ai} run={r} />
             </li>
           );
         })}
       </ul>
+      <CompareRuns runs={runs.data ?? []} />
       {(register.error ?? start.error) && <p className="text-rec wrap-anywhere">{errorMessage(t, register.error ?? start.error)}</p>}
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={() => (void runs.refetch(), void exports.refetch())}>
