@@ -84,13 +84,20 @@ describe("composer + menu", () => {
     expect(screen.queryByRole("menuitemcheckbox", { name: /Draw a picture/ })).toBeNull();
   });
 
-  it("Think on the bar: pressed thinks first, a click asks to answer at once", async () => {
-    const calls = stub();
-    wrap(<ThinkButton chat={chat} />);
-    const think = screen.getByRole("button", { name: "Think" });
-    expect(think).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(think);
-    await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
-    expect(JSON.parse(calls.find((c) => c.method === "PATCH")!.body!)).toEqual({ params: { think: "off" } });
+  it("Think on the bar: three modes, one click to the next (on → off → auto → on)", async () => {
+    const patched = async (params: typeof chat.params, name: string) => {
+      const calls = stub();
+      const { unmount } = wrap(<ThinkButton chat={{ ...chat, params }} />);
+      const think = screen.getByRole("button", { name });
+      fireEvent.click(think);
+      await waitFor(() => expect(calls.some((c) => c.method === "PATCH")).toBe(true));
+      unmount();
+      return JSON.parse(calls.find((c) => c.method === "PATCH")!.body!).params;
+    };
+    expect(await patched({}, "Think first: on")).toEqual({ think: "off" });
+    expect(await patched({ think: "off" }, "Think first: off")).toEqual({ think: "auto" });
+    expect(await patched({ think: "auto" }, "Think first: automatic")).toEqual({});
+    wrap(<ThinkButton chat={{ ...chat, params: { think: "auto" } }} />);
+    expect(screen.getByRole("button", { name: "Think first: automatic" })).toHaveTextContent("Think: Auto");
   });
 });

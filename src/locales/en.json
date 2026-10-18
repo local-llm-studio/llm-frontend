@@ -142,7 +142,11 @@
     "researchChip": "Research",
     "imageChip": "Picture",
     "turnOff": "Turn off: {{name}}",
-    "thinkShort": "Think"
+    "think": {
+      "auto": "Think: Auto",
+      "on": "Think: On",
+      "off": "Think: Off"
+    }
   },
   "message": {
     "stop": "Stop",
@@ -331,9 +335,14 @@
     },
     "keepAliveHint": "Loading the model again is often most of the wait before the first word. Longer keeps graphics memory in use; making a picture still unloads it first. For LM Studio, its own settings decide when a model is unloaded.",
     "thinkFirst": "Think first",
-    "thinkFirstHint": "New chats let the model think before answering (slower). Off: they answer at once. Each chat can switch it with Think.",
+    "thinkFirstHint": "How new chats start. Each chat can switch with the Think button in the message bar.",
     "useMemory": "Use memory",
-    "useMemoryHint": "New chats add the memories you approved to the prompt. Each chat can switch it in the + menu."
+    "useMemoryHint": "New chats add the memories you approved to the prompt. Each chat can switch it in the + menu.",
+    "thinkModes": {
+      "auto": "Automatic: think only when the question needs it",
+      "on": "Always think first (slower)",
+      "off": "Never: answer at once (fastest)"
+    }
   },
   "system": {
     "title": "System",
@@ -2293,8 +2302,14 @@
     "csv_other": "{{count}} tables as CSV"
   },
   "think": {
-    "on": "Thinks first (slower, deeper). Click to answer at once",
-    "off": "Answers at once (faster). Click to let it think first"
+    "on": "Always thinks first (slower, deeper). Click: answer at once",
+    "off": "Answers at once (faster). Click: decide automatically",
+    "label": {
+      "auto": "Think first: automatic",
+      "on": "Think first: on",
+      "off": "Think first: off"
+    },
+    "auto": "Thinks only when the question needs it: small talk is answered at once, calculations, plans, code and comparisons think first. Click: always think"
   },
   "prompts": {
     "title": "Prompt library",

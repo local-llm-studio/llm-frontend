@@ -30,8 +30,8 @@ export interface SettingsValues {
   "chat.answer_style": "rich" | "plain";
   /** Phase 12: suggested next questions under the last answer */
   "chat.followups": boolean;
-  /** Phase 13: new chats think first (off: they answer at once) */
-  "chat.think_first": boolean;
+  /** Phase 14: how new chats think: only when the question needs it, always, or never */
+  "chat.think_mode": "auto" | "on" | "off";
   /** Phase 13: new chats use memories */
   "chat.use_memory": boolean;
   /** Phase 13: the model picks a fitting skill for each message */

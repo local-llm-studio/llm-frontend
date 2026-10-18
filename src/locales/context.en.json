@@ -1844,8 +1844,18 @@
     "element": "button",
     "maxLength": 20
   },
-  "composer.thinkShort": {
-    "where": "Message box: button on the bar; pressed = the model thinks first (slower, deeper), not pressed = answers at once",
+  "composer.think.auto": {
+    "where": "Message bar Think button, Auto mode (the app decides per question)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "composer.think.off": {
+    "where": "Message bar Think button, never think (answers at once)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "composer.think.on": {
+    "where": "Message bar Think button, always think first",
     "element": "button",
     "maxLength": 20
   },
@@ -8100,9 +8110,24 @@
     "maxLength": 20
   },
   "settings.thinkFirstHint": {
-    "where": "Settings › General: checkbox for the default of Think in new chats",
-    "element": "checkbox",
+    "where": "Settings › General › Think first: hint under the choice",
+    "element": "hint",
     "maxLength": 189
+  },
+  "settings.thinkModes.auto": {
+    "where": "Settings › General › Think first: option",
+    "element": "option",
+    "maxLength": 77
+  },
+  "settings.thinkModes.off": {
+    "where": "Settings › General › Think first: option",
+    "element": "option",
+    "maxLength": 50
+  },
+  "settings.thinkModes.on": {
+    "where": "Settings › General › Think first: option",
+    "element": "option",
+    "maxLength": 44
   },
   "settings.title": {
     "where": "Settings page",
@@ -9104,14 +9129,34 @@
     "element": "message",
     "maxLength": 68
   },
+  "think.auto": {
+    "where": "Tooltip of the Think button in Auto mode (what it does and what a click changes to)",
+    "element": "tooltip",
+    "maxLength": 240
+  },
+  "think.label.auto": {
+    "where": "Accessible name of the Think button in Auto mode",
+    "element": "label",
+    "maxLength": 36
+  },
+  "think.label.off": {
+    "where": "Accessible name of the Think button when off",
+    "element": "label",
+    "maxLength": 26
+  },
+  "think.label.on": {
+    "where": "Accessible name of the Think button when always on",
+    "element": "label",
+    "maxLength": 24
+  },
   "think.off": {
-    "where": "Chat composer: brain toggle while thinking is off (tooltip and screen-reader name)",
-    "element": "button",
+    "where": "Tooltip of the Think button when off",
+    "element": "tooltip",
     "maxLength": 85
   },
   "think.on": {
-    "where": "Chat composer: brain toggle while the model thinks before answering (tooltip and screen-reader name)",
-    "element": "button",
+    "where": "Tooltip of the Think button when always on",
+    "element": "tooltip",
     "maxLength": 87
   },
   "trainBase.downloaded": {

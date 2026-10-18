@@ -114,7 +114,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
   const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
   const check = (
     id: string,
-    key: "chat.auto_title" | "chat.web_search" | "chat.followups" | "chat.think_first" | "chat.use_memory" | "storage.save_to_files",
+    key: "chat.auto_title" | "chat.web_search" | "chat.followups" | "chat.use_memory" | "storage.save_to_files",
     hint: string,
   ) => (
     <label className="flex items-center gap-1.5">
@@ -178,7 +178,21 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             </Row>
             {/* Phase 13: what new chats start with (each chat switches them in the message box) */}
             <Row label={t("settings.thinkFirst")} htmlFor="s-think">
-              {check("s-think", "chat.think_first", "settings.thinkFirstHint")}
+              <div className="grid gap-1">
+                <Select
+                  id="s-think"
+                  className="justify-self-start"
+                  value={v["chat.think_mode"]}
+                  onChange={(e) => save({ "chat.think_mode": e.target.value as SettingsValues["chat.think_mode"] })}
+                >
+                  {(["auto", "on", "off"] as const).map((m) => (
+                    <option key={m} value={m}>
+                      {t(`settings.thinkModes.${m}`)}
+                    </option>
+                  ))}
+                </Select>
+                <span className="text-[12.5px] text-mute wrap-anywhere">{t("settings.thinkFirstHint")}</span>
+              </div>
             </Row>
             <Row label={t("settings.useMemory")} htmlFor="s-memory">
               {check("s-memory", "chat.use_memory", "settings.useMemoryHint")}

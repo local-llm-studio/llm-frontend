@@ -163,26 +163,33 @@ function Chip({ icon: Icon, label, onOff }: { icon: typeof Plus; label: string; 
   );
 }
 
-/** Think first or answer at once (Phase 12 item 90), on the bar like ChatGPT's "Think": "off"
- * asks the model not to think, which is much faster on a small GPU. */
+type ThinkMode = "auto" | "on" | "off";
+const NEXT_THINK: Record<ThinkMode, ThinkMode> = { auto: "on", on: "off", off: "auto" };
+
+/** Think first or answer at once, on the bar like ChatGPT's "Think" (Phase 12 item 90). Phase 14:
+ * three modes, one click to the next: Auto (the app decides for each question: small talk at once,
+ * hard questions think), On (always think) and Off (never; much faster on a small GPU). */
 export function ThinkButton({ chat }: { chat: ChatDetail }) {
   const { t } = useTranslation();
   const update = useUpdateChat(chat.id);
-  const thinks = chat.params.think !== "off";
+  const mode: ThinkMode = chat.params.think ?? "on";
   return (
     <button
       type="button"
-      aria-pressed={thinks}
-      title={t(thinks ? "think.on" : "think.off")}
+      aria-pressed={mode !== "off"}
+      aria-label={t(`think.label.${mode}`)}
+      title={t(`think.${mode}`)}
+      data-mode={mode}
       onClick={() => {
         const rest = { ...chat.params };
         delete rest.think;
-        update.mutate({ params: thinks ? { ...rest, think: "off" } : rest });
+        const next = NEXT_THINK[mode];
+        update.mutate({ params: next === "on" ? rest : { ...rest, think: next } });
       }}
       className="inline-flex h-9 shrink-0 items-center gap-1 rounded-md px-2.5 text-[13px] text-mute hover:bg-acc-soft hover:text-ink aria-pressed:text-acc"
     >
       <Brain aria-hidden className="size-4" />
-      {t("composer.thinkShort")}
+      {t(`composer.think.${mode}`)}
     </button>
   );
 }
