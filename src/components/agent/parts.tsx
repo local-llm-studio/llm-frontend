@@ -54,7 +54,15 @@ export function PreviewList({ preview, className }: { preview: Record<string, un
   return (
     <dl className={cn("grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1", className)}>
       {shown.map(([k, v]) =>
-        k === "diff" ? (
+        k === "screenshot" && typeof v === "string" && v.startsWith("data:image/") ? (
+          // Phase 14 (T-22): what the agent's browser shows, so the user sees what is clicked
+          <div key={k} className="col-span-full">
+            <dt className="text-mute">{t("agent.preview.screenshot")}</dt>
+            <dd>
+              <img src={v} alt={t("agent.preview.screenshot")} className="mt-1 max-h-72 w-full rounded-md border border-line object-contain" />
+            </dd>
+          </div>
+        ) : k === "diff" ? (
           <div key={k} className="col-span-full">
             <dt className="text-mute">{t("agent.preview.diff")}</dt>
             <dd>

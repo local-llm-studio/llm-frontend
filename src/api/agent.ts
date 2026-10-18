@@ -55,6 +55,8 @@ export interface AgentSettings {
   max_steps: number;
   run_command: boolean;
   web_fetch: boolean;
+  /** Phase 14 item 116 (T-22): the agent's own browser */
+  browser?: boolean;
   /** Phase 10 tasks: tool calls and minutes per task; share of the readiness test to pass */
   max_task_steps: number;
   max_task_minutes: number;
@@ -90,6 +92,8 @@ export interface AgentStatus {
   tool_spec_chars?: number;
   /** The `agent` extra (send2trash), needed for delete only. */
   extra: { installed: boolean; install_command: string };
+  /** Phase 14 item 116: Playwright (the `browser` extra) and its Chromium */
+  browser?: { playwright: boolean; chromium: boolean; state: "idle" | "installing" | "error"; error: string | null };
 }
 
 /** Whether this chat's next reply can use tools, and if not, why (an error code). */
@@ -100,7 +104,21 @@ export interface ChatAgentState {
 }
 
 export function useAgent() {
-  return useQuery({ queryKey: ["agent"], queryFn: () => api<AgentStatus>("/api/agent") });
+  return useQuery({
+    queryKey: ["agent"],
+    queryFn: () => api<AgentStatus>("/api/agent"),
+    // while the agent browser's Chromium downloads (Phase 14)
+    refetchInterval: (q) => (q.state.data?.browser?.state === "installing" ? 2000 : false),
+  });
+}
+
+/** Phase 14 item 116: download the agent browser's Chromium (Settings › Agent). */
+export function useInstallBrowser() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<AgentStatus>("/api/agent/browser/install", { method: "POST" }),
+    onSuccess: (data) => qc.setQueryData(["agent"], data),
+  });
 }
 
 export function useUpdateAgent() {

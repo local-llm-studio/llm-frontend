@@ -42,6 +42,9 @@ interface UiState {
   chatPanel: boolean | null;
   openData: (aiId: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
+  /** Narrow windows and phones (Phase 14): the chat list slides in over the page. */
+  listOpen: boolean;
+  setListOpen: (open: boolean) => void;
   closeDialog: () => void;
 }
 
@@ -70,7 +73,9 @@ export const useUi = create<UiState>((set, get) => ({
   openData: (dataAiId) =>
     set({ dataAiId, page: "data", mode: "studio", lastPage: { ...get().lastPage, studio: "data" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>
-    set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" } }),
+    set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" }, listOpen: false }),
+  listOpen: false,
+  setListOpen: (listOpen) => set({ listOpen }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),
   closeDialog: () => set({ dialog: null }),
 }));

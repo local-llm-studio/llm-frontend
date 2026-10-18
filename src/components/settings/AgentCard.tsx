@@ -1,7 +1,8 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
-import { type AgentSettings, useAgent, useUpdateAgent } from "@/api/agent";
+import { type AgentSettings, type AgentStatus, useAgent, useInstallBrowser, useUpdateAgent } from "@/api/agent";
+import { errorText } from "@/api/client";
 import { errorMessage } from "@/api/client";
 import { TierPill } from "@/components/agent/parts";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export function AgentCard() {
   const { t } = useTranslation();
   const agent = useAgent();
   const update = useUpdateAgent();
+  const installBrowser = useInstallBrowser();
   const [folder, setFolder] = useState("");
   const [appName, setAppName] = useState("");
   const [appPath, setAppPath] = useState("");
@@ -222,6 +224,16 @@ export function AgentCard() {
         </label>
       </Row>
 
+      <Row label={t("agent.browser")} htmlFor="ag-browser">
+        <BrowserSetting
+          on={!!s.browser}
+          status={agent.data?.browser}
+          onChange={(browser) => save({ browser })}
+          install={() => installBrowser.mutate()}
+          installing={installBrowser.isPending}
+        />
+      </Row>
+
       <Row label={t("agent.spotify")} htmlFor="ag-spotify-id">
         <form
           className="grid gap-1.5 text-[12.5px]"
@@ -351,5 +363,50 @@ export function AgentCard() {
         </p>
       )}
     </Card>
+  );
+}
+
+/** Phase 14 item 116 (T-22): the agent's own browser. Off by default; needs the `browser` extra
+ * (Playwright) and its headless Chromium, both installed here with buttons. */
+function BrowserSetting({
+  on,
+  status,
+  onChange,
+  install,
+  installing,
+}: {
+  on: boolean;
+  status: AgentStatus["browser"];
+  onChange: (on: boolean) => void;
+  install: () => void;
+  installing: boolean;
+}) {
+  const { t } = useTranslation();
+  const busy = installing || status?.state === "installing";
+  return (
+    <div className="grid gap-1.5 text-[12.5px]">
+      <label className="flex items-start gap-1.5">
+        <input id="ag-browser" type="checkbox" className="mt-0.5" checked={on} onChange={(e) => onChange(e.target.checked)} />
+        <span className="wrap-anywhere">
+          <span className="block">{t("agent.browserHint")}</span>
+          <span className="block text-warn">{t("agent.browserWarning")}</span>
+        </span>
+      </label>
+      {status && !status.playwright && <ExtraInstall name="browser" />}
+      {status?.playwright && !status.chromium && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="primary" disabled={busy} onClick={install}>
+            {t("agent.browserInstall")}
+          </Button>
+          {busy && <span role="status">{t("agent.browserInstalling")}</span>}
+        </div>
+      )}
+      {status?.chromium && <span className="text-ok">{t("agent.browserReady")}</span>}
+      {status?.state === "error" && status.error && (
+        <p role="alert" className="text-rec">
+          {errorText(t, status.error)}
+        </p>
+      )}
+    </div>
   );
 }

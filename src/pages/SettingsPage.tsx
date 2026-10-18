@@ -10,6 +10,7 @@ import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { ImagesCard } from "@/components/settings/ImagesCard";
 import { OcrCard } from "@/components/settings/OcrCard";
+import { PhoneCard } from "@/components/settings/PhoneCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
@@ -222,6 +223,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <PythonCard />
           <ImagesCard />
           <OcrCard />
+          <PhoneCard />
         </>
       );
     case "agent":

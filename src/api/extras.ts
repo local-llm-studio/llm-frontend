@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-export type ExtraName = "voice" | "rag" | "translate" | "agent" | "ocr";
+export type ExtraName = "voice" | "rag" | "translate" | "agent" | "ocr" | "remote" | "browser";
 
 export interface ExtrasStatus {
   extras: Record<ExtraName, { installed: boolean; packages: string[]; approx_mb: number }>;

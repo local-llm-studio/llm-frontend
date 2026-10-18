@@ -36,6 +36,28 @@ import { applyTheme } from "@/theme";
 // Header (mode switcher, Settings) on top; then labelled icon rail | chat list | main area |
 // per-chat panel; status bar below.
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
+/** Narrow windows and phones (Phase 14): the chat list slides in over the page, from the header's
+ * menu button; choosing a chat, the backdrop or Esc closes it. */
+function ChatListDrawer() {
+  const { t } = useTranslation();
+  const { listOpen, setListOpen } = useUi();
+  useEffect(() => {
+    if (!listOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setListOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [listOpen, setListOpen]);
+  if (!listOpen) return null;
+  return (
+    <div className="fixed inset-0 z-40 min-[900px]:hidden" role="dialog" aria-label={t("header.chats")}>
+      <button type="button" aria-label={t("common.close")} className="absolute inset-0 bg-black/40" onClick={() => setListOpen(false)} />
+      <div className="absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col bg-panel shadow-2xl">
+        <ChatList />
+      </div>
+    </div>
+  );
+}
+
 export function App() {
   const { i18n } = useTranslation();
   const page = useUi((s) => s.page);
@@ -78,6 +100,7 @@ export function App() {
         </div>
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
+      <ChatListDrawer />
       {isChat && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />

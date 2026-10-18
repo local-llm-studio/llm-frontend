@@ -697,7 +697,11 @@
       "content": "Text that will be sent",
       "page": "Page",
       "code": "Code",
-      "where": "Runs in"
+      "where": "Runs in",
+      "screenshot": "What the agent's browser shows",
+      "item": "Item",
+      "text": "Text to type",
+      "submit": "Press Enter after typing"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -784,7 +788,13 @@
     "protectedOn": "Protect {{path}}",
     "protectedOffWarning": "Some built-in folders are not protected now: file tools inside an allowed folder can read what is there, such as saved passwords and keys.",
     "protectedAdd": "Folder to protect",
-    "protectedPlaceholder": "Folder path, e.g. E:\\Work\\Private"
+    "protectedPlaceholder": "Folder path, e.g. E:\\Work\\Private",
+    "browser": "Agent browser",
+    "browserHint": "Let the agent open web pages, read them, click and type in its own browser (no saved logins). Opening a page asks like other T1 actions; every click and every typing asks, with a screenshot.",
+    "browserWarning": "Web pages can try to trick the agent. Read each request before you allow it. Passwords and payment details are never typed.",
+    "browserInstall": "Download the browser (about 280 MB)",
+    "browserInstalling": "Downloading the browser…",
+    "browserReady": "The browser is installed."
   },
   "activity": {
     "title": "Agent activity",
@@ -1024,7 +1034,9 @@
       "voice": "Voice (speech to text, Lao read-aloud)",
       "rag": "Knowledge (answers from your documents)",
       "translate": "Lao pivot translation",
-      "ocr": "Scanned documents (OCR)"
+      "ocr": "Scanned documents (OCR)",
+      "remote": "Phone over Wi-Fi",
+      "browser": "Agent browser"
     },
     "extraHint": {
       "voice": "Large: includes PyTorch. Voice models download separately in Settings > Voice.",
@@ -1111,7 +1123,8 @@
       "chat": "Chat, and what chats use: memory, documents, models",
       "studio": "Build, test and compare your own AIs"
     },
-    "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)"
+    "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)",
+    "chats": "Chats"
   },
   "overview": {
     "title": "Create & Train",
@@ -2104,7 +2117,23 @@
     "PDF_NEEDS_OCR": "This PDF is only scanned images, without text. Set up text recognition (OCR) in Settings › System › Read scanned documents, then add it again.",
     "OCR_FAILED": "Text recognition failed: {{reason}}",
     "OCR_DOWNLOAD_FAILED": "The download failed or the file did not match its checksum. Check the internet connection and try again.",
-    "OCR_BUSY": "Another OCR download is still running. Wait for it to finish."
+    "OCR_BUSY": "Another OCR download is still running. Wait for it to finish.",
+    "REMOTE_NO_NETWORK": "This PC has no home-network (private) address, so phones cannot reach it. Connect it to Wi-Fi or a home network.",
+    "REMOTE_EXTRA_MISSING": "Phone access needs a small add-on. Install it in Settings › System › Phone over Wi-Fi.",
+    "REMOTE_START_FAILED": "Phone access could not start (the port may be in use): {{reason}}",
+    "REMOTE_OFF": "Turn on phone access first.",
+    "REMOTE_PC_ONLY": "This can only be done on the PC, not from a phone.",
+    "REMOTE_NOT_PAIRED": "This phone is not paired. On the PC, open Settings › System › Phone over Wi-Fi and scan the QR code.",
+    "REMOTE_PAIRING_PAUSED": "Too many wrong pairing codes. Pairing is paused for a few minutes.",
+    "BROWSER_NOT_INSTALLED": "The agent's browser is not installed. Download it in Settings › Agent › Agent browser.",
+    "BROWSER_EXTRA_MISSING": "The agent's browser needs an add-on first. Install it in Settings › Agent › Agent browser.",
+    "BROWSER_BUSY": "The browser download is still running.",
+    "BROWSER_INSTALL_FAILED": "The browser could not be downloaded. Check the internet connection and try again.",
+    "BROWSER_NO_PAGE": "No page is open in the agent's browser. Open one first.",
+    "BROWSER_UNKNOWN_ITEM": "There is no item {{ref}} on the page. Read the page again.",
+    "BROWSER_NOT_A_FIELD": "Item {{ref}} is not a text field.",
+    "BROWSER_SECRET_FIELD": "Item {{ref}} is a password or payment field: the agent never types there.",
+    "BROWSER_FAILED": "The agent's browser could not do that: {{reason}}"
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2543,5 +2572,23 @@
     "noCamera": "No camera was found on this PC.",
     "failed": "The camera or the screen could not be started.",
     "privacy": "Only on your click, and only to the model on this PC. Questions go to a temporary chat that is not listed or remembered unless you keep it."
+  },
+  "phone": {
+    "title": "Phone over Wi-Fi",
+    "intro": "Chat and talk with your AI from a phone on the same Wi-Fi. Everything still runs and stays on this PC; nothing goes to the internet. Settings, Agent mode and installs stay on the PC.",
+    "enable": "Allow phones on this Wi-Fi",
+    "on": "On at {{url}}",
+    "step1": "Connect the phone to the same Wi-Fi as this PC.",
+    "step2": "Press \"Pair a phone\" and scan the QR code with the phone's camera. If the browser warns about the certificate, continue: it was made on this PC.",
+    "step3": "For no warning and for the microphone, install this PC's certificate on the phone once: {{url}} (Android: Settings › Security › Install a certificate › CA; iPhone: install the profile, then trust it in Settings › General › About › Certificate Trust Settings).",
+    "pair": "Pair a phone",
+    "qrAlt": "QR code to pair a phone",
+    "qrLeft": "Works once, for {{seconds}} more seconds.",
+    "fingerprint": "Certificate fingerprint (SHA-256), to compare on the phone: {{fingerprint}}",
+    "firewall": "The first time, Windows may ask whether to allow the app on networks: allow Private networks only.",
+    "devices": "Paired phones",
+    "lastSeen": "last used {{when}}",
+    "paired": "paired {{when}}",
+    "remove": "Remove"
   }
 }

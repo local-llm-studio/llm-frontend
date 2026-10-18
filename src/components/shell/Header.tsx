@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Monitor, Moon, Settings, ShieldAlert, Sun } from "lucide-react";
+import { Check, ChevronDown, Menu, Monitor, Moon, Settings, ShieldAlert, Sun } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent } from "@/api/agent";
@@ -12,7 +12,7 @@ const THEME_ICON = { system: Monitor, light: Sun, dark: Moon };
 /** App name, the mode switcher, and what applies to every mode: Agent badge, theme, Settings. */
 export function Header() {
   const { t } = useTranslation();
-  const { page, openSettings } = useUi();
+  const { page, openSettings, listOpen, setListOpen } = useUi();
   const theme = useSettings().data?.values["ui.theme"] ?? "system";
   const update = useUpdateSettings();
   const agentOn = useAgent().data?.settings.enabled;
@@ -20,6 +20,17 @@ export function Header() {
 
   return (
     <header className="col-span-full flex items-center gap-3 border-b border-white/10 bg-rail px-3 text-rail-ink">
+      {/* narrow windows and phones: the chat list is not beside the page, so it opens from here */}
+      <button
+        type="button"
+        className="grid size-8 place-items-center rounded hover:bg-white/10 min-[900px]:hidden"
+        aria-label={t("header.chats")}
+        aria-expanded={listOpen}
+        title={t("header.chats")}
+        onClick={() => setListOpen(!listOpen)}
+      >
+        <Menu className="size-4" aria-hidden />
+      </button>
       <span className="text-[13px] font-semibold whitespace-nowrap">{t("app.name")}</span>
       <ModeSwitcher />
       <span className="flex-1" />
