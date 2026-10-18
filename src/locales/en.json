@@ -2607,7 +2607,6 @@
     "intro": "Describe a scene, or add a picture to bring to life, and the app makes a short video on this PC. Nothing is sent anywhere.",
     "setupTitle": "Set up video",
     "setupIntro": "Video uses {{model}} ({{license}}): about {{gb}} GB for the model and about {{libs}} GB for its libraries (PyTorch with CUDA), downloaded once into the data folder.",
-    "gpuNote": "It needs an NVIDIA graphics card with at least 16 GB (for example an RTX 5070 Ti). A 5-second video can take several minutes.",
     "setup": "Download and set up",
     "installingLibraries": "Installing the libraries…",
     "downloadingModel": "Downloading the model: {{done}} of {{total}} GB",
@@ -2638,6 +2637,19 @@
     "fromPicture": "from a picture",
     "stop": "Stop",
     "download": "Download",
-    "delete": "Delete the video"
+    "delete": "Delete the video",
+    "check": {
+      "title": "This PC",
+      "gpu": "Graphics card: {{name}}, {{have}} GB (needs {{need}} GB)",
+      "noGpu": "Graphics card: no NVIDIA card found (needs one with {{need}} GB)",
+      "ram": "Memory (RAM): {{have}} GB (recommended {{need}} GB)",
+      "disk": "Free space in the data folder: {{have}} GB (needs about {{need}} GB)",
+      "verdict": {
+        "ok": "This PC is ready: downloading is recommended.",
+        "maybe": "It may work on this PC, but it can run out of memory or be very slow.",
+        "no": "Not recommended on this PC: it cannot run this model. Set video up on a PC that fits."
+      }
+    },
+    "downloadAnyway": "Download anyway…"
   }
 }

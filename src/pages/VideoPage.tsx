@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { uploadAttachment } from "@/api/attachments";
 import { errorMessage, errorText } from "@/api/client";
-import { type VideoInfo, type VideoRequest, useVideoActions, useVideoSetup, useVideos, videoFileUrl } from "@/api/video";
+import { type MachineCheck, type MachineReason, type VideoInfo, type VideoRequest, useVideoActions, useVideoSetup, useVideos, videoFileUrl } from "@/api/video";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Select, Textarea } from "@/components/ui/input";
@@ -24,6 +24,7 @@ export function VideoPage() {
   const [quality, setQuality] = useState<VideoRequest["quality"]>("standard");
   const [picture, setPicture] = useState<{ id: string; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [anyway, setAnyway] = useState(false);
   const ready = !!setup?.libraries && !!setup.model;
   const settingUp = setup?.state === "libraries" || setup?.state === "model";
   const gb = (bytes: number) => formatNumber(bytes / 1e9, i18n.language, 1);
@@ -63,11 +64,18 @@ export function VideoPage() {
           <p className="wrap-anywhere">
             {t("video.setupIntro", { model: setup.model_name, license: setup.license, gb: gb(setup.model_total), libs: setup.libraries_gb })}
           </p>
-          <p className="text-warn wrap-anywhere">{t("video.gpuNote")}</p>
+          {setup.machine && <MachineCheckView m={setup.machine} />}
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="primary" disabled={settingUp || actions.setup.isPending} onClick={() => actions.setup.mutate()}>
-              {t("video.setup")}
-            </Button>
+            {setup.machine?.verdict === "no" && !anyway && !settingUp ? (
+              // not recommended here: the download stays possible, one step further
+              <Button size="sm" onClick={() => setAnyway(true)}>
+                {t("video.downloadAnyway")}
+              </Button>
+            ) : (
+              <Button variant="primary" disabled={settingUp || actions.setup.isPending} onClick={() => actions.setup.mutate()}>
+                {t("video.setup")}
+              </Button>
+            )}
             {setup.state === "libraries" && <span role="status">{t("video.installingLibraries")}</span>}
             {setup.state === "model" && (
               <span role="status">{t("video.downloadingModel", { done: gb(setup.model_bytes), total: gb(setup.model_total) })}</span>
@@ -155,6 +163,45 @@ export function VideoPage() {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** This PC against what video needs, line by line, and the recommendation. */
+function MachineCheckView({ m }: { m: MachineCheck }) {
+  const { t, i18n } = useTranslation();
+  const n = (v: number | null) => (v === null ? "?" : formatNumber(v, i18n.language, v < 10 ? 1 : 0));
+  const mark = (bad: boolean, tight: boolean) => (bad ? "no" : tight ? "maybe" : "ok");
+  const has = (r: MachineReason) => m.reasons.includes(r);
+  const rows: { key: string; level: "ok" | "maybe" | "no"; text: string }[] = [
+    {
+      key: "gpu",
+      level: mark(has("no_gpu") || has("low_vram"), has("tight_vram")),
+      text: m.gpu
+        ? t("video.check.gpu", { name: m.gpu, have: n(m.vram_gb), need: m.need.vram_gb })
+        : t("video.check.noGpu", { need: m.need.vram_gb }),
+    },
+    { key: "ram", level: mark(has("low_ram"), has("tight_ram")), text: t("video.check.ram", { have: n(m.ram_gb), need: m.need.ram_gb }) },
+    { key: "disk", level: mark(has("low_disk"), false), text: t("video.check.disk", { have: n(m.disk_free_gb), need: m.need.disk_gb }) },
+  ];
+  const icon = { ok: "✓", maybe: "!", no: "✗" };
+  const tone = { ok: "text-ok", maybe: "text-warn", no: "text-rec" };
+  return (
+    <section aria-label={t("video.check.title")} className="grid gap-1 rounded-lg border border-line p-2">
+      <h4 className="font-semibold">{t("video.check.title")}</h4>
+      <ul className="grid gap-0.5">
+        {rows.map((r) => (
+          <li key={r.key} className="flex items-start gap-2">
+            <span aria-hidden className={`w-3 shrink-0 text-center font-bold ${tone[r.level]}`}>
+              {icon[r.level]}
+            </span>
+            <span className="wrap-anywhere">{r.text}</span>
+          </li>
+        ))}
+      </ul>
+      <p role="status" className={`font-semibold wrap-anywhere ${tone[m.verdict]}`}>
+        {t(`video.check.verdict.${m.verdict}`)}
+      </p>
+    </section>
   );
 }
 

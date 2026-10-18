@@ -20,6 +20,7 @@ const setupBase = {
   model_name: "Wan 2.2 TI2V-5B",
   license: "Apache-2.0",
   libraries_gb: 4,
+  machine: { verdict: "ok", reasons: [], gpu: "NVIDIA GeForce RTX 5070 Ti", vram_gb: 15.9, ram_gb: 31.8, disk_free_gb: 500, need: { vram_gb: 16, ram_gb: 32, disk_gb: 41 } },
 };
 
 function show(setup: object, videos: object[], calls: { url: string; method: string; body?: string }[] = []) {
@@ -49,6 +50,18 @@ describe("Video page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Download and set up" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/video/setup" && c.method === "POST")).toBe(true));
     expect(await screen.findByText("Installing the libraries…")).toBeInTheDocument();
+  });
+
+  it("checks this PC first and advises against the download when it cannot run the model", async () => {
+    const calls: { url: string; method: string }[] = [];
+    const laptop = { verdict: "no", reasons: ["low_vram", "tight_ram"], gpu: "NVIDIA GeForce GTX 1650 Ti", vram_gb: 4, ram_gb: 15.4, disk_free_gb: 569, need: { vram_gb: 16, ram_gb: 32, disk_gb: 41 } };
+    show({ ...setupBase, machine: laptop }, [], calls);
+    expect(await screen.findByText(/Graphics card: NVIDIA GeForce GTX 1650 Ti, 4 GB \(needs 16 GB\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Not recommended on this PC/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Download and set up" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Download anyway…" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download and set up" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/video/setup" && c.method === "POST")).toBe(true));
   });
 
   it("makes a video and shows progress, the result and errors", async () => {

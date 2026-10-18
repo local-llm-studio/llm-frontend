@@ -13,6 +13,20 @@ export interface VideoSetupStatus {
   model_name: string;
   license: string;
   libraries_gb: number;
+  /** Before setup: this PC against what the model needs (the page recommends or advises against). */
+  machine?: MachineCheck;
+}
+
+export type MachineReason = "no_gpu" | "low_vram" | "tight_vram" | "low_ram" | "tight_ram" | "low_disk";
+
+export interface MachineCheck {
+  verdict: "ok" | "maybe" | "no";
+  reasons: MachineReason[];
+  gpu: string | null;
+  vram_gb: number | null;
+  ram_gb: number | null;
+  disk_free_gb: number | null;
+  need: { vram_gb: number; ram_gb: number; disk_gb: number };
 }
 
 export interface VideoInfo {

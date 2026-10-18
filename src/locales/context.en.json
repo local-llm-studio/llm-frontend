@@ -9524,6 +9524,46 @@
     "element": "option",
     "maxLength": 23
   },
+  "video.check.disk": {
+    "where": "Video page check: free disk space against the download size",
+    "element": "list item",
+    "maxLength": 109
+  },
+  "video.check.gpu": {
+    "where": "Video page check: the NVIDIA card found and its memory against what is needed",
+    "element": "list item",
+    "maxLength": 90
+  },
+  "video.check.noGpu": {
+    "where": "Video page check: no NVIDIA graphics card",
+    "element": "list item",
+    "maxLength": 103
+  },
+  "video.check.ram": {
+    "where": "Video page check: RAM against the recommendation",
+    "element": "list item",
+    "maxLength": 82
+  },
+  "video.check.title": {
+    "where": "Video page setup: heading of the check of this PC against what video needs",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "video.check.verdict.maybe": {
+    "where": "Video page check result: the PC is below the recommendation but above the minimum",
+    "element": "status",
+    "maxLength": 111
+  },
+  "video.check.verdict.no": {
+    "where": "Video page check result: the PC cannot run the model or has no space",
+    "element": "status",
+    "maxLength": 240
+  },
+  "video.check.verdict.ok": {
+    "where": "Video page check result: the PC fits the model",
+    "element": "status",
+    "maxLength": 72
+  },
   "video.delete": {
     "where": "Video page: deletes a video and its file",
     "element": "button",
@@ -9533,6 +9573,11 @@
     "where": "Video page: saves the MP4 file",
     "element": "link",
     "maxLength": 20
+  },
+  "video.downloadAnyway": {
+    "where": "Video page setup: first step to download although the check advises against it (shows the real button)",
+    "element": "button",
+    "maxLength": 26
   },
   "video.downloadingModel": {
     "where": "Video page setup: step 2 in progress with size",
@@ -9548,11 +9593,6 @@
     "where": "Video page: the video was made from a start picture",
     "element": "label",
     "maxLength": 23
-  },
-  "video.gpuNote": {
-    "where": "Video page setup: hardware requirement and expected time",
-    "element": "warning",
-    "maxLength": 240
   },
   "video.installingLibraries": {
     "where": "Video page setup: step 1 in progress",
