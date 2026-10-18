@@ -1,0 +1,238 @@
+// Look (Phase 14 item 117, rule V-2): show the camera or share a screen and ask about it, by text
+// or voice. Each question sends the frame on screen at that moment, as a picture, to the chat
+// model on this PC (it must be able to see images). The camera or the screen starts only on a
+// click, shows that it is on, and stops on leaving the page. The questions go to a temporary chat
+// ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
+import { Camera, Eye, Monitor, Send, Square } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+import { uploadAttachment, useVision } from "@/api/attachments";
+import { useChat, useModels } from "@/api/chats";
+import { api, errorMessage } from "@/api/client";
+import type { ChatDetail, ProviderName } from "@/api/types";
+import { Markdown } from "@/components/chat/Markdown";
+import { MicButton } from "@/components/voice/VoiceControls";
+import { Button } from "@/components/ui/button";
+import { Select, Textarea } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { visibleMessages } from "@/pages/ChatPage";
+import { useStream } from "@/stores/stream";
+import { useUi } from "@/stores/ui";
+
+type Source = "camera" | "screen";
+const MAX_WIDTH = 1280; // frames are made smaller: enough for reading text, quick for the model
+
+/** The frame on screen now, as a JPEG file (null when the video has no picture yet). */
+export async function captureFrame(video: HTMLVideoElement): Promise<File | null> {
+  if (!video.videoWidth) return null;
+  const scale = Math.min(1, MAX_WIDTH / video.videoWidth);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+  canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+  return blob ? new File([blob], `look-${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
+}
+
+export function LookPage() {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const video = useRef<HTMLVideoElement>(null);
+  const media = useRef<MediaStream | null>(null);
+  const [source, setSource] = useState<Source | null>(null);
+  const [chatId, setChatId] = useState<string | null>(null);
+  const [text, setText] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const chat = useChat(chatId).data;
+  const models = useModels(chat?.provider ?? null).data;
+  const vision = useVision(chatId, chat?.model ?? null).data;
+  const stream = useStream();
+  const streamingHere = stream.chatId === chatId && !!stream.controller;
+
+  const stop = () => {
+    media.current?.getTracks().forEach((track) => track.stop());
+    media.current = null;
+    if (video.current) video.current.srcObject = null;
+    setSource(null);
+  };
+  // leaving the page stops the camera or the screen share
+  useEffect(() => () => media.current?.getTracks().forEach((track) => track.stop()), []);
+
+  const start = async (kind: Source) => {
+    setError(null);
+    stop();
+    try {
+      const got =
+        kind === "camera"
+          ? await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 } }, audio: false })
+          : await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      media.current = got;
+      // the browser's own "Stop sharing" button ends it too
+      got.getVideoTracks()[0]?.addEventListener("ended", stop);
+      if (video.current) {
+        video.current.srcObject = got;
+        await video.current.play().catch(() => {});
+      }
+      setSource(kind);
+    } catch (e) {
+      const name = (e as DOMException)?.name;
+      setError(name === "NotAllowedError" ? t("look.denied") : name === "NotFoundError" ? t("look.noCamera") : t("look.failed"));
+    }
+  };
+
+  /** The Look chat: a temporary one, made on the first question. */
+  const ensureChat = async (): Promise<string> => {
+    if (chatId) return chatId;
+    const made = await api<ChatDetail>("/api/chats", { method: "POST", body: JSON.stringify({ temporary: true }) });
+    qc.setQueryData(["chat", made.id], made);
+    setChatId(made.id);
+    return made.id;
+  };
+
+  const ask = async (question: string, by: "text" | "voice") => {
+    const q = question.trim();
+    if (!q || !video.current || streamingHere) return;
+    setError(null);
+    try {
+      const frame = await captureFrame(video.current);
+      if (!frame) return setError(t("look.noPicture"));
+      const id = await ensureChat();
+      const file = await uploadAttachment(frame);
+      setText("");
+      await useStream.getState().send(id, q, by, [file.id]);
+    } catch (e) {
+      setError(errorMessage(t, e));
+    }
+  };
+
+  const setModel = async (patch: { provider?: ProviderName; model?: string }) => {
+    const id = await ensureChat();
+    const updated = await api<ChatDetail>(`/api/chats/${id}`, { method: "PATCH", body: JSON.stringify(patch) });
+    qc.setQueryData(["chat", id], updated);
+  };
+
+  const keep = async () => {
+    if (!chatId) return;
+    await api(`/api/chats/${chatId}`, { method: "PATCH", body: JSON.stringify({ keep: true, title: t("look.chatTitle") }) });
+    void qc.invalidateQueries({ queryKey: ["chats"] });
+    useUi.getState().selectChat(chatId);
+  };
+
+  const messages = chat
+    ? visibleMessages(chat.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
+    : [];
+
+  return (
+    <div className="grid min-h-0 w-full gap-3 overflow-y-auto p-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(320px,1fr)]">
+      <section className="grid content-start gap-2">
+        <h1 className="flex items-center gap-2 text-lg font-semibold">
+          <Eye aria-hidden className="size-5" />
+          {t("look.title")}
+        </h1>
+        <p className="text-[12.5px] text-mute wrap-anywhere">{t("look.intro")}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant={source === "camera" ? "primary" : "default"} onClick={() => void start("camera")}>
+            <Camera aria-hidden className="size-4" />
+            {t("look.camera")}
+          </Button>
+          <Button variant={source === "screen" ? "primary" : "default"} onClick={() => void start("screen")}>
+            <Monitor aria-hidden className="size-4" />
+            {t("look.screen")}
+          </Button>
+          {source && (
+            <Button variant="danger" onClick={stop}>
+              <Square aria-hidden className="size-4" />
+              {t("look.stop")}
+            </Button>
+          )}
+        </div>
+        <div className="relative overflow-hidden rounded-xl border border-line bg-black/80">
+          <video ref={video} muted playsInline className={cn("aspect-video w-full object-contain", !source && "invisible")} />
+          {source ? (
+            <span role="status" className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-rec px-2 py-0.5 text-xs font-semibold text-white">
+              <span aria-hidden className="size-2 rounded-full bg-white motion-safe:animate-pulse" />
+              {t(source === "camera" ? "look.cameraOn" : "look.screenOn")}
+            </span>
+          ) : (
+            <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-white/70">{t("look.off")}</p>
+          )}
+        </div>
+      </section>
+
+      <section className="grid min-h-0 content-start gap-2">
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+          <label className="flex items-center gap-1.5">
+            {t("look.model")}
+            <Select
+              className="px-1.5 py-0.5"
+              value={chat?.provider ?? "lmstudio"}
+              onChange={(e) => void setModel({ provider: e.target.value as ProviderName, model: "" })}
+            >
+              <option value="lmstudio">LM Studio</option>
+              <option value="ollama">Ollama</option>
+            </Select>
+            <Select className="max-w-56 px-1.5 py-0.5" value={chat?.model ?? ""} onChange={(e) => void setModel({ model: e.target.value })}>
+              <option value="">{t("look.pickModel")}</option>
+              {(models ?? []).map((m) => (
+                <option key={m.name} value={m.name}>
+                  {m.name}
+                </option>
+              ))}
+            </Select>
+          </label>
+          {chatId && messages.length > 0 && (
+            <Button size="sm" onClick={() => void keep()}>
+              {t("look.keep")}
+            </Button>
+          )}
+        </div>
+        {chat?.model && vision && !vision.available && (
+          <p role="alert" className="text-[12.5px] text-warn wrap-anywhere">
+            {t("look.cannotSee")}
+          </p>
+        )}
+        <ol aria-label={t("look.answers")} className="grid gap-2">
+          {messages.map((m) => (
+            <li key={m.id} className={cn("rounded-lg px-3 py-2 text-[13.5px]", m.role === "user" ? "justify-self-end bg-acc-soft" : "border border-line")}>
+              {m.role === "user" ? m.content : <Markdown text={m.content || "…"} />}
+            </li>
+          ))}
+        </ol>
+        <form
+          className="flex items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void ask(text, "text");
+          }}
+        >
+          <Textarea
+            rows={2}
+            value={text}
+            placeholder={source ? t("look.askPlaceholder") : t("look.startFirst")}
+            disabled={!source}
+            aria-label={t("look.ask")}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void ask(text, "text");
+              }
+            }}
+            className="min-w-0 flex-1"
+          />
+          <MicButton onTranscript={(said) => source && void ask(said, "voice")} />
+          <Button type="submit" variant="primary" disabled={!source || !text.trim() || streamingHere} aria-label={t("look.ask")}>
+            <Send aria-hidden className="size-4" />
+          </Button>
+        </form>
+        {error && (
+          <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+            {error}
+          </p>
+        )}
+        <p className="text-xs text-mute wrap-anywhere">{t("look.privacy")}</p>
+      </section>
+    </div>
+  );
+}

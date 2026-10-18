@@ -1,0 +1,93 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "@/i18n";
+import { LookPage } from "@/pages/LookPage";
+import { useStream } from "@/stores/stream";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("en");
+});
+
+describe("Look page (camera and screen)", () => {
+  const stops: string[] = [];
+  const realStream = useStream.getState();
+  let calls: { url: string; method: string; body?: unknown }[];
+  beforeEach(() => {
+    stops.length = 0;
+    calls = [];
+    const track = { stop: () => stops.push("track"), addEventListener: () => {} };
+    const media = { getTracks: () => [track], getVideoTracks: () => [track] };
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      mediaDevices: { getUserMedia: vi.fn(async () => media), getDisplayMedia: vi.fn(async () => media) },
+    });
+    Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: () => Promise.resolve() });
+    Object.defineProperty(HTMLVideoElement.prototype, "videoWidth", { configurable: true, get: () => 1920 });
+    Object.defineProperty(HTMLVideoElement.prototype, "videoHeight", { configurable: true, get: () => 1080 });
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { configurable: true, value: () => ({ drawImage: () => {} }) });
+    Object.defineProperty(HTMLCanvasElement.prototype, "toBlob", {
+      configurable: true,
+      value(cb: (b: Blob) => void) {
+        cb(new Blob(["jpeg"], { type: "image/jpeg" }));
+      },
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? "GET";
+        calls.push({ url, method, body: init?.body });
+        if (url.endsWith("/api/chats") && method === "POST")
+          return new Response(JSON.stringify({ id: "t1", temporary: true, provider: "lmstudio", model: "gemma", messages: [] }));
+        if (url.includes("/api/attachments")) return new Response(JSON.stringify({ id: "a1", kind: "image", filename: "look.jpg" }));
+        if (url.includes("/vision")) return new Response(JSON.stringify({ available: true, reason: null }));
+        if (url.includes("/models")) return new Response(JSON.stringify([{ name: "gemma", size_bytes: null, context_length: null }]));
+        if (url.includes("/api/chats/t1")) return new Response(JSON.stringify({ id: "t1", provider: "lmstudio", model: "gemma", messages: [] }));
+        return new Response(JSON.stringify({ values: {} }));
+      }),
+    );
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    act(() => useStream.setState(realStream));
+  });
+
+  const show = () =>
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <LookPage />
+      </QueryClientProvider>,
+    );
+
+  it("starts only on a click, shows that it is on, and stops", async () => {
+    show();
+    expect(screen.getByText(/The camera and the screen are off/)).toBeInTheDocument();
+    expect(navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+    expect(await screen.findByText("Camera on")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+    expect(stops).toContain("track");
+    expect(screen.queryByText("Camera on")).toBeNull();
+  });
+
+  it("a question sends the frame on screen to a temporary chat", async () => {
+    const send = vi.fn(async () => {});
+    act(() => useStream.setState({ send }));
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Share screen" }));
+    await screen.findByText("Sharing the screen");
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask about what is on screen" }), { target: { value: "What does it say?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ask about what is on screen" }));
+    await waitFor(() => expect(send).toHaveBeenCalledWith("t1", "What does it say?", "text", ["a1"]));
+    const made = calls.find((c) => c.url.endsWith("/api/chats") && c.method === "POST");
+    expect(JSON.parse(String(made?.body))).toEqual({ temporary: true });
+    expect(calls.some((c) => c.url.startsWith("/api/attachments?filename=look-") && c.method === "POST")).toBe(true);
+  });
+
+  it("explains a refused permission", async () => {
+    vi.mocked(navigator.mediaDevices.getUserMedia).mockRejectedValueOnce(new DOMException("no", "NotAllowedError"));
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("not allowed to use the camera");
+  });
+});

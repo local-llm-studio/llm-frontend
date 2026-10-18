@@ -21,6 +21,7 @@ import { MemoryPage } from "@/pages/MemoryPage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { MyAIPage } from "@/pages/MyAIPage";
 import { OverviewPage } from "@/pages/OverviewPage";
+import { LookPage } from "@/pages/LookPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
@@ -107,6 +108,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "tasks") return <TasksPage />;
   if (page === "customize") return <CustomizePage />;
   if (page === "projects") return <ProjectsPage />;
+  if (page === "look") return <LookPage />;
   return <SettingsPage />;
 }
 

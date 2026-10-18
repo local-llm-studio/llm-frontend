@@ -48,13 +48,15 @@
       "data": "Data",
       "voices": "Voices",
       "tasks": "Tasks",
-      "customize": "Customize"
+      "customize": "Customize",
+      "look": "Look"
     },
     "myai": "My AI",
     "data": "Training data",
     "voices": "Voices",
     "tasks": "Agent tasks",
-    "customize": "Customize"
+    "customize": "Customize",
+    "look": "Look: show the camera or a screen and ask about it"
   },
   "chatList": {
     "label": "Chats",
@@ -2517,5 +2519,29 @@
     "downloadLanguages": "Download ({{mb}} MB)",
     "downloading": "Downloading the language files…",
     "pdfMissing": "Reading scanned PDF pages also needs a small add-on:"
+  },
+  "look": {
+    "title": "Look",
+    "intro": "Show the camera or share a screen, then ask about what is on it, by typing or by voice. Each question sends the picture on screen at that moment to the chat model on this PC.",
+    "camera": "Camera",
+    "screen": "Share screen",
+    "stop": "Stop",
+    "cameraOn": "Camera on",
+    "screenOn": "Sharing the screen",
+    "off": "The camera and the screen are off. Nothing is seen until you click Camera or Share screen.",
+    "model": "Model",
+    "pickModel": "Choose a model that can see images",
+    "cannotSee": "This model cannot see images, so it cannot answer about the camera or the screen. Choose a vision model (for example Gemma 3 or Qwen2.5-VL).",
+    "keep": "Keep in chats",
+    "chatTitle": "Look",
+    "answers": "Questions and answers",
+    "ask": "Ask about what is on screen",
+    "askPlaceholder": "What is this? What does it say?",
+    "startFirst": "Start the camera or share a screen first",
+    "noPicture": "There is no picture yet. Wait a moment and ask again.",
+    "denied": "The browser was not allowed to use the camera or the screen. Allow it in the address bar or in Windows privacy settings.",
+    "noCamera": "No camera was found on this PC.",
+    "failed": "The camera or the screen could not be started.",
+    "privacy": "Only on your click, and only to the model on this PC. Questions go to a temporary chat that is not listed or remembered unless you keep it."
   }
 }

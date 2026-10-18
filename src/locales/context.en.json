@@ -4409,6 +4409,116 @@
     "element": "option",
     "maxLength": 40
   },
+  "look.answers": {
+    "where": "Look page: accessible name of the question/answer list",
+    "element": "label",
+    "maxLength": 34
+  },
+  "look.ask": {
+    "where": "Look page: question box label and send button name",
+    "element": "label",
+    "maxLength": 44
+  },
+  "look.askPlaceholder": {
+    "where": "Look page: placeholder of the question box",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "look.camera": {
+    "where": "Look page: button that starts the camera",
+    "element": "button",
+    "maxLength": 20
+  },
+  "look.cameraOn": {
+    "where": "Look page: red badge on the preview while the camera is on",
+    "element": "status",
+    "maxLength": 20
+  },
+  "look.cannotSee": {
+    "where": "Look page warning: the chosen model has no vision",
+    "element": "alert",
+    "maxLength": 240
+  },
+  "look.chatTitle": {
+    "where": "Title given to a Look chat when the user keeps it in the chat list",
+    "element": "title",
+    "maxLength": 40
+  },
+  "look.denied": {
+    "where": "Look page error: camera or screen permission was refused",
+    "element": "error",
+    "maxLength": 240
+  },
+  "look.failed": {
+    "where": "Look page error: starting the camera or screen failed for another reason",
+    "element": "error",
+    "maxLength": 74
+  },
+  "look.intro": {
+    "where": "Look page: explanation under the heading",
+    "element": "paragraph",
+    "maxLength": 279
+  },
+  "look.keep": {
+    "where": "Look page: button that turns the temporary Look chat into a normal chat and opens it",
+    "element": "button",
+    "maxLength": 21
+  },
+  "look.model": {
+    "where": "Look page: label before the provider and model choice",
+    "element": "label",
+    "maxLength": 20
+  },
+  "look.noCamera": {
+    "where": "Look page error: there is no camera",
+    "element": "error",
+    "maxLength": 50
+  },
+  "look.noPicture": {
+    "where": "Look page error: the video had no frame to send yet",
+    "element": "error",
+    "maxLength": 85
+  },
+  "look.off": {
+    "where": "Look page: text in the empty preview area",
+    "element": "paragraph",
+    "maxLength": 240
+  },
+  "look.pickModel": {
+    "where": "Look page: empty option of the model list",
+    "element": "option",
+    "maxLength": 55
+  },
+  "look.privacy": {
+    "where": "Look page: privacy note under the question box",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "look.screen": {
+    "where": "Look page: button that starts screen sharing (the browser asks which screen or window)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "look.screenOn": {
+    "where": "Look page: red badge on the preview while a screen is shared",
+    "element": "status",
+    "maxLength": 29
+  },
+  "look.startFirst": {
+    "where": "Look page: placeholder of the disabled question box before a source is on",
+    "element": "placeholder",
+    "maxLength": 64
+  },
+  "look.stop": {
+    "where": "Look page: button that stops the camera or screen sharing",
+    "element": "button",
+    "maxLength": 20
+  },
+  "look.title": {
+    "where": "Look page heading",
+    "element": "heading",
+    "maxLength": 40
+  },
   "memory.accept": {
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
     "element": "button",
@@ -6069,6 +6179,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "nav.look": {
+    "where": "Left rail tooltip for the Look page (camera or screen sharing with questions to a vision model)",
+    "element": "tooltip",
+    "maxLength": 80
+  },
   "nav.main": {
     "where": "Left icon rail",
     "element": "button",
@@ -6133,6 +6248,11 @@
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
     "element": "label",
     "maxLength": 14
+  },
+  "nav.short.look": {
+    "where": "Left rail short label under the eye icon (Look page)",
+    "element": "label",
+    "maxLength": 20
   },
   "nav.short.memory": {
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",

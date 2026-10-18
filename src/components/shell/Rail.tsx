@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
+import { BarChart3, BookOpen, Bot, Brain, Boxes, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -11,7 +11,11 @@ type Item = { page: Page; icon: typeof MessageSquare; label: string };
 const GROUPS: Record<Mode, Item[][]> = {
   // chatting, then what chats use
   chat: [
-    [{ page: "chat", icon: MessageSquare, label: "chat" }],
+    [
+      { page: "chat", icon: MessageSquare, label: "chat" },
+      // Phase 14 item 117: show the camera or a screen and ask about it
+      { page: "look", icon: Eye, label: "look" },
+    ],
     [
       { page: "memory", icon: Brain, label: "memory" },
       { page: "knowledge", icon: BookOpen, label: "knowledge" },
