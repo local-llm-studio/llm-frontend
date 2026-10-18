@@ -1021,7 +1021,8 @@
     "extra": {
       "voice": "Voice (speech to text, Lao read-aloud)",
       "rag": "Knowledge (answers from your documents)",
-      "translate": "Lao pivot translation"
+      "translate": "Lao pivot translation",
+      "ocr": "Scanned documents (OCR)"
     },
     "extraHint": {
       "voice": "Large: includes PyTorch. Voice models download separately in Settings > Voice.",
@@ -2096,7 +2097,12 @@
     "AI_PACKAGE_INVALID": "This is not an AI package from Local LLM Studio, or it is damaged. {{reasonText}}",
     "AI_PACKAGE_TOO_LARGE": "Not enough disk space: it needs {{need_gb}} GB, {{free_gb}} GB are free.",
     "AI_PACKAGE_FAILED": "The .zip could not be made: {{reason}}",
-    "MYAI_FOLDER_MISSING": "The AI's folder is missing: {{folder}}"
+    "MYAI_FOLDER_MISSING": "The AI's folder is missing: {{folder}}",
+    "OCR_NOT_READY": "Text recognition (OCR) is not set up yet. Set it up in Settings › System › Read scanned documents.",
+    "PDF_NEEDS_OCR": "This PDF is only scanned images, without text. Set up text recognition (OCR) in Settings › System › Read scanned documents, then add it again.",
+    "OCR_FAILED": "Text recognition failed: {{reason}}",
+    "OCR_DOWNLOAD_FAILED": "The download failed or the file did not match its checksum. Check the internet connection and try again.",
+    "OCR_BUSY": "Another OCR download is still running. Wait for it to finish."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2497,5 +2503,19 @@
     "viewer": "Picture",
     "describeEdits": "Describe edits",
     "applyEdit": "Make the change"
+  },
+  "ocr": {
+    "title": "Read scanned documents (OCR)",
+    "intro": "PDFs that are only scans, and photos of pages, are read on this PC with Tesseract in Lao, Thai and English: in attachments (for models that cannot see images) and on the Knowledge page.",
+    "ready": "Ready: scanned documents are read automatically.",
+    "tesseractFound": "Tesseract: {{path}}",
+    "tesseractMissing": "Tesseract is not installed.",
+    "install": "Download and open the installer ({{mb}} MB)",
+    "installerOpening": "The Tesseract installer opens in its own window (Windows may ask for permission). Keep the default folder; this card notices when it is done.",
+    "languagesReady": "Lao, Thai and English language files: ready",
+    "languagesMissing": "Lao, Thai and English language files: not downloaded",
+    "downloadLanguages": "Download ({{mb}} MB)",
+    "downloading": "Downloading the language files…",
+    "pdfMissing": "Reading scanned PDF pages also needs a small add-on:"
   }
 }

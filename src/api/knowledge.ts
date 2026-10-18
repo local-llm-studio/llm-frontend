@@ -52,7 +52,8 @@ export interface Sources {
   whole?: boolean;
 }
 
-export const ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx";
+// photos of pages are read by OCR (Phase 14; Settings › System sets it up)
+export const ACCEPT = ".pdf,.txt,.md,.docx,.xlsx,.pptx,.png,.jpg,.jpeg,.webp";
 
 export function useKnowledgeStatus() {
   return useQuery({ queryKey: ["knowledge", "status"], queryFn: () => api<KnowledgeStatus>("/api/knowledge/status") });

@@ -2799,6 +2799,26 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.OCR_BUSY": {
+    "where": "Error: an OCR download was started while another is running",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.OCR_DOWNLOAD_FAILED": {
+    "where": "Error: downloading the OCR installer or language files failed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.OCR_FAILED": {
+    "where": "Error: Tesseract returned an error or timed out (reason is technical text)",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.OCR_NOT_READY": {
+    "where": "Error: a photo of a page was added but OCR is not installed",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.OUT_OF_MEMORY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -2811,6 +2831,11 @@
   },
   "errors.PATH_NOT_FOUND": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.PDF_NEEDS_OCR": {
+    "where": "Error: a scanned PDF without a text layer was added and OCR is not installed",
     "element": "error",
     "maxLength": 240
   },
@@ -6164,6 +6189,66 @@
     "element": "button",
     "maxLength": 20
   },
+  "ocr.downloading": {
+    "where": "Settings › System › OCR card: language files download in progress",
+    "element": "status",
+    "maxLength": 50
+  },
+  "ocr.downloadLanguages": {
+    "where": "Settings › System › OCR card: button that downloads the Lao, Thai and English recognition files",
+    "element": "button",
+    "maxLength": 32
+  },
+  "ocr.install": {
+    "where": "Settings › System › OCR card: button that downloads the Tesseract installer and opens it (the user finishes it in its own window)",
+    "element": "button",
+    "maxLength": 69
+  },
+  "ocr.installerOpening": {
+    "where": "Settings › System › OCR card: shown while the installer is being downloaded and opened",
+    "element": "status",
+    "maxLength": 240
+  },
+  "ocr.intro": {
+    "where": "Settings › System › OCR card: what the feature does",
+    "element": "paragraph",
+    "maxLength": 296
+  },
+  "ocr.languagesMissing": {
+    "where": "Settings › System › OCR card: the recognition language files are missing",
+    "element": "status",
+    "maxLength": 84
+  },
+  "ocr.languagesReady": {
+    "where": "Settings › System › OCR card: the recognition language files are present",
+    "element": "status",
+    "maxLength": 69
+  },
+  "ocr.pdfMissing": {
+    "where": "Settings › System › OCR card: the PDF page renderer (pip extra) is missing; an install button follows",
+    "element": "paragraph",
+    "maxLength": 84
+  },
+  "ocr.ready": {
+    "where": "Settings › System › OCR card: everything is installed",
+    "element": "status",
+    "maxLength": 77
+  },
+  "ocr.tesseractFound": {
+    "where": "Settings › System › OCR card: where the Tesseract program was found",
+    "element": "status",
+    "maxLength": 31
+  },
+  "ocr.tesseractMissing": {
+    "where": "Settings › System › OCR card: the OCR program is missing",
+    "element": "status",
+    "maxLength": 44
+  },
+  "ocr.title": {
+    "where": "Settings › System: card title for text recognition of scanned PDFs and photos of pages",
+    "element": "heading",
+    "maxLength": 45
+  },
   "overview.available": {
     "where": "Create & Train mode: Overview page",
     "element": "button",
@@ -7688,6 +7773,11 @@
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",
     "maxLength": 240
+  },
+  "setup.extra.ocr": {
+    "where": "Name of the optional OCR add-on (PDF page renderer) in install lists",
+    "element": "label",
+    "maxLength": 40
   },
   "setup.extra.rag": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",

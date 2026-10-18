@@ -9,6 +9,7 @@ import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { ImagesCard } from "@/components/settings/ImagesCard";
+import { OcrCard } from "@/components/settings/OcrCard";
 import { PythonCard } from "@/components/settings/PythonCard";
 import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
@@ -220,6 +221,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <SystemCard />
           <PythonCard />
           <ImagesCard />
+          <OcrCard />
         </>
       );
     case "agent":
