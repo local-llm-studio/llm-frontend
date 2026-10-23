@@ -272,6 +272,10 @@ export interface LossPoint {
   step: number;
   loss?: number;
   eval_loss?: number;
+  /** with a training loss: the trainer's learning rate, gradient norm and epoch at that step */
+  learning_rate?: number;
+  grad_norm?: number;
+  epoch?: number;
 }
 
 export interface TrainJob {
@@ -286,6 +290,11 @@ export interface TrainJob {
   eval_loss: number | null;
   vram_peak_bytes: number | null;
   elapsed: number | null;
+  /** passes over the training data so far */
+  epoch?: number | null;
+  /** steps saved as checkpoints; the best one by validation loss, if measured */
+  checkpoints?: number[];
+  best_step?: number | null;
   registered: boolean;
   warning: string | null;
   warning_params?: Record<string, unknown>;

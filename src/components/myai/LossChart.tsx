@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LossPoint } from "@/api/myai";
+import { Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+
+/** What the chart draws: the losses, or one of the trainer's other numbers. */
+type Metric = "loss" | "learning_rate" | "grad_norm";
+const METRICS: Metric[] = ["loss", "learning_rate", "grad_norm"];
 
 const HEIGHT = 180;
 const PAD = { top: 8, right: 12, bottom: 22, left: 44 };
@@ -35,18 +40,33 @@ function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
-/** Training and validation loss per step, as the trainer reported them (no smoothing). */
-export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxSteps: number | null }) {
+/** Training and validation loss per step, as the trainer reported them (no smoothing); or the
+ * learning rate or gradient norm. Saved checkpoints are marked on the step axis. */
+export function LossChart({
+  history,
+  maxSteps,
+  checkpoints = [],
+  bestStep = null,
+}: {
+  history: LossPoint[];
+  maxSteps: number | null;
+  checkpoints?: number[];
+  bestStep?: number | null;
+}) {
   const { t, i18n } = useTranslation();
   const [ref, measured] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const train = history.filter((p): p is LossPoint & { loss: number } => p.loss != null);
-  const evals = history.filter((p): p is LossPoint & { eval_loss: number } => p.eval_loss != null);
-  const fmt = (v: number) => formatNumber(v, i18n.language, 3);
+  const [metric, setMetric] = useState<Metric>("loss");
+  const key = metric === "loss" ? "loss" : metric;
+  const train = history.filter((p) => p[key] != null).map((p) => ({ ...p, loss: p[key] as number }));
+  const evals = metric === "loss" ? history.filter((p): p is LossPoint & { eval_loss: number } => p.eval_loss != null) : [];
+  const fmt = (v: number) => (metric === "learning_rate" ? v.toExponential(2) : formatNumber(v, i18n.language, 3));
+  const has = (m: Metric) => m === "loss" || history.some((p) => p[m] != null);
 
-  if (train.length === 0 && evals.length === 0) {
+  if (metric === "loss" && train.length === 0 && evals.length === 0) {
     return <p className="text-mute wrap-anywhere">{t("myai.chart.empty")}</p>;
   }
+  const seriesName = metric === "loss" ? t("myai.chart.train") : t(`myai.chart.metrics.${metric}`);
 
   const width = Math.max(measured, 240);
   const lastStep = history.reduce((m, p) => Math.max(m, p.step), 0);
@@ -83,11 +103,29 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
   return (
     <figure className="grid gap-1.5" aria-label={t("myai.chart.title")}>
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="font-semibold">{t("myai.chart.title")}</span>
+        <Select aria-label={t("myai.chart.show")} value={metric} onChange={(e) => (setMetric(e.target.value as Metric), setHover(null))}>
+          {METRICS.filter(has).map((m) => (
+            <option key={m} value={m}>
+              {t(`myai.chart.metrics.${m}`)}
+            </option>
+          ))}
+        </Select>
         {train.length > 0 && (
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="inline-block h-0.5 w-4 rounded bg-series-1" />
-            {t("myai.chart.train")}
+            {seriesName}
+          </span>
+        )}
+        {checkpoints.length > 0 && (
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="inline-block h-2.5 w-0.5 bg-mute" />
+            {t("myai.chart.checkpoint")}
+          </span>
+        )}
+        {bestStep != null && (
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className="inline-block h-2.5 w-1 bg-series-2" />
+            {t("myai.chart.best", { step: bestStep })}
           </span>
         )}
         {evals.length > 0 && (
@@ -111,7 +149,7 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
             <g key={v}>
               <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeWidth={1} />
               <text x={PAD.left - 6} y={y(v)} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--mute)">
-                {formatNumber(v, i18n.language, v < 1 && v > 0 ? 2 : 1)}
+                {metric === "learning_rate" ? (v === 0 ? "0" : v.toExponential(0)) : formatNumber(v, i18n.language, v < 1 && v > 0 ? 2 : 1)}
               </text>
             </g>
           ))}
@@ -121,6 +159,19 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
           <text x={width - PAD.right} y={HEIGHT - 6} textAnchor="end" fontSize={11} fill="var(--mute)">
             {t("myai.chart.step", { step: xMax })}
           </text>
+          {checkpoints.map((s) => (
+            <line
+              key={`c${s}`}
+              x1={x(s)}
+              x2={x(s)}
+              y1={PAD.top + plotH - 10}
+              y2={PAD.top + plotH}
+              stroke={s === bestStep ? "var(--series-2)" : "var(--mute)"}
+              strokeWidth={s === bestStep ? 3 : 1.5}
+            >
+              <title>{s === bestStep ? t("myai.chart.best", { step: s }) : t("myai.chart.checkpointAt", { step: s })}</title>
+            </line>
+          ))}
           {train.length > 1 && (
             <path d={path(train.map((p) => ({ step: p.step, v: p.loss })))} fill="none" stroke="var(--series-1)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           )}
@@ -148,7 +199,7 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
             {hTrain && (
               <span className="flex items-center gap-1.5">
                 <span aria-hidden className="inline-block h-0.5 w-3 rounded bg-series-1" />
-                {t("myai.chart.train")} {fmt(hTrain.loss)}
+                {seriesName} {fmt(hTrain.loss)}
               </span>
             )}
             {hEval && (
@@ -160,7 +211,9 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
           </div>
         )}
       </div>
-      <p className="text-mute wrap-anywhere">{evals.length > 0 ? t("myai.chart.hint") : t("myai.chart.noEval")}</p>
+      <p className="text-mute wrap-anywhere">
+        {metric !== "loss" ? t(`myai.chart.metricHint.${metric}`) : evals.length > 0 ? t("myai.chart.hint") : t("myai.chart.noEval")}
+      </p>
       <details>
         <summary className="cursor-pointer text-mute">{t("myai.chart.table")}</summary>
         <div className="max-h-48 overflow-auto">
@@ -168,7 +221,7 @@ export function LossChart({ history, maxSteps }: { history: LossPoint[]; maxStep
             <thead>
               <tr>
                 <th className="pr-3 font-semibold">{t("myai.chart.stepCol")}</th>
-                <th className="pr-3 font-semibold">{t("myai.chart.train")}</th>
+                <th className="pr-3 font-semibold">{seriesName}</th>
                 <th className="font-semibold">{t("myai.chart.eval")}</th>
               </tr>
             </thead>

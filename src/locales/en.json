@@ -1411,7 +1411,20 @@
       "empty": "The loss chart appears after the first training steps.",
       "hint": "Lower is better. If the validation loss rises while the training loss keeps falling, the model may be memorising the training data (overfitting). Check the answers in Lab too; loss alone does not measure quality.",
       "noEval": "Validation loss appears only when the data has a validation split, at each evaluation.",
-      "table": "Show as a table"
+      "table": "Show as a table",
+      "show": "Show",
+      "metrics": {
+        "loss": "Loss",
+        "learning_rate": "Learning rate",
+        "grad_norm": "Gradient norm"
+      },
+      "metricHint": {
+        "learning_rate": "How big each learning step is: it rises during warm-up, then falls towards the end of the run.",
+        "grad_norm": "How strongly each step changes the model. Steady or slowly falling is normal; sudden tall spikes mean the run is unstable (try a lower learning rate)."
+      },
+      "checkpoint": "Checkpoint saved",
+      "checkpointAt": "Checkpoint saved at step {{step}}",
+      "best": "Best checkpoint (step {{step}})"
     },
     "risks": {
       "title": "Before training",
@@ -1449,7 +1462,13 @@
     "packageHint": "To move an AI to another PC: Download as .zip on its card here, then Import… the .zip there.",
     "packageUploading": "Importing… {{percent}}%",
     "packageReady": "{{name}} is imported and ready to use.",
-    "packagePending": "{{name}} is imported. Its model is not listed by LM Studio or Ollama yet: open LM Studio (its models folder must hold the My AI folder), then press Register on the AI's trained versions."
+    "packagePending": "{{name}} is imported. Its model is not listed by LM Studio or Ollama yet: open LM Studio (its models folder must hold the My AI folder), then press Register on the AI's trained versions.",
+    "live": {
+      "elapsed": "{{time}} so far",
+      "left": "about {{time}} left ({{pace}} s per step)",
+      "epoch": "{{epoch}} passes over the data",
+      "overfit": "Validation loss is going up ({{best}} at step {{step}}, now {{latest}}) while the training loss keeps falling: the model is starting to learn the data by heart. Stopping now is the usual choice."
+    }
   },
   "trainSetup": {
     "title": "Get ready to train",

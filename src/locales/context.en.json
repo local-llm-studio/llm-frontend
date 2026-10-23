@@ -5544,6 +5544,21 @@
     "element": "button",
     "maxLength": 21
   },
+  "myai.chart.best": {
+    "where": "Training chart legend and mark: the checkpoint with the lowest validation loss",
+    "element": "legend",
+    "maxLength": 50
+  },
+  "myai.chart.checkpoint": {
+    "where": "Training chart legend: marks on the step axis where checkpoints were saved",
+    "element": "legend",
+    "maxLength": 26
+  },
+  "myai.chart.checkpointAt": {
+    "where": "Tooltip of one checkpoint mark on the training chart",
+    "element": "tooltip",
+    "maxLength": 53
+  },
   "myai.chart.empty": {
     "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
     "element": "message",
@@ -5559,10 +5574,40 @@
     "element": "message",
     "maxLength": 340
   },
+  "myai.chart.metricHint.grad_norm": {
+    "where": "Hint under the chart when it shows the gradient norm",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "myai.chart.metricHint.learning_rate": {
+    "where": "Hint under the chart when it shows the learning rate",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "myai.chart.metrics.grad_norm": {
+    "where": "Training chart picker option: size of each update",
+    "element": "option",
+    "maxLength": 21
+  },
+  "myai.chart.metrics.learning_rate": {
+    "where": "Training chart picker option: the trainer's learning rate per step",
+    "element": "option",
+    "maxLength": 21
+  },
+  "myai.chart.metrics.loss": {
+    "where": "Training chart picker option: training and validation loss",
+    "element": "option",
+    "maxLength": 20
+  },
   "myai.chart.noEval": {
     "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
     "element": "message",
     "maxLength": 240
+  },
+  "myai.chart.show": {
+    "where": "Training chart: picker for which number the chart draws",
+    "element": "select",
+    "maxLength": 20
   },
   "myai.chart.step": {
     "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
@@ -6038,6 +6083,26 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "placeholder",
     "maxLength": 84
+  },
+  "myai.live.elapsed": {
+    "where": "Training progress line: time since training started (m:ss)",
+    "element": "label",
+    "maxLength": 24
+  },
+  "myai.live.epoch": {
+    "where": "Training progress line: epochs so far",
+    "element": "label",
+    "maxLength": 48
+  },
+  "myai.live.left": {
+    "where": "Training progress line: time left at the pace so far",
+    "element": "label",
+    "maxLength": 66
+  },
+  "myai.live.overfit": {
+    "where": "Training warning while a run goes: overfitting detected from the validation loss",
+    "element": "warning",
+    "maxLength": 311
   },
   "myai.lockedHint": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",

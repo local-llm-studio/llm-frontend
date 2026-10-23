@@ -3,8 +3,10 @@ import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
+  type LossPoint,
   type MyAI,
   type TrainBody,
+  type TrainJob,
   type TrainRun,
   trainingDoctor,
   deleteRunPreview,
@@ -24,6 +26,7 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LossChart } from "@/components/myai/LossChart";
+import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
 import { SplitBar } from "@/components/myai/SplitBar";
 import { TrainingRisks } from "@/components/myai/TrainingRisks";
 import { RestartControl } from "@/components/settings/RestartCard";
@@ -254,13 +257,17 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
                 {ours.eval_loss != null && ` · eval ${formatNumber(ours.eval_loss, i18n.language, 3)}`}
                 {ours.vram_peak_bytes != null && ` · VRAM ${formatGB(ours.vram_peak_bytes, i18n.language, 2)} GB`}
               </span>
+              <LiveTimes job={ours} />
               {ours.loss != null && ours.loss < memorizedLoss && (
                 <p className="text-warn wrap-anywhere">{t("myai.risks.memorizingLive", { loss: formatNumber(ours.loss, i18n.language, 4) })}</p>
               )}
+              <OverfitWarning history={ours.history ?? []} />
             </>
           ) : null}
           {/* kept after training ends, so the curve can be read once the job has finished */}
-          {(ours.stage === "train" || (ours.history?.length ?? 0) > 0) && <LossChart history={ours.history ?? []} maxSteps={ours.max_steps} />}
+          {(ours.stage === "train" || (ours.history?.length ?? 0) > 0) && (
+            <LossChart history={ours.history ?? []} maxSteps={ours.max_steps} checkpoints={ours.checkpoints} bestStep={ours.best_step} />
+          )}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
           {ours.status === "finished" &&
             (ours.warning === "MYAI_DUPLICATE_RUN" ? (
@@ -510,4 +517,31 @@ function StartFrom({ runs, value, onChange }: { runs: TrainRun[]; value: string 
       <span className="text-mute wrap-anywhere">{value ? t("myai.fromRun.hintRun", { run: value }) : t("myai.fromRun.hintBase")}</span>
     </div>
   );
+}
+
+/** Time so far, time left at the pace so far, and the passes over the data. */
+function LiveTimes({ job }: { job: TrainJob }) {
+  const { t, i18n } = useTranslation();
+  const pace = timeLeft(job.elapsed, job.step, job.max_steps);
+  if (job.elapsed == null && job.epoch == null) return null;
+  return (
+    <span className="text-mute">
+      {[
+        job.elapsed != null && t("myai.live.elapsed", { time: formatDuration(job.elapsed) }),
+        pace && job.status === "running" && t("myai.live.left", { time: formatDuration(pace.left), pace: formatNumber(pace.perStep, i18n.language, 1) }),
+        job.epoch != null && t("myai.live.epoch", { epoch: formatNumber(job.epoch, i18n.language, 2) }),
+      ]
+        .filter(Boolean)
+        .join(" · ")}
+    </span>
+  );
+}
+
+/** The validation loss turned up while the training loss kept falling: stopping now is usual. */
+function OverfitWarning({ history }: { history: LossPoint[] }) {
+  const { t, i18n } = useTranslation();
+  const o = overfitting(history);
+  if (!o) return null;
+  const n = (v: number) => formatNumber(v, i18n.language, 3);
+  return <p className="text-warn wrap-anywhere">{t("myai.live.overfit", { step: o.bestStep, best: n(o.best), latest: n(o.latest) })}</p>;
 }
