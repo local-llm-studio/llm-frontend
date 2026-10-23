@@ -1561,7 +1561,27 @@
     "output": "Output",
     "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes.",
     "pythonHow": "Install Python 3.11 from python.org (Windows installer, keep \"py launcher\" ticked), then press Check again.",
-    "recheck": "Check again"
+    "recheck": "Check again",
+    "howTo": "How? Step by step",
+    "vsSteps": {
+      "1": "Download Visual Studio from visualstudio.microsoft.com/downloads (free: \"Build Tools for Visual Studio\" is enough, or Community).",
+      "2": "Run the downloaded file (it asks for administrator rights). If Visual Studio is already installed, open \"Visual Studio Installer\" and press Modify.",
+      "3": "In Workloads, tick \"Desktop development with C++\" (as in the picture below). Nothing else is needed.",
+      "4": "Press Install (bottom right) and wait: it downloads several GB.",
+      "5": "When it is done, restart the PC, open this page again: this step turns green."
+    },
+    "vsImage": "The Visual Studio Installer with \"Desktop development with C++\" ticked",
+    "pythonSteps": {
+      "1": "Open python.org/downloads/windows and download the \"Windows installer (64-bit)\" of Python 3.11 (3.10 and 3.12 work too; 3.13 does not).",
+      "2": "Run it. On the first screen keep \"Use admin privileges when installing py.exe\" and tick \"Add python.exe to PATH\".",
+      "3": "Press \"Install Now\" and wait until it says the setup was successful.",
+      "4": "Come back here and press Check again: this step turns green."
+    },
+    "gitSteps": {
+      "1": "Open git-scm.com/download/win and download Git for Windows (64-bit).",
+      "2": "Run it and press Next on every screen (the usual choices are fine), then Install.",
+      "3": "Close and open this app again (it finds git when it starts), then press Set up."
+    }
   },
   "restart": {
     "title": "Restart the backend",

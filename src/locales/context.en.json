@@ -10559,10 +10559,30 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "trainSetup.gitSteps.1": {
+    "where": "Git help, step 1",
+    "element": "list item",
+    "maxLength": 109
+  },
+  "trainSetup.gitSteps.2": {
+    "where": "Git help, step 2",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.gitSteps.3": {
+    "where": "Git help, step 3",
+    "element": "list item",
+    "maxLength": 240
+  },
   "trainSetup.gpu": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "button",
     "maxLength": 80
+  },
+  "trainSetup.howTo": {
+    "where": "Training setup: open the step-by-step help of a step done outside the app",
+    "element": "summary",
+    "maxLength": 28
   },
   "trainSetup.install": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
@@ -10598,6 +10618,26 @@
     "where": "Other",
     "element": "message",
     "maxLength": 240
+  },
+  "trainSetup.pythonSteps.1": {
+    "where": "Python help, step 1",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.pythonSteps.2": {
+    "where": "Python help, step 2",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.pythonSteps.3": {
+    "where": "Python help, step 3",
+    "element": "list item",
+    "maxLength": 109
+  },
+  "trainSetup.pythonSteps.4": {
+    "where": "Python help, step 4",
+    "element": "list item",
+    "maxLength": 96
   },
   "trainSetup.recheck": {
     "where": "Other",
@@ -10683,6 +10723,36 @@
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",
     "maxLength": 333
+  },
+  "trainSetup.vsImage": {
+    "where": "Picture in the Visual Studio C++ help (alt text)",
+    "element": "image",
+    "maxLength": 112
+  },
+  "trainSetup.vsSteps.1": {
+    "where": "Visual Studio C++ help, step 1",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.vsSteps.2": {
+    "where": "Visual Studio C++ help, step 2",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.vsSteps.3": {
+    "where": "Visual Studio C++ help, step 3",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSetup.vsSteps.4": {
+    "where": "Visual Studio C++ help, step 4",
+    "element": "list item",
+    "maxLength": 101
+  },
+  "trainSetup.vsSteps.5": {
+    "where": "Visual Studio C++ help, step 5",
+    "element": "list item",
+    "maxLength": 240
   },
   "updates.available": {
     "where": "Settings > Updates card (off by default; check, download, verify, open installer)",

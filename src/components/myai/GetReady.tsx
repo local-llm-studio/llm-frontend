@@ -11,6 +11,24 @@ import { useUi } from "@/stores/ui";
 
 const CUDA_TAGS = ["cu126", "cu128"];
 
+/** Step-by-step help for a step done outside the app (numbered, with a picture where one helps). */
+function HowTo({ steps, image, imageAlt }: { steps: string[]; image?: string; imageAlt?: string }) {
+  const { t } = useTranslation();
+  return (
+    <details className="w-full">
+      <summary className="cursor-pointer text-acc">{t("trainSetup.howTo")}</summary>
+      <ol className="mt-1 grid list-decimal gap-1 ps-5">
+        {steps.map((step) => (
+          <li key={step} className="wrap-anywhere">
+            {step}
+          </li>
+        ))}
+      </ol>
+      {image && <img src={image} alt={imageAlt} className="mt-1.5 max-w-full rounded-md border border-line" />}
+    </details>
+  );
+}
+
 function Mark({ ok }: { ok: boolean | null }) {
   const { t } = useTranslation();
   if (ok === null) return <Pill>{t("trainSetup.unknown")}</Pill>;
@@ -75,7 +93,16 @@ export function GetReady() {
     {
       key: "vs",
       ok: s?.visual_cpp ?? null,
-      body: !s?.visual_cpp && <span className="text-mute wrap-anywhere">{t("trainSetup.vsHow")}</span>,
+      body: (
+        <>
+          {!s?.visual_cpp && <span className="text-mute wrap-anywhere">{t("trainSetup.vsHow")}</span>}
+          <HowTo
+            steps={[1, 2, 3, 4, 5].map((n) => t(`trainSetup.vsSteps.${n}`))}
+            image="/help/vs-desktop-cpp.png"
+            imageAlt={t("trainSetup.vsImage")}
+          />
+        </>
+      ),
     },
     {
       key: "python",
@@ -88,6 +115,7 @@ export function GetReady() {
           <Button size="sm" onClick={() => void refetch()}>
             {t("trainSetup.recheck")}
           </Button>
+          <HowTo steps={[1, 2, 3, 4].map((n) => t(`trainSetup.pythonSteps.${n}`))} />
         </>
       ),
     },
@@ -126,6 +154,7 @@ export function GetReady() {
           </Button>
           {s && !s.git && <span className="text-warn wrap-anywhere">{t("trainSetup.needGit")}</span>}
           <span className="text-mute wrap-anywhere">{t("trainSetup.ggufHint")}</span>
+          {s && !s.git && <HowTo steps={[1, 2, 3].map((n) => t(`trainSetup.gitSteps.${n}`))} />}
         </>
       ),
     },

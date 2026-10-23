@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/shell/Header";
 import { Rail } from "@/components/shell/Rail";
@@ -154,11 +154,21 @@ describe("Overview", () => {
     expect(useUi.getState()).toMatchObject({ mode: "studio", page: "evals" });
   });
 
+  it("explains step by step how to install Visual Studio C++ (with a picture), Python and git", async () => {
+    stubOverview({ python: "x", python_found: false, llama_cpp: false, visual_cpp: false, git: false, base_python: null, tools_folder: "E:/d", task: null });
+    renderShell(<OverviewPage />);
+    // Visual Studio C++, Python, git (git's shows once the setup check says it is missing)
+    await waitFor(() => expect(screen.getAllByText("How? Step by step")).toHaveLength(3));
+    fireEvent.click(screen.getAllByText("How? Step by step")[0]);
+    expect(screen.getByText(/tick "Desktop development with C\+\+"/)).toBeInTheDocument();
+    expect(screen.getByAltText(/Desktop development with C\+\+" ticked/)).toHaveAttribute("src", "/help/vs-desktop-cpp.png");
+  });
+
   it("guides a first-time user: check the GPU, then install only after confirming", async () => {
     const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true, base_python: "py -3.11", tools_folder: "E:/LLM/LocalLLMStudio",
       task: { task: "llama_cpp", status: "failed", exit_code: 2, output: ["Cloning ...", "ERROR: boom"] } });
     renderShell(<OverviewPage />);
-    expect(await screen.findByText(/Desktop development with C\+\+/)).toBeInTheDocument();
+    expect((await screen.findAllByText(/Desktop development with C\+\+/)).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Check this PC" }));
     expect(await screen.findByText(/GeForce GTX 1650 Ti, 4 GB VRAM, compute 7.5/)).toBeInTheDocument();
     expect(screen.getByText(/Less than 6 GB VRAM/)).toBeInTheDocument();

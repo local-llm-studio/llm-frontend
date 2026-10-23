@@ -1550,7 +1550,27 @@
     "output": "ຜົນລັບ",
     "failed": "ເຮັດບໍ່ສຳເລັດ. ອ່ານແຖວທ້າຍຂ້າງເທິງ; ເບິ່ງວິທີແກ້ທີ່ພົບເລື້ອຍໃນ README > Troubleshooting.",
     "pythonHow": "ຕິດຕັ້ງ Python 3.11 ຈາກ python.org (ຕົວຕິດຕັ້ງ Windows, ຕິກ \"py launcher\" ໄວ້) ແລ້ວກົດກວດອີກຄັ້ງ.",
-    "recheck": "ກວດອີກຄັ້ງ"
+    "recheck": "ກວດອີກຄັ້ງ",
+    "howTo": "ເຮັດແນວໃດ? ເທື່ອລະຂັ້ນ",
+    "vsSteps": {
+      "1": "ດາວໂຫຼດ Visual Studio ຈາກ visualstudio.microsoft.com/downloads (ຟຣີ: \"Build Tools for Visual Studio\" ກໍພໍ ຫຼື Community).",
+      "2": "ເປີດໄຟລ໌ທີ່ດາວໂຫຼດ (ມັນຈະຖາມສິດ administrator). ຖ້າມີ Visual Studio ແລ້ວ ໃຫ້ເປີດ \"Visual Studio Installer\" ແລ້ວກົດ Modify.",
+      "3": "ໃນ Workloads ໝາຍ \"Desktop development with C++\" (ຄືຮູບຂ້າງລຸ່ມ). ບໍ່ຕ້ອງເອົາອັນອື່ນ.",
+      "4": "ກົດ Install (ລຸ່ມຂວາ) ແລ້ວລໍຖ້າ: ມັນຈະດາວໂຫຼດຫຼາຍ GB.",
+      "5": "ເມື່ອແລ້ວ ໃຫ້ເປີດເຄື່ອງໃໝ່ ແລ້ວເປີດໜ້ານີ້ອີກ: ຂັ້ນນີ້ຈະເປັນສີຂຽວ."
+    },
+    "vsImage": "Visual Studio Installer ທີ່ໝາຍ \"Desktop development with C++\" ໄວ້",
+    "pythonSteps": {
+      "1": "ເປີດ python.org/downloads/windows ແລ້ວດາວໂຫຼດ \"Windows installer (64-bit)\" ຂອງ Python 3.11 (3.10 ແລະ 3.12 ກໍໃຊ້ໄດ້; 3.13 ໃຊ້ບໍ່ໄດ້).",
+      "2": "ເປີດມັນ. ໜ້າທຳອິດໃຫ້ຮັກສາ \"Use admin privileges when installing py.exe\" ແລະ ໝາຍ \"Add python.exe to PATH\".",
+      "3": "ກົດ \"Install Now\" ແລ້ວລໍຖ້າຈົນມັນບອກວ່າຕິດຕັ້ງສຳເລັດ.",
+      "4": "ກັບມາທີ່ນີ້ ແລ້ວກົດ ກວດອີກຄັ້ງ: ຂັ້ນນີ້ຈະເປັນສີຂຽວ."
+    },
+    "gitSteps": {
+      "1": "ເປີດ git-scm.com/download/win ແລ້ວດາວໂຫຼດ Git for Windows (64-bit).",
+      "2": "ເປີດມັນ ແລ້ວກົດ Next ທຸກໜ້າ (ຕົວເລືອກປົກກະຕິກໍໃຊ້ໄດ້) ແລ້ວ Install.",
+      "3": "ປິດ ແລະ ເປີດແອັບນີ້ໃໝ່ (ມັນຈະເຫັນ git ຕອນເລີ່ມ) ແລ້ວກົດ ຕັ້ງຄ່າ."
+    }
   },
   "restart": {
     "title": "ຣີສະຕາດ backend",
