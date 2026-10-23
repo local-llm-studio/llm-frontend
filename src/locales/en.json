@@ -2268,7 +2268,8 @@
     "CER_NOT_FOUND": "This speech test was not found.",
     "BENCH_NOT_FOUND": "This readiness test was not found.",
     "BENCH_RUNNING": "This test is still running: cancel it first.",
-    "GENERATE_NO_TOPIC": "Type a topic: this AI has no data yet to write more questions like."
+    "GENERATE_NO_TOPIC": "Type a topic: this AI has no data yet to write more questions like.",
+    "VOICE_IMPORT_UNREADABLE": "This file could not be read as audio. Try saving it as WAV, m4a or mp3."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2999,5 +3000,22 @@
     "change": "Change…",
     "remove": "Remove the folder",
     "desktopOnly": "A folder is chosen in the desktop app (a browser cannot give its path)."
+  },
+  "voiceImport": {
+    "title": "Import recordings made elsewhere",
+    "intro": "For example from a phone's voice recorder (m4a, mp3, wav, ogg, flac). One file is one sentence: type exactly what was said. Each file is converted to WAV on this PC, checked like a recorded take, and then waits for your review. WAV from the phone gives the best quality; m4a and mp3 are compressed.",
+    "choose": "Choose audio files…",
+    "text": "What is said in {{name}}",
+    "textPlaceholder": "Exactly what was said in this file",
+    "language": "Language",
+    "remove": "Remove",
+    "import": "Import",
+    "note": "Files without text are skipped.",
+    "state": {
+      "waiting": "waiting",
+      "importing": "importing…",
+      "done": "imported: review it in the takes below",
+      "failed": "not imported"
+    }
   }
 }

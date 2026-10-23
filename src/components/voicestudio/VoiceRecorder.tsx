@@ -17,6 +17,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { ScriptBank } from "@/components/voicestudio/ScriptBank";
 import { ListeningTest } from "@/components/voicestudio/ListeningTest";
 import { CerTest } from "@/components/voicestudio/CerTest";
+import { ImportTakes } from "@/components/voicestudio/ImportTakes";
 import { VoiceModels } from "@/components/voicestudio/VoiceModels";
 import { TakeList } from "@/components/voicestudio/TakeList";
 import { formatDateTime } from "@/lib/format";
@@ -61,6 +62,7 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
         {sessions.data && sessions.data.items.length === 0 && <p className="text-mute">{t("voices.sessions.none")}</p>}
         {sessions.data && sessions.data.items.length > 0 && <SessionTable items={sessions.data.items} />}
       </Card>
+      <ImportTakes voice={voice} />
       <TakeList voice={voice} onRepeat={(text, language) => setRepeat({ text, language })} />
       <VoiceModels voice={voice} />
       <CerTest voice={voice} />

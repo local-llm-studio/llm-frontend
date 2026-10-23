@@ -143,6 +143,14 @@ export const uploadTake = (id: string, sessionId: string, language: VoiceLang, t
     { method: "POST", body: wav, headers: { "Content-Type": "audio/wav" } },
   );
 
+/** A recording made outside the app (any common audio file): converted and checked on this PC. */
+export const importTake = (id: string, language: VoiceLang, text: string, file: File) =>
+  api<VoiceTake>(`/api/voices/${id}/takes/import?${new URLSearchParams({ language, text })}`, {
+    method: "POST",
+    body: file,
+    headers: { "Content-Type": file.type || "application/octet-stream" },
+  });
+
 export const takeAudioUrl = (voiceId: string, takeId: string) => `/api/voices/${voiceId}/takes/${takeId}/audio`;
 
 export const useUpdateTake = (voiceId: string) =>

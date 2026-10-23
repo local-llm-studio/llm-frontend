@@ -4354,6 +4354,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.VOICE_IMPORT_UNREADABLE": {
+    "where": "Error: an imported file is not readable audio",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.VOICE_MODEL_INVALID": {
     "where": "Error banners and messages",
     "element": "error",
@@ -11223,6 +11228,71 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "message",
     "maxLength": 240
+  },
+  "voiceImport.choose": {
+    "where": "Voice Studio import: pick files",
+    "element": "button",
+    "maxLength": 31
+  },
+  "voiceImport.import": {
+    "where": "Voice Studio import: import the files that have text",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voiceImport.intro": {
+    "where": "Voice Studio import card: what it does",
+    "element": "paragraph",
+    "maxLength": 477
+  },
+  "voiceImport.language": {
+    "where": "Voice Studio import: language of one file",
+    "element": "select",
+    "maxLength": 20
+  },
+  "voiceImport.note": {
+    "where": "Voice Studio import: next to the Import button",
+    "element": "hint",
+    "maxLength": 50
+  },
+  "voiceImport.remove": {
+    "where": "Voice Studio import: take a file out of the list (nothing is deleted)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voiceImport.state.done": {
+    "where": "Voice Studio import: file state",
+    "element": "status",
+    "maxLength": 61
+  },
+  "voiceImport.state.failed": {
+    "where": "Voice Studio import: file state",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceImport.state.importing": {
+    "where": "Voice Studio import: file state",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceImport.state.waiting": {
+    "where": "Voice Studio import: file state",
+    "element": "status",
+    "maxLength": 20
+  },
+  "voiceImport.text": {
+    "where": "Voice Studio import: accessible name of the text box of one file",
+    "element": "input",
+    "maxLength": 40
+  },
+  "voiceImport.textPlaceholder": {
+    "where": "Voice Studio import: placeholder of the text of one file",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "voiceImport.title": {
+    "where": "Voice Studio: card to import audio files recorded outside the app (a phone)",
+    "element": "heading",
+    "maxLength": 52
   },
   "voice.langs.auto": {
     "where": "Chat page voice controls / Settings > Voice",
