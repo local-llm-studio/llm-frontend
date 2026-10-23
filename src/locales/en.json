@@ -406,7 +406,8 @@
       "NO_NVIDIA_GPU": "No NVIDIA GPU found, so the CPU is used.",
       "VRAM_LOW": "Not enough free VRAM next to the chat model, so the CPU is used.",
       "CUDA_FAILED": "The GPU could not run speech recognition, so the CPU is used. See README: GPU fallback.",
-      "TORCH_CPU_ONLY": "The installed PyTorch has no GPU support, so the Lao model runs on the CPU (slow)."
+      "TORCH_CPU_ONLY": "The installed PyTorch has no GPU support, so the Lao model runs on the CPU (slow).",
+      "CPU_CHOSEN": "Runs on the CPU, as chosen in Settings."
     },
     "whisperModel": "speech model {{size}}",
     "ttsModel": "Lao voice model",
@@ -470,7 +471,14 @@
     "wakeHint": "Works only while the app is open (also in the tray). The microphone listens; short pieces of speech are turned into text on this PC and dropped unless they start with the phrase. Nothing is saved or sent. When it hears the phrase, the app greets you in the voice language and listens. A short phrase like \"Hey\" can also wake it by mistake.",
     "wakeHandsFree": "Not with the hands-free microphone (it already listens). Switch the microphone to press-to-talk to use a wake phrase.",
     "laoAsr": "Lao (BuzzASR, 3.1 GB)",
-    "laoAsrHint": "Whisper large-v3 trained further for Lao only (MIT license). Its makers report a character error rate of about 22% on FLEURS, against over 100% for Whisper large-v3; measure it on your own recordings in Voice Studio. It understands Lao only. It runs fast on an NVIDIA GPU; with the voice extra's PyTorch (CPU build) it runs on the CPU and is slow."
+    "laoAsrHint": "Whisper large-v3 trained further for Lao only (MIT license). Its makers report a character error rate of about 22% on FLEURS, against over 100% for Whisper large-v3; measure it on your own recordings in Voice Studio. It understands Lao only. It runs fast on an NVIDIA GPU; with the voice extra's PyTorch (CPU build) it runs on the CPU and is slow.",
+    "device": "Run voice on",
+    "devices": {
+      "auto": "Automatic (GPU when it has room)",
+      "gpu": "GPU (graphics card)",
+      "cpu": "CPU"
+    },
+    "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support."
   },
   "dataFolder": {
     "change": "Change folder",

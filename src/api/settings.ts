@@ -68,6 +68,8 @@ export interface SettingsValues {
   /** Phase 17: one written form for Lao spellings in the training data */
   "training.lao_normalize"?: boolean;
   "voice.whisper_model": "small" | "medium" | "large-v3" | "lao-buzzasr";
+  /** where speech recognition and the voice engines run */
+  "voice.device"?: "auto" | "gpu" | "cpu";
   "voice.idle_unload_minutes": 0 | 5 | 15 | 60;
   "voice.language": "auto" | "lo" | "th" | "en";
   "voice.auto_send": boolean;

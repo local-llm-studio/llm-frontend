@@ -71,6 +71,24 @@ export function VoiceCard() {
         {values["voice.whisper_model"] === "lao-buzzasr" && <span className="w-full text-[12.5px] text-mute wrap-anywhere">{t("voice.laoAsrHint")}</span>}
       </div>
 
+      <label htmlFor="v-device" className="wrap-anywhere">
+        {t("voice.device")}
+      </label>
+      <div className="grid gap-1">
+        <Select
+          id="v-device"
+          value={values["voice.device"] ?? "auto"}
+          onChange={(e) => save({ "voice.device": e.target.value as NonNullable<SettingsValues["voice.device"]> })}
+        >
+          {(["auto", "gpu", "cpu"] as const).map((d) => (
+            <option key={d} value={d}>
+              {t(`voice.devices.${d}`)}
+            </option>
+          ))}
+        </Select>
+        <span className="text-[12.5px] text-mute wrap-anywhere">{t("voice.deviceHint")}</span>
+      </div>
+
       <span className="wrap-anywhere">{t("voice.laoVoice")}</span>
       <div>{voice?.tts?.installed ? <ModelDownload kind="tts" /> : <span className="text-mute">{t("common.notAvailable")}</span>}</div>
 

@@ -10889,6 +10889,31 @@
     "element": "button",
     "maxLength": 20
   },
+  "voice.device": {
+    "where": "Settings > Voice: where speech recognition and the voice engines run",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voice.deviceHint": {
+    "where": "Settings > Voice: hint under the voice device choice",
+    "element": "hint",
+    "maxLength": 460
+  },
+  "voice.devices.auto": {
+    "where": "Voice device option",
+    "element": "option",
+    "maxLength": 52
+  },
+  "voice.devices.cpu": {
+    "where": "Voice device option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "voice.devices.gpu": {
+    "where": "Voice device option",
+    "element": "option",
+    "maxLength": 31
+  },
   "voice.download": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
@@ -10913,6 +10938,11 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "voice.fallback.CPU_CHOSEN": {
+    "where": "Voice settings: speech recognition runs on the CPU because the user chose it",
+    "element": "status",
+    "maxLength": 63
   },
   "voice.fallback.CUDA_FAILED": {
     "where": "Chat page voice controls / Settings > Voice",
