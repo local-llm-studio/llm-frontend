@@ -11,6 +11,7 @@ import {
   useScriptDetail,
   useVoiceScripts,
 } from "@/api/voices";
+import { FileButton } from "@/components/ui/FileButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -56,20 +57,14 @@ function AddScript({ voice, onDone }: { voice: Voice; onDone: () => void }) {
   const [text, setText] = useState("");
   const [mine, setMine] = useState(true);
   const [reviewer, setReviewer] = useState("");
-  const load = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
+  const load = async (file: File) => {
     setText(await file.text());
     if (!title) setTitle(titleFrom(file.name));
   };
   const ok = title.trim().length > 0 && text.trim().length > 0;
   return (
     <div className="grid gap-2 rounded-md border border-line p-2.5">
-      <label className="flex flex-wrap items-center gap-2">
-        <span>{t("voices.scripts.file")}</span>
-        <input type="file" accept=".txt,text/plain" onChange={(e) => void load(e)} />
-      </label>
+      <FileButton label={t("voices.scripts.file")} accept=".txt,text/plain" onFile={(file) => void load(file)} />
       <label className="grid gap-1">
         <span>{t("voices.scripts.text")}</span>
         <Textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} />

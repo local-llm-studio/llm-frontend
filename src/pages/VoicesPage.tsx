@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { type Voice, useAddConsentFile, useDeleteVoice, useUpdateVoice, useVoices, voiceDeletePreview } from "@/api/voices";
 import { CopyButton } from "@/components/chat/CopyButton";
+import { FileButton } from "@/components/ui/FileButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { CreateVoiceForm } from "@/components/voicestudio/CreateVoiceForm";
@@ -173,10 +174,7 @@ function VoiceDetail({ voice }: { voice: Voice }) {
   const { t, i18n } = useTranslation();
   const addFile = useAddConsentFile();
   const c = voice.consent;
-  const attach = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
+  const attach = (file: File) => {
     // the stored name is safe and unique; the original name may hold any characters
     const ext = (file.name.split(".").pop() ?? "").toLowerCase();
     const safe = new File([file], `consent-${Date.now()}.${ext}`, { type: file.type });
@@ -206,10 +204,7 @@ function VoiceDetail({ voice }: { voice: Voice }) {
                 ))}
               </ul>
             )}
-            <label className="flex flex-wrap items-center gap-2">
-              <span>{t("voices.consent.attach")}</span>
-              <input type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" onChange={attach} disabled={addFile.isPending} />
-            </label>
+            <FileButton label={t("voices.consent.attach")} accept=".pdf,.png,.jpg,.jpeg,.txt" disabled={addFile.isPending} onFile={attach} />
           </>
         )}
         {!voice.consent_ok && <p className="text-warn wrap-anywhere">{t("voices.consent.needed")}</p>}

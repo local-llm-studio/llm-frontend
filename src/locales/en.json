@@ -3017,5 +3017,8 @@
       "done": "imported: review it in the takes below",
       "failed": "not imported"
     }
+  },
+  "fileButton": {
+    "none": "No file chosen"
   }
 }

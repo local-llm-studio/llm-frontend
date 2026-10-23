@@ -4734,6 +4734,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "fileButton.none": {
+    "where": "Next to a choose-file button: nothing chosen yet",
+    "element": "label",
+    "maxLength": 23
+  },
   "folderPicker.change": {
     "where": "Project folder (desktop app): pick another folder",
     "element": "button",
