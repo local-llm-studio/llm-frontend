@@ -61,8 +61,10 @@ async function rawPost(path: string, body: BodyInit, contentType: string): Promi
   return res;
 }
 
-export async function transcribe(audio: Blob, lang: string): Promise<{ text: string; language: string; device: string }> {
-  const res = await rawPost(`/api/voice/transcribe?lang=${encodeURIComponent(lang)}`, audio, audio.type || "application/octet-stream");
+/** `wake`: listening for the wake phrase (a fast model of its own on the PC). */
+export async function transcribe(audio: Blob, lang: string, wake = false): Promise<{ text: string; language: string; device: string }> {
+  const purpose = wake ? "&purpose=wake" : "";
+  const res = await rawPost(`/api/voice/transcribe?lang=${encodeURIComponent(lang)}${purpose}`, audio, audio.type || "application/octet-stream");
   return res.json();
 }
 

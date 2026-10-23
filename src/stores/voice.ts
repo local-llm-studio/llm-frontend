@@ -254,7 +254,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     if (!audio || mySession !== session) return;
     set({ mic: "transcribing" });
     try {
-      const { text } = await transcribe(audio, opts.lang);
+      const { text } = await transcribe(audio, opts.lang, opts.mode === "wake");
       if (mySession !== session || !text) return;
       if (isGarbled(text)) {
         // wake listening drops it quietly; elsewhere the user is asked to say it again
