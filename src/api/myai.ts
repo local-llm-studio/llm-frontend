@@ -325,6 +325,8 @@ export interface TrainBody {
   method?: "sft" | "dpo";
   beta?: number;
   learning_rate?: number;
+  /** Phase 16: the GGUF quantization of the exported model */
+  quant?: "q4_k_m" | "q5_k_m" | "q8_0" | "f16";
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */

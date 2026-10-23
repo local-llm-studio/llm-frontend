@@ -68,6 +68,28 @@ export function MethodPicker({ ai, form, onChange }: { ai: MyAI; form: TrainBody
   );
 }
 
+// bits per weight of each GGUF type (llama.cpp's figures, rounded): the size relative to Q4_K_M
+const QUANT_BITS = { q4_k_m: 4.8, q5_k_m: 5.7, q8_0: 8.5, f16: 16 } as const;
+
+/** Phase 16: which GGUF the run is exported to. Higher bits stay closer to the trained model. */
+export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f: TrainBody) => void }) {
+  const { t, i18n } = useTranslation();
+  const quant = form.quant ?? "q4_k_m";
+  return (
+    <label className="flex flex-wrap items-center gap-2">
+      {t("train16.quant")}
+      <Select value={quant} onChange={(e) => onChange({ ...form, quant: e.target.value as NonNullable<TrainBody["quant"]> })}>
+        {(Object.keys(QUANT_BITS) as (keyof typeof QUANT_BITS)[]).map((q) => (
+          <option key={q} value={q}>
+            {t(`train16.quants.${q}`, { size: formatNumber(QUANT_BITS[q] / QUANT_BITS.q4_k_m, i18n.language, 1) })}
+          </option>
+        ))}
+      </Select>
+      <span className="w-full text-mute wrap-anywhere">{t("train16.quantHint")}</span>
+    </label>
+  );
+}
+
 /** "Use suggested settings": epochs, length and rank that usually suit this data on this card. */
 export function SuggestedSettings({ check, form, onChange }: { check: TrainCheck | undefined; form: TrainBody; onChange: (f: TrainBody) => void }) {
   const { t, i18n } = useTranslation();

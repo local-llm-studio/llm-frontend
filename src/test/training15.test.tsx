@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { MyAI, TrainBody, TrainRun } from "@/api/myai";
 import { GenerateData } from "@/components/myai/GenerateData";
-import { CompareRuns, MethodPicker, SuggestedSettings } from "@/components/myai/TrainingExtras";
+import { CompareRuns, MethodPicker, QuantPicker, SuggestedSettings } from "@/components/myai/TrainingExtras";
 import i18n from "@/i18n";
 
 beforeAll(async () => {
@@ -49,6 +49,14 @@ describe("training (Phase 15)", () => {
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "dpo" } });
     expect(await screen.findByText("12 pairs from the Review page")).toBeInTheDocument();
     expect(formNow()).toMatchObject({ method: "dpo", learning_rate: 5e-6, beta: 0.1 });
+  });
+
+  it("the model file type is chosen, with its size against Q4_K_M", () => {
+    wrap(<Form initial={base} show={(f, set) => <QuantPicker form={f} onChange={set} />} />);
+    const select = screen.getByRole("combobox");
+    expect(screen.getByRole("option", { name: /Q8_0: about 1.8× the size/ })).toBeInTheDocument();
+    fireEvent.change(select, { target: { value: "q8_0" } });
+    expect(formNow()).toMatchObject({ quant: "q8_0" });
   });
 
   it("suggested settings fill the form", () => {

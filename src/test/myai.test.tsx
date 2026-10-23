@@ -244,6 +244,19 @@ describe("Train panel", () => {
     expect(screen.getByText("from run-099")).toBeInTheDocument();
   });
 
+  it("DPO from this run fills the form for preference training from that run", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const buttons = await screen.findAllByRole("button", { name: "DPO from this run" });
+    fireEvent.click(buttons[0]);
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Method" })).toHaveValue("dpo"));
+    expect(screen.getByRole("combobox", { name: "Start from" })).toHaveValue("run-001");
+    fireEvent.click(screen.getByRole("button", { name: "Start training" }));
+    await waitFor(() =>
+      expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ method: "dpo", from_run: "run-001", learning_rate: 5e-6 }),
+    );
+  });
+
   it("the base model list shows what is already downloaded on this PC", async () => {
     stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

@@ -9579,6 +9579,46 @@
     "element": "button",
     "maxLength": 20
   },
+  "train16.dpoFrom": {
+    "where": "Run list: fills the training form for preference training starting from this finished SFT run",
+    "element": "button",
+    "maxLength": 28
+  },
+  "train16.dpoFromHint": {
+    "where": "Tooltip of the DPO from this run button",
+    "element": "tooltip",
+    "maxLength": 188
+  },
+  "train16.quant": {
+    "where": "Training form: label of the GGUF quantization choice for the exported model",
+    "element": "label",
+    "maxLength": 28
+  },
+  "train16.quantHint": {
+    "where": "Training form: what the quantization choice means",
+    "element": "hint",
+    "maxLength": 340
+  },
+  "train16.quants.f16": {
+    "where": "Quantization option (size relative to Q4_K_M)",
+    "element": "option",
+    "maxLength": 72
+  },
+  "train16.quants.q4_k_m": {
+    "where": "Quantization option",
+    "element": "option",
+    "maxLength": 63
+  },
+  "train16.quants.q5_k_m": {
+    "where": "Quantization option (size relative to Q4_K_M)",
+    "element": "option",
+    "maxLength": 112
+  },
+  "train16.quants.q8_0": {
+    "where": "Quantization option (size relative to Q4_K_M)",
+    "element": "option",
+    "maxLength": 109
+  },
   "trainBase.downloaded": {
     "where": "Other",
     "element": "label",

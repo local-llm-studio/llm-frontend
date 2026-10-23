@@ -2763,5 +2763,17 @@
     "answer": "Answer",
     "accept": "Accept",
     "reject": "Reject"
+  },
+  "train16": {
+    "quant": "Model file (GGUF)",
+    "quants": {
+      "q4_k_m": "Q4_K_M: smallest (recommended to start)",
+      "q5_k_m": "Q5_K_M: about {{size}}× the size, a little closer to the trained model",
+      "q8_0": "Q8_0: about {{size}}× the size, nearly the same as the trained model",
+      "f16": "F16: about {{size}}× the size, not compressed"
+    },
+    "quantHint": "Fewer bits make a smaller, faster file but lose a little quality; that loss is known to be larger for languages other than English, so Lao may do better with Q5_K_M or Q8_0. Compare them with your evaluation set.",
+    "dpoFrom": "DPO from this run",
+    "dpoFromHint": "Fills the form: preference training (DPO) from this run's adapter, with your corrected answers. Check it, then start."
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
@@ -32,7 +32,7 @@ import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
-import { CompareRuns, ForgettingCheck, MethodPicker, RunDetails, SuggestedSettings } from "@/components/myai/TrainingExtras";
+import { CompareRuns, ForgettingCheck, MethodPicker, QuantPicker, RunDetails, SuggestedSettings } from "@/components/myai/TrainingExtras";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 const section = "grid gap-2 rounded-md border border-line p-2.5";
@@ -41,13 +41,15 @@ const section = "grid gap-2 rounded-md border border-line p-2.5";
  * The work is done by the scripts in llm-backend/training, run by the backend. */
 export function TrainingPanel({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
+  // Phase 16: a run's "DPO from this run" fills the form (a new key starts it with those values)
+  const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
   return (
     <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
       <span className="font-semibold">{t("myai.trainTitle")}</span>
       <DataSection ai={ai} />
       {/* keyed: a new base model in the AI's settings resets the form */}
-      <TrainSection key={trainBaseOf(ai)} ai={ai} />
-      <RunsSection ai={ai} />
+      <TrainSection key={`${trainBaseOf(ai)}-${preset?.n ?? 0}`} ai={ai} preset={preset?.body} />
+      <RunsSection ai={ai} onPreset={(body) => setPreset({ n: (preset?.n ?? 0) + 1, body })} />
       <ManualSteps ai={ai} />
     </div>
   );
@@ -96,7 +98,7 @@ function DataSection({ ai }: { ai: MyAI }) {
   );
 }
 
-function TrainSection({ ai }: { ai: MyAI }) {
+function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> }) {
   const { t, i18n } = useTranslation();
   const status = useTraining().data;
   const start = useStartTraining(ai.id);
@@ -112,7 +114,13 @@ function TrainSection({ ai }: { ai: MyAI }) {
     max_seq_length: 512,
     lora_r: 16,
     unload_models: true,
+    quant: "q4_k_m",
+    ...preset,
   });
+  const formRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (preset) formRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, [preset]);
   const job = status?.job ?? null;
   const ours = job && job.ai_id === ai.id ? job : null;
   // risks of the run in the form; "start anyway" needs them read and accepted
@@ -139,7 +147,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
   };
 
   return (
-    <section className={section} aria-label={t("myai.job.title")}>
+    <section ref={formRef} className={section} aria-label={t("myai.job.title")}>
       <span className="font-semibold">{t("myai.job.title")}</span>
       {status && !status.python_found && (
         <div className="flex flex-wrap items-center gap-2">
@@ -196,6 +204,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
           </div>
           <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
           <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
+          <QuantPicker form={form} onChange={setForm} />
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
             {t("myai.job.unload")}
@@ -280,7 +289,7 @@ function TrainSection({ ai }: { ai: MyAI }) {
   );
 }
 
-function RunsSection({ ai }: { ai: MyAI }) {
+function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<TrainBody>) => void }) {
   const { t, i18n } = useTranslation();
   const job = useTraining().data?.job;
   const runs = useRuns(ai.id, job?.status);
@@ -364,6 +373,27 @@ function RunsSection({ ai }: { ai: MyAI }) {
                   </Button>
                 ))}
               <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
+              {r.status === "finished" && r.adapter && r.method !== "dpo" && r.base_model && (
+                <Button
+                  size="sm"
+                  disabled={busy}
+                  title={t("train16.dpoFromHint")}
+                  onClick={() =>
+                    onPreset({
+                      base_model: r.base_model!,
+                      method: "dpo",
+                      from_run: r.run,
+                      beta: 0.1,
+                      learning_rate: 5e-6,
+                      max_steps: -1,
+                      epochs: 1,
+                      lora_r: Number(r.config?.lora_r ?? 16),
+                    })
+                  }
+                >
+                  {t("train16.dpoFrom")}
+                </Button>
+              )}
               <RunDetails aiId={ai.id} run={r} />
               <ForgettingCheck ai={ai} run={r} />
             </li>
