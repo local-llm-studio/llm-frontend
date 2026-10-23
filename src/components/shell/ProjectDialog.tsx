@@ -11,7 +11,7 @@ import { Input, Textarea } from "@/components/ui/input";
  * Knowledge documents its chats search when "Use my documents" is on. */
 export function ProjectDialog({ folder, onClose }: { folder: ChatFolder; onClose: () => void }) {
   const { t } = useTranslation();
-  const docs = useDocuments().data ?? [];
+  const docs = useDocuments(true, folder.id).data ?? [];
   const update = useUpdateProject();
   const [instructions, setInstructions] = useState(folder.instructions ?? "");
   const [all, setAll] = useState(folder.document_ids == null);

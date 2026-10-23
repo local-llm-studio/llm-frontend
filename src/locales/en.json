@@ -2537,7 +2537,7 @@
     "goalPlaceholder": "Describe your project, goals, subject, how the AI should answer…",
     "goalHint": "Every chat in the project follows this (you can change it later in Project settings).",
     "useFolder": "Use a folder",
-    "useFolderHint": "Optional: the files of a folder on this PC (PDF, Word, Excel, PowerPoint, text) are copied into the project's documents, and its chats search them.",
+    "useFolderHint": "Optional: the files of a folder on this PC (PDF, Word, Excel, PowerPoint, text) are copied into this project only, and its chats search them. They are not added to the Documents page, and they are deleted with the project.",
     "folderPicked": "{{folder}}: {{count}} files will be added ({{skipped}} other files are skipped).",
     "adding": "Adding files {{done}}/{{total}}…"
   },

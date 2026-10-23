@@ -62,10 +62,11 @@ export function useKnowledgeStatus() {
 }
 
 /** Polled every second while a document is being indexed. */
-export function useDocuments(enabled = true) {
+/** The Documents page's documents; with `projectId`, that project's own ones too. */
+export function useDocuments(enabled = true, projectId?: string) {
   return useQuery({
-    queryKey: ["knowledge", "documents"],
-    queryFn: () => api<KnowledgeDoc[]>("/api/knowledge/documents"),
+    queryKey: ["knowledge", "documents", projectId ?? null],
+    queryFn: () => api<KnowledgeDoc[]>(projectId ? `/api/knowledge/documents?project=${encodeURIComponent(projectId)}` : "/api/knowledge/documents"),
     enabled,
     refetchInterval: (q) => (q.state.data?.some((d) => d.status === "indexing") ? 1000 : false),
   });
@@ -85,8 +86,10 @@ function useRefresh() {
 }
 
 /** Uploads one file as the raw request body; indexing starts on the server. */
-export async function uploadDocument(file: File): Promise<KnowledgeDoc> {
-  const res = await fetch(`/api/knowledge/documents?filename=${encodeURIComponent(file.name)}`, {
+/** `projectId`: the file is that project's own (from its folder), not on the Documents page. */
+export async function uploadDocument(file: File, projectId?: string): Promise<KnowledgeDoc> {
+  const project = projectId ? `&project=${encodeURIComponent(projectId)}` : "";
+  const res = await fetch(`/api/knowledge/documents?filename=${encodeURIComponent(file.name)}${project}`, {
     method: "POST",
     body: file,
   }).catch(() => {

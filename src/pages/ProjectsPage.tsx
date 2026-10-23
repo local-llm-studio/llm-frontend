@@ -139,7 +139,7 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
       if (picked?.use.length) {
         setStep({ done: 0, total: picked.use.length });
         for (const [i, file] of picked.use.entries()) {
-          ids.push((await uploadDocument(file)).id);
+          ids.push((await uploadDocument(file, folder.id)).id); // the project's own, not on the Documents page
           setStep({ done: i + 1, total: picked.use.length });
         }
       }
