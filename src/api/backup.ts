@@ -10,6 +10,17 @@ export interface BackupManifest {
   counts: Record<string, number>;
   includes: string[];
   current_app_version?: string;
+  /** Phase 17: the My AI folders in the backup */
+  myai?: { id: string; name: string; folder: string; dir: string; models: boolean }[];
+}
+
+/** What a restore did (Phase 17: where each AI folder went, paths that do not exist here). */
+export interface RestoreResult {
+  restored: BackupManifest;
+  before: BackupInfo;
+  replaced: string[];
+  ais?: { id: string; name: string; from: string; to: string; moved_aside: string | null }[];
+  missing_paths?: { key: string; path: string }[];
 }
 
 export interface BackupInfo {
@@ -45,7 +56,7 @@ export const checkBackup = (name: string) =>
   api<{ name: string; manifest: BackupManifest }>(`/api/backup/check/${encodeURIComponent(name)}`);
 
 export const restoreBackup = (name: string) =>
-  api<{ restored: BackupManifest; before: BackupInfo; replaced: string[] }>("/api/backup/restore", {
+  api<RestoreResult>("/api/backup/restore", {
     method: "POST",
     body: JSON.stringify({ name }),
   });

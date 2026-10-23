@@ -2,6 +2,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   type BackupManifest,
+  type RestoreResult,
   backupFileUrl,
   checkBackup,
   restoreBackup,
@@ -16,7 +17,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatDateTime, formatNumber } from "@/lib/format";
 
-const PARTS = ["chat_logs", "knowledge", "attachments"] as const;
+const PARTS = ["chat_logs", "knowledge", "attachments", "voices", "images", "myai"] as const;
 const COUNTS = ["chats", "messages", "corrections", "documents", "tool_calls", "memories"];
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
@@ -42,6 +43,7 @@ export function BackupCard() {
   const [preview, setPreview] = useState<{ name: string; manifest: BackupManifest } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [restored, setRestored] = useState<RestoreResult | null>(null);
   if (!v) return null;
 
   const save = (changes: Partial<SettingsValues>) => update.mutate(changes);
@@ -75,7 +77,17 @@ export function BackupCard() {
               {t(`backup.parts.${p}`)}
             </label>
           ))}
+          <label className="flex items-center gap-1.5" title={t("backup.modelsHint")}>
+            <input
+              type="checkbox"
+              disabled={!v["backup.include_myai"]}
+              checked={v["backup.include_myai"] && v["backup.include_myai_models"]}
+              onChange={(e) => save({ "backup.include_myai_models": e.target.checked })}
+            />
+            {t("backup.parts.myai_models")}
+          </label>
         </div>
+        <span className="text-[12.5px] text-mute wrap-anywhere">{t("backup.moveHint")}</span>
       </Row>
 
       <Row label={t("backup.folder")} htmlFor="bk-folder">
@@ -167,6 +179,9 @@ export function BackupCard() {
               <span key={c}>{t(`backup.counts.${c}`, { count: preview.manifest.counts[c] })}</span>
             ))}
           </div>
+          {!!preview.manifest.myai?.length && (
+            <div className="wrap-anywhere">{t("backup.aisIn", { names: preview.manifest.myai.map((a) => a.name).join(", ") })}</div>
+          )}
           <p className="text-warn">{t("backup.restoreWarning")}</p>
           <div className="flex gap-2">
             <Button
@@ -174,8 +189,11 @@ export function BackupCard() {
               disabled={busy}
               onClick={() =>
                 void run(async () => {
-                  await restoreBackup(preview.name);
-                  window.location.reload(); // everything on screen came from the old data
+                  const result = await restoreBackup(preview.name);
+                  setPreview(null);
+                  // with nothing to read, at once: everything on screen came from the old data
+                  if (!result.ais?.length && !result.missing_paths?.length) window.location.reload();
+                  else setRestored(result);
                 })
               }
             >
@@ -183,6 +201,33 @@ export function BackupCard() {
             </Button>
             <Button disabled={busy} onClick={() => setPreview(null)}>
               {t("common.cancel")}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {restored && (
+        <div className="col-span-full grid gap-1.5 rounded-md border border-ok p-3 text-[12.5px]" role="status">
+          <div className="font-semibold">{t("backup.restoredTitle")}</div>
+          {(restored.ais ?? []).map((a) => (
+            <div key={a.id} className="wrap-anywhere">
+              {t("backup.aiWent", { name: a.name, path: a.to })}
+              {a.moved_aside && <span className="text-mute"> {t("backup.aiAside", { path: a.moved_aside })}</span>}
+            </div>
+          ))}
+          {(restored.missing_paths ?? []).length > 0 && (
+            <div className="grid gap-0.5 text-warn">
+              <span>{t("backup.missingPaths")}</span>
+              {restored.missing_paths!.map((m) => (
+                <span key={m.key} className="font-mono wrap-anywhere">
+                  {m.key}: {m.path}
+                </span>
+              ))}
+            </div>
+          )}
+          <div>
+            <Button variant="primary" onClick={() => window.location.reload()}>
+              {t("backup.reload")}
             </Button>
           </div>
         </div>

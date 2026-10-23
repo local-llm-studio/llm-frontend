@@ -853,7 +853,11 @@
     "parts": {
       "chat_logs": "Chat files (chat_logs)",
       "knowledge": "Knowledge documents",
-      "attachments": "Attachments"
+      "attachments": "Attachments",
+      "voices": "Voice Studio (recordings, consent, voices)",
+      "images": "Generated images",
+      "myai": "My AI folders (data, runs, adapters)",
+      "myai_models": "with model files (GGUF)"
     },
     "folder": "Backup folder",
     "folderHint": "Leave empty for the default folder. A folder on another drive protects against a disk failure.",
@@ -889,7 +893,15 @@
       "manual": "by you",
       "scheduled": "automatic",
       "before-restore": "before a restore"
-    }
+    },
+    "modelsHint": "GGUF files are large (1–10 GB each). Without them, the new PC needs each run exported again from its adapter.",
+    "moveHint": "To move to another PC: tick everything, make a backup, copy the zip to the new PC's backup folder, then restore it there. Checkpoints are left out (they only resume a stopped run). The training environment is set up again on the new PC.",
+    "aisIn": "My AI folders in this backup: {{names}}",
+    "restoredTitle": "Restored. Read this, then reload.",
+    "aiWent": "{{name}} is now in {{path}}",
+    "aiAside": "(the folder that was there is kept in {{path}})",
+    "missingPaths": "These paths in Settings come from the other PC and do not exist here. Change them in Settings:",
+    "reload": "Reload the app"
   },
   "memory": {
     "title": "Long-term memory",

@@ -14,7 +14,7 @@ const manifest = {
   includes: ["chat_logs"],
 };
 
-function stub() {
+function stub(restoreResult: unknown = { restored: manifest, before: {}, replaced: [] }) {
   const calls: { url: string; method: string; body: unknown }[] = [];
   vi.stubGlobal(
     "fetch",
@@ -36,7 +36,7 @@ function stub() {
         });
       if (url === "/api/backup") return json({ folder: "C:/data/backups", backups: [] });
       if (url === "/api/backup/upload") return json({ name: "incoming-restore.zip", manifest });
-      if (url === "/api/backup/restore") return json({ restored: manifest, before: {}, replaced: [] });
+      if (url === "/api/backup/restore") return json(restoreResult);
       return json({});
     }),
   );
@@ -69,5 +69,29 @@ describe("Backup card", () => {
     await waitFor(() => expect(reload).toHaveBeenCalled());
     const r = calls.find((c) => c.url === "/api/backup/restore")!;
     expect(JSON.parse(String(r.body))).toEqual({ name: "incoming-restore.zip" });
+  });
+
+  it("after moving to another PC it says where each AI went and which paths to fix", async () => {
+    stub({
+      restored: manifest,
+      before: {},
+      replaced: ["voices"],
+      ais: [{ id: "a1", name: "Eco", from: "E:/Models/my-ai/eco-1", to: "D:/LM Studio/models/my-ai/eco-1", moved_aside: null }],
+      missing_paths: [{ key: "backup.folder", path: "F:/Backups" }],
+    });
+    const reload = vi.fn();
+    vi.stubGlobal("location", { ...window.location, reload });
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <BackupCard />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(await screen.findByLabelText("Restore from a file…"), { target: { files: [new File(["PK"], "b.zip")] } });
+    fireEvent.click(await screen.findByRole("button", { name: "Restore" }));
+    expect(await screen.findByText("Eco is now in D:/LM Studio/models/my-ai/eco-1")).toBeInTheDocument();
+    expect(screen.getByText("backup.folder: F:/Backups")).toBeInTheDocument();
+    expect(reload).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Reload the app" }));
+    expect(reload).toHaveBeenCalled();
   });
 });

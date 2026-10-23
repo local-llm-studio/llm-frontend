@@ -904,6 +904,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "backup.aiAside": {
+    "where": "After a restore: an existing folder was moved aside, not overwritten",
+    "element": "label",
+    "maxLength": 76
+  },
+  "backup.aisIn": {
+    "where": "Restore preview: which AI folders the backup holds",
+    "element": "label",
+    "maxLength": 63
+  },
+  "backup.aiWent": {
+    "where": "After a restore: where an AI folder went",
+    "element": "label",
+    "maxLength": 44
+  },
   "backup.counts.chats": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "button",
@@ -984,6 +999,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "backup.missingPaths": {
+    "where": "After a restore: settings with paths that do not exist on this PC",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "backup.modelsHint": {
+    "where": "Tooltip of the GGUF backup checkbox",
+    "element": "tooltip",
+    "maxLength": 175
+  },
+  "backup.moveHint": {
+    "where": "Backup: how to move to another PC",
+    "element": "hint",
+    "maxLength": 378
+  },
   "backup.now": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "button",
@@ -999,10 +1029,30 @@
     "element": "button",
     "maxLength": 36
   },
+  "backup.parts.images": {
+    "where": "Backup: include generated images",
+    "element": "checkbox",
+    "maxLength": 26
+  },
   "backup.parts.knowledge": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "button",
     "maxLength": 31
+  },
+  "backup.parts.myai": {
+    "where": "Backup: include each My AI's folder (outside the app's data folder)",
+    "element": "checkbox",
+    "maxLength": 58
+  },
+  "backup.parts.myai_models": {
+    "where": "Backup: also include the GGUF model files of My AI (large)",
+    "element": "checkbox",
+    "maxLength": 40
+  },
+  "backup.parts.voices": {
+    "where": "Backup: include Voice Studio's folder",
+    "element": "checkbox",
+    "maxLength": 68
   },
   "backup.preview": {
     "where": "Settings > Backup card (backup, schedule, restore)",
@@ -1029,10 +1079,20 @@
     "element": "button",
     "maxLength": 23
   },
+  "backup.reload": {
+    "where": "After a restore: reload button",
+    "element": "button",
+    "maxLength": 23
+  },
   "backup.restore": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "button",
     "maxLength": 20
+  },
+  "backup.restoredTitle": {
+    "where": "After a restore: heading of the result",
+    "element": "heading",
+    "maxLength": 53
   },
   "backup.restoreFile": {
     "where": "Settings > Backup card (backup, schedule, restore)",

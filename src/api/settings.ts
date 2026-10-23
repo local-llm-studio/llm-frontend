@@ -56,6 +56,11 @@ export interface SettingsValues {
   "backup.include_chat_logs": boolean;
   "backup.include_knowledge": boolean;
   "backup.include_attachments": boolean;
+  /** Phase 17 (to move to another PC) */
+  "backup.include_voices": boolean;
+  "backup.include_images": boolean;
+  "backup.include_myai": boolean;
+  "backup.include_myai_models": boolean;
   "backup.last_scheduled": string;
   /** Phase 17: one written form for Lao spellings in the training data */
   "training.lao_normalize"?: boolean;
