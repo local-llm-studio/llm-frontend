@@ -257,9 +257,17 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               </li>
             ))}
           </ol>
-          <span>
-            {t(`myai.jobStatus.${ours.status}`)} · {ours.run}
-          </span>
+          {/* Stop sits on the status line: in view at once, not below the chart and its table */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span>
+              {t(`myai.jobStatus.${ours.status}`)} · {ours.run}
+            </span>
+            {busy && (
+              <Button size="sm" variant="danger" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
+                {ours.status === "stopping" ? t("myai.job.stopping") : t("myai.job.stop")}
+              </Button>
+            )}
+          </div>
           {ours.stage === "train" && ours.max_steps ? (
             <>
               <progress className="w-full" max={ours.max_steps} value={ours.step ?? 0} aria-label={t("myai.job.progress")} />
@@ -292,11 +300,6 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
                 {ours.registered ? t("myai.job.registered") : t("myai.job.notRegistered", { code: ours.warning ?? "" })}
               </p>
             ))}
-          {busy && (
-            <Button size="sm" variant="danger" className="justify-self-start" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
-              {ours.status === "stopping" ? t("myai.job.stopping") : t("myai.job.stop")}
-            </Button>
-          )}
           {ours.log.length > 0 && (
             <details>
               <summary className="cursor-pointer text-mute">{t("myai.job.log")}</summary>
