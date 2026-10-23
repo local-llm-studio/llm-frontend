@@ -3084,6 +3084,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.GENERATE_NO_TOPIC": {
+    "where": "Error: no topic and no data to copy the style from",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.HOST_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -4684,6 +4689,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "gen.acceptAll": {
+    "where": "Drafts: accept every draft as written (asks first)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "gen.acceptAllWarn": {
+    "where": "Drafts: warning before accepting all",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "gen.acceptAllYes": {
+    "where": "Drafts: confirm accepting all",
+    "element": "button",
+    "maxLength": 40
+  },
   "gen.answer": {
     "where": "Draft: accessible name of the answer box",
     "element": "label",
@@ -4749,6 +4769,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "gen.rejectAll": {
+    "where": "Drafts: remove every draft",
+    "element": "button",
+    "maxLength": 20
+  },
   "gen.running": {
     "where": "Generate card: progress",
     "element": "status",
@@ -4758,6 +4783,11 @@
     "where": "Generate card: starts generating drafts",
     "element": "button",
     "maxLength": 20
+  },
+  "gen.startLike": {
+    "where": "Generate drafts: start button when no topic is typed (the teacher gets some of the AI's own questions as examples)",
+    "element": "button",
+    "maxLength": 40
   },
   "gen.teacher": {
     "where": "Generate card: label of the teacher model choice",
@@ -4775,7 +4805,7 @@
     "maxLength": 20
   },
   "gen.topicPlaceholder": {
-    "where": "Generate card: placeholder of the topic box",
+    "where": "Generate drafts: topic box placeholder",
     "element": "placeholder",
     "maxLength": 124
   },

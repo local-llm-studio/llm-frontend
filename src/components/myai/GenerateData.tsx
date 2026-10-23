@@ -13,12 +13,28 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
+const TEACHER_KEY = "genTeacher"; // the teacher last used, picked again next time
+
+/** The AI's own teacher (distillation), else the one used last time. */
+function firstTeacher(ai: MyAI): { provider: ProviderName; model: string } {
+  if (ai.teacher_model) return { provider: (ai.teacher_provider as ProviderName) ?? "lmstudio", model: ai.teacher_model };
+  try {
+    const saved = JSON.parse(localStorage.getItem(TEACHER_KEY) ?? "null") as { provider: ProviderName; model: string } | null;
+    if (saved?.model) return saved;
+  } catch {
+    // no storage (private window): pick it by hand
+  }
+  return { provider: "lmstudio", model: "" };
+}
+
 export function GenerateData({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
   const data = useDrafts(ai.id).data;
   const actions = useDraftActions(ai.id);
-  const [provider, setProvider] = useState<ProviderName>("lmstudio");
-  const [model, setModel] = useState("");
+  const [first] = useState(() => firstTeacher(ai));
+  const [provider, setProvider] = useState<ProviderName>(first.provider);
+  const [model, setModel] = useState(first.model);
+  const [confirmAll, setConfirmAll] = useState(false);
   const [topic, setTopic] = useState("");
   const [count, setCount] = useState(20);
   const [language, setLanguage] = useState("lo");
@@ -67,10 +83,17 @@ export function GenerateData({ ai }: { ai: MyAI }) {
       <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="primary"
-          disabled={!model || !topic.trim() || running || actions.generate.isPending}
-          onClick={() => actions.generate.mutate({ provider, model, topic: topic.trim(), count, language })}
+          disabled={!model || running || actions.generate.isPending}
+          onClick={() => {
+            try {
+              localStorage.setItem(TEACHER_KEY, JSON.stringify({ provider, model }));
+            } catch {
+              // not kept: picked by hand next time
+            }
+            actions.generate.mutate({ provider, model, topic: topic.trim(), count, language });
+          }}
         >
-          {t("gen.start")}
+          {topic.trim() ? t("gen.start") : t("gen.startLike")}
         </Button>
         {running && (
           <>
@@ -93,7 +116,29 @@ export function GenerateData({ ai }: { ai: MyAI }) {
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-semibold">{t("gen.draftsCount", { count: drafts.length })}</h4>
             <span className="text-mute">{t("gen.draftsHint")}</span>
+            {!running && (
+              <span className="ms-auto flex flex-wrap gap-1.5">
+                <Button size="sm" disabled={actions.all.isPending} onClick={() => setConfirmAll(true)}>
+                  {t("gen.acceptAll")}
+                </Button>
+                <Button size="sm" variant="danger" disabled={actions.all.isPending} onClick={() => actions.all.mutate("reject")}>
+                  {t("gen.rejectAll")}
+                </Button>
+              </span>
+            )}
           </div>
+          {confirmAll && (
+            <div className="flex flex-wrap items-center gap-2 rounded-md border border-warn p-2" role="alertdialog" aria-label={t("gen.acceptAll")}>
+              <span className="text-warn wrap-anywhere">{t("gen.acceptAllWarn", { count: drafts.length })}</span>
+              <Button size="sm" variant="primary" onClick={() => (actions.all.mutate("accept"), setConfirmAll(false))}>
+                {t("gen.acceptAllYes", { count: drafts.length })}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setConfirmAll(false)}>
+                {t("common.cancel")}
+              </Button>
+            </div>
+          )}
+          {actions.all.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.all.error)}</p>}
           <ul className="grid gap-2">
             {drafts.map((d) => (
               <DraftItem key={d.id} d={d} aiId={ai.id} />

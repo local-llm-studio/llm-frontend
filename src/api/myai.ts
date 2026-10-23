@@ -574,6 +574,10 @@ export function useDraftActions(id: string) {
       mutationFn: (draftId: string) => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/${draftId}`, { method: "DELETE" }),
       onSuccess: set,
     }),
+    all: useMutation({
+      mutationFn: (what: "accept" | "reject") => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/${what}-all`, { method: "POST" }),
+      onSuccess: set,
+    }),
   };
 }
 

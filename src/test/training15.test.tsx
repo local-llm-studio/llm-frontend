@@ -124,6 +124,28 @@ describe("training (Phase 15)", () => {
   });
 });
 
+describe("adding drafts quickly", () => {
+  it("uses the AI's teacher, writes drafts like the data without a topic, and accepts all after a warning", async () => {
+    const draft = { id: "d1", question: "q?", answer: "a", meta: { source_model: "lmstudio:big", topic: "", language: "lo", created_at: "" } };
+    const calls = stub({
+      "/api/providers/lmstudio/models": [{ name: "big", size_bytes: null, context_length: null }],
+      "/api/myai/a1/drafts/generate": { drafts: [], job: null },
+      "/api/myai/a1/drafts": { drafts: [draft, { ...draft, id: "d2" }], job: null },
+    });
+    wrap(<GenerateData ai={{ ...ai, teacher_provider: "lmstudio", teacher_model: "big" } as MyAI} />);
+    await screen.findByRole("option", { name: "big" });
+    expect(screen.getByRole("combobox", { name: "Teacher model" })).toHaveValue("big");
+    fireEvent.click(screen.getByRole("button", { name: "Write drafts like my data" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/generate"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/drafts/generate"))!.body!)).toMatchObject({ model: "big", topic: "" });
+    fireEvent.click(await screen.findByRole("button", { name: "Accept all" }));
+    expect(screen.getByText(/without being read/)).toBeInTheDocument();
+    expect(calls.some((c) => c.url.endsWith("/accept-all"))).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Accept 2 drafts" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/accept-all") && c.method === "POST")).toBe(true));
+  });
+});
+
 describe("locked evaluation sets (Phase 16)", () => {
   it("a locked set shows its version and offers a new version instead of editing", async () => {
     const { EvalPage } = await import("@/pages/EvalPage");

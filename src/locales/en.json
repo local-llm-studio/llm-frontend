@@ -2217,7 +2217,8 @@
     "CER_NO_TAKES": "This voice has no accepted takes with text yet.",
     "CER_NOT_FOUND": "This speech test was not found.",
     "BENCH_NOT_FOUND": "This readiness test was not found.",
-    "BENCH_RUNNING": "This test is still running: cancel it first."
+    "BENCH_RUNNING": "This test is still running: cancel it first.",
+    "GENERATE_NO_TOPIC": "Type a topic: this AI has no data yet to write more questions like."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2806,7 +2807,7 @@
     "language": "Language",
     "count": "How many",
     "topic": "Topic",
-    "topicPlaceholder": "Topic, e.g. growing sticky rice in Laos, or customer questions about our shop",
+    "topicPlaceholder": "Topic (optional), e.g. sticky rice farming in Laos, or customer questions about our shop. Empty: more questions like the ones already in the data.",
     "start": "Write drafts",
     "running": "Writing… {{made}} of {{count}}",
     "dropped_one": "{{count}} repeated question was skipped.",
@@ -2819,7 +2820,14 @@
     "question": "Question",
     "answer": "Answer",
     "accept": "Accept",
-    "reject": "Reject"
+    "reject": "Reject",
+    "startLike": "Write drafts like my data",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "acceptAllWarn_one": "The draft goes into the training data as written, without being read. A wrong answer would be learned too.",
+    "acceptAllWarn_other": "All {{count}} drafts go into the training data as written, without being read. A wrong answer would be learned too.",
+    "acceptAllYes_one": "Accept {{count}} draft",
+    "acceptAllYes_other": "Accept {{count}} drafts"
   },
   "train16": {
     "quant": "Model file (GGUF)",
