@@ -4729,6 +4729,31 @@
     "element": "button",
     "maxLength": 20
   },
+  "folderPicker.change": {
+    "where": "Project folder (desktop app): pick another folder",
+    "element": "button",
+    "maxLength": 20
+  },
+  "folderPicker.choose": {
+    "where": "Project folder (desktop app): open Windows' folder picker",
+    "element": "button",
+    "maxLength": 23
+  },
+  "folderPicker.desktopOnly": {
+    "where": "Project folder in a browser: only the desktop app can pick one",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "folderPicker.none": {
+    "where": "Project folder: no folder linked yet",
+    "element": "label",
+    "maxLength": 20
+  },
+  "folderPicker.remove": {
+    "where": "Project folder: unlink it (the folder itself is not touched)",
+    "element": "button",
+    "maxLength": 28
+  },
   "folders.delete": {
     "where": "Chat list: folder menu item",
     "element": "button",
@@ -7849,11 +7874,6 @@
     "element": "description",
     "maxLength": 341
   },
-  "project.folderPlaceholder": {
-    "where": "Project settings: placeholder of the folder path",
-    "element": "placeholder",
-    "maxLength": 80
-  },
   "project.instructions": {
     "where": "Project settings dialog: label of the instructions field",
     "element": "label",
@@ -7884,11 +7904,6 @@
     "element": "link",
     "maxLength": 20
   },
-  "projects.browse": {
-    "where": "Create project dialog (desktop app): open the folder picker",
-    "element": "button",
-    "maxLength": 20
-  },
   "projects.chats": {
     "where": "Projects page: number of chats in a project (card and heading of its chat list)",
     "element": "label",
@@ -7917,11 +7932,6 @@
   "projects.folderLabel": {
     "where": "Create project dialog: the folder the project works in (path box)",
     "element": "label",
-    "maxLength": 80
-  },
-  "projects.folderPlaceholder": {
-    "where": "Create project dialog: placeholder of the folder path",
-    "element": "placeholder",
     "maxLength": 80
   },
   "projects.goalHint": {

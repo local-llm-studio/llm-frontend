@@ -1,11 +1,12 @@
 // Projects (like Claude's): every chat folder as a card. A project keeps its own instructions and
 // documents (Phase 11 item 86); opening one lists its chats and starts new chats inside it.
-import { ArrowLeft, FolderCog, FolderOpen, FolderPlus, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
+import { ArrowLeft, FolderCog, FolderOpen, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
 import { type ChatFolder, useCreateFolder, useDeleteFolder, useFolders, useUpdateProject } from "@/api/folders";
+import { FolderPicker } from "@/components/shell/FolderPicker";
 import { ProjectDialog } from "@/components/shell/ProjectDialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -108,7 +109,6 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
   const [root, setRoot] = useState("");
   const [error, setError] = useState<string | null>(null);
   const busy = create.isPending || update.isPending;
-  const pick = window.desktop?.pickFolder;
 
   const submit = async () => {
     if (!name.trim() || busy) return;
@@ -161,25 +161,8 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
             <span className="text-mute wrap-anywhere">{t("projects.goalHint")}</span>
           </label>
           <div className="grid gap-1">
-            <label htmlFor="project-root" className="text-[13px] font-semibold">
-              {t("projects.folderLabel")}
-            </label>
-            <div className="flex gap-1.5">
-              <Input
-                id="project-root"
-                className="min-w-0 flex-1 font-mono"
-                placeholder={t("projects.folderPlaceholder")}
-                maxLength={500}
-                value={root}
-                onChange={(e) => setRoot(e.target.value)}
-              />
-              {pick && (
-                <Button type="button" disabled={busy} onClick={() => void pick().then((path) => path && setRoot(path))}>
-                  <FolderPlus aria-hidden className="size-4" />
-                  {t("projects.browse")}
-                </Button>
-              )}
-            </div>
+            <span className="text-[13px] font-semibold">{t("projects.folderLabel")}</span>
+            <FolderPicker value={root} onChange={setRoot} disabled={busy} />
             <span className="text-mute wrap-anywhere">{t("projects.folderHint")}</span>
           </div>
           {error && (

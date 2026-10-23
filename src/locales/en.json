@@ -2383,7 +2383,6 @@
     "noDocuments": "No documents yet (Knowledge page).",
     "documentsHint": "Used when \"Use my documents\" is on in a chat.",
     "folder": "Project folder on this PC (Agent mode)",
-    "folderPlaceholder": "e.g. E:\\Work\\Farm (empty: none)",
     "folderHint": "In this project's chats with Agent mode on, the AI can read the files there when it needs them (always up to date). Changing or deleting a file always asks you first. Protected folders and drive roots are refused."
   },
   "download": {
@@ -2537,8 +2536,6 @@
     "goalPlaceholder": "Describe your project, goals, subject, how the AI should answer…",
     "goalHint": "Every chat in the project follows this (you can change it later in Project settings).",
     "folderLabel": "Folder on this PC",
-    "folderPlaceholder": "Optional, e.g. E:\\Work\\my-app",
-    "browse": "Choose…",
     "folderHint": "The project works in this folder: with Agent mode on, its chats can read, search and list everything in it, and change or add files when you approve. Nothing is copied, and other chats do not get it."
   },
   "skills": {
@@ -2975,5 +2972,12 @@
       "done": "done"
     },
     "note": "Your own takes are read clearly into a microphone; real conversation is harder, so treat this as the best case. The model must be downloaded first (Settings › Voice)."
+  },
+  "folderPicker": {
+    "none": "No folder",
+    "choose": "Choose folder…",
+    "change": "Change…",
+    "remove": "Remove the folder",
+    "desktopOnly": "A folder is chosen in the desktop app (a browser cannot give its path)."
   }
 }

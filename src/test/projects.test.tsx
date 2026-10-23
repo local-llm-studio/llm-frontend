@@ -23,7 +23,7 @@ function stub() {
       calls.push({ url, method, body: init?.body as string | undefined });
       if (url === "/api/folders" && method === "POST") return new Response(JSON.stringify({ id: "f2", name: "Farm", created_at: "x" }));
       if (url === "/api/folders")
-        return new Response(JSON.stringify([{ id: "f1", name: "Rice farm", created_at: "x", instructions: "Answer in Lao.", document_ids: null }]));
+        return new Response(JSON.stringify([{ id: "f1", name: "Rice farm", created_at: "x", instructions: "Answer in Lao.", document_ids: null, root_path: "E:/Work/Farm" }]));
       if (url === "/api/chats" && method === "POST") return new Response(JSON.stringify({ id: "c9", title: "" }));
       if (url.startsWith("/api/chats/c9")) return new Response(JSON.stringify({ id: "c9", folder_id: "f1" }));
       if (url === "/api/chats") return new Response(JSON.stringify([chat("c1", "Harvest plan", "f1"), chat("c2", "Other", null)]));
@@ -75,26 +75,40 @@ describe("Projects page", () => {
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f2")!.body!)).toEqual({ instructions: "Plan the rice harvest.", all_documents: true });
   });
 
-  it("a new project can work in a folder of this PC: the path is saved, nothing is copied", async () => {
+  it("in the desktop app a new project's folder is chosen with Windows' picker; nothing is copied", async () => {
     const calls = stub();
-    renderPage();
-    fireEvent.click(await screen.findByRole("button", { name: "New project" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "What are you working on?" }), { target: { value: "App" } });
-    fireEvent.change(screen.getByRole("textbox", { name: "Folder on this PC" }), { target: { value: "E:/Work/app" } });
-    fireEvent.click(screen.getByRole("button", { name: "Create" }));
-    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f2" && c.method === "PATCH")).toBe(true));
-    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f2")!.body!)).toMatchObject({ root_path: "E:/Work/app" });
-    expect(calls.some((c) => c.url.startsWith("/api/knowledge/documents"))).toBe(false);
+    window.desktop = { pickFolder: vi.fn(async () => "E:/Work/app") } as unknown as DesktopBridge;
+    try {
+      renderPage();
+      fireEvent.click(await screen.findByRole("button", { name: "New project" }));
+      fireEvent.change(screen.getByRole("textbox", { name: "What are you working on?" }), { target: { value: "App" } });
+      fireEvent.click(screen.getByRole("button", { name: "Choose folder…" }));
+      expect(await screen.findByText("E:/Work/app")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Create" }));
+      await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f2" && c.method === "PATCH")).toBe(true));
+      expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f2")!.body!)).toMatchObject({ root_path: "E:/Work/app" });
+      expect(calls.some((c) => c.url.startsWith("/api/knowledge/documents"))).toBe(false);
+    } finally {
+      delete window.desktop;
+    }
   });
 
-  it("sets the project folder in Project settings and shows it", async () => {
+  it("in a browser the folder cannot be chosen, and it says so", async () => {
+    stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: "New project" }));
+    expect(screen.queryByRole("button", { name: "Choose folder…" })).toBeNull();
+    expect(screen.getByText(/chosen in the desktop app/)).toBeInTheDocument();
+  });
+
+  it("shows the project folder in Project settings and can remove it", async () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     fireEvent.click(screen.getByRole("button", { name: "Project settings…" }));
-    fireEvent.change(screen.getByRole("textbox", { name: /Project folder on this PC/ }), { target: { value: "E:/Work/Farm" } });
+    fireEvent.click(screen.getByRole("button", { name: "Remove the folder" }));
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
-    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toMatchObject({ root_path: "E:/Work/Farm" });
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toMatchObject({ root_path: "" });
   });
 });
