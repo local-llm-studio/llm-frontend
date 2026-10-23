@@ -1144,6 +1144,11 @@
     "element": "button",
     "maxLength": 21
   },
+  "bench.delete": {
+    "where": "Readiness test list: delete one test result",
+    "element": "button",
+    "maxLength": 20
+  },
   "bench.fail": {
     "where": "Readiness test results table: a failed task",
     "element": "label",
@@ -1648,6 +1653,91 @@
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "message",
     "maxLength": 240
+  },
+  "cer.delete": {
+    "where": "CER table: delete a test",
+    "element": "button",
+    "maxLength": 20
+  },
+  "cer.details": {
+    "where": "CER table: expand per-take results",
+    "element": "summary",
+    "maxLength": 20
+  },
+  "cer.heard": {
+    "where": "CER per-take: what the model wrote",
+    "element": "label",
+    "maxLength": 20
+  },
+  "cer.intro": {
+    "where": "CER card: what it does",
+    "element": "paragraph",
+    "maxLength": 424
+  },
+  "cer.model": {
+    "where": "CER card: model picker and table column",
+    "element": "select",
+    "maxLength": 20
+  },
+  "cer.note": {
+    "where": "CER card: caveat under the table",
+    "element": "hint",
+    "maxLength": 266
+  },
+  "cer.perTake": {
+    "where": "CER table: seconds per take",
+    "element": "cell",
+    "maxLength": 26
+  },
+  "cer.progress": {
+    "where": "CER card: progress",
+    "element": "status",
+    "maxLength": 55
+  },
+  "cer.speed": {
+    "where": "CER table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "cer.start": {
+    "where": "CER card: start",
+    "element": "button",
+    "maxLength": 20
+  },
+  "cer.status.cancelled": {
+    "where": "CER test state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "cer.status.done": {
+    "where": "CER test state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "cer.status.failed": {
+    "where": "CER test state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "cer.status.running": {
+    "where": "CER test state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "cer.takes": {
+    "where": "CER table column: number of takes",
+    "element": "column",
+    "maxLength": 20
+  },
+  "cer.title": {
+    "where": "Voice Studio: card that measures speech recognition on the accepted takes",
+    "element": "heading",
+    "maxLength": 74
+  },
+  "cer.when": {
+    "where": "CER table column",
+    "element": "column",
+    "maxLength": 20
   },
   "chat.branchedFrom": {
     "where": "Chat page, header and empty state",
@@ -2614,6 +2704,16 @@
     "element": "message",
     "maxLength": 240
   },
+  "errors.BENCH_NOT_FOUND": {
+    "where": "Error: readiness test missing",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.BENCH_RUNNING": {
+    "where": "Error: deleting a readiness test that runs",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.BROWSER_BUSY": {
     "where": "Error: Chromium download started twice",
     "element": "error",
@@ -2691,6 +2791,21 @@
   },
   "errors.CATALOG_FAILED": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CER_BUSY": {
+    "where": "Error: a CER test already runs",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CER_NO_TAKES": {
+    "where": "Error: no accepted takes to test",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.CER_NOT_FOUND": {
+    "where": "Error: CER test missing",
     "element": "error",
     "maxLength": 240
   },

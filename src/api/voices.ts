@@ -350,3 +350,40 @@ export interface Speaker {
 export function useSpeakers() {
   return useQuery({ queryKey: [...KEY, "speakers"], queryFn: () => api<{ items: Speaker[] }>("/api/voices/speakers") });
 }
+
+/** Phase 17 item 137: a speech model's character error rate on this voice's accepted takes. */
+export interface CerRun {
+  id: string;
+  voice_id: string;
+  model: string;
+  language: string;
+  status: "running" | "done" | "failed" | "cancelled";
+  cer: number | null;
+  takes: number;
+  seconds: number | null;
+  device: string | null;
+  error: string | null;
+  results: { take_id: string; text: string; heard: string; cer: number; seconds: number }[];
+  created_at: string;
+}
+
+export function useCerRuns(id: string) {
+  return useQuery({
+    queryKey: [...KEY, id, "cer"],
+    queryFn: () => api<{ takes: number; runs: CerRun[]; progress: { done: number; total: number } | null }>(`/api/voices/${id}/cer`),
+    refetchInterval: (q) => (q.state.data?.runs?.some((r) => r.status === "running") ? 1500 : false),
+  });
+}
+
+export function useCerActions(id: string) {
+  const qc = useQueryClient();
+  const refresh = () => void qc.invalidateQueries({ queryKey: [...KEY, id, "cer"] });
+  return {
+    start: useMutation({
+      mutationFn: (body: { model: string; language: string }) => api<CerRun>(`/api/voices/${id}/cer`, { method: "POST", body: JSON.stringify(body) }),
+      onSuccess: refresh,
+    }),
+    cancel: useMutation({ mutationFn: () => api("/api/voices/cer/cancel", { method: "POST" }), onSuccess: refresh }),
+    remove: useMutation({ mutationFn: (runId: string) => api(`/api/voices/cer/${runId}`, { method: "DELETE" }), onSuccess: refresh }),
+  };
+}

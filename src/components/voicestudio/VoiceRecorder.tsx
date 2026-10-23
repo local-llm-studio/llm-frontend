@@ -16,6 +16,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { ScriptBank } from "@/components/voicestudio/ScriptBank";
 import { ListeningTest } from "@/components/voicestudio/ListeningTest";
+import { CerTest } from "@/components/voicestudio/CerTest";
 import { VoiceModels } from "@/components/voicestudio/VoiceModels";
 import { TakeList } from "@/components/voicestudio/TakeList";
 import { formatDateTime } from "@/lib/format";
@@ -62,6 +63,7 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
       </Card>
       <TakeList voice={voice} onRepeat={(text, language) => setRepeat({ text, language })} />
       <VoiceModels voice={voice} />
+      <CerTest voice={voice} />
       <ListeningTest voice={voice} />
     </>
   );

@@ -857,7 +857,7 @@
       "chat_logs": "Chat files (chat_logs)",
       "knowledge": "Knowledge documents",
       "attachments": "Attachments",
-      "voices": "Voice Studio (recordings, consent, voices)",
+      "voices": "Voice Studio (recordings, consent, voices: a person's voice, off by default)",
       "images": "Generated images",
       "myai": "My AI folders (data, runs, adapters)",
       "myai_models": "with model files (GGUF)"
@@ -2211,7 +2211,12 @@
     "EVAL_BLIND_NOT_READY": "The evaluation run must be finished before rating.",
     "EVAL_BLIND_NO_PAIRS": "Blind rating needs two or more models that answered the same questions.",
     "EVAL_BLIND_FINISHED": "This session is finished: its votes can no longer change.",
-    "MODEL_TOO_BIG_FOR_GPU": "{{base_model}} does not fit this graphics card, even in 4-bit. Pick a smaller base model (0.5–1.7B on 4 GB), or train on a PC with more graphics memory."
+    "MODEL_TOO_BIG_FOR_GPU": "{{base_model}} does not fit this graphics card, even in 4-bit. Pick a smaller base model (0.5–1.7B on 4 GB), or train on a PC with more graphics memory.",
+    "CER_BUSY": "A speech test is already running. Wait or cancel it.",
+    "CER_NO_TAKES": "This voice has no accepted takes with text yet.",
+    "CER_NOT_FOUND": "This speech test was not found.",
+    "BENCH_NOT_FOUND": "This readiness test was not found.",
+    "BENCH_RUNNING": "This test is still running: cancel it first."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2248,7 +2253,8 @@
     "why": "Why it failed",
     "steps": "Steps",
     "pass": "Passed",
-    "fail": "Failed"
+    "fail": "Failed",
+    "delete": "Delete"
   },
   "tasks": {
     "title": "Agent tasks",
@@ -2919,5 +2925,27 @@
     "notReady": "This PC is not ready to train:",
     "allGood": "Every step works on this PC. You can delete the test run {{run}}.",
     "runNote": "New PC check: a 10-step test run, not a real model. Safe to delete."
+  },
+  "cer": {
+    "title": "How well a speech model hears this voice (CER)",
+    "intro_one": "The chosen speech model transcribes the {{count}} accepted take, and the result is compared with its exact text: the character error rate (CER), lower is better. Spaces, punctuation and the two Lao spellings are not counted as errors. Everything runs on this PC.",
+    "intro_other": "The chosen speech model transcribes the {{count}} accepted takes, and the result is compared with their exact text: the character error rate (CER), lower is better. Spaces, punctuation and the two Lao spellings are not counted as errors. Everything runs on this PC.",
+    "model": "Speech model",
+    "start": "Run the test",
+    "progress": "Transcribing {{done}} / {{total}}…",
+    "when": "When",
+    "takes": "Takes",
+    "speed": "Speed",
+    "perTake": "{{s}} s per take",
+    "details": "Each take",
+    "heard": "Heard:",
+    "delete": "Delete",
+    "status": {
+      "running": "running",
+      "failed": "failed",
+      "cancelled": "cancelled",
+      "done": "done"
+    },
+    "note": "Your own takes are read clearly into a microphone; real conversation is harder, so treat this as the best case. The model must be downloaded first (Settings › Voice)."
   }
 }
