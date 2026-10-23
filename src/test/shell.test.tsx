@@ -160,7 +160,7 @@ describe("Overview", () => {
     // Visual Studio C++, Python, git (git's shows once the setup check says it is missing)
     await waitFor(() => expect(screen.getAllByText("How? Step by step")).toHaveLength(3));
     fireEvent.click(screen.getAllByText("How? Step by step")[0]);
-    expect(screen.getByText(/tick "Desktop development with C\+\+"/)).toBeInTheDocument();
+    expect(screen.getByText(/as in the picture below/)).toBeInTheDocument();
     expect(screen.getByAltText(/Desktop development with C\+\+" ticked/)).toHaveAttribute("src", "/help/vs-desktop-cpp.png");
   });
 
