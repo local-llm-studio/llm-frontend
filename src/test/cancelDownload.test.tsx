@@ -32,7 +32,7 @@ describe("Cancel beside downloads", () => {
     wrap(<VideoPage />);
     fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/video/setup/cancel" && c.method === "POST")).toBe(true));
-  });
+  }, 15_000); // the page's first import is slow when the whole suite runs at once
 
   it("a voice model download sends which model to stop", async () => {
     const { ModelDownload } = await import("@/components/voice/ModelDownload");

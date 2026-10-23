@@ -2170,7 +2170,11 @@
     "GENERAL_MIX_MISSING": "There are no general answers to mix in: make them first, or choose None.",
     "BAD_MIX": "The general data share is not valid ({{share}}).",
     "GENERAL_MIX_EMPTY": "The model ({{model}}) gave no usable answers. Check that it is loaded and answers normally.",
-    "GENERAL_MIX_FAILED": "Making the general answers failed. Check that the model is running."
+    "GENERAL_MIX_FAILED": "Making the general answers failed. Check that the model is running.",
+    "EVAL_BLIND_NOT_FOUND": "This rating session was not found.",
+    "EVAL_BLIND_NOT_READY": "The evaluation run must be finished before rating.",
+    "EVAL_BLIND_NO_PAIRS": "Blind rating needs two or more models that answered the same questions.",
+    "EVAL_BLIND_FINISHED": "This session is finished: its votes can no longer change."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2809,5 +2813,48 @@
     "locked": "Locked · version {{version}}",
     "lockedHint": "This set is locked: its results can be compared over time. To change it, make a new version.",
     "newVersion": "New version"
+  },
+  "blind": {
+    "title": "Blind rating",
+    "intro_one": "People compare two answers to the same question without knowing which model wrote them, and pick the better one. {{count}} pair in this run. Models are named after a session is finished.",
+    "intro_other": "People compare two answers to the same question without knowing which model wrote them, and pick the better one. {{count}} pairs in this run. Models are named after a session is finished.",
+    "rater": "Your name",
+    "start": "Start rating",
+    "finishedVotes_one": "finished, {{count}} vote",
+    "finishedVotes_other": "finished, {{count}} votes",
+    "openVotes": "not finished, {{votes}} / {{total}}",
+    "continue": "Continue",
+    "delete": "Delete",
+    "winRate": "Win rate",
+    "wins": "Wins",
+    "ties": "Ties",
+    "losses": "Losses",
+    "totals": "{{votes}} votes from {{sessions}} finished sessions.",
+    "agreement": "Raters agreed {{percent}} of the time ({{pairs}} comparisons).",
+    "noAgreement": "Agreement needs two people to rate the same pairs.",
+    "fewVotes": "Fewer than {{count}} votes: treat this as a hint, not a result.",
+    "export": "Export votes (CSV)",
+    "sessionTitle": "Blind rating by {{rater}}",
+    "progress": "{{done}} / {{total}} rated",
+    "answer": {
+      "a": "Answer A",
+      "b": "Answer B"
+    },
+    "which": "Which answer is better?",
+    "pick": {
+      "a": "A is better",
+      "b": "B is better",
+      "tie": "About the same"
+    },
+    "allDone": "All pairs are rated. Finish to see which models wrote them.",
+    "finish": "Finish and show the models",
+    "later": "Continue later",
+    "close": "Close",
+    "revealed": "Your votes, with the models now shown:",
+    "voteLine": {
+      "a": "{{a}} beat {{b}}",
+      "b": "{{b}} beat {{a}}",
+      "tie": "{{a}} and {{b}}: about the same"
+    }
   }
 }

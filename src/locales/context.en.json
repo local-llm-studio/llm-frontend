@@ -1204,6 +1204,171 @@
     "element": "label",
     "maxLength": 21
   },
+  "blind.agreement": {
+    "where": "Blind rating results: how often two raters chose the same",
+    "element": "label",
+    "maxLength": 100
+  },
+  "blind.allDone": {
+    "where": "Blind rating session: nothing left to rate",
+    "element": "paragraph",
+    "maxLength": 95
+  },
+  "blind.answer.a": {
+    "where": "Blind rating session: the first unnamed answer",
+    "element": "label",
+    "maxLength": 20
+  },
+  "blind.answer.b": {
+    "where": "Blind rating session: the second unnamed answer",
+    "element": "label",
+    "maxLength": 20
+  },
+  "blind.close": {
+    "where": "Blind rating session: close a finished session",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.continue": {
+    "where": "Blind rating: open an unfinished session",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.delete": {
+    "where": "Blind rating: delete a session and its votes",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.export": {
+    "where": "Blind rating results: download the votes",
+    "element": "button",
+    "maxLength": 29
+  },
+  "blind.fewVotes": {
+    "where": "Blind rating results: warning when there are few votes",
+    "element": "warning",
+    "maxLength": 101
+  },
+  "blind.finish": {
+    "where": "Blind rating session: finish (votes can no longer change)",
+    "element": "button",
+    "maxLength": 42
+  },
+  "blind.finishedVotes": {
+    "where": "Blind rating: a finished session in the list",
+    "element": "label",
+    "maxLength": 40
+  },
+  "blind.intro": {
+    "where": "Blind rating card: what it does",
+    "element": "paragraph",
+    "maxLength": 300
+  },
+  "blind.later": {
+    "where": "Blind rating session: leave an unfinished session",
+    "element": "button",
+    "maxLength": 23
+  },
+  "blind.losses": {
+    "where": "Blind rating results table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "blind.noAgreement": {
+    "where": "Blind rating results: no agreement figure yet",
+    "element": "label",
+    "maxLength": 80
+  },
+  "blind.openVotes": {
+    "where": "Blind rating: an unfinished session in the list",
+    "element": "label",
+    "maxLength": 56
+  },
+  "blind.pick.a": {
+    "where": "Blind rating session: vote for A",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.pick.b": {
+    "where": "Blind rating session: vote for B",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.pick.tie": {
+    "where": "Blind rating session: vote a tie",
+    "element": "button",
+    "maxLength": 23
+  },
+  "blind.progress": {
+    "where": "Blind rating session: progress",
+    "element": "status",
+    "maxLength": 42
+  },
+  "blind.rater": {
+    "where": "Blind rating: the rater's name field",
+    "element": "input",
+    "maxLength": 20
+  },
+  "blind.revealed": {
+    "where": "Blind rating session: after finishing",
+    "element": "paragraph",
+    "maxLength": 61
+  },
+  "blind.sessionTitle": {
+    "where": "Blind rating session: heading",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "blind.start": {
+    "where": "Blind rating: start a session",
+    "element": "button",
+    "maxLength": 20
+  },
+  "blind.ties": {
+    "where": "Blind rating results table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "blind.title": {
+    "where": "Evaluation page: card for blind A/B rating by people",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "blind.totals": {
+    "where": "Blind rating results: totals under the table",
+    "element": "label",
+    "maxLength": 84
+  },
+  "blind.voteLine.a": {
+    "where": "Blind rating reveal: one vote for A",
+    "element": "list item",
+    "maxLength": 26
+  },
+  "blind.voteLine.b": {
+    "where": "Blind rating reveal: one vote for B",
+    "element": "list item",
+    "maxLength": 26
+  },
+  "blind.voteLine.tie": {
+    "where": "Blind rating reveal: one tie",
+    "element": "list item",
+    "maxLength": 50
+  },
+  "blind.which": {
+    "where": "Blind rating session: group of choice buttons",
+    "element": "group",
+    "maxLength": 40
+  },
+  "blind.winRate": {
+    "where": "Blind rating results table column: wins plus half the ties over votes",
+    "element": "column",
+    "maxLength": 20
+  },
+  "blind.wins": {
+    "where": "Blind rating results table column",
+    "element": "column",
+    "maxLength": 20
+  },
   "canvas.ask": {
     "where": "Canvas side panel: button that sends the change request (and the field's name)",
     "element": "button",
@@ -2596,6 +2761,26 @@
   },
   "errors.EMBED_MODEL_NOT_SET": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_BLIND_FINISHED": {
+    "where": "Error: voting in a finished session",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_BLIND_NO_PAIRS": {
+    "where": "Error: no pairs to rate",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_BLIND_NOT_FOUND": {
+    "where": "Error: blind rating session missing",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.EVAL_BLIND_NOT_READY": {
+    "where": "Error: blind rating on an unfinished run",
     "element": "error",
     "maxLength": 240
   },

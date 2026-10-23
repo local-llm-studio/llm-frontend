@@ -183,3 +183,69 @@ export function useRateResult() {
 }
 
 export const exportRun = (id: string) => api<FilePayload>(`/api/evals/runs/${id}/export`);
+
+/** Phase 16 item 132: blind A/B rating of an evaluation run (model names hidden until finished). */
+export interface BlindState {
+  id: string;
+  run_id: string;
+  rater: string;
+  total: number;
+  done: number;
+  finished: boolean;
+  next: { key: string; prompt: string; a: string; b: string } | null;
+  votes?: { model_a: string; model_b: string; choice: "a" | "b" | "tie" }[];
+}
+
+export interface BlindOverview {
+  pairs: number;
+  sessions: { id: string; rater: string; created_at: string; finished_at: string | null; votes: number }[];
+  summary: {
+    sessions: number;
+    votes: number;
+    few_votes: number;
+    models: { model: string; wins: number; ties: number; losses: number; votes: number; win_rate: number | null }[];
+    agreement: { pairs: number; percent: number } | null;
+  };
+}
+
+export function useBlindOverview(runId: string | null) {
+  return useQuery({
+    queryKey: ["evals", "blind", runId],
+    queryFn: () => api<BlindOverview>(`/api/evals/runs/${runId}/blind`),
+    enabled: !!runId,
+  });
+}
+
+export function useBlindSession(sid: string | null) {
+  return useQuery({ queryKey: ["evals", "blind-session", sid], queryFn: () => api<BlindState>(`/api/evals/blind/${sid}`), enabled: !!sid });
+}
+
+export function useBlindActions() {
+  const qc = useQueryClient();
+  const set = (s: BlindState) => {
+    qc.setQueryData(["evals", "blind-session", s.id], s);
+    void qc.invalidateQueries({ queryKey: ["evals", "blind", s.run_id] });
+  };
+  return {
+    start: useMutation({
+      mutationFn: ({ runId, rater }: { runId: string; rater: string }) =>
+        api<BlindState>(`/api/evals/runs/${runId}/blind`, { method: "POST", body: JSON.stringify({ rater }) }),
+      onSuccess: set,
+    }),
+    vote: useMutation({
+      mutationFn: ({ sid, key, choice }: { sid: string; key: string; choice: "a" | "b" | "tie" }) =>
+        api<BlindState>(`/api/evals/blind/${sid}/vote`, { method: "POST", body: JSON.stringify({ key, choice }) }),
+      onSuccess: set,
+    }),
+    finish: useMutation({
+      mutationFn: (sid: string) => api<BlindState>(`/api/evals/blind/${sid}/finish`, { method: "POST" }),
+      onSuccess: set,
+    }),
+    remove: useMutation({
+      mutationFn: (sid: string) => api(`/api/evals/blind/${sid}`, { method: "DELETE" }),
+      onSuccess: () => void qc.invalidateQueries({ queryKey: ["evals", "blind"] }),
+    }),
+  };
+}
+
+export const exportBlind = (runId: string) => api<FilePayload>(`/api/evals/runs/${runId}/blind/export`);

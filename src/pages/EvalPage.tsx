@@ -25,6 +25,7 @@ import {
 } from "@/api/evals";
 import { saveFile } from "@/api/io";
 import type { ProviderName } from "@/api/types";
+import { BlindRating, BlindSession } from "@/components/evals/BlindRating";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
@@ -49,6 +50,8 @@ export function EvalPage() {
   const setId = picked ?? sets.data?.[0]?.id ?? null;
   const [editing, setEditing] = useState<"new" | "edit" | null>(null);
   const [runId, setRunId] = useState<string | null>(focus?.runId ?? null);
+  // Phase 16: an open blind rating session hides the run's results (they name the models)
+  const [blindId, setBlindId] = useState<string | null>(null);
   const current = (sets.data ?? []).find((s) => s.id === setId);
   const locking = useLockEvalSet();
 
@@ -56,7 +59,7 @@ export function EvalPage() {
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="flex-1 text-base font-semibold">{t("evals.title")}</h2>
-        <Select aria-label={t("evals.set")} value={setId ?? ""} onChange={(e) => (setPicked(e.target.value), setRunId(null), setEditing(null))}>
+        <Select aria-label={t("evals.set")} value={setId ?? ""} onChange={(e) => (setPicked(e.target.value), setRunId(null), setEditing(null), setBlindId(null))}>
           {(sets.data ?? []).map((s) => (
             <option key={s.id} value={s.id}>
               {t("evals.setOption", { name: s.name, count: s.item_count })}
@@ -101,11 +104,12 @@ export function EvalPage() {
               }}
             />
           )}
-          {setId && !editing && (
+          {setId && !editing && blindId && <BlindSession sid={blindId} onClose={() => setBlindId(null)} />}
+          {setId && !editing && !blindId && (
             <>
               <RunPanel setId={setId} onStarted={setRunId} />
               <RunsList setId={setId} selected={runId} onSelect={setRunId} />
-              {runId && <Results runId={runId} />}
+              {runId && <Results runId={runId} onBlind={setBlindId} />}
               <Comparison setId={setId} />
             </>
           )}
@@ -354,27 +358,31 @@ function RunsList({ setId, selected, onSelect }: { setId: string; selected: stri
   );
 }
 
-function Results({ runId }: { runId: string }) {
+function Results({ runId, onBlind }: { runId: string; onBlind: (sid: string) => void }) {
   const { t } = useTranslation();
   const run = useEvalRun(runId);
   if (!run.data) return null;
+  const blind = run.data.status === "done" && <BlindRating runId={runId} models={run.data.models.length} onOpen={onBlind} />;
   const byPrompt = new Map<string, EvalResult[]>();
   for (const r of run.data.results) byPrompt.set(r.prompt, [...(byPrompt.get(r.prompt) ?? []), r]);
   return (
-    <Card className="grid gap-3 text-[12.5px]" role="region" aria-label={t("evals.results")}>
-      <CardTitle>{t("evals.results")}</CardTitle>
-      <p className="text-mute">{t("evals.ratingIsMain")}</p>
-      {[...byPrompt.entries()].map(([prompt, results]) => (
-        <div key={prompt} className="grid gap-1.5 border-t border-line pt-2">
-          <p className="font-semibold whitespace-pre-wrap wrap-anywhere">{prompt}</p>
-          <div className="grid gap-2 md:grid-cols-2">
-            {results.map((r) => (
-              <ResultCard key={r.id} r={r} />
-            ))}
+    <>
+      {blind}
+      <Card className="grid gap-3 text-[12.5px]" role="region" aria-label={t("evals.results")}>
+        <CardTitle>{t("evals.results")}</CardTitle>
+        <p className="text-mute">{t("evals.ratingIsMain")}</p>
+        {[...byPrompt.entries()].map(([prompt, results]) => (
+          <div key={prompt} className="grid gap-1.5 border-t border-line pt-2">
+            <p className="font-semibold whitespace-pre-wrap wrap-anywhere">{prompt}</p>
+            <div className="grid gap-2 md:grid-cols-2">
+              {results.map((r) => (
+                <ResultCard key={r.id} r={r} />
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-    </Card>
+        ))}
+      </Card>
+    </>
   );
 }
 
