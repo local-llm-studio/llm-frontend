@@ -137,6 +137,11 @@ export function RunDetails({ aiId, run }: { aiId: string; run: TrainRun }) {
     <div className="grid w-full gap-1 text-[12px]">
       <div className="flex flex-wrap items-center gap-2">
         {run.method === "dpo" && <Pill>{t("train15.dpoPill")}</Pill>}
+        {(run.near_duplicates?.count ?? 0) > 0 && (
+          <Pill tone="warn" title={(run.near_duplicates?.examples ?? []).map((e) => `${e.test} ≈ ${e.train}`).join("\n")}>
+            {t("train16.nearDuplicates", { count: run.near_duplicates!.count })}
+          </Pill>
+        )}
         {run.best && (
           <span className="text-mute">
             {t("train15.best", { step: run.best.step, loss: run.best.eval_loss != null ? formatNumber(run.best.eval_loss, i18n.language, 3) : "?" })}
@@ -190,6 +195,13 @@ export function CompareRuns({ runs }: { runs: TrainRun[] }) {
   if (ra && rb) {
     for (const [key, label] of SHOWN) rows.push({ label: t(label), left: v(ra.config?.[key] ?? (key === "method" ? ra.method : null)), right: v(rb.config?.[key] ?? (key === "method" ? rb.method : null)) });
     rows.push({ label: t("train15.cmp.data"), left: v(ra.data?.train), right: v(rb.data?.train) });
+    // Phase 16 (T2): the fingerprint of the exact training file (first 8 characters of its SHA-256)
+    const sha = (r: TrainRun) => {
+      const files = r.snapshot ?? {};
+      const main = files["train.jsonl"] ?? files["dpo.jsonl"];
+      return main ? main.sha256.slice(0, 8) : "–";
+    };
+    rows.push({ label: t("train16.cmp.dataHash"), left: sha(ra), right: sha(rb) });
     const loss = (r: TrainRun, k: "train_loss" | "eval_loss") => (r.metrics[k] != null ? formatNumber(r.metrics[k]!, i18n.language, 3) : "–");
     rows.push({ label: t("train15.cmp.trainLoss"), left: loss(ra, "train_loss"), right: loss(rb, "train_loss") });
     rows.push({ label: t("train15.cmp.evalLoss"), left: loss(ra, "eval_loss"), right: loss(rb, "eval_loss") });

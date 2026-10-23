@@ -12,6 +12,7 @@ import {
   type Target,
   exportRun,
   useDeleteEvalSet,
+  useLockEvalSet,
   useEvalRun,
   useEvalRuns,
   useEvalSet,
@@ -48,6 +49,8 @@ export function EvalPage() {
   const setId = picked ?? sets.data?.[0]?.id ?? null;
   const [editing, setEditing] = useState<"new" | "edit" | null>(null);
   const [runId, setRunId] = useState<string | null>(focus?.runId ?? null);
+  const current = (sets.data ?? []).find((s) => s.id === setId);
+  const locking = useLockEvalSet();
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -61,9 +64,28 @@ export function EvalPage() {
           ))}
         </Select>
         <Button onClick={() => setEditing("new")}>{t("evals.newSet")}</Button>
-        <Button disabled={!setId} onClick={() => setEditing("edit")}>
-          {t("evals.editSet")}
-        </Button>
+        {current?.locked ? (
+          <>
+            <span className="rounded-md border border-line px-2 py-1 text-[12.5px]" title={t("evals16.lockedHint")}>
+              {t("evals16.locked", { version: current.version ?? 1 })}
+            </span>
+            <Button
+              disabled={locking.newVersion.isPending}
+              onClick={() => locking.newVersion.mutate(current.id, { onSuccess: (s) => (setPicked(s.id), setEditing("edit")) })}
+            >
+              {t("evals16.newVersion")}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button disabled={!setId} onClick={() => setEditing("edit")}>
+              {t("evals.editSet")}
+            </Button>
+            <Button disabled={!setId || locking.lock.isPending} title={t("evals16.lockHint")} onClick={() => setId && locking.lock.mutate(setId)}>
+              {t("evals16.lock")}
+            </Button>
+          </>
+        )}
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[1200px] gap-4">

@@ -101,3 +101,19 @@ describe("training (Phase 15)", () => {
     expect(JSON.parse(calls.find((c) => c.url.endsWith("/accept"))!.body!)).toMatchObject({ answer: "Soak the seeds overnight." });
   });
 });
+
+describe("locked evaluation sets (Phase 16)", () => {
+  it("a locked set shows its version and offers a new version instead of editing", async () => {
+    const { EvalPage } = await import("@/pages/EvalPage");
+    const calls = stub({
+      "/api/evals/sets/s1/new-version": { id: "s2", name: "Lao v2", created_at: "", item_count: 1, locked: false, version: 2, items: [] },
+      "/api/evals/sets": [{ id: "s1", name: "Lao", created_at: "", item_count: 1, locked: true, version: 1 }],
+      "/api/evals/runs": [],
+    });
+    wrap(<EvalPage />);
+    expect(await screen.findByText("Locked · version 1")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Edit set" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "New version" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/evals/sets/s1/new-version" && c.method === "POST")).toBe(true));
+  });
+});

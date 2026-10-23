@@ -24,6 +24,10 @@ export interface EvalSetSummary {
   name: string;
   created_at: string;
   item_count: number;
+  /** Phase 16 (T2): a locked set cannot be edited; a new version copies it */
+  locked?: boolean;
+  version?: number;
+  parent_id?: string | null;
 }
 
 export interface EvalSet extends EvalSetSummary {
@@ -130,6 +134,18 @@ export function useSaveEvalSet() {
       }),
     onSuccess: refresh,
   });
+}
+
+/** Lock a set (one way), or copy it as a new version to edit. */
+export function useLockEvalSet() {
+  const refresh = useRefresh();
+  return {
+    lock: useMutation({ mutationFn: (id: string) => api<EvalSet>(`/api/evals/sets/${id}/lock`, { method: "POST" }), onSuccess: refresh }),
+    newVersion: useMutation({
+      mutationFn: (id: string) => api<EvalSet>(`/api/evals/sets/${id}/new-version`, { method: "POST" }),
+      onSuccess: refresh,
+    }),
+  };
 }
 
 export function useDeleteEvalSet() {

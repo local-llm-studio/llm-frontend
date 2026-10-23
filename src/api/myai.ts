@@ -415,6 +415,10 @@ export interface TrainRun {
   data?: { train?: number; val?: number; test?: number } | null;
   note?: string;
   finished_at?: string | null;
+  /** Phase 16 (T2): SHA-256 and rows of each data file the run used */
+  snapshot?: Record<string, { sha256: string; rows: number }> | null;
+  /** test questions almost the same as a training question (they flatter the test) */
+  near_duplicates?: { checked: boolean; count: number; examples: { test: string; train: string }[] } | null;
 }
 
 /** Experiment log: the user's note on a run. */

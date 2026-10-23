@@ -2614,6 +2614,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.EVAL_SET_LOCKED": {
+    "where": "Error: editing a locked evaluation set",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.EVAL_SET_NOT_FOUND": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3948,6 +3953,31 @@
     "where": "Error when deep research is asked in a chat without web search",
     "element": "error",
     "maxLength": 240
+  },
+  "evals16.lock": {
+    "where": "Evaluate page header: locks the chosen evaluation set (one way)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evals16.locked": {
+    "where": "Evaluate page header: the chosen set is locked",
+    "element": "status",
+    "maxLength": 45
+  },
+  "evals16.lockedHint": {
+    "where": "Tooltip of the locked badge",
+    "element": "tooltip",
+    "maxLength": 148
+  },
+  "evals16.lockHint": {
+    "where": "Tooltip of the Lock button",
+    "element": "tooltip",
+    "maxLength": 168
+  },
+  "evals16.newVersion": {
+    "where": "Evaluate page header: copies the locked set into a new editable version",
+    "element": "button",
+    "maxLength": 20
   },
   "evals.addCheck": {
     "where": "Evaluate models page (prompt sets, runs, results, ratings)",
@@ -9579,6 +9609,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "train16.cmp.dataHash": {
+    "where": "Runs comparison row: first characters of the training file's hash (same value = same data)",
+    "element": "label",
+    "maxLength": 40
+  },
   "train16.dpoFrom": {
     "where": "Run list: fills the training form for preference training starting from this finished SFT run",
     "element": "button",
@@ -9588,6 +9623,11 @@
     "where": "Tooltip of the DPO from this run button",
     "element": "tooltip",
     "maxLength": 188
+  },
+  "train16.nearDuplicates": {
+    "where": "Run list: near-duplicates between train and test (they make the test look better)",
+    "element": "label",
+    "maxLength": 100
   },
   "train16.quant": {
     "where": "Training form: label of the GGUF quantization choice for the exported model",

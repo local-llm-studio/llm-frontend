@@ -2164,7 +2164,8 @@
     "GENERATE_INVALID": "Check the topic, the number (1–100) and the language.",
     "GENERATE_NO_PAIRS": "The teacher model ({{model}}) did not write usable question-answer pairs. Try a bigger or newer model.",
     "GENERATE_FAILED": "Writing the drafts failed. Check that the teacher model is running.",
-    "FORGET_NOT_DEPLOYED": "Run {{run}} has no model in LM Studio or Ollama yet: register it first."
+    "FORGET_NOT_DEPLOYED": "Run {{run}} has no model in LM Studio or Ollama yet: register it first.",
+    "EVAL_SET_LOCKED": "This evaluation set is locked. Make a new version to change it."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -2774,6 +2775,18 @@
     },
     "quantHint": "Fewer bits make a smaller, faster file but lose a little quality; that loss is known to be larger for languages other than English, so Lao may do better with Q5_K_M or Q8_0. Compare them with your evaluation set.",
     "dpoFrom": "DPO from this run",
-    "dpoFromHint": "Fills the form: preference training (DPO) from this run's adapter, with your corrected answers. Check it, then start."
+    "dpoFromHint": "Fills the form: preference training (DPO) from this run's adapter, with your corrected answers. Check it, then start.",
+    "cmp": {
+      "dataHash": "Training file (SHA-256)"
+    },
+    "nearDuplicates_one": "{{count}} test question almost the same as a training question",
+    "nearDuplicates_other": "{{count}} test questions almost the same as training questions"
+  },
+  "evals16": {
+    "lock": "Lock",
+    "lockHint": "Freeze this set so results stay comparable. A locked set cannot be edited: changes go into a new version.",
+    "locked": "Locked · version {{version}}",
+    "lockedHint": "This set is locked: its results can be compared over time. To change it, make a new version.",
+    "newVersion": "New version"
   }
 }
