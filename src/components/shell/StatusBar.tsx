@@ -9,7 +9,6 @@ import { useChat, useLoadedModels, useProviders } from "@/api/chats";
 import { useHealth, useSettings } from "@/api/settings";
 import { useSystem } from "@/api/system";
 import { cn } from "@/lib/utils";
-import { wakePhrases } from "@/components/voice/WakeListener";
 import { ResourceReadouts } from "./ResourceReadouts";
 import { useUi } from "@/stores/ui";
 import { useVoice } from "@/stores/voice";
@@ -42,7 +41,7 @@ function WorkChips() {
   const evaluating = (runs ?? []).filter((r) => r.status === "running").length;
   const voice = useVoice();
   const wakeListening = voice.mode === "wake" && voice.mic !== "idle";
-  const wakePhrase = wakePhrases(useSettings().data?.values["voice.wake_phrase"]).join(" / ");
+  const wakePhrase = useSettings().data?.values["voice.wake_phrase"] || "Hey";
   // what it heard instead of the phrase, for a few seconds (so you can tell it hears you)
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {

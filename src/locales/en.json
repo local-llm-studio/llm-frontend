@@ -478,10 +478,7 @@
       "gpu": "GPU (graphics card)",
       "cpu": "CPU"
     },
-    "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support.",
-    "wakeAdd": "Add",
-    "wakeAddPlaceholder": "Another phrase",
-    "wakeRemove": "Remove {{phrase}}"
+    "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support."
   },
   "dataFolder": {
     "change": "Change folder",

@@ -21,17 +21,6 @@ const normalize = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** The wake phrases of the setting: one or more, separated by commas. */
-export function wakePhrases(setting: string | undefined): string[] {
-  const list = (setting ?? "").split(",").map((p) => p.trim()).filter(Boolean);
-  return list.length ? list : ["Hey"];
-}
-
-/** Whether a transcript starts with one of the wake phrases (comma-separated). */
-export function wakeMatchAny(transcript: string, setting: string | undefined): boolean {
-  return wakePhrases(setting).some((p) => wakeMatch(transcript, p));
-}
-
 /** Whether a transcript starts with the wake phrase (also when "hey" came out in Thai or Lao). */
 export function wakeMatch(transcript: string, phrase: string): boolean {
   const said = normalize(transcript);
@@ -111,7 +100,7 @@ export function WakeListener() {
         lang: "auto", // a wake phrase may be in any language
         sensitivity: live.current.values?.["voice.mic_sensitivity"] ?? "medium",
         onText: (text) => {
-          if (wakeMatchAny(text, live.current.phrase)) {
+          if (wakeMatch(text, live.current.phrase)) {
             useVoice.setState({ wakeHeard: null });
             void wake();
           } else useVoice.setState({ wakeHeard: { text: text.slice(0, 40), at: Date.now() } });

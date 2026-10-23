@@ -1,66 +1,32 @@
-import { X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
 import { useVoiceStatus } from "@/api/voice";
-import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { ModelDownload } from "@/components/voice/ModelDownload";
-import { wakePhrases } from "@/components/voice/WakeListener";
 import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
 import { formatNumber } from "@/lib/format";
 
 const SIZES = ["small", "medium", "large-v3", "lao-buzzasr"] as const;
 
-const MAX_PHRASES = 5;
-
-/** The wake phrases as chips: add one (Enter or the button), remove one with its ×; at least one stays. */
+/** The wake phrase, saved when the field is left (1 to 40 characters). */
 function WakePhrase({ value, onSave }: { value: string; onSave: (v: string) => void }) {
-  const { t } = useTranslation();
-  const [draft, setDraft] = useState("");
-  const phrases = wakePhrases(value);
-  const add = () => {
-    const p = draft.replace(/,/g, " ").trim();
-    if (!p || phrases.some((x) => x.toLowerCase() === p.toLowerCase()) || phrases.length >= MAX_PHRASES) return;
-    onSave([...phrases, p].join(", "));
-    setDraft("");
-  };
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = draft ?? value;
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {phrases.map((p) => (
-        <span key={p} className="inline-flex items-center gap-1 rounded-full border border-line bg-panel py-0.5 ps-2.5 pe-1">
-          {p}
-          {phrases.length > 1 && (
-            <button
-              type="button"
-              aria-label={t("voice.wakeRemove", { phrase: p })}
-              className="rounded-full p-0.5 text-mute hover:bg-acc-soft hover:text-ink"
-              onClick={() => onSave(phrases.filter((x) => x !== p).join(", "))}
-            >
-              <X aria-hidden className="size-3" />
-            </button>
-          )}
-        </span>
-      ))}
-      {phrases.length < MAX_PHRASES && (
-        <span className="flex items-center gap-1">
-          <Input
-            className="w-36"
-            maxLength={40}
-            value={draft}
-            aria-label={t("voice.wakeAdd")}
-            placeholder={t("voice.wakeAddPlaceholder")}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())}
-          />
-          <Button size="sm" disabled={!draft.trim()} onClick={add}>
-            {t("voice.wakeAdd")}
-          </Button>
-        </span>
-      )}
-    </div>
+    <Input
+      className="w-48"
+      maxLength={40}
+      value={shown}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={() => {
+        const v = shown.trim();
+        if (v && v !== value) onSave(v);
+        setDraft(null);
+      }}
+    />
   );
 }
 const IDLE = [5, 15, 60, 0] as const;
@@ -167,11 +133,10 @@ export function VoiceCard() {
           />
           {t("voice.wakeOn")}
         </label>
-        {/* not a <label>: it holds several controls (each phrase's ×, the add box) */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <label className="flex flex-wrap items-center gap-1.5">
           {t("voice.wakePhrase")}
           <WakePhrase value={values["voice.wake_phrase"] || "Hey"} onSave={(v) => save({ "voice.wake_phrase": v })} />
-        </div>
+        </label>
         <span className="text-mute wrap-anywhere">
           {values["voice.mic_mode"] === "always" ? t("voice.wakeHandsFree") : t("voice.wakeHint")}
         </span>

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { WakeListener, greeting, wakeMatch, wakeMatchAny, wakePhrases } from "@/components/voice/WakeListener";
+import { WakeListener, greeting, wakeMatch } from "@/components/voice/WakeListener";
 import i18n from "@/i18n";
 import { useUi } from "@/stores/ui";
 import { type MicOptions, useVoice } from "@/stores/voice";
@@ -14,14 +14,6 @@ describe("wake phrase", () => {
   it("matches the phrase at the start, also when Hey comes out in Thai or Lao", () => {
     for (const said of ["Hey", "hey!", "Hey, what's up", "เฮ้", "เฮ้ ช่วยหน่อย", "ເຮ້", "ເຮ້ ສະບາຍດີ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     for (const said of ["hello", "they said", "okay hey", ""]) expect(wakeMatch(said, "Hey"), said).toBe(false);
-  });
-
-  it("several wake phrases, separated by commas: any of them wakes it", () => {
-    expect(wakePhrases("Hello, ສະບາຍດີ ,  ")).toEqual(["Hello", "ສະບາຍດີ"]);
-    expect(wakePhrases("")).toEqual(["Hey"]);
-    expect(wakeMatchAny("ສະບາຍດີ ເຈົ້າ", "Hello, ສະບາຍດີ")).toBe(true);
-    expect(wakeMatchAny("hello there", "Hello, ສະບາຍດີ")).toBe(true);
-    expect(wakeMatchAny("good morning", "Hello, ສະບາຍດີ")).toBe(false);
     // the speech model often writes a short "hey" as "Hi"
     for (const said of ["Hi.", "ไฮ", "ໄຮ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     expect(wakeMatch("Hey Studio, open", "Hey Studio")).toBe(true);
