@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ATTACH_ACCEPT, type AttachmentInfo, attachmentUrl, deleteAttachment, uploadAttachment } from "@/api/attachments";
 import { errorMessage } from "@/api/client";
+import { PictureViewer } from "@/components/chat/Pictures";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/input";
@@ -256,17 +257,19 @@ export function PendingChips({
   );
 }
 
-/** Files on a sent message: image thumbnails, document chips (both open the stored file). */
+/** Files on a sent message: image thumbnails (open in the app's viewer, like a generated
+ * picture), document chips (download the stored file). */
 export function MessageAttachments({ items }: { items: AttachmentInfo[] }) {
   const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState<AttachmentInfo | null>(null);
   if (!items.length) return null;
   return (
     <div className="mb-1.5 flex flex-wrap gap-1.5" aria-label={t("attach.onMessage")}>
       {items.map((a) =>
         a.kind === "image" ? (
-          <a key={a.id} href={attachmentUrl(a.id)} target="_blank" rel="noopener noreferrer" title={a.filename}>
+          <button key={a.id} type="button" title={a.filename} aria-label={t("pictures.open")} onClick={() => setOpen(a)}>
             <img src={attachmentUrl(a.id)} alt={a.filename} className="max-h-40 max-w-60 rounded-md border border-line object-contain" />
-          </a>
+          </button>
         ) : (
           <a
             key={a.id}
@@ -280,6 +283,7 @@ export function MessageAttachments({ items }: { items: AttachmentInfo[] }) {
           </a>
         ),
       )}
+      {open && <PictureViewer pic={open} alt={open.filename} editing={false} onClose={() => setOpen(null)} />}
     </div>
   );
 }

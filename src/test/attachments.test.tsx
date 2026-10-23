@@ -66,6 +66,15 @@ describe("composer attachments", () => {
     expect(screen.getByAltText("cat.png")).toHaveAttribute("src", "/api/attachments/i1");
     expect(screen.getByText("plan.pdf").closest("a")).toHaveAttribute("download", "plan.pdf");
   });
+
+  it("an image opens in the app's viewer, not as a bare file in a new tab", () => {
+    render(<MessageAttachments items={[{ id: "i1", kind: "image", filename: "cat.png", mime: "image/png", size: 2048, text_chars: 0, message_id: "m" }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open the picture" }));
+    const viewer = screen.getByRole("dialog");
+    expect(viewer.querySelector("img")).toHaveAttribute("src", "/api/attachments/i1");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
 });
 
 describe("paste into the composer", () => {
