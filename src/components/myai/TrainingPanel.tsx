@@ -32,7 +32,7 @@ import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
-import { CompareRuns, ForgettingCheck, MethodPicker, QuantPicker, RunDetails, SuggestedSettings } from "@/components/myai/TrainingExtras";
+import { CompareRuns, ForgettingCheck, GeneralMixPicker, MethodPicker, QuantPicker, RunDetails, SuggestedSettings } from "@/components/myai/TrainingExtras";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 const section = "grid gap-2 rounded-md border border-line p-2.5";
@@ -205,6 +205,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
           <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
           <QuantPicker form={form} onChange={setForm} />
+          <GeneralMixPicker ai={ai} form={form} onChange={setForm} />
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
             {t("myai.job.unload")}

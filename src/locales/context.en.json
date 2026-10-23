@@ -2374,6 +2374,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.BAD_MIX": {
+    "where": "Error from the prepare step: bad mix share",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.BENCH_BUSY": {
     "where": "Readiness test error",
     "element": "message",
@@ -2676,6 +2681,26 @@
   },
   "errors.FORGET_NOT_DEPLOYED": {
     "where": "Error: forgetting check on a run that was not registered",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERAL_MIX_BUSY": {
+    "where": "Error: a general answers job already runs",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERAL_MIX_EMPTY": {
+    "where": "Error: the general answers job got no answers",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERAL_MIX_FAILED": {
+    "where": "Error: the general answers job failed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.GENERAL_MIX_MISSING": {
+    "where": "Error: a run asked for a general mix but none was made",
     "element": "error",
     "maxLength": 240
   },
@@ -9643,6 +9668,61 @@
     "where": "Prompt breakdown under an answer: the example bank's examples used",
     "element": "label",
     "maxLength": 61
+  },
+  "train16.mix": {
+    "where": "Training form: share of general replay answers added to the training data",
+    "element": "label",
+    "maxLength": 34
+  },
+  "train16.mixBuild": {
+    "where": "General answers box: start button",
+    "element": "button",
+    "maxLength": 32
+  },
+  "train16.mixBuildHint": {
+    "where": "Inside the general answers box: which model to pick",
+    "element": "hint",
+    "maxLength": 236
+  },
+  "train16.mixHint": {
+    "where": "Help text under the general data mix picker",
+    "element": "hint",
+    "maxLength": 359
+  },
+  "train16.mixModel": {
+    "where": "General answers box: model picker placeholder",
+    "element": "option",
+    "maxLength": 20
+  },
+  "train16.mixNoAnswers": {
+    "where": "Training form: no general answers made yet, expandable",
+    "element": "summary",
+    "maxLength": 63
+  },
+  "train16.mixNone": {
+    "where": "Training form, general data mix option: no mix",
+    "element": "option",
+    "maxLength": 20
+  },
+  "train16.mixProgress": {
+    "where": "General answers box: progress",
+    "element": "status",
+    "maxLength": 50
+  },
+  "train16.mixReady": {
+    "where": "Training form: the general answers already made, expandable to remake them",
+    "element": "summary",
+    "maxLength": 77
+  },
+  "train16.mixRebuild": {
+    "where": "General answers box: remake button when answers exist",
+    "element": "button",
+    "maxLength": 24
+  },
+  "train16.mixShare": {
+    "where": "Training form, general data mix option: 10% or 20%",
+    "element": "option",
+    "maxLength": 53
   },
   "train16.nearDuplicates": {
     "where": "Run list: near-duplicates between train and test (they make the test look better)",

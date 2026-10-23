@@ -10,6 +10,8 @@ import {
   type TrainCheck,
   type TrainRun,
   useDpoPairs,
+  useGeneralMix,
+  useGeneralMixActions,
   useForgettingCheck,
   useForgettingReport,
   useSaveRunNote,
@@ -87,6 +89,80 @@ export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f:
       </Select>
       <span className="w-full text-mute wrap-anywhere">{t("train16.quantHint")}</span>
     </label>
+  );
+}
+
+const MIX_SHARES = [0, 0.1, 0.2] as const;
+
+/** Phase 16: general answers mixed into the train split so the model keeps what it could do. */
+export function GeneralMixPicker({ ai, form, onChange }: { ai: MyAI; form: TrainBody; onChange: (f: TrainBody) => void }) {
+  const { t } = useTranslation();
+  const sft = (form.method ?? "sft") === "sft";
+  const status = useGeneralMix(ai.id, sft).data;
+  const actions = useGeneralMixActions(ai.id);
+  const [provider, setProvider] = useState<ProviderName>("lmstudio");
+  const [model, setModel] = useState("");
+  const listed = useModels(provider).data;
+  const models = Array.isArray(listed) ? listed : [];
+  if (!sft) return null;
+  const job = status?.job;
+  const running = job?.state === "running";
+  const ready = (status?.rows ?? 0) > 0;
+  return (
+    <div className="grid gap-1.5">
+      <label className="flex flex-wrap items-center gap-2">
+        {t("train16.mix")}
+        <Select
+          value={String(form.general_mix ?? 0)}
+          onChange={(e) => onChange({ ...form, general_mix: Number(e.target.value) as NonNullable<TrainBody["general_mix"]> })}
+        >
+          {MIX_SHARES.map((s) => (
+            <option key={s} value={s} disabled={s > 0 && !ready}>
+              {s === 0 ? t("train16.mixNone") : t("train16.mixShare", { percent: s * 100 })}
+            </option>
+          ))}
+        </Select>
+        <span className="w-full text-mute wrap-anywhere">{t("train16.mixHint")}</span>
+      </label>
+      <details>
+        <summary className="cursor-pointer text-mute">
+          {ready ? t("train16.mixReady", { count: status?.rows ?? 0, model: status?.model ?? "" }) : t("train16.mixNoAnswers")}
+        </summary>
+        <div className="mt-1 grid gap-1.5">
+          <span className="text-mute wrap-anywhere">{t("train16.mixBuildHint", { count: status?.prompts ?? 0 })}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <Select value={provider} onChange={(e) => (setProvider(e.target.value as ProviderName), setModel(""))}>
+              <option value="lmstudio">LM Studio</option>
+              <option value="ollama">Ollama</option>
+            </Select>
+            <Select className="max-w-64" value={model} onChange={(e) => setModel(e.target.value)} aria-label={t("train16.mixModel")}>
+              <option value="">{t("train16.mixModel")}</option>
+              {models.map((m) => (
+                <option key={m.name} value={m.name}>
+                  {m.name}
+                </option>
+              ))}
+            </Select>
+            {running ? (
+              <Button size="sm" variant="ghost" onClick={() => actions.cancel.mutate()}>
+                {t("common.cancel")}
+              </Button>
+            ) : (
+              <Button size="sm" disabled={!model || actions.build.isPending} onClick={() => actions.build.mutate({ provider, model })}>
+                {ready ? t("train16.mixRebuild") : t("train16.mixBuild")}
+              </Button>
+            )}
+          </div>
+          {running && job && (
+            <span role="status" className="text-mute">
+              {t("train16.mixProgress", { done: job.done, total: job.total })}
+            </span>
+          )}
+          {job?.state === "failed" && job.error && <p className="text-rec wrap-anywhere">{t(`errors.${job.error}`, { model: job.model })}</p>}
+          {actions.build.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.build.error)}</p>}
+        </div>
+      </details>
+    </div>
   );
 }
 

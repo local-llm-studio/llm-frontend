@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { MyAI, TrainBody, TrainRun } from "@/api/myai";
 import { GenerateData } from "@/components/myai/GenerateData";
-import { CompareRuns, MethodPicker, QuantPicker, SuggestedSettings } from "@/components/myai/TrainingExtras";
+import { CompareRuns, GeneralMixPicker, MethodPicker, QuantPicker, SuggestedSettings } from "@/components/myai/TrainingExtras";
 import i18n from "@/i18n";
 
 beforeAll(async () => {
@@ -57,6 +57,28 @@ describe("training (Phase 15)", () => {
     expect(screen.getByRole("option", { name: /Q8_0: about 1.8× the size/ })).toBeInTheDocument();
     fireEvent.change(select, { target: { value: "q8_0" } });
     expect(formNow()).toMatchObject({ quant: "q8_0" });
+  });
+
+  it("general data can be mixed in only after the base model answered the general questions", async () => {
+    const calls = stub({
+      "/api/myai/a1/general-mix": { rows: 0, prompts: 40, model: null, job: null },
+      "/api/providers/lmstudio/models": [{ name: "qwen3-4b" }],
+    });
+    wrap(<Form initial={base} show={(f, set) => <GeneralMixPicker ai={ai} form={f} onChange={set} />} />);
+    expect(await screen.findByText("No general answers yet: make them first")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "10% of the training data" })).toBeDisabled();
+    await screen.findByRole("option", { name: "qwen3-4b" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Base model" }), { target: { value: "qwen3-4b" } });
+    fireEvent.click(screen.getByRole("button", { name: "Make general answers" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "POST" && c.url === "/api/myai/a1/general-mix")).toBe(true));
+  });
+
+  it("the mix share goes into the form when answers are ready", async () => {
+    stub({ "/api/myai/a1/general-mix": { rows: 40, prompts: 40, model: "lmstudio:qwen3-4b", job: null } });
+    wrap(<Form initial={base} show={(f, set) => <GeneralMixPicker ai={ai} form={f} onChange={set} />} />);
+    expect(await screen.findByText("40 general answers ready (from lmstudio:qwen3-4b)")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", { name: /General data mixed in/ }), { target: { value: "0.2" } });
+    expect(formNow()).toMatchObject({ general_mix: 0.2 });
   });
 
   it("suggested settings fill the form", () => {

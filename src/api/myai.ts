@@ -330,6 +330,8 @@ export interface TrainBody {
   learning_rate?: number;
   /** Phase 16: the GGUF quantization of the exported model */
   quant?: "q4_k_m" | "q5_k_m" | "q8_0" | "f16";
+  /** Phase 16: share of general "replay" answers added to the train split (SFT only) */
+  general_mix?: 0 | 0.1 | 0.2;
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
@@ -498,6 +500,39 @@ export function useDrafts(id: string) {
     queryFn: () => api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts`),
     refetchInterval: (q) => (q.state.data?.job?.state === "running" ? 1500 : false),
   });
+}
+
+export interface GeneralMixStatus {
+  rows: number;
+  prompts: number;
+  model: string | null;
+  job: { model: string; total: number; done: number; state: "running" | "done" | "failed" | "cancelled"; error: string | null } | null;
+}
+
+/** Phase 16: the general answers (the base model's own) a run can mix in against forgetting. */
+export function useGeneralMix(id: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "general-mix"],
+    queryFn: () => api<GeneralMixStatus>(`/api/myai/${id}/general-mix`),
+    enabled,
+    refetchInterval: (q) => (q.state.data?.job?.state === "running" ? 1500 : false),
+  });
+}
+
+export function useGeneralMixActions(id: string) {
+  const qc = useQueryClient();
+  const set = (d: GeneralMixStatus) => qc.setQueryData([...KEY, id, "general-mix"], d);
+  return {
+    build: useMutation({
+      mutationFn: (body: { provider: string; model: string }) =>
+        api<GeneralMixStatus>(`/api/myai/${id}/general-mix`, { method: "POST", body: JSON.stringify(body) }),
+      onSuccess: set,
+    }),
+    cancel: useMutation({
+      mutationFn: () => api<GeneralMixStatus>(`/api/myai/${id}/general-mix/cancel`, { method: "POST" }),
+      onSuccess: set,
+    }),
+  };
 }
 
 export function useDraftActions(id: string) {
