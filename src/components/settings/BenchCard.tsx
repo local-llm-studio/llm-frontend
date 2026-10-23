@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type BenchRun, useBench, useCancelBench, useStartBench } from "@/api/agent";
+import { type BenchRun, useBench, useCancelBench, useDeleteBench, useStartBench } from "@/api/agent";
 import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
 import type { ProviderName } from "@/api/types";
@@ -39,7 +39,7 @@ export function BenchCard() {
           {t("bench.model")}
           <Select value={model} onChange={(e) => setModel(e.target.value)}>
             <option value="">{t("bench.pickModel")}</option>
-            {(models.data ?? []).map((m) => (
+            {(Array.isArray(models.data) ? models.data : []).map((m) => (
               <option key={m.name} value={m.name}>
                 {m.name}
               </option>
@@ -84,6 +84,7 @@ export function isReady(run: BenchRun, ratio: number): boolean {
 function RunRow({ run, ratio, when }: { run: BenchRun; ratio: number; when: string }) {
   const { t } = useTranslation();
   const ready = isReady(run, ratio);
+  const remove = useDeleteBench();
   return (
     <li className="rounded-md border border-line">
       <details>
@@ -97,6 +98,20 @@ function RunRow({ run, ratio, when }: { run: BenchRun; ratio: number; when: stri
             <Pill>{t(`bench.status.${run.status}`)}</Pill>
           )}
           <span className="text-mute">{when}</span>
+          {run.status !== "running" && (
+            <Button
+              size="sm"
+              variant="danger"
+              className="ms-auto"
+              disabled={remove.isPending}
+              onClick={(e) => {
+                e.preventDefault(); // a click on the summary would open the details too
+                remove.mutate(run.id);
+              }}
+            >
+              {t("bench.delete")}
+            </Button>
+          )}
         </summary>
         <div className="grid gap-1 border-t border-line px-2.5 py-2 text-xs">
           {run.error && <p className="text-rec wrap-anywhere">{errorText(t, run.error.code, run.error.params)}</p>}

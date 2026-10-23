@@ -48,6 +48,29 @@ describe("readiness test card", () => {
     await waitFor(() => expect(calls.find((c) => c.body && c.url === "/api/agent/bench")?.body).toEqual({ provider: "lmstudio", model: "qwen3-8b" }));
   });
 
+  it("a finished test can be deleted; a running one has no Delete", async () => {
+    const calls: { url: string; method: string }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, method: init?.method ?? "GET" });
+        const json = (d: unknown) => new Response(JSON.stringify(d));
+        if (url === "/api/agent/bench") return json({ runs: [run({}), run({ id: "r2", status: "running" })], progress: null, ready_ratio: 0.8, tasks: [] });
+        return json({ deleted: "r1" });
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <BenchCard />
+      </QueryClientProvider>,
+    );
+    const history = await screen.findByRole("list", { name: "Earlier tests" });
+    const [first, second] = within(history).getAllByRole("listitem");
+    expect(within(second).queryByRole("button", { name: "Delete" })).toBeNull();
+    fireEvent.click(within(first).getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(calls).toContainEqual({ url: "/api/agent/bench/r1", method: "DELETE" }));
+  });
+
   it("ready needs a finished run at or above the ratio", () => {
     expect(isReady(run({}) as never, 0.8)).toBe(true); // 17/20 = 0.85
     expect(isReady(run({ passed: 16 }) as never, 0.8)).toBe(true); // exactly 0.8

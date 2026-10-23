@@ -233,6 +233,14 @@ export function useCancelBench() {
   });
 }
 
+export function useDeleteBench() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api<{ deleted: string }>(`/api/agent/bench/${id}`, { method: "DELETE" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["agent-bench"] }),
+  });
+}
+
 /** Put back what a finished file change did (a user action; refused if the file changed since). */
 export function useUndoCall() {
   const qc = useQueryClient();
