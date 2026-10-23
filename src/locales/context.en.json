@@ -7879,14 +7879,14 @@
     "element": "menuitem",
     "maxLength": 28
   },
-  "projects.adding": {
-    "where": "Create project dialog: the Create button while the folder's files are uploaded",
-    "element": "status",
-    "maxLength": 52
-  },
   "projects.all": {
     "where": "Project view: back link to the list of projects",
     "element": "link",
+    "maxLength": 20
+  },
+  "projects.browse": {
+    "where": "Create project dialog (desktop app): open the folder picker",
+    "element": "button",
     "maxLength": 20
   },
   "projects.chats": {
@@ -7909,10 +7909,20 @@
     "element": "label",
     "maxLength": 95
   },
-  "projects.folderPicked": {
-    "where": "Create project dialog: what the chosen folder adds (types Knowledge cannot read, or over 200 files, are skipped)",
-    "element": "status",
-    "maxLength": 240
+  "projects.folderHint": {
+    "where": "Create project dialog: what linking a folder does",
+    "element": "hint",
+    "maxLength": 319
+  },
+  "projects.folderLabel": {
+    "where": "Create project dialog: the folder the project works in (path box)",
+    "element": "label",
+    "maxLength": 80
+  },
+  "projects.folderPlaceholder": {
+    "where": "Create project dialog: placeholder of the folder path",
+    "element": "placeholder",
+    "maxLength": 80
   },
   "projects.goalHint": {
     "where": "Create project dialog: hint under the goal field",
@@ -7978,16 +7988,6 @@
     "where": "Chat list row that opens the Projects page, and that page's title",
     "element": "title",
     "maxLength": 40
-  },
-  "projects.useFolder": {
-    "where": "Create project dialog: button that picks a folder on this PC; its files become the project's documents",
-    "element": "button",
-    "maxLength": 20
-  },
-  "projects.useFolderHint": {
-    "where": "Create project dialog: explanation under Use a folder",
-    "element": "description",
-    "maxLength": 236
   },
   "projects.whatLabel": {
     "where": "Create project dialog: label of the name field",

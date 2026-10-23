@@ -2536,10 +2536,10 @@
     "goalLabel": "What are you trying to achieve?",
     "goalPlaceholder": "Describe your project, goals, subject, how the AI should answer…",
     "goalHint": "Every chat in the project follows this (you can change it later in Project settings).",
-    "useFolder": "Use a folder",
-    "useFolderHint": "Optional: the files of a folder on this PC (PDF, Word, Excel, PowerPoint, text) are copied into this project only, and its chats search them. They are not added to the Documents page, and they are deleted with the project.",
-    "folderPicked": "{{folder}}: {{count}} files will be added ({{skipped}} other files are skipped).",
-    "adding": "Adding files {{done}}/{{total}}…"
+    "folderLabel": "Folder on this PC",
+    "folderPlaceholder": "Optional, e.g. E:\\Work\\my-app",
+    "browse": "Choose…",
+    "folderHint": "The project works in this folder: with Agent mode on, its chats can read, search and list everything in it, and change or add files when you approve. Nothing is copied, and other chats do not get it."
   },
   "skills": {
     "intro": "A skill is a set of instructions for one kind of task. When a message fits a skill, the AI follows it. Type /name at the start of a message to use a skill yourself. Skills are text only: nothing in them runs.",

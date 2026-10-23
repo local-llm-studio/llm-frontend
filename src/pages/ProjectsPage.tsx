@@ -1,12 +1,11 @@
 // Projects (like Claude's): every chat folder as a card. A project keeps its own instructions and
 // documents (Phase 11 item 86); opening one lists its chats and starts new chats inside it.
 import { ArrowLeft, FolderCog, FolderOpen, FolderPlus, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
-import { type ChatFolder, useCreateFolder, useFolders, useUpdateProject } from "@/api/folders";
-import { DOCUMENT_ACCEPT, uploadDocument, useKnowledgeStatus } from "@/api/knowledge";
+import { type ChatFolder, useCreateFolder, useDeleteFolder, useFolders, useUpdateProject } from "@/api/folders";
 import { ProjectDialog } from "@/components/shell/ProjectDialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -15,7 +14,7 @@ import { formatListDate } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 import { useQueryClient } from "@tanstack/react-query";
 
-export const isProject = (f: ChatFolder) => !!f.instructions || f.document_ids != null;
+export const isProject = (f: ChatFolder) => !!f.instructions || f.document_ids != null || !!f.root_path;
 
 export function ProjectsPage() {
   const { t } = useTranslation();
@@ -96,61 +95,36 @@ export function ProjectsPage() {
   );
 }
 
-const MAX_FOLDER_FILES = 200;
-
-/** Files of a chosen folder that Knowledge can read (by extension), at most MAX_FOLDER_FILES. */
-export function readableFiles(files: File[]): { use: File[]; skipped: number } {
-  // a whole folder adds documents only: its photos would each need OCR
-  const ok = new Set(DOCUMENT_ACCEPT.split(","));
-  const readable = files.filter((f) => ok.has(f.name.slice(f.name.lastIndexOf(".")).toLowerCase()));
-  const use = readable.slice(0, MAX_FOLDER_FILES);
-  return { use, skipped: files.length - use.length };
-}
-
 /** "Create a project" (like Claude): a name, what it is for (the project's instructions), and
- * optionally a folder on this PC whose files become the project's documents. The browser reads
- * the chosen files and they are copied into Knowledge; the app never reads paths on its own. */
+ * optionally a folder on this PC that the project works in: its chats can read, search and (with
+ * your OK) change everything in it, with Agent mode on (threat model T-20). Nothing is copied. */
 function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {
   const { t } = useTranslation();
   const create = useCreateFolder();
   const update = useUpdateProject();
-  const knowledge = useKnowledgeStatus().data;
-  const folderInput = useRef<HTMLInputElement>(null);
+  const remove = useDeleteFolder();
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
-  const [picked, setPicked] = useState<{ folder: string; use: File[]; skipped: number } | null>(null);
-  const [step, setStep] = useState<{ done: number; total: number } | null>(null);
+  const [root, setRoot] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const knowledgeWhy = !knowledge
-    ? null
-    : !knowledge.installed
-      ? t("knowledge.switchNotInstalled")
-      : !knowledge.embed_model
-        ? t("knowledge.chooseModelFirst")
-        : null;
-  const busy = create.isPending || update.isPending || step !== null;
+  const busy = create.isPending || update.isPending;
+  const pick = window.desktop?.pickFolder;
 
   const submit = async () => {
     if (!name.trim() || busy) return;
     setError(null);
+    const folder = await create.mutateAsync(name.trim()).catch((e) => (setError(errorMessage(t, e)), null));
+    if (!folder) return;
     try {
-      const folder = await create.mutateAsync(name.trim());
-      const ids: string[] = [];
-      if (picked?.use.length) {
-        setStep({ done: 0, total: picked.use.length });
-        for (const [i, file] of picked.use.entries()) {
-          ids.push((await uploadDocument(file, folder.id)).id); // the project's own, not on the Documents page
-          setStep({ done: i + 1, total: picked.use.length });
-        }
-      }
-      if (goal.trim() || ids.length) {
-        await update.mutateAsync({ id: folder.id, instructions: goal.trim(), ...(ids.length ? { document_ids: ids } : { all_documents: true }) });
+      if (goal.trim() || root.trim()) {
+        await update.mutateAsync({ id: folder.id, instructions: goal.trim(), all_documents: true, ...(root.trim() ? { root_path: root.trim() } : {}) });
       }
       onCreated(folder.id);
       onClose();
     } catch (e) {
+      // the folder was refused (not on this PC, a drive root, protected): no half-made project
+      remove.mutate(folder.id);
       setError(errorMessage(t, e));
-      setStep(null);
     }
   };
 
@@ -165,7 +139,7 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
               {t("common.cancel")}
             </Button>
             <Button variant="primary" disabled={!name.trim() || busy} onClick={() => void submit()}>
-              {step ? t("projects.adding", step) : t("projects.create")}
+              {t("projects.create")}
             </Button>
           </>
         }
@@ -186,33 +160,27 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
             <Textarea rows={4} placeholder={t("projects.goalPlaceholder")} maxLength={8000} value={goal} onChange={(e) => setGoal(e.target.value)} />
             <span className="text-mute wrap-anywhere">{t("projects.goalHint")}</span>
           </label>
-          <div className="grid justify-items-start gap-1">
-            <Button type="button" disabled={!!knowledgeWhy || busy} title={knowledgeWhy ?? undefined} onClick={() => folderInput.current?.click()}>
-              <FolderPlus aria-hidden className="size-4" />
-              {t("projects.useFolder")}
-            </Button>
-            <input
-              ref={folderInput}
-              type="file"
-              multiple
-              className="hidden"
-              aria-label={t("projects.useFolder")}
-              // the browser's folder picker: it lists the files, the app only gets their content
-              {...{ webkitdirectory: "", directory: "" }}
-              onChange={(e) => {
-                const files = Array.from(e.target.files ?? []);
-                e.target.value = "";
-                if (!files.length) return;
-                const top = (files[0].webkitRelativePath || files[0].name).split("/")[0];
-                setPicked({ folder: top, ...readableFiles(files) });
-              }}
-            />
-            <span className="text-mute wrap-anywhere">
-              {knowledgeWhy ??
-                (picked
-                  ? t("projects.folderPicked", { folder: picked.folder, count: picked.use.length, skipped: picked.skipped })
-                  : t("projects.useFolderHint"))}
-            </span>
+          <div className="grid gap-1">
+            <label htmlFor="project-root" className="text-[13px] font-semibold">
+              {t("projects.folderLabel")}
+            </label>
+            <div className="flex gap-1.5">
+              <Input
+                id="project-root"
+                className="min-w-0 flex-1 font-mono"
+                placeholder={t("projects.folderPlaceholder")}
+                maxLength={500}
+                value={root}
+                onChange={(e) => setRoot(e.target.value)}
+              />
+              {pick && (
+                <Button type="button" disabled={busy} onClick={() => void pick().then((path) => path && setRoot(path))}>
+                  <FolderPlus aria-hidden className="size-4" />
+                  {t("projects.browse")}
+                </Button>
+              )}
+            </div>
+            <span className="text-mute wrap-anywhere">{t("projects.folderHint")}</span>
           </div>
           {error && (
             <p role="alert" className="text-rec wrap-anywhere">
