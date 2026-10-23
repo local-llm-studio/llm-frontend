@@ -2909,26 +2909,6 @@
     "laoChanged_one": "Lao spelling unified in {{count}} spot",
     "laoChanged_other": "Lao spelling unified in {{count}} spots"
   },
-  "newPc": {
-    "title": "New PC check",
-    "intro": "Checks this PC, then trains {{model}} for {{steps}} steps on this AI's data, exports it and registers it, so you know every step works here. It uses the graphics card for a few minutes. The test run is labelled; delete it afterwards in the runs list.",
-    "steps": {
-      "check": "Check this PC",
-      "train": "Test training",
-      "export": "Export GGUF",
-      "register": "Register"
-    },
-    "marks": {
-      "todo": "not yet",
-      "running": "running",
-      "ok": "works",
-      "failed": "failed"
-    },
-    "start": "Run the check",
-    "notReady": "This PC is not ready to train:",
-    "allGood": "Every step works on this PC. You can delete the test run {{run}}.",
-    "runNote": "New PC check: a 10-step test run, not a real model. Safe to delete."
-  },
   "cer": {
     "title": "How well a speech model hears this voice (CER)",
     "intro_one": "The chosen speech model transcribes the {{count}} accepted take, and the result is compared with its exact text: the character error rate (CER), lower is better. Spaces, punctuation and the two Lao spellings are not counted as errors. Everything runs on this PC.",
