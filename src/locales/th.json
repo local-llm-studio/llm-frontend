@@ -476,11 +476,7 @@
     "deviceHint": "สำหรับการฟัง (Whisper, BuzzASR) และตัวสร้างเสียง (OmniVoice, SE-Bridge) CPU ทำให้หน่วยความจำการ์ดจอว่างไว้ให้โมเดลแชต แต่ช้ากว่า GPU จะถูกลองแม้ดูเหมือนเต็ม ถ้าไม่สำเร็จจะใช้ CPU โมเดลลาว (BuzzASR) ต้องใช้ PyTorch ที่รองรับ GPU ด้วย",
     "wakeAdd": "เพิ่ม",
     "wakeAddPlaceholder": "คำปลุกอื่น",
-    "wakeRemove": "ลบ {{phrase}}",
-    "closePhrases": "คำปิด",
-    "closePhrasesHint": "พูดแค่คำใดคำหนึ่งในนี้ จะจบการคุยด้วยเสียงพร้อมคำลา ไม่มีอะไรถูกส่งไป AI มีในตัวแล้ว: bye, goodbye, stop, ລາກ່ອນ, ພໍແລ້ວ, ປິດ, ลาก่อน, พอแล้ว และอื่น ๆ เพิ่มคำของคุณเองได้ที่นี่ (สูงสุด 10)",
-    "wakeAddLabel": "เพิ่มคำปลุก",
-    "closeAddLabel": "เพิ่มคำปิด"
+    "wakeRemove": "ลบ {{phrase}}"
   },
   "dataFolder": {
     "change": "เปลี่ยนโฟลเดอร์",

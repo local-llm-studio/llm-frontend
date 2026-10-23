@@ -481,11 +481,7 @@
     "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support.",
     "wakeAdd": "Add",
     "wakeAddPlaceholder": "Another phrase",
-    "wakeRemove": "Remove {{phrase}}",
-    "closePhrases": "Close phrases",
-    "closePhrasesHint": "Saying only one of these ends the voice conversation with a goodbye; nothing is sent to the AI. Built in already: bye, goodbye, stop, ລາກ່ອນ, ພໍແລ້ວ, ປິດ, ลาก่อน, พอแล้ว and others. Add your own here (up to 10).",
-    "wakeAddLabel": "Add a wake phrase",
-    "closeAddLabel": "Add a close phrase"
+    "wakeRemove": "Remove {{phrase}}"
   },
   "dataFolder": {
     "change": "Change folder",

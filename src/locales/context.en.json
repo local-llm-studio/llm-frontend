@@ -10884,21 +10884,6 @@
     "element": "label",
     "maxLength": 53
   },
-  "voice.closeAddLabel": {
-    "where": "Voice settings: accessible name of the box and button that add a close phrase",
-    "element": "label",
-    "maxLength": 80
-  },
-  "voice.closePhrases": {
-    "where": "Voice settings: the user's own phrases that end a voice conversation",
-    "element": "label",
-    "maxLength": 21
-  },
-  "voice.closePhrasesHint": {
-    "where": "Voice settings: hint under the close phrases",
-    "element": "hint",
-    "maxLength": 338
-  },
   "voice.cpu": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
@@ -12573,11 +12558,6 @@
     "where": "Voice settings: add another wake phrase",
     "element": "button",
     "maxLength": 20
-  },
-  "voice.wakeAddLabel": {
-    "where": "Voice settings: accessible name of the box and button that add a wake phrase",
-    "element": "label",
-    "maxLength": 80
   },
   "voice.wakeAddPlaceholder": {
     "where": "Voice settings: box to type another wake phrase (up to 5)",

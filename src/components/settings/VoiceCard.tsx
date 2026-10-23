@@ -10,31 +10,20 @@ import { Input, Select } from "@/components/ui/input";
 import { ModelDownload } from "@/components/voice/ModelDownload";
 import { wakePhrases } from "@/components/voice/WakeListener";
 import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
-import { ownPhrases } from "@/lib/closePhrase";
 import { formatNumber } from "@/lib/format";
 
 const SIZES = ["small", "medium", "large-v3", "lao-buzzasr"] as const;
 
-/** Phrases as chips: add one (Enter or the button), remove one with its ×. Saved as a comma list.
- * `min`: how many must stay (the wake phrase needs one; close phrases may all go). */
-function PhraseList({
-  phrases,
-  max,
-  min,
-  addLabel,
-  onSave,
-}: {
-  phrases: string[];
-  max: number;
-  min: number;
-  addLabel: string;
-  onSave: (v: string) => void;
-}) {
+const MAX_PHRASES = 5;
+
+/** The wake phrases as chips: add one (Enter or the button), remove one with its ×; at least one stays. */
+function WakePhrase({ value, onSave }: { value: string; onSave: (v: string) => void }) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState("");
+  const phrases = wakePhrases(value);
   const add = () => {
     const p = draft.replace(/,/g, " ").trim();
-    if (!p || phrases.some((x) => x.toLowerCase() === p.toLowerCase()) || phrases.length >= max) return;
+    if (!p || phrases.some((x) => x.toLowerCase() === p.toLowerCase()) || phrases.length >= MAX_PHRASES) return;
     onSave([...phrases, p].join(", "));
     setDraft("");
   };
@@ -43,7 +32,7 @@ function PhraseList({
       {phrases.map((p) => (
         <span key={p} className="inline-flex items-center gap-1 rounded-full border border-line bg-panel py-0.5 ps-2.5 pe-1">
           {p}
-          {phrases.length > min && (
+          {phrases.length > 1 && (
             <button
               type="button"
               aria-label={t("voice.wakeRemove", { phrase: p })}
@@ -55,18 +44,18 @@ function PhraseList({
           )}
         </span>
       ))}
-      {phrases.length < max && (
+      {phrases.length < MAX_PHRASES && (
         <span className="flex items-center gap-1">
           <Input
             className="w-36"
             maxLength={40}
             value={draft}
-            aria-label={addLabel}
+            aria-label={t("voice.wakeAdd")}
             placeholder={t("voice.wakeAddPlaceholder")}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())}
           />
-          <Button size="sm" aria-label={addLabel} disabled={!draft.trim()} onClick={add}>
+          <Button size="sm" disabled={!draft.trim()} onClick={add}>
             {t("voice.wakeAdd")}
           </Button>
         </span>
@@ -181,13 +170,8 @@ export function VoiceCard() {
         {/* not a <label>: it holds several controls (each phrase's ×, the add box) */}
         <div className="flex flex-wrap items-center gap-1.5">
           {t("voice.wakePhrase")}
-          <PhraseList phrases={wakePhrases(values["voice.wake_phrase"])} max={5} min={1} addLabel={t("voice.wakeAddLabel")} onSave={(v) => save({ "voice.wake_phrase": v })} />
+          <WakePhrase value={values["voice.wake_phrase"] || "Hey"} onSave={(v) => save({ "voice.wake_phrase": v })} />
         </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {t("voice.closePhrases")}
-          <PhraseList phrases={ownPhrases(values["voice.close_phrases"])} max={10} min={0} addLabel={t("voice.closeAddLabel")} onSave={(v) => save({ "voice.close_phrases": v })} />
-        </div>
-        <span className="text-mute wrap-anywhere">{t("voice.closePhrasesHint")}</span>
         <span className="text-mute wrap-anywhere">
           {values["voice.mic_mode"] === "always" ? t("voice.wakeHandsFree") : t("voice.wakeHint")}
         </span>
