@@ -476,7 +476,11 @@
     "deviceHint": "ສຳລັບການຟັງ (Whisper, BuzzASR) ແລະ ເຄື່ອງສ້າງສຽງ (OmniVoice, SE-Bridge). CPU ເຮັດໃຫ້ໜ່ວຍຄວາມຈຳກາດຈໍວ່າງໃຫ້ໂມເດວແຊັດ ແຕ່ຊ້າກວ່າ. GPU ຈະຖືກລອງເຖິງແມ່ນເບິ່ງຄືເຕັມ; ຖ້າບໍ່ສຳເລັດ ຈະໃຊ້ CPU. ໂມເດວລາວ (BuzzASR) ຕ້ອງການ PyTorch ທີ່ຮອງຮັບ GPU ດ້ວຍ.",
     "wakeAdd": "ເພີ່ມ",
     "wakeAddPlaceholder": "ຄຳປຸກອື່ນ",
-    "wakeRemove": "ລຶບ {{phrase}}"
+    "wakeRemove": "ລຶບ {{phrase}}",
+    "closePhrases": "ຄຳປິດ",
+    "closePhrasesHint": "ເວົ້າພຽງຄຳໃດຄຳໜຶ່ງໃນນີ້ ຈະຈົບການສົນທະນາດ້ວຍສຽງພ້ອມຄຳລາ; ບໍ່ມີຫຍັງຖືກສົ່ງໄປ AI. ມີໃນຕົວແລ້ວ: bye, goodbye, stop, ລາກ່ອນ, ພໍແລ້ວ, ປິດ, ลาก่อน, พอแล้ว ແລະ ອື່ນໆ. ເພີ່ມຄຳຂອງທ່ານເອງໄດ້ທີ່ນີ້ (ສູງສຸດ 10).",
+    "wakeAddLabel": "ເພີ່ມຄຳປຸກ",
+    "closeAddLabel": "ເພີ່ມຄຳປິດ"
   },
   "dataFolder": {
     "change": "ປ່ຽນໂຟນເດີ",

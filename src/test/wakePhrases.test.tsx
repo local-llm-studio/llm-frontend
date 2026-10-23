@@ -25,10 +25,30 @@ describe("wake phrases in Settings", () => {
         <VoiceCard />
       </QueryClientProvider>,
     );
-    fireEvent.change(await screen.findByRole("textbox", { name: "Add" }), { target: { value: "Hey" } });
-    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.change(await screen.findByRole("textbox", { name: "Add a wake phrase" }), { target: { value: "Hey" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add a wake phrase" }));
     await waitFor(() => expect(patches).toContainEqual({ "voice.wake_phrase": "Hello, ສະບາຍດີ, Hey" }));
     fireEvent.click(screen.getByRole("button", { name: "Remove Hello" }));
     await waitFor(() => expect(patches).toContainEqual({ "voice.wake_phrase": "ສະບາຍດີ" }));
+  });
+
+  it("close phrases may all be removed (the built-in ones stay)", async () => {
+    const patches: unknown[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (init?.method === "PATCH") patches.push(JSON.parse(String(init.body)));
+        if (url === "/api/settings") return new Response(JSON.stringify({ values: { "voice.wake_phrase": "Hey", "voice.close_phrases": "ໄປກ່ອນ" } }));
+        return new Response("{}");
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <VoiceCard />
+      </QueryClientProvider>,
+    );
+    expect(screen.queryByRole("button", { name: "Remove Hey" })).toBeNull(); // the only wake phrase stays
+    fireEvent.click(await screen.findByRole("button", { name: "Remove ໄປກ່ອນ" }));
+    await waitFor(() => expect(patches).toContainEqual({ "voice.close_phrases": "" }));
   });
 });

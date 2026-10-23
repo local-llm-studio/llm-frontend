@@ -105,7 +105,7 @@ export function VoiceBubble() {
       sensitivity: values["voice.mic_sensitivity"] ?? "medium",
       onText: (text) => {
         // "bye" (or "ลาก่อน", "ພໍແລ້ວ", …) on its own closes the box
-        if (isClosePhrase(text)) return void sayGoodbyeAndEnd(farewell(values["voice.language"], values["ui.language"]));
+        if (isClosePhrase(text, values["voice.close_phrases"])) return void sayGoodbyeAndEnd(farewell(values["voice.language"], values["ui.language"]));
         const id = useVoice.getState().voiceChatId;
         if (id && !useStream.getState().controller) void useStream.getState().send(id, text, "voice");
       },

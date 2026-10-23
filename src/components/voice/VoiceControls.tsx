@@ -58,7 +58,7 @@ export function MicButton({ onTranscript, className }: { onTranscript: (text: st
       // Hands-free mode always sends; press mode follows "Send after speaking".
       onText: (text) => {
         // in a voice conversation, "bye" (or "ลาก่อน", "ພໍແລ້ວ", …) on its own ends it
-        if (full && isClosePhrase(text)) return void sayGoodbyeAndEnd(farewell(lang, values?.["ui.language"]));
+        if (full && isClosePhrase(text, values?.["voice.close_phrases"])) return void sayGoodbyeAndEnd(farewell(lang, values?.["ui.language"]));
         onTranscript(text, mode === "always" || autoSend);
       },
       isBusy: () => useStream.getState().controller !== null,

@@ -13,6 +13,13 @@ describe("closing a voice conversation by voice", () => {
       expect(isClosePhrase(said), said).toBe(false);
   });
 
+  it("also closes for the user's own phrases, said on their own", () => {
+    expect(isClosePhrase("ໄປກ່ອນເດີ", "ໄປກ່ອນ, see you")).toBe(true); // a polite ending does not count
+    expect(isClosePhrase("See you!", "ໄປກ່ອນ, see you")).toBe(true);
+    expect(isClosePhrase("see you tomorrow at nine", "ໄປກ່ອນ, see you")).toBe(false);
+    expect(isClosePhrase("ໄປກ່ອນ")).toBe(false); // not set: only the built-in ones
+  });
+
   it("says goodbye in the voice language", () => {
     expect(farewell("th", "en")).toBe("ลาก่อน");
     expect(farewell("auto", "lo")).toBe("ລາກ່ອນ");

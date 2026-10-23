@@ -30,10 +30,16 @@ const normalize = (s: string) =>
 
 const PHRASES = new Set(CLOSE_PHRASES.map(normalize));
 
-/** Whether the whole utterance is a "close the conversation" command. */
-export function isClosePhrase(text: string): boolean {
+/** The user's own close phrases (Settings › Voice), a comma list, besides the built-in ones. */
+export function ownPhrases(setting: string | undefined): string[] {
+  return (setting ?? "").split(",").map((p) => p.trim()).filter(Boolean);
+}
+
+/** Whether the whole utterance is a "close the conversation" command: a built-in one, or one of
+ * the user's own (`own`, the setting's comma list). */
+export function isClosePhrase(text: string, own?: string): boolean {
   const said = normalize(text);
-  return !!said && PHRASES.has(said);
+  return !!said && (PHRASES.has(said) || ownPhrases(own).some((p) => normalize(p) === said));
 }
 
 /** Goodbye in the voice language (the app's language when it is "auto"). */

@@ -81,6 +81,8 @@ export interface SettingsValues {
   /** Phase 13 (rule V-1): listen for the wake phrase while the app runs */
   "voice.wake_word": boolean;
   "voice.wake_phrase": string;
+  /** the user's own phrases that end a voice conversation (comma list), besides the built-in ones */
+  "voice.close_phrases"?: string;
   /** the dedicated chat of the wake phrase ("" until first used) */
   "voice.wake_chat": string;
   "voices.take_min_s": 1 | 2 | 3;
