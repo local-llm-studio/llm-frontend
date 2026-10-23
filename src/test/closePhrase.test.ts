@@ -18,7 +18,6 @@ describe("closing a voice conversation by voice", () => {
     expect(isClosePhrase("See you!", "ໄປກ່ອນ, see you")).toBe(true);
     expect(isClosePhrase("see you tomorrow at nine", "ໄປກ່ອນ, see you")).toBe(false);
     expect(isClosePhrase("ໄປກ່ອນ")).toBe(false); // not set: only the built-in ones
-    expect(isClosePhrase("ไปก่อน", "ໄປກ່ອນ")).toBe(true); // written in Thai letters
   });
 
   it("says goodbye in the voice language", () => {

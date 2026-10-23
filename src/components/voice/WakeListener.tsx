@@ -9,7 +9,6 @@ import { useTranslation } from "react-i18next";
 import { useSettings } from "@/api/settings";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
-import { hasLaoThai, soundKey } from "@/lib/laoThai";
 import { ensureVoiceChat } from "./VoiceBubble";
 
 /** How the speech model may write the English "hey" in Thai or Lao script. */
@@ -38,8 +37,6 @@ export function wakeMatch(transcript: string, phrase: string): boolean {
   const said = normalize(transcript);
   const want = normalize(phrase);
   if (!said || !want) return false;
-  // a Lao or Thai phrase: by its sounds, so ສະບາຍດີ also matches when it was written สบายดี
-  if (hasLaoThai(want)) return soundKey(said).startsWith(soundKey(want));
   const [first, ...rest] = want.split(" ");
   const tail = rest.join(" ");
   const firsts = first === "hey" ? HEY_SPELLINGS : [first];

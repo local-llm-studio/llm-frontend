@@ -22,14 +22,6 @@ describe("wake phrase", () => {
     expect(wakeMatchAny("ສະບາຍດີ ເຈົ້າ", "Hello, ສະບາຍດີ")).toBe(true);
     expect(wakeMatchAny("hello there", "Hello, ສະບາຍດີ")).toBe(true);
     expect(wakeMatchAny("good morning", "Hello, ສະບາຍດີ")).toBe(false);
-  });
-
-  it("a Lao phrase also matches when the speech model wrote it in Thai letters", () => {
-    // what Whisper small wrote for "ສະບາຍດີ ຂ້ອຍຊື່ຕ້ອມ" in a real recording
-    expect(wakeMatch("สบายดีค่อยซื้อต้อง", "ສະບາຍດີ")).toBe(true);
-    expect(wakeMatch("ສະບາຍດີ", "ສະບາຍດີ")).toBe(true);
-    expect(wakeMatch("สวัสดี", "ສະບາຍດີ")).toBe(false);
-    expect(wakeMatch("ขอบใจ", "ສະບາຍດີ")).toBe(false);
     // the speech model often writes a short "hey" as "Hi"
     for (const said of ["Hi.", "ไฮ", "ໄຮ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     expect(wakeMatch("Hey Studio, open", "Hey Studio")).toBe(true);
