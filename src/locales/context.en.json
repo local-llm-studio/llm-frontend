@@ -12564,6 +12564,21 @@
     "element": "description",
     "maxLength": 543
   },
+  "voice.wakeLanguage": {
+    "where": "Voice settings: the language the wake phrase is said in",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voice.wakeLanguageHint": {
+    "where": "Voice settings: hint under the wake phrase language",
+    "element": "hint",
+    "maxLength": 383
+  },
+  "voice.wakeLanguages.auto": {
+    "where": "Wake phrase language option",
+    "element": "option",
+    "maxLength": 52
+  },
   "voice.wakeOn": {
     "where": "Settings › Voice: checkbox (off by default, stays off after a restart)",
     "element": "checkbox",

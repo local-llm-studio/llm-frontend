@@ -137,6 +137,19 @@ export function VoiceCard() {
           {t("voice.wakePhrase")}
           <WakePhrase value={values["voice.wake_phrase"] || "Hey"} onSave={(v) => save({ "voice.wake_phrase": v })} />
         </label>
+        <label className="flex flex-wrap items-center gap-1.5">
+          {t("voice.wakeLanguage")}
+          <Select
+            value={values["voice.wake_language"] ?? "auto"}
+            onChange={(e) => save({ "voice.wake_language": e.target.value as NonNullable<SettingsValues["voice.wake_language"]> })}
+          >
+            <option value="auto">{t("voice.wakeLanguages.auto")}</option>
+            <option value="lo">ລາວ</option>
+            <option value="th">ไทย</option>
+            <option value="en">English</option>
+          </Select>
+        </label>
+        <span className="text-mute wrap-anywhere">{t("voice.wakeLanguageHint")}</span>
         <span className="text-mute wrap-anywhere">
           {values["voice.mic_mode"] === "always" ? t("voice.wakeHandsFree") : t("voice.wakeHint")}
         </span>

@@ -81,6 +81,8 @@ export interface SettingsValues {
   /** Phase 13 (rule V-1): listen for the wake phrase while the app runs */
   "voice.wake_word": boolean;
   "voice.wake_phrase": string;
+  /** the language the wake phrase is said in ("auto": Lao, Thai or English) */
+  "voice.wake_language"?: "auto" | "lo" | "th" | "en";
   /** the dedicated chat of the wake phrase ("" until first used) */
   "voice.wake_chat": string;
   "voices.take_min_s": 1 | 2 | 3;

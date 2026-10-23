@@ -478,7 +478,12 @@
       "gpu": "GPU (graphics card)",
       "cpu": "CPU"
     },
-    "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support."
+    "deviceHint": "For speech recognition (Whisper, BuzzASR) and the voice engines (OmniVoice, SE-Bridge). CPU keeps the graphics memory free for the chat model but is slower. GPU is tried even when it looks full; if it fails, the CPU is used. The Lao (BuzzASR) model also needs a PyTorch with GPU support.",
+    "wakeLanguage": "Said in",
+    "wakeLanguages": {
+      "auto": "Automatic (Lao, Thai or English)"
+    },
+    "wakeLanguageHint": "Pick the language of your wake phrase: then only that language is listened for, which is faster and more exact. For a Lao phrase, the speech model must be Lao (BuzzASR), the only one that writes Lao letters reliably; it is slow on the CPU."
   },
   "dataFolder": {
     "change": "Change folder",
