@@ -154,8 +154,6 @@ export const useUpdateTake = (voiceId: string) =>
 export const useDeleteTake = (voiceId: string) =>
   useVoiceMutation((id: string) => api<{ deleted: string }>(`/api/voices/${voiceId}/takes/${id}`, { method: "DELETE" }));
 
-export const takeToLab = (voiceId: string, takeId: string, name: string) =>
-  api<{ wav: string; text: string }>(`/api/voices/${voiceId}/takes/${takeId}/to-lab`, { method: "POST", body: JSON.stringify({ name }) });
 
 // --- V3: script bank -----------------------------------------------------------------------
 

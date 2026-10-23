@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { useSettings, useUpdateSettings } from "@/api/settings";
-import { type Voice, type VoiceLang, type VoiceTake, takeAudioUrl, takeToLab, useAsrHint, useDeleteTake, useUpdateTake, useVoiceTakes } from "@/api/voices";
+import { type Voice, type VoiceLang, type VoiceTake, takeAudioUrl, useAsrHint, useDeleteTake, useUpdateTake, useVoiceTakes } from "@/api/voices";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -10,7 +10,6 @@ import { charDiff } from "@/lib/charDiff";
 import { formatNumber } from "@/lib/format";
 
 type Filter = "all" | VoiceTake["review_status"];
-const REF_NAMES = ["ref_short", "ref_mid", "ref_long"] as const;
 /** Silence kept around the speech when trimming (ms); a heuristic. */
 const TRIM_MARGIN_MS = 200;
 
@@ -52,8 +51,6 @@ function TakeItem({ voice, take, onRepeat }: { voice: Voice; take: VoiceTake; on
   const hintOn = useSettings().data?.values?.[`voices.asr_hint.${take.language}`] ?? false;
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState(take.text);
-  const [lab, setLab] = useState<string | null>(null);
-  const [labError, setLabError] = useState<unknown>(null);
   const q = take.quality;
   const warnings = q.warnings ?? [];
   const tone = take.review_status === "accepted" ? "ok" : take.review_status === "rejected" ? "warn" : "default";
@@ -62,10 +59,6 @@ function TakeItem({ voice, take, onRepeat }: { voice: Voice; take: VoiceTake; on
     const start = Math.max(0, Math.round((q.leading_silence_s ?? 0) * 1000) - TRIM_MARGIN_MS);
     const end = Math.min(take.duration_ms, take.duration_ms - Math.round((q.trailing_silence_s ?? 0) * 1000) + TRIM_MARGIN_MS);
     if (end > start) update.mutate({ id: take.id, trim_start_ms: start, trim_end_ms: end });
-  };
-  const toLab = (name: string) => {
-    setLabError(null);
-    takeToLab(voice.id, take.id, name).then((r) => setLab(r.wav), setLabError);
   };
 
   return (
@@ -137,20 +130,9 @@ function TakeItem({ voice, take, onRepeat }: { voice: Voice; take: VoiceTake; on
           {t("voices.takes.delete")}
         </Button>
       </div>
-      {take.review_status === "accepted" && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-mute wrap-anywhere">{t("voices.takes.toLab")}</span>
-          {REF_NAMES.map((n) => (
-            <Button key={n} size="sm" variant="ghost" onClick={() => toLab(n)}>
-              {n}
-            </Button>
-          ))}
-        </div>
-      )}
       {q.asr_hint && <AsrHint expected={take.text} hint={q.asr_hint} />}
-      {lab && <p className="text-ok wrap-anywhere">{t("voices.takes.inLab", { path: lab })}</p>}
-      {!!(update.error || del.error || hint.error || labError) && (
-        <p className="text-rec wrap-anywhere">{errorMessage(t, update.error ?? del.error ?? hint.error ?? labError)}</p>
+      {!!(update.error || del.error || hint.error) && (
+        <p className="text-rec wrap-anywhere">{errorMessage(t, update.error ?? del.error ?? hint.error)}</p>
       )}
     </li>
   );

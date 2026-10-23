@@ -144,14 +144,6 @@ export function GetReady() {
     <Card className="grid gap-3">
       <CardTitle>{t("trainSetup.title")}</CardTitle>
       <p className="text-mute wrap-anywhere">{t("trainSetup.intro")}</p>
-      {s && s.legacy.length > 0 && (
-        <div className="grid gap-1.5 rounded-md border border-warn p-2.5">
-          <span className="wrap-anywhere">{t("trainSetup.legacy", { from: s.legacy.join(", "), to: s.tools_folder })}</span>
-          <Button size="sm" className="justify-self-start" disabled={running} onClick={() => setConfirm("move_tools")}>
-            {t("trainSetup.move")}
-          </Button>
-        </div>
-      )}
       <ol className="grid gap-2.5">
         {steps.map((step, i) => (
           <li key={step.key} className="grid gap-1.5 rounded-md border border-line p-2.5">
@@ -170,13 +162,13 @@ export function GetReady() {
         <div role="alertdialog" aria-label={t("trainSetup.confirmTitle")} className="grid gap-2 rounded-md border border-warn p-2.5">
           <span className="wrap-anywhere">
             {t(
-              confirm === "move_tools" ? "trainSetup.confirmMove" : confirm === "train_env" ? "trainSetup.confirmEnv" : "trainSetup.confirmGguf",
+              confirm === "train_env" ? "trainSetup.confirmEnv" : "trainSetup.confirmGguf",
               { to: s?.tools_folder ?? "" },
             )}
           </span>
           <div className="flex gap-2">
             <Button size="sm" variant="primary" onClick={() => start(confirm)}>
-              {t(confirm === "move_tools" ? "trainSetup.confirmMoveYes" : "trainSetup.confirmYes")}
+              {t("trainSetup.confirmYes")}
             </Button>
             <Button size="sm" onClick={() => setConfirm(null)}>
               {t("common.cancel")}

@@ -1519,17 +1519,12 @@
     "confirmYes": "Yes, download",
     "tasks": {
       "train_env": "Training environment",
-      "llama_cpp": "llama.cpp",
-      "move_tools": "Move to the data folder"
+      "llama_cpp": "llama.cpp"
     },
     "output": "Output",
     "failed": "It did not finish. Read the last lines above; README > Troubleshooting has the usual fixes.",
     "pythonHow": "Install Python 3.11 from python.org (Windows installer, keep \"py launcher\" ticked), then press Check again.",
-    "recheck": "Check again",
-    "legacy": "Found an earlier install next to the code ({{from}}). Move it into the data folder ({{to}}) so the web version and the desktop app share it, without downloading again.",
-    "move": "Move to the data folder",
-    "confirmMove": "Move the folders into {{to}}? On another drive this copies several GB and can take minutes. Nothing is downloaded.",
-    "confirmMoveYes": "Yes, move"
+    "recheck": "Check again"
   },
   "restart": {
     "title": "Restart the backend",
@@ -1720,9 +1715,7 @@
       "again": "Record again",
       "edit": "Edit transcript",
       "trim": "Trim silence",
-      "delete": "Delete",
-      "toLab": "Use as reference clip for the engine test:",
-      "inLab": "Copied to {{path}}"
+      "delete": "Delete"
     },
     "check": {
       "CLIPPED": "Clipped",

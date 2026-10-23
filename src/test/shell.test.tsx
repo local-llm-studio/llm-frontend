@@ -146,7 +146,7 @@ describe("Overview", () => {
   }
 
   it("lists what exists, links to it, and shows this computer", async () => {
-    stubOverview({ python: "x", python_found: true, llama_cpp: true, visual_cpp: true, git: true, base_python: "py -3.11", tools_folder: "E:/d", legacy: [], task: null });
+    stubOverview({ python: "x", python_found: true, llama_cpp: true, visual_cpp: true, git: true, base_python: "py -3.11", tools_folder: "E:/d", task: null });
     renderShell(<OverviewPage />);
     expect(screen.getByText(/get it ready below/)).toBeInTheDocument();
     expect(await screen.findByText(/Test GPU/)).toBeInTheDocument();
@@ -154,18 +154,8 @@ describe("Overview", () => {
     expect(useUi.getState()).toMatchObject({ mode: "studio", page: "evals" });
   });
 
-  it("offers to move an earlier install into the data folder", async () => {
-    const calls = stubOverview({ python: "x", python_found: true, llama_cpp: true, visual_cpp: true, git: true, base_python: "py -3.11",
-      tools_folder: "E:/LLM/LocalLLMStudio", legacy: ["D:/code/llm-backend/.venv-train"], task: null });
-    renderShell(<OverviewPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "Move to the data folder" }));
-    expect(screen.getByRole("alertdialog")).toHaveTextContent(/Move the folders into E:\/LLM\/LocalLLMStudio/);
-    fireEvent.click(screen.getByRole("button", { name: "Yes, move" }));
-    await vi.waitFor(() => expect(calls.some((c) => c.url === "/api/training/setup/move_tools")).toBe(true));
-  });
-
   it("guides a first-time user: check the GPU, then install only after confirming", async () => {
-    const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true, base_python: "py -3.11", tools_folder: "E:/LLM/LocalLLMStudio", legacy: [],
+    const calls = stubOverview({ python: "D:/x/.venv-train/Scripts/python.exe", python_found: false, llama_cpp: false, visual_cpp: false, git: true, base_python: "py -3.11", tools_folder: "E:/LLM/LocalLLMStudio",
       task: { task: "llama_cpp", status: "failed", exit_code: 2, output: ["Cloning ...", "ERROR: boom"] } });
     renderShell(<OverviewPage />);
     expect(await screen.findByText(/Desktop development with C\+\+/)).toBeInTheDocument();

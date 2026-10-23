@@ -64,7 +64,7 @@ export interface SettingsValues {
   "backup.last_scheduled": string;
   /** Phase 17: one written form for Lao spellings in the training data */
   "training.lao_normalize"?: boolean;
-  "voice.whisper_model": "tiny" | "base" | "small" | "medium" | "large-v3" | "lao-buzzasr";
+  "voice.whisper_model": "small" | "medium" | "large-v3" | "lao-buzzasr";
   "voice.idle_unload_minutes": 0 | 5 | 15 | 60;
   "voice.language": "auto" | "lo" | "th" | "en";
   "voice.auto_send": boolean;
