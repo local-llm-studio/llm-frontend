@@ -43,7 +43,7 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
   const gb = (b: number) => formatGB(b, i18n.language);
   const get = (repo: string, quantization?: string) => download.mutate({ provider, repo, quantization });
   const getEntry = (m: CatalogModel) =>
-    m.model ? download.mutate({ provider, model: m.model }) : get(m.repo ?? "");
+    m.model ? download.mutate({ provider, model: m.model }) : get(m.repo ?? "", m.quant);
 
   return (
     <Card className="grid gap-3 text-[12.5px]">

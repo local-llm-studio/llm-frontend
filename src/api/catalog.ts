@@ -16,6 +16,8 @@ export interface CatalogModel {
   size: number;
   license: string | null;
   tags: string[];
+  /** The file type to download when the repository has no Q4_K_M (e.g. Q8_0, MXFP4). */
+  quant?: string;
 }
 
 export interface SearchResult {
