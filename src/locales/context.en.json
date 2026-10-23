@@ -10049,6 +10049,16 @@
     "element": "button",
     "maxLength": 21
   },
+  "train15.forget.stop": {
+    "where": "Forgetting check: stop the running check (the answers so far are kept)",
+    "element": "button",
+    "maxLength": 20
+  },
+  "train15.forget.stopped": {
+    "where": "Forgetting check: after it was stopped",
+    "element": "status",
+    "maxLength": 106
+  },
   "train15.forget.tags.english": {
     "where": "Forgetting check category",
     "element": "label",

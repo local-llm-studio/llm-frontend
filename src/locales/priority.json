@@ -2009,6 +2009,8 @@
   "train15.forget.pick": "P2",
   "train15.forget.running": "P2",
   "train15.forget.start": "P2",
+  "train15.forget.stop": "P2",
+  "train15.forget.stopped": "P2",
   "train15.forget.tags.english": "P2",
   "train15.forget.tags.instructions": "P2",
   "train15.forget.tags.knowledge": "P2",

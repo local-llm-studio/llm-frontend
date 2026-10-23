@@ -16,6 +16,7 @@ import {
   useForgettingReport,
   useSaveRunNote,
 } from "@/api/myai";
+import { useRunAction } from "@/api/evals";
 import { useSettings, useUpdateSettings } from "@/api/settings";
 import type { ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -391,19 +392,28 @@ export function ForgettingCheck({ ai, run }: { ai: MyAI; run: TrainRun }) {
           </Button>
         </div>
         {start.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error)}</p>}
-        {report && <ForgettingResult report={report} />}
+        {report && evalRunId && <ForgettingResult report={report} evalRunId={evalRunId} />}
       </div>
     </details>
   );
 }
 
-function ForgettingResult({ report }: { report: NonNullable<ReturnType<typeof useForgettingReport>["data"]> }) {
+function ForgettingResult({ report, evalRunId }: { report: NonNullable<ReturnType<typeof useForgettingReport>["data"]>; evalRunId: string }) {
   const { t, i18n } = useTranslation();
+  const action = useRunAction();
   const [before, after] = report.targets.map((x) => x.model);
   const tags = Object.keys(report.table).sort();
   return (
     <div className="grid gap-1" role="status">
-      {report.status === "running" && <span className="text-mute">{t("train15.forget.running")}</span>}
+      {report.status === "running" && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-mute">{t("train15.forget.running")}</span>
+          <Button size="sm" variant="danger" disabled={action.isPending} onClick={() => action.mutate({ id: evalRunId, action: "cancel" })}>
+            {t("train15.forget.stop")}
+          </Button>
+        </div>
+      )}
+      {report.status === "cancelled" && <span className="text-mute">{t("train15.forget.stopped")}</span>}
       {tags.length > 0 && (
         <table className="w-full text-left text-[12px]">
           <thead>

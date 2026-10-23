@@ -2791,7 +2791,9 @@
         "thai": "Thai",
         "english": "English",
         "reasoning": "Reasoning"
-      }
+      },
+      "stop": "Stop",
+      "stopped": "Stopped. The table shows the questions answered before it stopped."
     }
   },
   "gen": {
