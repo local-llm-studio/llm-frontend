@@ -16,6 +16,7 @@ import {
   useForgettingReport,
   useSaveRunNote,
 } from "@/api/myai";
+import { useSettings, useUpdateSettings } from "@/api/settings";
 import type { ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
@@ -72,6 +73,24 @@ export function MethodPicker({ ai, form, onChange }: { ai: MyAI; form: TrainBody
 
 // bits per weight of each GGUF type (llama.cpp's figures, rounded): the size relative to Q4_K_M
 const QUANT_BITS = { q4_k_m: 4.8, q5_k_m: 5.7, q8_0: 8.5, f16: 16 } as const;
+
+/** Phase 17: one written form for Lao spellings when the data is prepared (a setting). */
+export function LaoNormalizeSwitch() {
+  const { t } = useTranslation();
+  const values = useSettings().data?.values;
+  const update = useUpdateSettings();
+  if (!values) return null;
+  return (
+    <label className="flex items-center gap-1.5" title={t("train17.laoHint")}>
+      <input
+        type="checkbox"
+        checked={values["training.lao_normalize"] ?? true}
+        onChange={(e) => update.mutate({ "training.lao_normalize": e.target.checked })}
+      />
+      {t("train17.lao")}
+    </label>
+  );
+}
 
 /** Phase 16: which GGUF the run is exported to. Higher bits stay closer to the trained model. */
 export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f: TrainBody) => void }) {
@@ -217,6 +236,9 @@ export function RunDetails({ aiId, run }: { aiId: string; run: TrainRun }) {
           <Pill tone="warn" title={(run.near_duplicates?.examples ?? []).map((e) => `${e.test} ≈ ${e.train}`).join("\n")}>
             {t("train16.nearDuplicates", { count: run.near_duplicates!.count })}
           </Pill>
+        )}
+        {(run.lao_normalized?.changes ?? 0) > 0 && (
+          <Pill title={t("train17.laoHint")}>{t("train17.laoChanged", { count: run.lao_normalized!.changes })}</Pill>
         )}
         {run.best && (
           <span className="text-mute">

@@ -2877,5 +2877,11 @@
       "b": "{{b}} beat {{a}}",
       "tie": "{{a}} and {{b}}: about the same"
     }
+  },
+  "train17": {
+    "lao": "One spelling for Lao (ຫລ → ຫຼ, ຫນ → ໜ, ຫມ → ໝ)",
+    "laoHint": "The same Lao word typed in two ways is two different texts for the model. When the data is prepared, the two-letter forms become the single letters, ໍ + າ becomes ຳ, and zero-width spaces are removed. Your source files are not changed.",
+    "laoChanged_one": "Lao spelling unified in {{count}} spot",
+    "laoChanged_other": "Lao spelling unified in {{count}} spots"
   }
 }

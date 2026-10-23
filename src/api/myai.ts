@@ -433,6 +433,8 @@ export interface TrainRun {
   snapshot?: Record<string, { sha256: string; rows: number }> | null;
   /** test questions almost the same as a training question (they flatter the test) */
   near_duplicates?: { checked: boolean; count: number; examples: { test: string; train: string }[] } | null;
+  /** Phase 17: Lao spellings put in one form when the data was prepared, and how many spots */
+  lao_normalized?: { on: boolean; changes: number } | null;
 }
 
 /** Experiment log: the user's note on a run. */

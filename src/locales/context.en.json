@@ -10019,6 +10019,21 @@
     "element": "option",
     "maxLength": 109
   },
+  "train17.lao": {
+    "where": "Training form: switch (a setting) that unifies Lao spellings when the data is prepared",
+    "element": "checkbox",
+    "maxLength": 74
+  },
+  "train17.laoChanged": {
+    "where": "Run details pill: how many Lao spellings the preparation changed",
+    "element": "pill",
+    "maxLength": 63
+  },
+  "train17.laoHint": {
+    "where": "Tooltip of the Lao spelling switch and pill",
+    "element": "tooltip",
+    "maxLength": 376
+  },
   "trainBase.downloaded": {
     "where": "Other",
     "element": "label",
