@@ -3,13 +3,13 @@ import { farewell, isClosePhrase, sayGoodbyeAndEnd } from "@/lib/closePhrase";
 import { useVoice } from "@/stores/voice";
 
 describe("closing a voice conversation by voice", () => {
-  it("knows the close words in English, Thai and Lao, said on their own", () => {
-    for (const said of ["Bye.", "bye-bye", "Goodbye!", "Good-bye.", "OK, bye.", "กู๊ดบาย", "ກູດບາຍ", "บายๆ", "Stop", "That's all", "ลาก่อน", "บ๊ายบาย", "พอแล้วครับ", "ปิดค่ะ", "ขอบคุณบาย", "ລາກ່ອນ", "ພໍແລ້ວ", "ປິດເດີ"])
+  it("closes only for goodbye, also as the speech model writes it in Thai or Lao letters", () => {
+    for (const said of ["Goodbye!", "good bye", "Good-bye.", "กู๊ดบาย", "กู๊ดบายครับ", "ກູດບາຍ", "ກູດບາຍເດີ"])
       expect(isClosePhrase(said), said).toBe(true);
   });
 
-  it("does not close for a sentence that only contains such a word", () => {
-    for (const said of ["Stop the timer at five", "how do I say goodbye in Lao", "พอแล้วหรือยังที่จะเรียน", "ປິດປະຕູແລ້ວບໍ່", "", "ครับ"])
+  it("no other word closes, and a sentence that contains goodbye is sent as usual", () => {
+    for (const said of ["bye", "stop", "ลาก่อน", "ລາກ່ອນ", "ພໍແລ້ວ", "how do I say goodbye in Lao", "", "ครับ"])
       expect(isClosePhrase(said), said).toBe(false);
   });
 

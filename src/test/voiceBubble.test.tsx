@@ -67,11 +67,11 @@ describe("the small voice box (wake phrase)", () => {
     expect(send).toHaveBeenCalledWith("v1", "what time is it", "voice");
     // the page you were on stays open
     expect(useUi.getState().page).toBe("data");
-    expect(screen.getByText('Say "bye" to close')).toBeInTheDocument();
-    // "bye" on its own is not sent: it says goodbye and closes the box
+    expect(screen.getByText('Say "goodbye" to close')).toBeInTheDocument();
+    // "goodbye" on its own is not sent: it says goodbye and closes the box
     const speak = vi.fn(async () => {});
     act(() => useVoice.setState({ speak }));
-    await act(async () => started[0].onText("Bye."));
+    await act(async () => started[0].onText("Goodbye."));
     expect(send).toHaveBeenCalledTimes(1);
     expect(speak).toHaveBeenCalledWith("ลาก่อน");
     expect(useVoice.getState().conversation).toBe(false);

@@ -1,22 +1,16 @@
-// Ending a voice conversation by voice (Phase 13): saying only "bye" (or "ลาก่อน", "ພໍແລ້ວ", …)
-// says goodbye and ends it, and nothing is sent to the AI. Only the whole utterance counts, so a
-// sentence that merely contains "stop" is still sent as usual.
+// Ending a voice conversation by voice: saying only "goodbye" says goodbye and ends it, and
+// nothing is sent to the AI. One word in one language, so it is never said by accident; only the
+// whole utterance counts, so a sentence that merely contains it is still sent as usual.
 import { useVoice } from "@/stores/voice";
 
 const CLOSE_PHRASES = [
-  // English
-  "bye", "bye bye", "goodbye", "good bye", "good-bye", "goodbye goodbye", "ok bye", "okay bye", "stop", "close", "end", "that's all", "thats all", "thank you bye", "thanks bye",
-  // Thai
-  "ลาก่อน", "บาย", "บายบาย", "บ๊ายบาย", "บ๊ายบ๊าย", "ปิด", "หยุด", "พอแล้ว", "พอ", "เลิกคุย", "จบ", "ขอบคุณ บาย", "ขอบคุณบาย", "บายๆ",
-  // "goodbye" / "bye" as the speech model may write them in Thai letters
-  "กู๊ดบาย", "กู้ดบาย", "กูดบาย", "กุ๊ดบาย", "กู๊ด บาย", "บ๊าย",
-  // Lao
-  "ລາກ່ອນ", "ບາຍ", "ບາຍບາຍ", "ປິດ", "ຢຸດ", "ພໍແລ້ວ", "ພໍ", "ເລີກລົມ", "ຈົບ", "ບາຍໆ",
-  // "goodbye" in Lao letters
+  "goodbye", "good bye", "good-bye",
+  // the same English word as the speech model may write it in Thai or Lao letters
+  "กู๊ดบาย", "กู้ดบาย", "กูดบาย", "กุ๊ดบาย", "กู๊ด บาย",
   "ກູດບາຍ", "ກູ໊ດບາຍ", "ກູ້ດບາຍ", "ກູດ ບາຍ",
 ];
 
-// polite endings that do not change the meaning ("พอแล้วครับ", "ປິດເດີ")
+// polite endings that do not change the meaning ("กู๊ดบายครับ", "ກູດບາຍເດີ")
 const PARTICLES = /(ครับ|คับ|ค่ะ|คะ|จ้า|จ้ะ|นะ|ຄັບ|ເດີ|ແດ່|ເນາະ)+$/u;
 
 const normalize = (s: string) =>
