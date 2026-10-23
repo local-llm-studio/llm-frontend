@@ -264,7 +264,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             </span>
             {busy && (
               <Button size="sm" variant="danger" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
-                {ours.status === "stopping" ? t("myai.job.stopping") : t("myai.job.stop")}
+                {ours.status === "stopping" ? (ours.step ? t("myai.job.stopping") : t("myai.job.stoppingNow")) : t("myai.job.stop")}
               </Button>
             )}
           </div>

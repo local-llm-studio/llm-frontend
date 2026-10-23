@@ -1247,6 +1247,7 @@
   "myai.job.stepsHint": "P2",
   "myai.job.stop": "P2",
   "myai.job.stopping": "P2",
+  "myai.job.stoppingNow": "P2",
   "myai.job.title": "P2",
   "myai.job.unload": "P2",
   "myai.licenseHint": "P2",

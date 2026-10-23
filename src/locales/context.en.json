@@ -6239,6 +6239,11 @@
     "element": "label",
     "maxLength": 50
   },
+  "myai.job.stoppingNow": {
+    "where": "Training stop button while stopping before the first step (nothing to save)",
+    "element": "button",
+    "maxLength": 20
+  },
   "myai.job.title": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
     "element": "heading",

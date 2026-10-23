@@ -1308,7 +1308,8 @@
       "stop": "Stop",
       "stopping": "Stopping (saving a checkpoint)…",
       "log": "Log",
-      "duplicateHint": "The same base model, data and settings give the same model. Delete this run, or change the data or a setting (for example the steps) and train again."
+      "duplicateHint": "The same base model, data and settings give the same model. Delete this run, or change the data or a setting (for example the steps) and train again.",
+      "stoppingNow": "Stopping…"
     },
     "stages": {
       "doctor": "Check",
