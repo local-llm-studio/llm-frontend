@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { CatalogCard } from "@/components/models/CatalogCard";
+import { CatalogCard, inCategory } from "@/components/models/CatalogCard";
+import { useUi } from "@/stores/ui";
 import i18n from "@/i18n";
 
 function stub() {
@@ -73,5 +74,33 @@ describe("model catalog", () => {
         quantization: "Q8_0",
       }),
     );
+  });
+
+  it("filters the recommended models by what they are for; pictures and video point to their setup", async () => {
+    stub();
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <CatalogCard provider="lmstudio" />
+      </QueryClientProvider>,
+    );
+    const list = await screen.findByRole("list", { name: "Recommended models" });
+    await within(list).findByText("Qwen3 4B");
+    fireEvent.click(screen.getByRole("button", { name: "Languages (Lao, Thai)" }));
+    expect(screen.getByText("SEA-LION 8B")).toBeInTheDocument();
+    expect(screen.queryByText("Qwen3 4B")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Making videos" }));
+    expect(screen.queryByText("SEA-LION 8B")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Open the Video page" }));
+    expect(useUi.getState().page).toBe("video");
+  });
+
+  it("knows each category", () => {
+    const m = (tags: string[], kind = "chat") => ({ repo: "a/b", name: "x", kind, size: 1, license: null, tags, installed: false }) as never;
+    expect(inCategory(m(["code", "large"]), "code")).toBe(true);
+    expect(inCategory(m(["tools"]), "agent")).toBe(true);
+    expect(inCategory(m(["th"]), "languages")).toBe(true);
+    expect(inCategory(m(["multilingual"], "embedding"), "languages")).toBe(false); // an embedding model is only under Knowledge
+    expect(inCategory(m([], "embedding"), "embedding")).toBe(true);
+    expect(inCategory(m(["vision"]), "small")).toBe(false);
   });
 });

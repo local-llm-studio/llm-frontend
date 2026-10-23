@@ -1150,10 +1150,31 @@
       "th": "Strong Thai",
       "sea": "Southeast Asian languages",
       "small": "Small and fast",
-      "large": "Needs more memory"
+      "large": "Needs more memory",
+      "code": "Code"
     },
     "installed": "Installed",
-    "ollamaHfNote": "In Ollama, image support of models from Hugging Face may not work; the recommended list uses Ollama's own library where possible."
+    "ollamaHfNote": "In Ollama, image support of models from Hugging Face may not work; the recommended list uses Ollama's own library where possible.",
+    "categoriesLabel": "What the model is for",
+    "categories": {
+      "all": "All",
+      "languages": "Languages (Lao, Thai)",
+      "code": "Writing code",
+      "vision": "Sees pictures",
+      "agent": "Uses tools (Agent)",
+      "small": "Small and fast",
+      "embedding": "Knowledge (embedding)",
+      "pictures": "Making pictures",
+      "video": "Making videos"
+    },
+    "elsewhere": {
+      "pictures": "Pictures are made by Stable Diffusion on this PC, not by a chat model. Its program and models are downloaded in Settings › System › Pictures.",
+      "video": "Videos are made by a video model on this PC, not by a chat model. The Video page checks this PC and downloads what it needs."
+    },
+    "elsewhereOpen": {
+      "pictures": "Open picture setup",
+      "video": "Open the Video page"
+    }
   },
   "header": {
     "modes": "Modes",

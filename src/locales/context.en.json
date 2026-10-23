@@ -1504,6 +1504,56 @@
     "element": "status",
     "maxLength": 36
   },
+  "catalog.categories.agent": {
+    "where": "Model category button: models that call tools",
+    "element": "button",
+    "maxLength": 29
+  },
+  "catalog.categories.all": {
+    "where": "Model category button",
+    "element": "button",
+    "maxLength": 20
+  },
+  "catalog.categories.code": {
+    "where": "Model category button: models made for code",
+    "element": "button",
+    "maxLength": 20
+  },
+  "catalog.categories.embedding": {
+    "where": "Model category button: models for searching your documents",
+    "element": "button",
+    "maxLength": 34
+  },
+  "catalog.categoriesLabel": {
+    "where": "Models page: group of category buttons above the recommended models",
+    "element": "group",
+    "maxLength": 80
+  },
+  "catalog.categories.languages": {
+    "where": "Model category button: multilingual, Thai or Southeast Asian models",
+    "element": "button",
+    "maxLength": 34
+  },
+  "catalog.categories.pictures": {
+    "where": "Model category button: image generation (set up elsewhere)",
+    "element": "button",
+    "maxLength": 24
+  },
+  "catalog.categories.small": {
+    "where": "Model category button",
+    "element": "button",
+    "maxLength": 23
+  },
+  "catalog.categories.video": {
+    "where": "Model category button: video generation (set up elsewhere)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "catalog.categories.vision": {
+    "where": "Model category button: models that read images",
+    "element": "button",
+    "maxLength": 21
+  },
   "catalog.chooseFile": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "button",
@@ -1513,6 +1563,26 @@
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "button",
     "maxLength": 31
+  },
+  "catalog.elsewhereOpen.pictures": {
+    "where": "Models page, pictures category: go to the image setup",
+    "element": "button",
+    "maxLength": 29
+  },
+  "catalog.elsewhereOpen.video": {
+    "where": "Models page, video category: go to the Video page",
+    "element": "button",
+    "maxLength": 31
+  },
+  "catalog.elsewhere.pictures": {
+    "where": "Models page, pictures category: where image models are set up",
+    "element": "paragraph",
+    "maxLength": 240
+  },
+  "catalog.elsewhere.video": {
+    "where": "Models page, video category: where video models are set up",
+    "element": "paragraph",
+    "maxLength": 240
   },
   "catalog.file": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
@@ -1603,6 +1673,11 @@
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",
     "element": "label",
     "maxLength": 66
+  },
+  "catalog.tags.code": {
+    "where": "Model tag: made for writing code",
+    "element": "pill",
+    "maxLength": 20
   },
   "catalog.tags.embedding": {
     "where": "Models page: recommended models to download, Hugging Face search, file size choice",

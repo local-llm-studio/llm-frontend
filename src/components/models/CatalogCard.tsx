@@ -8,8 +8,23 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
+import { useUi } from "@/stores/ui";
 
 const TAG_TONE: Record<string, "ok" | "warn" | "default"> = { th: "ok", sea: "ok", multilingual: "ok", large: "warn" };
+
+/** What a model is for: the category chips above the list. Pictures and video are made by other
+ * programs on this PC (not chat models), so those two point to where they are set up. */
+const CATEGORIES = ["all", "languages", "code", "vision", "agent", "small", "embedding", "pictures", "video"] as const;
+type Category = (typeof CATEGORIES)[number];
+
+export function inCategory(m: CatalogModel, c: Category): boolean {
+  if (c === "all") return true;
+  if (c === "embedding") return m.kind === "embedding";
+  if (m.kind === "embedding") return false;
+  if (c === "languages") return m.tags.some((t) => t === "multilingual" || t === "th" || t === "sea");
+  const tag = { code: "code", vision: "vision", agent: "tools", small: "small" }[c as string];
+  return !!tag && m.tags.includes(tag);
+}
 
 /** Models you can download with one click (a checked list), or found by searching Hugging Face. */
 export function CatalogCard({ provider }: { provider: ProviderName }) {
@@ -23,6 +38,8 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
   const vram = gpu?.status === "ok" ? gpu.vram_total_bytes : null;
   const [draft, setDraft] = useState("");
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<Category>("all");
+  const shown = (recommended.data?.models ?? []).filter((m) => inCategory(m, category));
   const gb = (b: number) => formatGB(b, i18n.language);
   const get = (repo: string, quantization?: string) => download.mutate({ provider, repo, quantization });
   const getEntry = (m: CatalogModel) =>
@@ -35,11 +52,33 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
       {download.isError && <p role="alert" className="text-rec wrap-anywhere">{errorMessage(t, download.error)}</p>}
       {download.isSuccess && <p role="status" className="text-ok">{t("catalog.started")}</p>}
 
-      <ul className="grid gap-2 md:grid-cols-2" aria-label={t("catalog.recommended")}>
-        {(recommended.data?.models ?? []).map((m) => (
-          <RecommendedRow key={catalogKey(m)} m={m} vram={vram} free={free} gb={gb} busy={download.isPending} onDownload={() => getEntry(m)} />
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("catalog.categoriesLabel")}>
+        {CATEGORIES.map((c) => (
+          <Button key={c} size="sm" variant={category === c ? "primary" : "default"} aria-pressed={category === c} onClick={() => setCategory(c)}>
+            {t(`catalog.categories.${c}`)}
+          </Button>
         ))}
-      </ul>
+      </div>
+      {category === "pictures" || category === "video" ? (
+        <div className="grid justify-items-start gap-1.5 rounded-md border border-line p-2.5">
+          <span className="wrap-anywhere">{t(`catalog.elsewhere.${category}`)}</span>
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() =>
+              category === "video" ? useUi.getState().setPage("video") : useUi.getState().openSettings("system")
+            }
+          >
+            {t(`catalog.elsewhereOpen.${category}`)}
+          </Button>
+        </div>
+      ) : (
+        <ul className="grid gap-2 md:grid-cols-2" aria-label={t("catalog.recommended")}>
+          {shown.map((m) => (
+            <RecommendedRow key={catalogKey(m)} m={m} vram={vram} free={free} gb={gb} busy={download.isPending} onDownload={() => getEntry(m)} />
+          ))}
+        </ul>
+      )}
 
       <form
         className="flex flex-wrap gap-2 border-t border-line pt-3"
