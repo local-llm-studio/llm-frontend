@@ -176,6 +176,39 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
             <Row label={t("settings.webSearch")} htmlFor="s-web">
               {check("s-web", "chat.web_search", "settings.webSearchHint")}
             </Row>
+            <Row label={t("settings.webPages")} htmlFor="s-web-pages">
+              <div className="grid gap-1">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Select
+                    id="s-web-pages"
+                    value={v["web.pages"] ?? 3}
+                    onChange={(e) => save({ "web.pages": Number(e.target.value) as NonNullable<SettingsValues["web.pages"]> })}
+                  >
+                    {[3, 5, 8, 10].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </Select>
+                  <label className="flex items-center gap-1.5">
+                    {t("settings.researchPages")}
+                    <Select
+                      value={v["web.research_pages"] ?? 8}
+                      onChange={(e) =>
+                        save({ "web.research_pages": Number(e.target.value) as NonNullable<SettingsValues["web.research_pages"]> })
+                      }
+                    >
+                      {[4, 8, 12, 16].map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </Select>
+                  </label>
+                </div>
+                <span className="text-[12.5px] text-mute wrap-anywhere">{t("settings.webPagesHint")}</span>
+              </div>
+            </Row>
             {/* Phase 13: what new chats start with (each chat switches them in the message box) */}
             <Row label={t("settings.thinkFirst")} htmlFor="s-think">
               <div className="grid gap-1">

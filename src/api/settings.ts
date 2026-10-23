@@ -40,6 +40,9 @@ export interface SettingsValues {
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;
+  /** web pages one answer reads, and a research report in all */
+  "web.pages"?: 3 | 5 | 8 | 10;
+  "web.research_pages"?: 4 | 8 | 12 | 16;
   "memory.propose": boolean;
   /** Read-aloud speed for every voice; 1 = normal. */
   "voice.speed": number;

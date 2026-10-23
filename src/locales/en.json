@@ -342,7 +342,10 @@
       "auto": "Automatic: think only when the question needs it",
       "on": "Always think first (slower)",
       "off": "Never: answer at once (fastest)"
-    }
+    },
+    "webPages": "Web pages per answer",
+    "researchPages": "in a research report",
+    "webPagesHint": "More pages give a fuller answer with more sources, but it is slower and needs more context: on a small model or a short context the extra pages are cut. A report writes notes on each page, so each one adds time. Usual: 3–5 per answer, 8 per report."
   },
   "system": {
     "title": "System",

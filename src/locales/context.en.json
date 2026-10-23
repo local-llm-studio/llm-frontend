@@ -8719,6 +8719,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "settings.researchPages": {
+    "where": "Settings > General: how many web pages a research report reads in all",
+    "element": "label",
+    "maxLength": 32
+  },
   "settings.saved": {
     "where": "Settings page",
     "element": "button",
@@ -8833,6 +8838,16 @@
     "where": "Settings › General: checkbox for the default of memories in new chats",
     "element": "checkbox",
     "maxLength": 149
+  },
+  "settings.webPages": {
+    "where": "Settings > General: how many web pages one answer reads (sources)",
+    "element": "label",
+    "maxLength": 32
+  },
+  "settings.webPagesHint": {
+    "where": "Settings > General: hint under the web pages setting",
+    "element": "hint",
+    "maxLength": 397
   },
   "settings.webSearch": {
     "where": "Settings > General: row label for the web search default of new chats",
