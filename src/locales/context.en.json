@@ -7039,6 +7039,76 @@
     "element": "button",
     "maxLength": 20
   },
+  "newPc.allGood": {
+    "where": "New PC check: all steps passed",
+    "element": "status",
+    "maxLength": 104
+  },
+  "newPc.intro": {
+    "where": "New PC check: what it does",
+    "element": "hint",
+    "maxLength": 400
+  },
+  "newPc.marks.failed": {
+    "where": "New PC check step state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.marks.ok": {
+    "where": "New PC check step state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.marks.running": {
+    "where": "New PC check step state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.marks.todo": {
+    "where": "New PC check step state",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.notReady": {
+    "where": "New PC check: the PC check failed, followed by the reasons",
+    "element": "error",
+    "maxLength": 48
+  },
+  "newPc.runNote": {
+    "where": "Note saved on the test run (shown in the runs list)",
+    "element": "note",
+    "maxLength": 108
+  },
+  "newPc.start": {
+    "where": "New PC check: start (runs a short GPU job)",
+    "element": "button",
+    "maxLength": 21
+  },
+  "newPc.steps.check": {
+    "where": "New PC check step",
+    "element": "pill",
+    "maxLength": 21
+  },
+  "newPc.steps.export": {
+    "where": "New PC check step",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.steps.register": {
+    "where": "New PC check step",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "newPc.steps.train": {
+    "where": "New PC check step",
+    "element": "pill",
+    "maxLength": 21
+  },
+  "newPc.title": {
+    "where": "Train page: guided check of a new PC (expandable)",
+    "element": "summary",
+    "maxLength": 40
+  },
   "ocr.downloading": {
     "where": "Settings › System › OCR card: language files download in progress",
     "element": "status",

@@ -2896,5 +2896,25 @@
     "laoHint": "The same Lao word typed in two ways is two different texts for the model. When the data is prepared, the two-letter forms become the single letters, ໍ + າ becomes ຳ, and zero-width spaces are removed. Your source files are not changed.",
     "laoChanged_one": "Lao spelling unified in {{count}} spot",
     "laoChanged_other": "Lao spelling unified in {{count}} spots"
+  },
+  "newPc": {
+    "title": "New PC check",
+    "intro": "Checks this PC, then trains {{model}} for {{steps}} steps on this AI's data, exports it and registers it, so you know every step works here. It uses the graphics card for a few minutes. The test run is labelled; delete it afterwards in the runs list.",
+    "steps": {
+      "check": "Check this PC",
+      "train": "Test training",
+      "export": "Export GGUF",
+      "register": "Register"
+    },
+    "marks": {
+      "todo": "not yet",
+      "running": "running",
+      "ok": "works",
+      "failed": "failed"
+    },
+    "start": "Run the check",
+    "notReady": "This PC is not ready to train:",
+    "allGood": "Every step works on this PC. You can delete the test run {{run}}.",
+    "runNote": "New PC check: a 10-step test run, not a real model. Safe to delete."
   }
 }

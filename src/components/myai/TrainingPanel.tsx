@@ -26,6 +26,7 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LossChart } from "@/components/myai/LossChart";
+import { NewPcCheck } from "@/components/myai/NewPcCheck";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
 import { SplitBar } from "@/components/myai/SplitBar";
 import { TrainingRisks } from "@/components/myai/TrainingRisks";
@@ -185,6 +186,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
         ))}
         {doctorError && <span className="text-rec wrap-anywhere">{doctorError}</span>}
       </div>
+      {status?.python_found && <NewPcCheck ai={ai} />}
 
       {!busy && (
         <div className="grid gap-2">
