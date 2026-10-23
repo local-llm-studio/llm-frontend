@@ -16,7 +16,7 @@ describe("project settings (Phase 11 item 86)", () => {
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
         if (init?.method === "PATCH") bodies.push(JSON.parse(String(init.body)));
-        if (url === "/api/knowledge/documents")
+        if (url.startsWith("/api/knowledge/documents"))
           return new Response(JSON.stringify([{ id: "d1", name: "farm.pdf", status: "ready" }, { id: "d2", name: "songs.txt", status: "ready" }]));
         return new Response(JSON.stringify({ id: "f1", name: "Farm" }));
       }),
