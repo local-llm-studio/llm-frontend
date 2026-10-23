@@ -1681,7 +1681,12 @@
       "needed": "Add a note or attach a consent file before recording.",
       "ownAt": "{{name}} confirmed it is their own voice on {{when}}.",
       "otherOn": "{{name}} gave consent on {{date}}.",
-      "attach": "Attach a consent file"
+      "attach": "Attach a consent file",
+      "removeShort": "Delete",
+      "remove": "Delete {{file}}",
+      "removeAsk": "Delete this file?",
+      "removeLast": "This is the only proof of consent: without it the voice cannot be recorded or used until you add a file or a note.",
+      "removeYes": "Yes, delete"
     },
     "sessions": {
       "title": "Recording sessions",

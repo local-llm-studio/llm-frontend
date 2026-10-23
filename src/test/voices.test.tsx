@@ -27,7 +27,7 @@ function stub(items: Voice[]) {
       if (url === "/api/voices") return json({ root: "E:/LLM/LocalLLMStudio/voices", items });
       if (url.endsWith("/delete-preview"))
         return json({ folder: VOICE.folder, files: [{ path: "voice.json", bytes: 300 }, { path: "recordings/t1.wav", bytes: 96000 }], bytes: 96300 });
-      return json({});
+      return json({ items: [] });
     }),
   );
   return calls;
@@ -86,5 +86,16 @@ describe("Voices", () => {
     expect(screen.getByText(/secure erasure from the disk is not guaranteed/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Delete everything" }));
     await waitFor(() => expect(calls.some((c) => c.method === "DELETE" && c.url === `/api/voices/${VOICE.id}`)).toBe(true));
+  });
+
+  it("an attached consent file can be deleted, with a warning when it is the only proof", async () => {
+    const other: Voice = { ...VOICE, consent: { kind: "other", speaker_name: "Noy", date: "2026-10-10", note: "", files: ["consent-1.png"] } };
+    const calls = stub([other]);
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: "Open" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete consent-1.png" }));
+    expect(screen.getByText(/only proof of consent/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Yes, delete" }));
+    await waitFor(() => expect(calls.some((c) => c.method === "DELETE" && c.url === `/api/voices/${VOICE.id}/consent-file/consent-1.png`)).toBe(true));
   });
 });

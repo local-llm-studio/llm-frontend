@@ -2,7 +2,15 @@ import { ArrowLeft, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { type Voice, useAddConsentFile, useDeleteVoice, useUpdateVoice, useVoices, voiceDeletePreview } from "@/api/voices";
+import {
+  type Voice,
+  useAddConsentFile,
+  useDeleteVoice,
+  useRemoveConsentFile,
+  useUpdateVoice,
+  useVoices,
+  voiceDeletePreview,
+} from "@/api/voices";
 import { CopyButton } from "@/components/chat/CopyButton";
 import { FileButton } from "@/components/ui/FileButton";
 import { Button } from "@/components/ui/button";
@@ -173,7 +181,11 @@ function DeleteVoice({ voice, onDone }: { voice: Voice; onDone: () => void }) {
 function VoiceDetail({ voice }: { voice: Voice }) {
   const { t, i18n } = useTranslation();
   const addFile = useAddConsentFile();
+  const removeFile = useRemoveConsentFile();
+  const [removing, setRemoving] = useState<string | null>(null);
   const c = voice.consent;
+  // the consent rests on this file alone: removing it leaves the voice without consent
+  const lastProof = c.kind === "other" && !c.note && (c.files ?? []).length === 1;
   const attach = (file: File) => {
     // the stored name is safe and unique; the original name may hold any characters
     const ext = (file.name.split(".").pop() ?? "").toLowerCase();
@@ -196,10 +208,32 @@ function VoiceDetail({ voice }: { voice: Voice }) {
             <p className="wrap-anywhere">{t("voices.consent.otherOn", { name: c.speaker_name, date: c.date })}</p>
             {c.note && <p className="whitespace-pre-wrap wrap-anywhere text-mute">{c.note}</p>}
             {(c.files ?? []).length > 0 && (
-              <ul className="font-mono text-xs">
+              <ul className="grid gap-1 text-xs">
                 {(c.files ?? []).map((f) => (
-                  <li key={f} className="wrap-anywhere">
-                    consent/{f}
+                  <li key={f} className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono wrap-anywhere">consent/{f}</span>
+                    {removing === f ? (
+                      <>
+                        <span className={lastProof ? "text-warn" : "text-mute"}>
+                          {lastProof ? t("voices.consent.removeLast") : t("voices.consent.removeAsk")}
+                        </span>
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          disabled={removeFile.isPending}
+                          onClick={() => removeFile.mutate({ id: voice.id, name: f }, { onSuccess: () => setRemoving(null) })}
+                        >
+                          {t("voices.consent.removeYes")}
+                        </Button>
+                        <Button size="sm" variant="ghost" onClick={() => setRemoving(null)}>
+                          {t("common.cancel")}
+                        </Button>
+                      </>
+                    ) : (
+                      <Button size="sm" variant="danger" aria-label={t("voices.consent.remove", { file: f })} onClick={() => setRemoving(f)}>
+                        {t("voices.consent.removeShort")}
+                      </Button>
+                    )}
                   </li>
                 ))}
               </ul>

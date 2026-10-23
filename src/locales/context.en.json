@@ -11654,6 +11654,31 @@
     "element": "label",
     "maxLength": 85
   },
+  "voices.consent.remove": {
+    "where": "Voice consent: accessible name of the delete button of one file",
+    "element": "button",
+    "maxLength": 24
+  },
+  "voices.consent.removeAsk": {
+    "where": "Voice consent: confirm deleting a file",
+    "element": "label",
+    "maxLength": 28
+  },
+  "voices.consent.removeLast": {
+    "where": "Voice consent: warning when deleting the last proof of consent",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "voices.consent.removeShort": {
+    "where": "Voice consent: delete one attached consent file",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voices.consent.removeYes": {
+    "where": "Voice consent: confirm deleting the file",
+    "element": "button",
+    "maxLength": 20
+  },
   "voices.consent.speaker": {
     "where": "Other",
     "element": "button",

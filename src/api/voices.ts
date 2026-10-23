@@ -50,6 +50,11 @@ export const useUpdateVoice = () =>
     api<Voice>(`/api/voices/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   );
 
+export const useRemoveConsentFile = () =>
+  useVoiceMutation(({ id, name }: { id: string; name: string }) =>
+    api<Voice>(`/api/voices/${id}/consent-file/${encodeURIComponent(name)}`, { method: "DELETE" }),
+  );
+
 export const useAddConsentFile = () =>
   useVoiceMutation(({ id, file }: { id: string; file: File }) =>
     api<Voice>(`/api/voices/${id}/consent-file?name=${encodeURIComponent(file.name)}`, {
