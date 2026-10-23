@@ -149,6 +149,14 @@ export function BehaviorFields({ draft, setDraft }: Props) {
           <input type="checkbox" checked={draft.use_memory} onChange={(e) => setDraft({ ...draft, use_memory: e.target.checked })} />
           {t("memory.useInChat")}
         </label>
+        <label className="flex items-center gap-1.5" title={t("train16.bankHint")}>
+          <input
+            type="checkbox"
+            checked={draft.example_bank ?? true}
+            onChange={(e) => setDraft({ ...draft, example_bank: e.target.checked })}
+          />
+          {t("train16.bank")}
+        </label>
         <label className="flex items-center gap-1.5" title={t("myai.agentHint")}>
           <input type="checkbox" checked={draft.agent_mode} onChange={(e) => setDraft({ ...draft, agent_mode: e.target.checked })} />
           {t("agent.useInChat")}

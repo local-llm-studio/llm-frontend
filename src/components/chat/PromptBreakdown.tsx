@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { PromptParts } from "@/api/types";
 import { formatNumber } from "@/lib/format";
 
-const ORDER = ["conversation", "attachments", "system", "memory", "corrections", "documents", "web", "style", "skill", "agent"];
+const ORDER = ["conversation", "attachments", "system", "memory", "corrections", "examples", "documents", "web", "style", "skill", "agent"];
 
 export function promptShares(info: PromptParts, promptTokens: number | null): { part: string; chars: number; tokens: number | null }[] {
   const total = Object.values(info.parts).reduce((a, b) => a + b, 0);
@@ -36,6 +36,18 @@ export function PromptBreakdown({ info, promptTokens }: { info: PromptParts; pro
           </li>
         ))}
       </ul>
+      {info.examples && info.examples.length > 0 && (
+        <div className="grid gap-0.5">
+          <p className="text-mute">{t("train16.examplesShown")}</p>
+          <ul className="grid gap-0.5 ps-3">
+            {info.examples.map((e, i) => (
+              <li key={i} className="list-disc wrap-anywhere">
+                {e.question}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {info.trimmed && <p className="text-warn wrap-anywhere">{t("promptParts.trimmed")}</p>}
       <p className="text-mute wrap-anywhere">
         {info.context ? t("promptParts.context", { value: n(info.context) }) : t("promptParts.noContext")} {t("promptParts.estimate")}

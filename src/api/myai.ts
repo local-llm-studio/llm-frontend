@@ -20,6 +20,8 @@ export interface AIDraft {
   params: ChatParams;
   use_knowledge: boolean;
   use_memory: boolean;
+  /** Phase 16: its chats get the most similar reviewed examples of its data */
+  example_bank?: boolean;
   agent_mode: boolean;
   pivot_lang: "" | "en" | "th";
   license_note: string;
@@ -61,6 +63,7 @@ export const BLANK_AI: AIDraft = {
   params: {},
   use_knowledge: false,
   use_memory: true,
+  example_bank: true,
   agent_mode: false,
   pivot_lang: "",
   license_note: "",

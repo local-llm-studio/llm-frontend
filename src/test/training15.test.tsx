@@ -117,3 +117,17 @@ describe("locked evaluation sets (Phase 16)", () => {
     await waitFor(() => expect(calls.some((c) => c.url === "/api/evals/sets/s1/new-version" && c.method === "POST")).toBe(true));
   });
 });
+
+describe("example bank (Phase 16)", () => {
+  it("the prompt breakdown lists the examples an answer was shown", async () => {
+    const { PromptBreakdown } = await import("@/components/chat/PromptBreakdown");
+    render(
+      <PromptBreakdown
+        info={{ parts: { conversation: 100, examples: 300 }, trimmed: false, context: null, examples: [{ question: "ປູກເຂົ້າໜຽວແນວໃດ?", score: 0.9 }] }}
+        promptTokens={null}
+      />,
+    );
+    expect(screen.getByText("Examples")).toBeInTheDocument();
+    expect(screen.getByText("ປູກເຂົ້າໜຽວແນວໃດ?")).toBeInTheDocument();
+  });
+});

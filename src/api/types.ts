@@ -192,4 +192,6 @@ export interface PromptParts {
   parts: Record<string, number>;
   trimmed: boolean;
   context: number | null;
+  /** Phase 16: the example bank's examples this answer was shown (question start, similarity) */
+  examples?: { question: string; score: number }[];
 }

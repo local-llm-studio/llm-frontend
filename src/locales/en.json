@@ -2555,7 +2555,8 @@
       "web": "Web pages",
       "style": "Answer layout",
       "skill": "Skill",
-      "agent": "Agent mode"
+      "agent": "Agent mode",
+      "examples": "Examples"
     },
     "tokens": "≈{{value}} tokens",
     "chars": "{{value}} characters",
@@ -2780,7 +2781,10 @@
       "dataHash": "Training file (SHA-256)"
     },
     "nearDuplicates_one": "{{count}} test question almost the same as a training question",
-    "nearDuplicates_other": "{{count}} test questions almost the same as training questions"
+    "nearDuplicates_other": "{{count}} test questions almost the same as training questions",
+    "bank": "Show it similar examples from its data",
+    "bankHint": "Example bank: for each question, its chats get the most similar reviewed examples from this AI's data (never test or evaluation questions). Helps right away, also before training.",
+    "examplesShown": "Examples it was shown (from its data):"
   },
   "evals16": {
     "lock": "Lock",

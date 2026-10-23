@@ -7434,6 +7434,11 @@
     "element": "label",
     "maxLength": 20
   },
+  "promptParts.parts.examples": {
+    "where": "Prompt breakdown: the example bank part of the prompt",
+    "element": "label",
+    "maxLength": 20
+  },
   "promptParts.parts.memory": {
     "where": "Prompt breakdown: remembered facts",
     "element": "label",
@@ -9609,6 +9614,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "train16.bank": {
+    "where": "AI settings: switch for the example bank (similar reviewed examples in each chat's prompt)",
+    "element": "checkbox",
+    "maxLength": 61
+  },
+  "train16.bankHint": {
+    "where": "Tooltip of the example bank switch",
+    "element": "tooltip",
+    "maxLength": 287
+  },
   "train16.cmp.dataHash": {
     "where": "Runs comparison row: first characters of the training file's hash (same value = same data)",
     "element": "label",
@@ -9623,6 +9638,11 @@
     "where": "Tooltip of the DPO from this run button",
     "element": "tooltip",
     "maxLength": 188
+  },
+  "train16.examplesShown": {
+    "where": "Prompt breakdown under an answer: the example bank's examples used",
+    "element": "label",
+    "maxLength": 61
   },
   "train16.nearDuplicates": {
     "where": "Run list: near-duplicates between train and test (they make the test look better)",
