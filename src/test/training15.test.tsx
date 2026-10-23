@@ -126,6 +126,7 @@ describe("training (Phase 15)", () => {
 
 describe("adding drafts quickly", () => {
   it("uses the AI's teacher, writes drafts like the data without a topic, and accepts all after a warning", async () => {
+    localStorage.clear(); // nothing chosen before for this AI: its own teacher is picked
     const draft = { id: "d1", question: "q?", answer: "a", meta: { source_model: "lmstudio:big", topic: "", language: "lo", created_at: "" } };
     const calls = stub({
       "/api/providers/lmstudio/models": [{ name: "big", size_bytes: null, context_length: null }],
@@ -143,6 +144,32 @@ describe("adding drafts quickly", () => {
     expect(calls.some((c) => c.url.endsWith("/accept-all"))).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Accept 2 drafts" }));
     await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/accept-all") && c.method === "POST")).toBe(true));
+  });
+});
+
+describe("the drafts form remembers its choices per AI", () => {
+  it("the teacher, language and number used last time come back (not the AI's teacher, not Lao)", async () => {
+    localStorage.clear();
+    const calls = stub({
+      "/api/providers/lmstudio/models": [{ name: "big" }, { name: "qwen3-4b" }],
+      "/api/myai/a1/drafts/generate": { drafts: [], job: null },
+      "/api/myai/a1/drafts": { drafts: [], job: null },
+    });
+    const withTeacher = { ...ai, teacher_provider: "lmstudio", teacher_model: "big" } as MyAI;
+    const first = wrap(<GenerateData ai={withTeacher} />);
+    await screen.findByRole("option", { name: "qwen3-4b" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Teacher model" }), { target: { value: "qwen3-4b" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Language" }), { target: { value: "th" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: "How many" }), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Write drafts like my data" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/generate"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/drafts/generate"))!.body!)).toMatchObject({ model: "qwen3-4b", language: "th", count: 5 });
+    first.unmount();
+    wrap(<GenerateData ai={withTeacher} />);
+    await screen.findByRole("option", { name: "qwen3-4b" });
+    expect(screen.getByRole("combobox", { name: "Teacher model" })).toHaveValue("qwen3-4b");
+    expect(screen.getByRole("combobox", { name: "Language" })).toHaveValue("th");
+    expect(screen.getByRole("spinbutton", { name: "How many" })).toHaveValue(5);
   });
 });
 

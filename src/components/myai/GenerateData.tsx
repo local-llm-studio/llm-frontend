@@ -13,31 +13,51 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 
-const TEACHER_KEY = "genTeacher"; // the teacher last used, picked again next time
+const CHOICES_KEY = "genChoices"; // per AI: the teacher, language and number used last time
 
-/** The AI's own teacher (distillation), else the one used last time. */
-function firstTeacher(ai: MyAI): { provider: ProviderName; model: string } {
-  if (ai.teacher_model) return { provider: (ai.teacher_provider as ProviderName) ?? "lmstudio", model: ai.teacher_model };
+interface Choices {
+  provider: ProviderName;
+  model: string;
+  language: string;
+  count: number;
+}
+
+/** What was used last time for this AI; else its own teacher (distillation), Lao and 20. */
+function firstChoices(ai: MyAI): Choices {
+  const fallback: Choices = {
+    provider: (ai.teacher_provider as ProviderName) ?? "lmstudio",
+    model: ai.teacher_model ?? "",
+    language: "lo",
+    count: 20,
+  };
   try {
-    const saved = JSON.parse(localStorage.getItem(TEACHER_KEY) ?? "null") as { provider: ProviderName; model: string } | null;
-    if (saved?.model) return saved;
+    const saved = JSON.parse(localStorage.getItem(CHOICES_KEY) ?? "{}")[ai.id] as Partial<Choices> | undefined;
+    return { ...fallback, ...saved };
   } catch {
-    // no storage (private window): pick it by hand
+    return fallback; // no storage (private window): the defaults
   }
-  return { provider: "lmstudio", model: "" };
+}
+
+function saveChoices(aiId: string, choices: Choices) {
+  try {
+    const all = JSON.parse(localStorage.getItem(CHOICES_KEY) ?? "{}");
+    localStorage.setItem(CHOICES_KEY, JSON.stringify({ ...all, [aiId]: choices }));
+  } catch {
+    // not kept: chosen again next time
+  }
 }
 
 export function GenerateData({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
   const data = useDrafts(ai.id).data;
   const actions = useDraftActions(ai.id);
-  const [first] = useState(() => firstTeacher(ai));
+  const [first] = useState(() => firstChoices(ai));
   const [provider, setProvider] = useState<ProviderName>(first.provider);
   const [model, setModel] = useState(first.model);
   const [confirmAll, setConfirmAll] = useState(false);
   const [topic, setTopic] = useState("");
-  const [count, setCount] = useState(20);
-  const [language, setLanguage] = useState("lo");
+  const [count, setCount] = useState(first.count);
+  const [language, setLanguage] = useState(first.language);
   const listed = useModels(provider).data;
   const models = Array.isArray(listed) ? listed : []; // (a provider that is not running answers with an error)
   const job = data?.job;
@@ -85,11 +105,7 @@ export function GenerateData({ ai }: { ai: MyAI }) {
           variant="primary"
           disabled={!model || running || actions.generate.isPending}
           onClick={() => {
-            try {
-              localStorage.setItem(TEACHER_KEY, JSON.stringify({ provider, model }));
-            } catch {
-              // not kept: picked by hand next time
-            }
+            saveChoices(ai.id, { provider, model, language, count });
             actions.generate.mutate({ provider, model, topic: topic.trim(), count, language });
           }}
         >
