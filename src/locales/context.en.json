@@ -3059,6 +3059,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.MODEL_TOO_BIG_FOR_GPU": {
+    "where": "Training error: the base model could not be loaded on the graphics card",
+    "element": "error",
+    "maxLength": 244
+  },
   "errors.MYAI_DUPLICATE_RUN": {
     "where": "Error banners and messages",
     "element": "error",
@@ -6243,6 +6248,11 @@
     "where": "My AI, Train panel: risk explanation",
     "element": "message",
     "maxLength": 341
+  },
+  "myai.risks.codes.TOO_BIG_FOR_GPU": {
+    "where": "Training risks before start: the base model is larger than the graphics card's memory (rough estimate)",
+    "element": "warning",
+    "maxLength": 389
   },
   "myai.risks.evaluated": {
     "where": "My AI, runs list: badge on a version that was evaluated",

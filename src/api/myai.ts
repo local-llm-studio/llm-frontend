@@ -336,7 +336,7 @@ export interface TrainBody {
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
 export interface TrainRisk {
-  code: "FEW_RECORDS" | "MANY_PASSES" | "NO_VALIDATION" | "THINKING_BASE" | "FROM_MEMORIZED" | "LOW_DISK" | "ON_BATTERY" | "GPU_IN_USE";
+  code: "FEW_RECORDS" | "MANY_PASSES" | "NO_VALIDATION" | "THINKING_BASE" | "FROM_MEMORIZED" | "LOW_DISK" | "ON_BATTERY" | "GPU_IN_USE" | "TOO_BIG_FOR_GPU";
   level: "warn" | "high";
   params: Record<string, string | number>;
 }

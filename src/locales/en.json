@@ -1429,7 +1429,8 @@
         "FROM_MEMORIZED": "The run you start from ended with a training loss of {{loss}}: it most likely memorized its data. Training further from it builds on that; start from the base model instead.",
         "LOW_DISK": "Only {{free_gb}} GB free on the AI's drive (about {{need_gb}} GB is safe): checkpoints and the model file may not fit.",
         "ON_BATTERY": "This PC runs on battery: training is long and heavy. Plug it in.",
-        "GPU_IN_USE": "Other programs hold graphics memory: {{programs}}. Close them, or keep \"unload chat models\" on."
+        "GPU_IN_USE": "Other programs hold graphics memory: {{programs}}. Close them, or keep \"unload chat models\" on.",
+        "TOO_BIG_FOR_GPU": "This model probably does not fit this graphics card: it needs about {{need_gb}} GB, the card has {{vram_gb}} GB. Training will most likely stop while loading. Pick a smaller model (0.5–1.7B on 4 GB), or train on a PC with more graphics memory."
       },
       "heuristic": "These levels come from rules of thumb (the limits are in Settings), not from a test of your data. Measure the result with an evaluation before using it.",
       "accept": "I have read the risks above and want to train anyway.",
@@ -2174,7 +2175,8 @@
     "EVAL_BLIND_NOT_FOUND": "This rating session was not found.",
     "EVAL_BLIND_NOT_READY": "The evaluation run must be finished before rating.",
     "EVAL_BLIND_NO_PAIRS": "Blind rating needs two or more models that answered the same questions.",
-    "EVAL_BLIND_FINISHED": "This session is finished: its votes can no longer change."
+    "EVAL_BLIND_FINISHED": "This session is finished: its votes can no longer change.",
+    "MODEL_TOO_BIG_FOR_GPU": "{{base_model}} does not fit this graphics card, even in 4-bit. Pick a smaller base model (0.5–1.7B on 4 GB), or train on a PC with more graphics memory."
   },
   "folders": {
     "nameLabel": "Project name",
