@@ -13,14 +13,24 @@ const CLOSE_PHRASES = [
 // polite endings that do not change the meaning ("กู๊ดบายครับ", "ກູດບາຍເດີ")
 const PARTICLES = /(ครับ|คับ|ค่ะ|คะ|จ้า|จ้ะ|นะ|ຄັບ|ເດີ|ແດ່|ເນາະ)+$/u;
 
+// The speech model writes the English word in Lao or Thai letters in more than one way
+// ("ກູດບາຍ", "ກຸດບ່າຍ", "กู๊ดบาย"): tone marks are dropped and a short u counts as a long one.
+// (Code points: Lao and Thai tone marks, then Lao and Thai short u to long u.)
+const TONES = new Set([0x0ec8, 0x0ec9, 0x0eca, 0x0ecb, 0x0e48, 0x0e49, 0x0e4a, 0x0e4b]);
+const LONG: Record<number, string> = { 0x0eb8: String.fromCodePoint(0x0eb9), 0x0e38: String.fromCodePoint(0x0e39) };
+const plain = (s: string) =>
+  [...s].filter((ch) => !TONES.has(ch.codePointAt(0)!)).map((ch) => LONG[ch.codePointAt(0)!] ?? ch).join("");
+
 const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^\p{L}\p{M}\p{N}' ]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(PARTICLES, "")
-    .trim();
+  plain(
+    s
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}' ]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(PARTICLES, "")
+      .trim(),
+  );
 
 const PHRASES = new Set(CLOSE_PHRASES.map(normalize));
 

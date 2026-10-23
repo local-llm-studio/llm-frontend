@@ -4,7 +4,8 @@ import { useVoice } from "@/stores/voice";
 
 describe("closing a voice conversation by voice", () => {
   it("closes only for goodbye, also as the speech model writes it in Thai or Lao letters", () => {
-    for (const said of ["Goodbye!", "good bye", "Good-bye.", "กู๊ดบาย", "กู๊ดบายครับ", "ກູດບາຍ", "ກູດບາຍເດີ"])
+    // "ກຸດບ່າຍ": what BuzzASR wrote for a spoken "goodbye" (short u, a tone mark)
+    for (const said of ["Goodbye!", "good bye", "Good-bye.", "กู๊ดบาย", "กู๊ดบายครับ", "ກູດບາຍ", "ກູດບາຍເດີ", "ກຸດບ່າຍ", "กุ๊ดบ่าย"])
       expect(isClosePhrase(said), said).toBe(true);
   });
 
