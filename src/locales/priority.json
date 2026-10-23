@@ -1174,6 +1174,7 @@
   "myai.import": "P2",
   "myai.imported": "P2",
   "myai.intro": "P2",
+  "myai.issues.CUDA_ARCH_UNSUPPORTED": "P2",
   "myai.issues.GPU_TOO_OLD": "P2",
   "myai.issues.LIBRARY_MISSING": "P2",
   "myai.issues.LOW_DISK": "P2",

@@ -28,9 +28,11 @@ export function GetReady() {
   const [report, setReport] = useState<DoctorReport | null>(null);
   const [checking, setChecking] = useState(false);
   const [checkError, setCheckError] = useState<string | null>(null);
-  const [cuda, setCuda] = useState(CUDA_TAGS[0]);
+  const [picked, setCuda] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<SetupTask["task"] | null>(null);
   const s = setup.data;
+  // Phase 17: the build that suits this card is preselected (RTX 50 needs cu128)
+  const cuda = picked ?? s?.cuda_suggested ?? CUDA_TAGS[0];
   const task = s?.task ?? null;
   const running = task?.status === "running";
   const { refetch } = setup;

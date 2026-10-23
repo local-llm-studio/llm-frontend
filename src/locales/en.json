@@ -1337,7 +1337,8 @@
       "LIBRARY_MISSING": "Missing: {{library}}",
       "NO_BF16": "fp16 (no bf16)",
       "LOW_VRAM": "Low VRAM: small models only",
-      "LOW_DISK": "Low disk space"
+      "LOW_DISK": "Low disk space",
+      "CUDA_ARCH_UNSUPPORTED": "This PyTorch has no support for this graphics card (an RTX 50 card needs the cu128 build): set up the training environment again with cu128"
     },
     "evalSet": "Evaluation set",
     "evalSetNone": "None",

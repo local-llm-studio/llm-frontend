@@ -602,6 +602,8 @@ export interface TrainingSetup {
   /** installs from before, next to the code: offered to move into tools_folder */
   legacy: string[];
   git: boolean;
+  /** Phase 17: the PyTorch CUDA build that suits this graphics card */
+  cuda_suggested?: string;
   task: SetupTask | null;
 }
 

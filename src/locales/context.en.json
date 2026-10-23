@@ -5874,6 +5874,11 @@
     "element": "message",
     "maxLength": 240
   },
+  "myai.issues.CUDA_ARCH_UNSUPPORTED": {
+    "where": "Check this PC result: the installed PyTorch has no kernels for the GPU",
+    "element": "list item",
+    "maxLength": 240
+  },
   "myai.issues.GPU_TOO_OLD": {
     "where": "Create & Train mode: My AI page, Train panel (data, training job, runs)",
     "element": "button",
