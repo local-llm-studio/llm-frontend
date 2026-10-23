@@ -473,7 +473,10 @@
       "gpu": "GPU (ກາດຈໍ)",
       "cpu": "CPU"
     },
-    "deviceHint": "ສຳລັບການຟັງ (Whisper, BuzzASR) ແລະ ເຄື່ອງສ້າງສຽງ (OmniVoice, SE-Bridge). CPU ເຮັດໃຫ້ໜ່ວຍຄວາມຈຳກາດຈໍວ່າງໃຫ້ໂມເດວແຊັດ ແຕ່ຊ້າກວ່າ. GPU ຈະຖືກລອງເຖິງແມ່ນເບິ່ງຄືເຕັມ; ຖ້າບໍ່ສຳເລັດ ຈະໃຊ້ CPU. ໂມເດວລາວ (BuzzASR) ຕ້ອງການ PyTorch ທີ່ຮອງຮັບ GPU ດ້ວຍ."
+    "deviceHint": "ສຳລັບການຟັງ (Whisper, BuzzASR) ແລະ ເຄື່ອງສ້າງສຽງ (OmniVoice, SE-Bridge). CPU ເຮັດໃຫ້ໜ່ວຍຄວາມຈຳກາດຈໍວ່າງໃຫ້ໂມເດວແຊັດ ແຕ່ຊ້າກວ່າ. GPU ຈະຖືກລອງເຖິງແມ່ນເບິ່ງຄືເຕັມ; ຖ້າບໍ່ສຳເລັດ ຈະໃຊ້ CPU. ໂມເດວລາວ (BuzzASR) ຕ້ອງການ PyTorch ທີ່ຮອງຮັບ GPU ດ້ວຍ.",
+    "wakeAdd": "ເພີ່ມ",
+    "wakeAddPlaceholder": "ຄຳປຸກອື່ນ",
+    "wakeRemove": "ລຶບ {{phrase}}"
   },
   "dataFolder": {
     "change": "ປ່ຽນໂຟນເດີ",

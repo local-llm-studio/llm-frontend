@@ -473,7 +473,10 @@
       "gpu": "GPU (การ์ดจอ)",
       "cpu": "CPU"
     },
-    "deviceHint": "สำหรับการฟัง (Whisper, BuzzASR) และตัวสร้างเสียง (OmniVoice, SE-Bridge) CPU ทำให้หน่วยความจำการ์ดจอว่างไว้ให้โมเดลแชต แต่ช้ากว่า GPU จะถูกลองแม้ดูเหมือนเต็ม ถ้าไม่สำเร็จจะใช้ CPU โมเดลลาว (BuzzASR) ต้องใช้ PyTorch ที่รองรับ GPU ด้วย"
+    "deviceHint": "สำหรับการฟัง (Whisper, BuzzASR) และตัวสร้างเสียง (OmniVoice, SE-Bridge) CPU ทำให้หน่วยความจำการ์ดจอว่างไว้ให้โมเดลแชต แต่ช้ากว่า GPU จะถูกลองแม้ดูเหมือนเต็ม ถ้าไม่สำเร็จจะใช้ CPU โมเดลลาว (BuzzASR) ต้องใช้ PyTorch ที่รองรับ GPU ด้วย",
+    "wakeAdd": "เพิ่ม",
+    "wakeAddPlaceholder": "คำปลุกอื่น",
+    "wakeRemove": "ลบ {{phrase}}"
   },
   "dataFolder": {
     "change": "เปลี่ยนโฟลเดอร์",

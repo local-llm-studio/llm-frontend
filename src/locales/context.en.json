@@ -12554,6 +12554,16 @@
     "element": "label",
     "maxLength": 20
   },
+  "voice.wakeAdd": {
+    "where": "Voice settings: add another wake phrase",
+    "element": "button",
+    "maxLength": 20
+  },
+  "voice.wakeAddPlaceholder": {
+    "where": "Voice settings: box to type another wake phrase (up to 5)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
   "voice.wakeHandsFree": {
     "where": "Settings › Voice: why the wake phrase is off while the mic is hands-free",
     "element": "description",
@@ -12573,6 +12583,11 @@
     "where": "Settings › Voice: the wake phrase field (default Hey)",
     "element": "label",
     "maxLength": 20
+  },
+  "voice.wakeRemove": {
+    "where": "Voice settings: remove one wake phrase (icon button)",
+    "element": "button",
+    "maxLength": 28
   },
   "voice.whisperModel": {
     "where": "Chat page voice controls / Settings > Voice",
