@@ -156,6 +156,9 @@ function FolderSetting({ root }: { root: string }) {
   );
 }
 
+// a button whose panel is open below the row: clearly marked, so it is plain which one it is
+const OPEN = "border-acc bg-acc-soft font-semibold text-acc";
+
 function AIRow({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
   const chat = useChatWithAI();
@@ -190,13 +193,13 @@ function AIRow({ ai }: { ai: MyAI }) {
           >
             {t("myai.openInChat")}
           </Button>
-          <Button size="sm" aria-expanded={training} onClick={() => setTraining(!training)}>
+          <Button size="sm" aria-expanded={training} className={training ? OPEN : undefined} onClick={() => setTraining(!training)}>
             {t("myai.train")}
           </Button>
-          <Button size="sm" onClick={() => setEditing(!editing)}>
+          <Button size="sm" aria-expanded={editing} className={editing ? OPEN : undefined} onClick={() => setEditing(!editing)}>
             {t("myai.edit")}
           </Button>
-          <Button size="sm" aria-expanded={packing} onClick={() => setPacking(!packing)}>
+          <Button size="sm" aria-expanded={packing} className={packing ? OPEN : undefined} onClick={() => setPacking(!packing)}>
             {t("myai.packageDownload")}
           </Button>
           <Button size="sm" disabled={duplicate.isPending} onClick={() => duplicate.mutate(ai.id)}>
