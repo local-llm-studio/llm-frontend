@@ -9,7 +9,7 @@ import { ModelDownload } from "@/components/voice/ModelDownload";
 import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
 import { formatNumber } from "@/lib/format";
 
-const SIZES = ["tiny", "base", "small", "medium", "large-v3"] as const;
+const SIZES = ["tiny", "base", "small", "medium", "large-v3", "lao-buzzasr"] as const;
 
 /** The wake phrase, saved when the field is left (1 to 40 characters). */
 function WakePhrase({ value, onSave }: { value: string; onSave: (v: string) => void }) {
@@ -63,11 +63,12 @@ export function VoiceCard() {
         >
           {SIZES.map((s) => (
             <option key={s} value={s}>
-              {s}
+              {s === "lao-buzzasr" ? t("voice.laoAsr") : s}
             </option>
           ))}
         </Select>
         {w?.installed && <ModelDownload kind="whisper" />}
+        {values["voice.whisper_model"] === "lao-buzzasr" && <span className="w-full text-[12.5px] text-mute wrap-anywhere">{t("voice.laoAsrHint")}</span>}
       </div>
 
       <span className="wrap-anywhere">{t("voice.laoVoice")}</span>

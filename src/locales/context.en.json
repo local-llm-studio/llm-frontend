@@ -10844,6 +10844,11 @@
     "element": "label",
     "maxLength": 64
   },
+  "voice.fallback.TORCH_CPU_ONLY": {
+    "where": "Voice settings: why speech recognition runs on the CPU",
+    "element": "status",
+    "maxLength": 240
+  },
   "voice.fallback.VRAM_LOW": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "label",
@@ -10943,6 +10948,16 @@
     "where": "Chat page voice controls / Settings > Voice",
     "element": "button",
     "maxLength": 23
+  },
+  "voice.laoAsr": {
+    "where": "Speech model picker option: the Lao-only model BuzzASR/lao",
+    "element": "option",
+    "maxLength": 34
+  },
+  "voice.laoAsrHint": {
+    "where": "Voice settings: hint shown when the Lao speech model is picked",
+    "element": "hint",
+    "maxLength": 556
   },
   "voice.laoVoice": {
     "where": "Chat page voice controls / Settings > Voice",
