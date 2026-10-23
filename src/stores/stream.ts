@@ -103,7 +103,9 @@ export const useStream = create<StreamState>((set, get) => {
     // end instead, as before.
     const speech = { token: null as number | null, from: 0, pivot: false };
     const aloud = () =>
-      !!queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.read_aloud"] || useVoice.getState().conversation;
+      !!queryClient.getQueryData<SettingsResponse>(["settings"])?.values["voice.read_aloud"] ||
+      useVoice.getState().conversation ||
+      useVoice.getState().speakReplies;
     const speakSoFar = (content: string, final: boolean) => {
       const { speech: text, next } = takeSentences(content, speech.from, final);
       if (!text) return;
@@ -201,7 +203,7 @@ export const useStream = create<StreamState>((set, get) => {
             void release();
             const settings = queryClient.getQueryData<SettingsResponse>(["settings"]);
             // a voice conversation always reads the reply aloud
-            const readAloud = settings?.values["voice.read_aloud"] || useVoice.getState().conversation;
+            const readAloud = settings?.values["voice.read_aloud"] || useVoice.getState().conversation || useVoice.getState().speakReplies;
             if (readAloud && result.status === "complete" && result.content) {
               // the rest after the last sentence already spoken (all of it for a pivot answer)
               if (speech.pivot || speech.token === null) void useVoice.getState().speak(result.content);

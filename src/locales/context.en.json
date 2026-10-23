@@ -5289,6 +5289,41 @@
     "element": "button",
     "maxLength": 20
   },
+  "look.talk": {
+    "where": "Look page: start a hands-free voice conversation about what the camera or screen shows",
+    "element": "button",
+    "maxLength": 20
+  },
+  "look.talkAnswering": {
+    "where": "Look page live talk status: the model is answering",
+    "element": "status",
+    "maxLength": 36
+  },
+  "look.talkHearing": {
+    "where": "Look page live talk status: transcribing",
+    "element": "status",
+    "maxLength": 44
+  },
+  "look.talkHint": {
+    "where": "Look page: tooltip of the live talk button",
+    "element": "tooltip",
+    "maxLength": 325
+  },
+  "look.talkListening": {
+    "where": "Look page live talk status: waiting for speech",
+    "element": "status",
+    "maxLength": 60
+  },
+  "look.talkSpeaking": {
+    "where": "Look page live talk status: the answer is read aloud",
+    "element": "status",
+    "maxLength": 45
+  },
+  "look.talkStop": {
+    "where": "Look page: end the live voice conversation",
+    "element": "button",
+    "maxLength": 20
+  },
   "look.title": {
     "where": "Look page heading",
     "element": "heading",

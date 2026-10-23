@@ -2673,7 +2673,14 @@
     "denied": "The browser was not allowed to use the camera or the screen. Allow it in the address bar or in Windows privacy settings.",
     "noCamera": "No camera was found on this PC.",
     "failed": "The camera or the screen could not be started.",
-    "privacy": "Only on your click, and only to the model on this PC. Questions go to a temporary chat that is not listed or remembered unless you keep it."
+    "privacy": "Only on your click, and only to the model on this PC. Questions go to a temporary chat that is not listed or remembered unless you keep it.",
+    "talk": "Talk live",
+    "talkStop": "End talk",
+    "talkHint": "Speak, then pause: what you said is asked with the picture on screen at that moment, and the answer is read aloud. Then it listens again. Say \"goodbye\" or press again to end. Everything stays on this PC.",
+    "talkListening": "Listening… speak about what you show.",
+    "talkHearing": "Writing down what you said…",
+    "talkAnswering": "Looking and answering…",
+    "talkSpeaking": "Speaking… talk to interrupt."
   },
   "phone": {
     "title": "Phone over Wi-Fi",

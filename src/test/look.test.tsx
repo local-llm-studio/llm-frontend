@@ -4,6 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import i18n from "@/i18n";
 import { LookPage } from "@/pages/LookPage";
 import { useStream } from "@/stores/stream";
+import { type MicOptions, useVoice } from "@/stores/voice";
 
 beforeAll(async () => {
   await i18n.changeLanguage("en");
@@ -82,6 +83,35 @@ describe("Look page (camera and screen)", () => {
     const made = calls.find((c) => c.url.endsWith("/api/chats") && c.method === "POST");
     expect(JSON.parse(String(made?.body))).toEqual({ temporary: true });
     expect(calls.some((c) => c.url.startsWith("/api/attachments?filename=look-") && c.method === "POST")).toBe(true);
+  });
+
+  it("talks live: listens hands-free, asks with the frame, reads answers aloud, and ends on goodbye", async () => {
+    const send = vi.fn(async () => {});
+    const started: MicOptions[] = [];
+    const realVoice = useVoice.getState();
+    act(() => {
+      useStream.setState({ send });
+      useVoice.setState({ toggleMic: vi.fn(async (o: MicOptions) => void started.push(o)), stopMic: vi.fn(), stopSpeech: vi.fn() });
+    });
+    try {
+      show();
+      expect(screen.queryByRole("button", { name: "Talk live" })).toBeNull(); // needs the camera or the screen first
+      fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+      expect(await screen.findByRole("button", { name: "Speak" })).toBeInTheDocument();
+      fireEvent.click(await screen.findByRole("button", { name: "Talk live" }));
+      await waitFor(() => expect(started).toHaveLength(1));
+      expect(started[0].mode).toBe("always");
+      expect(useVoice.getState().speakReplies).toBe(true); // answers are read aloud
+      expect(screen.queryByRole("button", { name: "Speak" })).toBeNull(); // one mic at a time
+      await act(async () => started[0].onText("What is this?"));
+      await waitFor(() => expect(send).toHaveBeenCalledWith("t1", "What is this?", "voice", ["a1"]));
+      act(() => started[0].onText("Goodbye."));
+      expect(send).toHaveBeenCalledTimes(1);
+      expect(useVoice.getState().speakReplies).toBe(false);
+      expect(screen.getByRole("button", { name: "Talk live" })).toHaveAttribute("aria-pressed", "false");
+    } finally {
+      act(() => useVoice.setState(realVoice));
+    }
   });
 
   it("explains a refused permission", async () => {

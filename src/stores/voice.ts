@@ -97,6 +97,8 @@ interface VoiceState {
   /** Phase 13 voice conversation (like ChatGPT's): hands-free listening, sending after each
    * pause and reading replies aloud, whatever the saved voice settings say; nothing is saved. */
   conversation: boolean;
+  /** Replies are read aloud also outside a voice conversation (Look's live talk). */
+  speakReplies: boolean;
   /** "full": the screen over the chat (the voice button); "bubble": a small box in the corner of
    * any page (the wake phrase), so the page you are on stays open. */
   conversationView: "full" | "bubble";
@@ -398,6 +400,7 @@ export const useVoice = create<VoiceState>((set, get) => {
     error: null,
     speaking: false,
     conversation: false,
+    speakReplies: false,
     conversationView: "full",
     voiceChatId: null,
 

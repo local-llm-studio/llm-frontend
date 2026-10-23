@@ -3,22 +3,25 @@
 // model on this PC (it must be able to see images). The camera or the screen starts only on a
 // click, shows that it is on, and stops on leaving the page. The questions go to a temporary chat
 // ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
-import { ArrowUp, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
+import { ArrowUp, AudioLines, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { uploadAttachment, useVision } from "@/api/attachments";
 import { useChat, useModels } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
+import { useSettings } from "@/api/settings";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Markdown } from "@/components/chat/Markdown";
 import { MicButton } from "@/components/voice/VoiceControls";
 import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/input";
+import { isClosePhrase } from "@/lib/closePhrase";
 import { cn } from "@/lib/utils";
 import { visibleMessages } from "@/pages/ChatPage";
 import { useStream } from "@/stores/stream";
 import { useUi } from "@/stores/ui";
+import { CONVERSATION_SILENCE_MS, useVoice } from "@/stores/voice";
 
 type Source = "camera" | "screen";
 const MAX_WIDTH = 1280; // frames are made smaller: enough for reading text, quick for the model
@@ -49,15 +52,35 @@ export function LookPage() {
   const vision = useVision(chatId, chat?.model ?? null).data;
   const stream = useStream();
   const streamingHere = stream.chatId === chatId && !!stream.controller;
+  // live talk: hands-free listening, each thing said is asked with the frame, answers read aloud
+  const [talking, setTalking] = useState(false);
+  const values = useSettings().data?.values;
+  const voice = useVoice();
 
+  const endTalk = () => {
+    setTalking(false);
+    const v = useVoice.getState();
+    useVoice.setState({ speakReplies: false });
+    if (v.mode === "always") v.stopMic();
+    v.stopSpeech();
+  };
   const stop = () => {
+    endTalk();
     media.current?.getTracks().forEach((track) => track.stop());
     media.current = null;
     if (video.current) video.current.srcObject = null;
     setSource(null);
   };
-  // leaving the page stops the camera or the screen share
-  useEffect(() => () => media.current?.getTracks().forEach((track) => track.stop()), []);
+  // leaving the page stops the camera or the screen share, and the live talk
+  useEffect(
+    () => () => {
+      media.current?.getTracks().forEach((track) => track.stop());
+      const v = useVoice.getState();
+      useVoice.setState({ speakReplies: false });
+      if (v.mode === "always") v.stopMic();
+    },
+    [],
+  );
 
   const start = async (kind: Source) => {
     setError(null);
@@ -106,6 +129,39 @@ export function LookPage() {
     }
   };
 
+  // the latest ask() for the mic's callback (it is set up once per listening session)
+  const askRef = useRef(ask);
+  useEffect(() => {
+    askRef.current = ask;
+  });
+  const { mic, handsFreeStopped } = voice;
+  useEffect(() => {
+    if (!talking || !source || !values || mic !== "idle" || handsFreeStopped) return;
+    void useVoice.getState().toggleMic({
+      mode: "always",
+      lang: values["voice.language"] ?? "auto",
+      sensitivity: values["voice.mic_sensitivity"] ?? "medium",
+      onText: (said) => (isClosePhrase(said) ? endTalk() : void askRef.current(said, "voice")),
+      isBusy: () => useStream.getState().controller !== null,
+      idleMinutes: values["voice.handsfree_idle_minutes"] ?? 10,
+      bargeIn: values["voice.barge_in"] ?? true,
+      silenceMs: CONVERSATION_SILENCE_MS,
+    });
+  }, [talking, source, values, mic, handsFreeStopped]);
+  // it stopped by itself (nobody spoke for a while, or the mic failed): so does the talk
+  useEffect(() => {
+    if (!talking) return;
+    return useVoice.subscribe((v, before) => {
+      if (v.handsFreeStopped && !before.handsFreeStopped) endTalk();
+    });
+  }, [talking]);
+
+  const toggleTalk = () => {
+    if (talking) return endTalk();
+    useVoice.setState({ speakReplies: true, handsFreeStopped: false });
+    setTalking(true);
+  };
+
   const setModel = async (patch: { provider?: ProviderName; model?: string }) => {
     const id = await ensureChat();
     const updated = await api<ChatDetail>(`/api/chats/${id}`, { method: "PATCH", body: JSON.stringify(patch) });
@@ -140,6 +196,12 @@ export function LookPage() {
             <Monitor aria-hidden className="size-4" />
             {t("look.screen")}
           </Button>
+          {source && (
+            <Button variant={talking ? "primary" : "default"} aria-pressed={talking} title={t("look.talkHint")} onClick={toggleTalk}>
+              <AudioLines aria-hidden className="size-4" />
+              {talking ? t("look.talkStop") : t("look.talk")}
+            </Button>
+          )}
           {source && (
             <Button variant="danger" onClick={stop}>
               <Square aria-hidden className="size-4" />
@@ -187,6 +249,11 @@ export function LookPage() {
             </Button>
           )}
         </div>
+        {talking && (
+          <p role="status" className="text-[12.5px] text-acc wrap-anywhere">
+            {streamingHere ? t("look.talkAnswering") : voice.speaking ? t("look.talkSpeaking") : voice.mic === "transcribing" ? t("look.talkHearing") : t("look.talkListening")}
+          </p>
+        )}
         {chat?.model && vision && !vision.available && (
           <p role="alert" className="text-[12.5px] text-warn wrap-anywhere">
             {t("look.cannotSee")}
@@ -226,7 +293,7 @@ export function LookPage() {
             // no frame of its own: the rounded bar around it is the frame
             className="max-h-40 min-h-9 min-w-0 flex-1 resize-none self-center border-0 bg-transparent px-0 py-2 leading-5 outline-none disabled:cursor-not-allowed"
           />
-          <MicButton className="rounded-full border-0" onTranscript={(said) => source && void ask(said, "voice")} />
+          {!talking && <MicButton className="rounded-full border-0" onTranscript={(said) => source && void ask(said, "voice")} />}
           <button
             type="submit"
             disabled={!source || !text.trim() || streamingHere}
