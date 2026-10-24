@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { ApiError, api } from "./client";
 import type { ChatDetail, ChatParams } from "./types";
 
@@ -150,6 +151,9 @@ export interface AIExport {
   base_model: string | null;
   measured: { seconds?: number; vram_peak_bytes?: number; steps?: number } | null;
   ollama_model: string | null;
+  quantization: string | null;
+  /** a smaller copy made from this run's file */
+  from_run: string | null;
   registered: boolean;
   /** the very same model file as this registered run (same base, data, settings and seed) */
   duplicate_of: string | null;
@@ -160,6 +164,42 @@ export function useExports(id: string) {
 }
 
 /** Checks the file's SHA-256 and that Ollama has the model, then it is a trained version. */
+export type Quant = "q4_k_m" | "q5_k_m" | "q8_0";
+
+export interface QuantizeStatus {
+  state: "idle" | "running" | "done" | "failed";
+  ai_id?: string;
+  run?: string;
+  quant?: Quant;
+  new_run?: string;
+  registered?: boolean;
+  warning?: string;
+  error?: { code: string; params: Record<string, unknown> };
+}
+
+/** A smaller copy of a run's model file (llama-quantize); refreshes the AI when it is made. */
+export function useQuantize(id: string) {
+  const qc = useQueryClient();
+  const done = useInvalidate();
+  const status = useQuery({
+    queryKey: ["quantize-status"],
+    queryFn: () => api<QuantizeStatus>("/api/quantize/status"),
+    refetchInterval: (q) => (q.state.data?.state === "running" ? 2000 : false),
+  });
+  const state = status.data?.state;
+  const previous = useRef(state);
+  useEffect(() => {
+    if (previous.current === "running" && state !== "running") done();
+    previous.current = state;
+  }, [state, done]);
+  const start = useMutation({
+    mutationFn: ({ run, quant }: { run: string; quant: Quant }) =>
+      api<QuantizeStatus>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/quantize`, { method: "POST", body: JSON.stringify({ quant }) }),
+    onSuccess: (d) => qc.setQueryData(["quantize-status"], d),
+  });
+  return { status: status.data, start };
+}
+
 export function useRegisterExport(id: string) {
   const done = useInvalidate();
   return useMutation({

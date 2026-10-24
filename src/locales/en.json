@@ -2283,7 +2283,11 @@
     "LLAMA_START_FAILED": "The engine in the app could not load the model. It may be too big for the graphics memory: try a smaller context or Processor only in Settings › My AI. ({{detail}})",
     "LLAMA_SETUP_BUSY": "The llama.cpp download is already running.",
     "LLAMA_SETUP_FAILED": "The llama.cpp download failed. {{reasonText}}",
-    "MYAI_FILE_MISSING": "The trained model file {{file}} is not in the AI's folder any more."
+    "MYAI_FILE_MISSING": "The trained model file {{file}} is not in the AI's folder any more.",
+    "QUANTIZE_BUSY": "Another smaller copy is being made. Wait until it is done.",
+    "QUANTIZE_FAILED": "The smaller copy could not be made. ({{detail}})",
+    "QUANTIZE_SAME": "This model is already {{quant}}.",
+    "QUANTIZE_EXISTS": "The file {{file}} already exists in the AI's folder, so it was not written over."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3054,5 +3058,18 @@
     "idle": "Not running. It starts with the next message to a My AI.",
     "stop": "Stop now",
     "note": "It stops by itself after 15 minutes without use, and frees the graphics memory. It runs only on this PC and sends nothing anywhere."
+  },
+  "quantize": {
+    "make": "Make a smaller copy",
+    "hint": "A copy of this model in a smaller size: it fits a small graphics card and answers faster, with a little less quality. The original stays.",
+    "size": "Size of the copy",
+    "sizes": {
+      "q4_k_m": "Q4_K_M (smallest, recommended)",
+      "q5_k_m": "Q5_K_M (a little larger, a little better)",
+      "q8_0": "Q8_0 (half of F16, nearly the same quality)"
+    },
+    "running": "Making the smaller copy… (a few minutes)",
+    "copy": "{{quant}} copy",
+    "notRegistered": "The copy is made. Register it once LM Studio or Ollama lists it, or choose the engine in the app in Settings › My AI."
   }
 }

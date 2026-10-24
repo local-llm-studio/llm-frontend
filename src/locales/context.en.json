@@ -3584,6 +3584,26 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.QUANTIZE_BUSY": {
+    "where": "Error: a quantization is already running",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.QUANTIZE_EXISTS": {
+    "where": "Error: the copy's file name is taken",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.QUANTIZE_FAILED": {
+    "where": "Error: llama-quantize failed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.QUANTIZE_SAME": {
+    "where": "Error: copy to the size the model already has",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.QUESTION_REQUIRED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -8398,6 +8418,51 @@
     "where": "Settings > System: title of the card that downloads Python for running code in answers",
     "element": "label",
     "maxLength": 40
+  },
+  "quantize.copy": {
+    "where": "My AI › training run: a smaller copy that exists",
+    "element": "label",
+    "maxLength": 23
+  },
+  "quantize.hint": {
+    "where": "My AI › training run: what a smaller copy is",
+    "element": "tooltip",
+    "maxLength": 220
+  },
+  "quantize.make": {
+    "where": "My AI › training run: make a smaller (quantized) copy of the model file",
+    "element": "button",
+    "maxLength": 31
+  },
+  "quantize.notRegistered": {
+    "where": "My AI › copy made but not registered yet",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "quantize.running": {
+    "where": "My AI › training run: quantizing in progress",
+    "element": "status",
+    "maxLength": 64
+  },
+  "quantize.size": {
+    "where": "My AI › training run: choose the quantization of the copy",
+    "element": "select",
+    "maxLength": 26
+  },
+  "quantize.sizes.q4_k_m": {
+    "where": "My AI › copy size option",
+    "element": "option",
+    "maxLength": 48
+  },
+  "quantize.sizes.q5_k_m": {
+    "where": "My AI › copy size option",
+    "element": "option",
+    "maxLength": 66
+  },
+  "quantize.sizes.q8_0": {
+    "where": "My AI › copy size option",
+    "element": "option",
+    "maxLength": 69
   },
   "restart.busy": {
     "where": "Other",

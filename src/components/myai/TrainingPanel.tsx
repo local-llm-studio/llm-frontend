@@ -26,6 +26,7 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LossChart } from "@/components/myai/LossChart";
+import { SmallerCopy } from "@/components/myai/SmallerCopy";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
 import { SplitBar } from "@/components/myai/SplitBar";
 import { TrainingRisks } from "@/components/myai/TrainingRisks";
@@ -417,6 +418,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
               )}
               <RunDetails aiId={ai.id} run={r} />
               <ForgettingCheck ai={ai} run={r} />
+              <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
             </li>
           );
         })}
