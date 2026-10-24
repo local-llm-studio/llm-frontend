@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAgent, useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
 import { useMyAIs } from "@/api/myai";
+import { useSystem } from "@/api/system";
 import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,11 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
   const names = models.data?.map((m) => m.name) ?? [];
   // Keep a saved model visible even if the provider no longer lists it.
   const options = chat.model && !names.includes(chat.model) ? [chat.model, ...names] : names;
+  // a model bigger than the graphics memory runs partly on the CPU: every answer is slow
+  const gpu = useSystem().data?.gpu;
+  const vram = gpu?.status === "ok" ? gpu.vram_total_bytes : null;
+  const size = models.data?.find((m) => m.name === chat.model)?.size_bytes ?? null;
+  const tooBigForGpu = vram != null && size != null && size > vram * 0.9;
   const provider = providers.data?.find((p) => p.name === chat.provider);
   const modelContext = models.data?.find((m) => m.name === chat.model)?.context_length ?? null;
   // Ollama: the chat's own setting. LM Studio: the value the model was loaded with.
@@ -98,6 +104,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
             ↻
           </Button>
         </div>
+        {tooBigForGpu && <span className="text-warn wrap-anywhere">{t("catalog.tooBigForGpu")}</span>}
         {models.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, models.error)}</span>}
         {models.isSuccess && names.length === 0 && (
           <span className="wrap-anywhere">
