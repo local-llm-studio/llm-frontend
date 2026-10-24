@@ -3007,7 +3007,7 @@
   },
   "myaiEngine": {
     "title": "AI ຂອງຂ້ອຍຕອບແນວໃດ",
-    "provider": "ຜ່ານ LM Studio ຫຼື Ollama (ຄືເດີມ)",
+    "provider": "ຜ່ານ LM Studio ຫຼື Ollama",
     "providerHint": "ໂມເດວທີ່ຝຶກແລ້ວຕ້ອງຢູ່ໃນ LM Studio ຫຼື Ollama ແລະ ໂປຣແກຣມນັ້ນຕ້ອງເປີດຢູ່.",
     "builtin": "ໃນແອັບ (llama.cpp)",
     "builtinHint": "ແອັບແລ່ນໄຟລ໌ໂມເດວຂອງ AI ເອງ. ບໍ່ຕ້ອງໃຊ້ LM Studio ຫຼື Ollama. ຂໍ້ຄວາມທຳອິດຫຼັງຈາກບໍ່ໄດ້ໃຊ້ໄລຍະໜຶ່ງ ຈະລໍໃຫ້ໂຫຼດໂມເດວກ່ອນ.",

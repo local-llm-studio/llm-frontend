@@ -3037,7 +3037,7 @@
   },
   "myaiEngine": {
     "title": "How My AI answers",
-    "provider": "Through LM Studio or Ollama (as before)",
+    "provider": "Through LM Studio or Ollama",
     "providerHint": "The trained model must be in LM Studio or Ollama, and that program must be running.",
     "builtin": "In the app (llama.cpp)",
     "builtinHint": "The app runs the AI's own model file itself. LM Studio and Ollama are not needed. The first message after a while waits for the model to load.",

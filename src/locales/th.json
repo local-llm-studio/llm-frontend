@@ -3007,7 +3007,7 @@
   },
   "myaiEngine": {
     "title": "AI ของฉันตอบอย่างไร",
-    "provider": "ผ่าน LM Studio หรือ Ollama (แบบเดิม)",
+    "provider": "ผ่าน LM Studio หรือ Ollama",
     "providerHint": "โมเดลที่ฝึกแล้วต้องอยู่ใน LM Studio หรือ Ollama และต้องเปิดโปรแกรมนั้นไว้",
     "builtin": "ในแอป (llama.cpp)",
     "builtinHint": "แอปรันไฟล์โมเดลของ AI เอง ไม่ต้องใช้ LM Studio หรือ Ollama ข้อความแรกหลังจากไม่ได้ใช้สักพัก จะรอให้โหลดโมเดลก่อน",
