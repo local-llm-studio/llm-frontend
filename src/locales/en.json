@@ -248,7 +248,8 @@
     "ollama": "Ollama",
     "lmstudio": "LM Studio",
     "myai": "My AI",
-    "huggingface": "Hugging Face"
+    "huggingface": "Hugging Face",
+    "llamacpp": "In the app (llama.cpp)"
   },
   "status": {
     "label": "Status",
@@ -313,7 +314,8 @@
       "system": "System",
       "agent": "Agent",
       "data": "Data and backup",
-      "updates": "Updates and about"
+      "updates": "Updates and about",
+      "myai": "My AI"
     },
     "agentSettings": "Settings",
     "about": "About",
@@ -2276,7 +2278,12 @@
     "BENCH_NOT_FOUND": "This readiness test was not found.",
     "BENCH_RUNNING": "This test is still running: cancel it first.",
     "GENERATE_NO_TOPIC": "Type a topic: this AI has no data yet to write more questions like.",
-    "VOICE_IMPORT_UNREADABLE": "This file could not be read as audio. Try saving it as WAV, m4a or mp3."
+    "VOICE_IMPORT_UNREADABLE": "This file could not be read as audio. Try saving it as WAV, m4a or mp3.",
+    "LLAMA_NOT_INSTALLED": "The engine in the app is not downloaded yet. Open Settings › My AI and download llama.cpp, or choose LM Studio or Ollama there.",
+    "LLAMA_START_FAILED": "The engine in the app could not load the model. It may be too big for the graphics memory: try a smaller context or Processor only in Settings › My AI. ({{detail}})",
+    "LLAMA_SETUP_BUSY": "The llama.cpp download is already running.",
+    "LLAMA_SETUP_FAILED": "The llama.cpp download failed. {{reasonText}}",
+    "MYAI_FILE_MISSING": "The trained model file {{file}} is not in the AI's folder any more."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3027,5 +3034,25 @@
   },
   "fileButton": {
     "none": "No file chosen"
+  },
+  "myaiEngine": {
+    "title": "How My AI answers",
+    "provider": "Through LM Studio or Ollama (as before)",
+    "providerHint": "The trained model must be in LM Studio or Ollama, and that program must be running.",
+    "builtin": "In the app (llama.cpp)",
+    "builtinHint": "The app runs the AI's own model file itself. LM Studio and Ollama are not needed. The first message after a while waits for the model to load.",
+    "installed": "llama.cpp {{version}} is installed.",
+    "notInstalled": "The engine program is not downloaded yet ({{size}} MB, Vulkan build: works with NVIDIA, AMD and Intel graphics).",
+    "download": "Download llama.cpp",
+    "progress": "Downloading: {{done}} of {{total}} MB",
+    "device": "Run on",
+    "gpu": "Graphics card (faster)",
+    "cpu": "Processor only (slower, no graphics memory used)",
+    "context": "Context size (tokens)",
+    "contextHint": "Larger remembers more of the chat but needs more memory. 4,096 suits a small graphics card.",
+    "running": "Running: {{model}}",
+    "idle": "Not running. It starts with the next message to a My AI.",
+    "stop": "Stop now",
+    "note": "It stops by itself after 15 minutes without use, and frees the graphics memory. It runs only on this PC and sends nothing anywhere."
   }
 }

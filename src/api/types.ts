@@ -13,7 +13,8 @@ export interface Message {
   content: string;
   status: MessageStatus;
   model: string | null;
-  provider: ProviderName | null;
+  /** "llamacpp": answered by the built-in engine (a My AI in Settings › My AI) */
+  provider: ProviderName | "llamacpp" | null;
   duration_ms: number | null;
   tokens_per_sec: number | null;
   prompt_tokens: number | null;

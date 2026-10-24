@@ -3279,6 +3279,26 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.LLAMA_NOT_INSTALLED": {
+    "where": "Error: the built-in engine is not installed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.LLAMA_SETUP_BUSY": {
+    "where": "Error: download already running",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.LLAMA_SETUP_FAILED": {
+    "where": "Error: engine download failed",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.LLAMA_START_FAILED": {
+    "where": "Error: llama-server did not start",
+    "element": "error",
+    "maxLength": 263
+  },
   "errors.MEMORY_LOOKS_SECRET": {
     "where": "Error banners and messages",
     "element": "error",
@@ -3326,6 +3346,11 @@
   },
   "errors.MYAI_FILE_IN_USE": {
     "where": "Error banners and messages",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.MYAI_FILE_MISSING": {
+    "where": "Error: the GGUF file of a My AI version is gone",
     "element": "error",
     "maxLength": 240
   },
@@ -6124,6 +6149,96 @@
     "element": "button",
     "maxLength": 20
   },
+  "myaiEngine.builtin": {
+    "where": "Settings › My AI: engine choice",
+    "element": "radio",
+    "maxLength": 36
+  },
+  "myaiEngine.builtinHint": {
+    "where": "Settings › My AI: what the built-in choice does",
+    "element": "hint",
+    "maxLength": 228
+  },
+  "myaiEngine.context": {
+    "where": "Settings › My AI: how much text the model sees",
+    "element": "select",
+    "maxLength": 34
+  },
+  "myaiEngine.contextHint": {
+    "where": "Settings › My AI: context size hint",
+    "element": "hint",
+    "maxLength": 146
+  },
+  "myaiEngine.cpu": {
+    "where": "Settings › My AI: run on the CPU",
+    "element": "option",
+    "maxLength": 77
+  },
+  "myaiEngine.device": {
+    "where": "Settings › My AI: GPU or CPU",
+    "element": "select",
+    "maxLength": 20
+  },
+  "myaiEngine.download": {
+    "where": "Settings › My AI: download the engine program",
+    "element": "button",
+    "maxLength": 29
+  },
+  "myaiEngine.gpu": {
+    "where": "Settings › My AI: run on the GPU",
+    "element": "option",
+    "maxLength": 36
+  },
+  "myaiEngine.idle": {
+    "where": "Settings › My AI: engine not running",
+    "element": "status",
+    "maxLength": 90
+  },
+  "myaiEngine.installed": {
+    "where": "Settings › My AI: the engine program is there",
+    "element": "status",
+    "maxLength": 56
+  },
+  "myaiEngine.note": {
+    "where": "Settings › My AI: idle stop and privacy note",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "myaiEngine.notInstalled": {
+    "where": "Settings › My AI: the engine program is missing",
+    "element": "status",
+    "maxLength": 240
+  },
+  "myaiEngine.progress": {
+    "where": "Settings › My AI: download progress",
+    "element": "status",
+    "maxLength": 60
+  },
+  "myaiEngine.provider": {
+    "where": "Settings › My AI: engine choice",
+    "element": "radio",
+    "maxLength": 63
+  },
+  "myaiEngine.providerHint": {
+    "where": "Settings › My AI: what the first choice needs",
+    "element": "hint",
+    "maxLength": 133
+  },
+  "myaiEngine.running": {
+    "where": "Settings › My AI: which model the engine has loaded",
+    "element": "status",
+    "maxLength": 29
+  },
+  "myaiEngine.stop": {
+    "where": "Settings › My AI: stop the engine and free memory",
+    "element": "button",
+    "maxLength": 20
+  },
+  "myaiEngine.title": {
+    "where": "Settings › My AI: card title",
+    "element": "heading",
+    "maxLength": 40
+  },
   "myai.evalSet": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
@@ -8174,6 +8289,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "providers.llamacpp": {
+    "where": "Provider name under an answer made by the built-in engine",
+    "element": "label",
+    "maxLength": 36
+  },
   "providers.lmstudio": {
     "where": "Provider names",
     "element": "button",
@@ -8887,6 +9007,11 @@
   "settings.tabs.general": {
     "where": "Settings page",
     "element": "button",
+    "maxLength": 20
+  },
+  "settings.tabs.myai": {
+    "where": "Settings tab: how chats with a My AI answer",
+    "element": "tab",
     "maxLength": 20
   },
   "settings.tabs.providers": {

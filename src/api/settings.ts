@@ -15,6 +15,9 @@ export interface SettingsValues {
   "ui.chat_panel": boolean;
   /** My AI folders ("" = LM Studio's models folder/my-ai, else DATA_DIR/ais). */
   "myai.folder": string;
+  "myai.engine"?: "provider" | "builtin";
+  "myai.engine_device"?: "gpu" | "cpu";
+  "myai.engine_context"?: 2048 | 4096 | 8192 | 16384 | 32768;
   "providers.ollama.base_url": string;
   "providers.lmstudio.base_url": string;
   /** How long Ollama keeps the chat model loaded after a reply */

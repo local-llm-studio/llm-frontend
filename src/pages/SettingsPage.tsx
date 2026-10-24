@@ -9,6 +9,7 @@ import { DataFolder } from "@/components/settings/DataFolder";
 import { DesktopCard } from "@/components/settings/DesktopCard";
 import { SystemCard } from "@/components/settings/SystemCard";
 import { ImagesCard } from "@/components/settings/ImagesCard";
+import { MyAIEngineCard } from "@/components/settings/MyAIEngineCard";
 import { OcrCard } from "@/components/settings/OcrCard";
 import { PhoneCard } from "@/components/settings/PhoneCard";
 import { PythonCard } from "@/components/settings/PythonCard";
@@ -24,7 +25,7 @@ import { ActivityPage } from "@/pages/ActivityPage";
 import { type SettingsTab, useUi } from "@/stores/ui";
 
 const THEMES: Theme[] = ["system", "light", "dark"];
-const TABS: SettingsTab[] = ["general", "providers", "voice", "system", "agent", "data", "updates"];
+const TABS: SettingsTab[] = ["general", "providers", "myai", "voice", "system", "agent", "data", "updates"];
 type UrlKey = "providers.ollama.base_url" | "providers.lmstudio.base_url";
 
 function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; children: ReactNode }) {
@@ -261,6 +262,8 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <span className="text-[12.5px] text-mute">{t("settings.localOnly")}</span>
         </Card>
       );
+    case "myai":
+      return <MyAIEngineCard v={v} />;
     case "voice":
       return <VoiceCard />;
     case "system":
