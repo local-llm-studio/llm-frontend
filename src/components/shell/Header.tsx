@@ -31,18 +31,19 @@ export function Header() {
       >
         <Menu className="size-4" aria-hidden />
       </button>
-      <span className="text-[13px] font-semibold whitespace-nowrap">{t("app.name")}</span>
+      <span className="text-[13px] font-semibold whitespace-nowrap max-[599px]:hidden">{t("app.name")}</span>
       <ModeSwitcher />
       <span className="flex-1" />
       {agentOn && (
         <button
           type="button"
           onClick={() => openSettings("agent", "activity")}
-          className="flex items-center gap-1 rounded-sm bg-warn px-1.5 py-0.5 text-xs font-semibold text-black"
+          className="flex items-center gap-1 rounded-sm bg-warn px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap text-black"
           title={t("header.agentHint")}
         >
           <ShieldAlert className="size-3.5" aria-hidden />
-          {t("header.agent")}
+          {/* phones: the shield alone (the name stays for screen readers) */}
+          <span className="max-[599px]:sr-only">{t("header.agent")}</span>
         </button>
       )}
       <button
@@ -162,7 +163,7 @@ function ModeSwitcher() {
               <Check className={cn("mt-0.5 size-4 shrink-0", mode !== m && "invisible")} aria-hidden />
               <span className="grid min-w-0">
                 <span className="text-[13px] font-semibold">
-                  {t(`header.mode.${m}`)} <span className="font-normal text-mute">Alt+{i + 1}</span>
+                  {t(`header.mode.${m}`)} <span className="font-normal text-mute max-[899px]:hidden">Alt+{i + 1}</span>
                 </span>
                 <span className="text-[12px] text-mute wrap-anywhere">{t(`header.modeHint.${m}`)}</span>
               </span>

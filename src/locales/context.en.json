@@ -2224,6 +2224,11 @@
     "element": "placeholder",
     "maxLength": 93
   },
+  "composer.placeholderShort": {
+    "where": "Message box placeholder on phones and narrow windows (no keyboard hints)",
+    "element": "placeholder",
+    "maxLength": 80
+  },
   "composer.researchChip": {
     "where": "Message box: chip shown while deep research is on for the next question",
     "element": "status",

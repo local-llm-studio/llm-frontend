@@ -194,13 +194,21 @@ function ChatStatus() {
           {t("status.projectFolder")}
         </span>
       )}
+      {/* narrow windows and phones: only what matters while chatting fits */}
       {(provider?.reachable || (builtin && engine?.installed)) && (
-        <span title={canListLoaded || builtin ? undefined : t("status.loadedUnsupported", { provider: displayName })}>
+        <span
+          className="max-[899px]:hidden"
+          title={canListLoaded || builtin ? undefined : t("status.loadedUnsupported", { provider: displayName })}
+        >
           {loadedText}
         </span>
       )}
-      {saveFiles !== undefined && <span>{saveFiles ? t("status.autosaveFiles") : t("status.autosaveDb")}</span>}
-      <ResourceReadouts />
+      {saveFiles !== undefined && (
+        <span className="max-[899px]:hidden">{saveFiles ? t("status.autosaveFiles") : t("status.autosaveDb")}</span>
+      )}
+      <span className="contents max-[899px]:hidden">
+        <ResourceReadouts />
+      </span>
     </>
   );
 }

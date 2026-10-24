@@ -146,7 +146,8 @@
       "auto": "Think: Auto",
       "on": "Think: On",
       "off": "Think: Off"
-    }
+    },
+    "placeholderShort": "Type a message"
   },
   "message": {
     "stop": "Stop",

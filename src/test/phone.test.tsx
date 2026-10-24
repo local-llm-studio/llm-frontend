@@ -78,6 +78,16 @@ describe("chat list on narrow screens", () => {
     expect(useUi.getState().listOpen).toBe(false);
   });
 
+  it("knows a phone-sized window (short placeholder, fewer status items)", async () => {
+    const { renderHook } = await import("@testing-library/react");
+    const { useNarrow } = await import("@/lib/useNarrow");
+    const media = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("899px"), addEventListener: () => {}, removeEventListener: () => {} })) as never;
+    expect(renderHook(() => useNarrow()).result.current).toBe(true);
+    window.matchMedia = media;
+    expect(renderHook(() => useNarrow()).result.current).toBe(false);
+  });
+
   it("the page icons are in the menu too, and choosing one closes it", async () => {
     const { useUi } = await import("@/stores/ui");
     const { Rail } = await import("@/components/shell/Rail");

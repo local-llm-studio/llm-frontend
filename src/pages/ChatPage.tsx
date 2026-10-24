@@ -29,6 +29,7 @@ import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
 import { isDrawRequest } from "@/lib/drawIntent";
+import { useNarrow } from "@/lib/useNarrow";
 import { useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
@@ -48,6 +49,7 @@ const COMPOSER_MAX_PX = 160;
 
 export function ChatPage() {
   const { t } = useTranslation();
+  const narrow = useNarrow();
   const [panelOpen, setPanelOpen] = useChatPanel();
   const chatId = useUi((s) => s.selectedChatId);
   const selectChat = useUi((s) => s.selectChat);
@@ -523,7 +525,8 @@ export function ChatPage() {
               // no frame of its own: the rounded bar around it is the frame
               className="h-9 min-w-0 flex-1 self-center border-0 bg-transparent px-1 py-2 leading-5 outline-none"
               aria-label={t("composer.label")}
-              placeholder={t("composer.placeholder")}
+              // a phone has no Enter / Shift+Enter: the short text fits on one line
+              placeholder={t(narrow ? "composer.placeholderShort" : "composer.placeholder")}
               value={draft}
               onChange={(e) => {
                 setDraft(e.target.value);

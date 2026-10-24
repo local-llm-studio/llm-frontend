@@ -444,6 +444,7 @@
   "composer.label": "P1",
   "composer.more": "P1",
   "composer.placeholder": "P1",
+  "composer.placeholderShort": "P1",
   "composer.researchChip": "P1",
   "composer.send": "P1",
   "composer.think.auto": "P1",
