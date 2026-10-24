@@ -151,7 +151,7 @@ export function ComparePage() {
         <h2 className="flex-1 text-base font-semibold">{t("compare.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1400px] content-start gap-4">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] content-start gap-4">
           <Card className="grid gap-2.5">
             <Textarea
               className="min-h-[70px] resize-y"

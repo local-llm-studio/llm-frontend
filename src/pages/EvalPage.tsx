@@ -91,7 +91,7 @@ export function EvalPage() {
         )}
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1200px] gap-4">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-4">
           <p className="text-[12.5px] text-mute wrap-anywhere">{t("evals.intro")}</p>
           {sets.isError && <p className="text-rec">{errorMessage(t, sets.error)}</p>}
           {editing && (
@@ -441,7 +441,7 @@ function Comparison({ setId }: { setId: string }) {
     <Card className="text-[12.5px]">
       <CardTitle>{t("evals.compare")}</CardTitle>
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="w-full max-[899px]:min-w-[560px]">
           <thead className="text-mute">
             <tr>
               <th className="px-2 py-1 text-left">{t("evals.when")}</th>

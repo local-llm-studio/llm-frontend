@@ -71,7 +71,7 @@ export function BlindRating({ runId, models, onOpen }: { runId: string; models: 
       {summary.votes > 0 && (
         <div className="grid gap-1">
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full max-[899px]:min-w-[560px]">
               <thead className="text-mute">
                 <tr>
                   <th className="px-2 py-1 text-left">{t("stats.model")}</th>

@@ -97,8 +97,11 @@ function StudioStatus() {
     <>
       <MicIndicator />
       <WorkChips />
-      {gpu?.status === "ok" && <span>{t("status.gpu", { name: gpu.name })}</span>}
-      <ResourceReadouts voice={false} />
+      {/* narrow windows and phones: the running work only */}
+      {gpu?.status === "ok" && <span className="max-[899px]:hidden">{t("status.gpu", { name: gpu.name })}</span>}
+      <span className="contents max-[899px]:hidden">
+        <ResourceReadouts voice={false} />
+      </span>
     </>
   );
 }

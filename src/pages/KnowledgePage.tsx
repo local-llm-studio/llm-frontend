@@ -40,7 +40,7 @@ export function KnowledgePage() {
         <h2 className="flex-1 text-base font-semibold">{t("knowledge.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] content-start gap-4">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] content-start gap-4">
           <p className="text-mute wrap-anywhere">{t("knowledge.intro")}</p>
           {status.isError && <ErrorBanner>{errorMessage(t, status.error)}</ErrorBanner>}
           {s && !s.installed && <NotInstalled status={s} />}
@@ -216,7 +216,7 @@ function DocumentsCard({ status }: { status: KnowledgeStatus }) {
       {docs.data && !docs.data.length && <p className="text-mute">{t("knowledge.none")}</p>}
       {docs.data && docs.data.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-[13px]">
+          <table className="w-full max-[899px]:min-w-[560px] text-left text-[13px]">
             <thead className="text-xs text-mute">
               <tr>
                 <th className="py-1.5 pr-3 font-normal">{t("knowledge.name")}</th>

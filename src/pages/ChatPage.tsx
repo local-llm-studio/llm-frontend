@@ -51,6 +51,11 @@ export function ChatPage() {
   const { t } = useTranslation();
   const narrow = useNarrow();
   const [panelOpen, setPanelOpen] = useChatPanel();
+  // phones: the panel is a drawer over the chat, closed by default (the saved choice is for wide screens)
+  const panelDrawer = useUi((s) => s.panelDrawer);
+  const setPanelDrawer = useUi((s) => s.setPanelDrawer);
+  const panelShown = narrow ? panelDrawer : panelOpen;
+  const togglePanel = () => (narrow ? setPanelDrawer(!panelDrawer) : setPanelOpen(!panelOpen));
   const chatId = useUi((s) => s.selectedChatId);
   const selectChat = useUi((s) => s.selectChat);
   const chat = useChat(chatId);
@@ -195,7 +200,7 @@ export function ChatPage() {
       if (action === "newChat") {
         if (!create.isPending) create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
       } else if (action === "togglePanel") {
-        setPanelOpen(!panelOpen);
+        togglePanel();
       } else if (chatId && !busy) {
         const last = messages.at(-1);
         if (last?.role === "assistant" && last.status !== "streaming") void stream.regenerate(chatId, last.id);
@@ -253,7 +258,8 @@ export function ChatPage() {
 
   // the model picker is in the settings panel: open it first if it is hidden
   const chooseModel = () => {
-    if (!panelOpen) setPanelOpen(true);
+    if (narrow) setPanelDrawer(true);
+    else if (!panelOpen) setPanelOpen(true);
     requestAnimationFrame(() => document.getElementById(MODEL_SELECT_ID)?.focus());
   };
 
@@ -289,15 +295,13 @@ export function ChatPage() {
         <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
-        {/* the panel only shows from 900px wide, so the button does too */}
         <IconButton
-          className="hidden min-[900px]:inline-flex"
-          label={t(panelOpen ? "panel.hide" : "panel.show")}
+          label={t(panelShown ? "panel.hide" : "panel.show")}
           shortcut={CHAT_SHORTCUTS.togglePanel.label}
-          pressed={panelOpen}
-          onClick={() => setPanelOpen(!panelOpen)}
+          pressed={panelShown}
+          onClick={togglePanel}
         >
-          {panelOpen ? <PanelRightClose aria-hidden /> : <PanelRight aria-hidden />}
+          {panelShown ? <PanelRightClose aria-hidden /> : <PanelRight aria-hidden />}
         </IconButton>
       </header>
 

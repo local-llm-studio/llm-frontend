@@ -44,7 +44,7 @@ export function ReviewPage() {
         <h2 className="flex-1 text-base font-semibold">{t("review.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] content-start gap-4">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] content-start gap-4">
         <p className="text-mute wrap-anywhere">{t("review.intro")}</p>
         <div role="tablist" aria-label={t("review.title")} className="flex flex-wrap gap-1.5">
           {tabs.map((x) => (

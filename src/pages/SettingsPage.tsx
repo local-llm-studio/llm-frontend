@@ -77,7 +77,7 @@ export function SettingsPage() {
       </header>
       {/* One layout for every tab, so the Agent sub-tabs stay in the same place in both views. */}
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1000px] gap-4">
+        <div className="mx-auto grid max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-4">
           {tab === "agent" && <SubTabs />}
           {tab === "agent" && agentView === "activity" ? <ActivityPage /> : <TabContent tab={tab} v={v} />}
         </div>

@@ -51,9 +51,10 @@ export function VoiceModels({ voice }: { voice: Voice }) {
             ))}
           </Select>
         </label>
-        <label className="grid min-w-0 flex-1 gap-1">
+        {/* a select is as wide as its longest option unless told otherwise: it would cover the button */}
+        <label className="grid min-w-48 flex-1 gap-1">
           <span>{t("voices.models.take")}</span>
-          <Select value={takeId} onChange={(e) => setTakeId(e.target.value)} className="max-w-full">
+          <Select value={takeId} onChange={(e) => setTakeId(e.target.value)} className="w-full min-w-0">
             <option value="">{accepted.length ? t("voices.models.pickTake") : t("voices.models.noAccepted")}</option>
             {accepted.map((x) => (
               <option key={x.id} value={x.id}>

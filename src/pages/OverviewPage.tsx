@@ -19,7 +19,7 @@ export function OverviewPage() {
         <h2 className="text-base font-semibold">{t("overview.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[900px] gap-3 text-[12.5px]">
+        <div className="mx-auto grid max-w-[900px] grid-cols-[minmax(0,1fr)] gap-3 text-[12.5px]">
           <Card className="grid gap-2">
             <CardTitle>{t("overview.available")}</CardTitle>
             <ul className="grid gap-2">

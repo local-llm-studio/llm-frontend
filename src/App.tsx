@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useChatPanel, useSettings } from "@/api/settings";
@@ -39,6 +40,36 @@ import { applyTheme } from "@/theme";
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
 /** Narrow windows and phones: the chat list slides in over the page, from the header's
  * menu button; choosing a chat, the backdrop or Esc closes it. */
+/** Phones and narrow windows: the chat's settings panel slides in from the right. */
+function PanelDrawer() {
+  const { t } = useTranslation();
+  const { panelDrawer, setPanelDrawer } = useUi();
+  useEffect(() => {
+    if (!panelDrawer) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelDrawer(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [panelDrawer, setPanelDrawer]);
+  if (!panelDrawer) return null;
+  return (
+    <div className="fixed inset-0 z-40 min-[900px]:hidden" role="dialog" aria-label={t("panel.label")}>
+      <button type="button" aria-label={t("common.close")} className="absolute inset-0 bg-black/40" onClick={() => setPanelDrawer(false)} />
+      <div className="absolute inset-y-0 right-0 grid w-[min(340px,92vw)] grid-rows-[minmax(0,1fr)] shadow-2xl">
+        <ChatSettingsPanel />
+        <button
+          type="button"
+          aria-label={t("common.close")}
+          title={t("common.close")}
+          className="absolute top-2 right-2 grid size-8 place-items-center rounded text-mute hover:bg-acc-soft"
+          onClick={() => setPanelDrawer(false)}
+        >
+          <X aria-hidden className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function MenuDrawer({ withList }: { withList: boolean }) {
   const { t } = useTranslation();
   const { listOpen, setListOpen } = useUi();
@@ -110,6 +141,7 @@ export function App() {
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
       <MenuDrawer withList={withList} />
+      {isChat && <PanelDrawer />}
       {isChat && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />

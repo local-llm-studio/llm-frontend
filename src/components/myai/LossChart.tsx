@@ -217,7 +217,7 @@ export function LossChart({
       <details>
         <summary className="cursor-pointer text-mute">{t("myai.chart.table")}</summary>
         <div className="max-h-48 overflow-auto">
-          <table className="w-full text-left text-xs tabular-nums">
+          <table className="w-full max-[899px]:min-w-[560px] text-left text-xs tabular-nums">
             <thead>
               <tr>
                 <th className="pr-3 font-semibold">{t("myai.chart.stepCol")}</th>

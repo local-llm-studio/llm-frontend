@@ -45,6 +45,9 @@ interface UiState {
   /** Narrow windows and phones: the chat list slides in over the page. */
   listOpen: boolean;
   setListOpen: (open: boolean) => void;
+  /** phones and narrow windows: the chat's settings panel as a drawer from the right */
+  panelDrawer: boolean;
+  setPanelDrawer: (open: boolean) => void;
   closeDialog: () => void;
 }
 
@@ -73,9 +76,11 @@ export const useUi = create<UiState>((set, get) => ({
   openData: (dataAiId) =>
     set({ dataAiId, page: "data", mode: "studio", lastPage: { ...get().lastPage, studio: "data" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>
-    set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" }, listOpen: false }),
+    set({ selectedChatId, focusMessageId, page: "chat", mode: "chat", lastPage: { ...get().lastPage, chat: "chat" }, listOpen: false, panelDrawer: false }),
   listOpen: false,
   setListOpen: (listOpen) => set({ listOpen }),
+  panelDrawer: false,
+  setPanelDrawer: (panelDrawer) => set({ panelDrawer }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),
   closeDialog: () => set({ dialog: null }),
 }));

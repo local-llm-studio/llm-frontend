@@ -88,7 +88,7 @@ export function MyAIPage() {
       </header>
 
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] gap-3 text-[12.5px]">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] gap-3 text-[12.5px]">
           <p className="text-mute wrap-anywhere">{t("myai.intro")}</p>
           <p className="text-mute wrap-anywhere">{t("myai.packageHint")}</p>
           {notice && (
@@ -100,7 +100,7 @@ export function MyAIPage() {
           {ais.data && <FolderSetting root={ais.data.root} />}
           {creating && <CreateAIWizard onDone={() => setCreating(false)} />}
           {ais.isSuccess && !items.length && !creating && <p className="text-mute">{t("myai.empty")}</p>}
-          <ul className="grid gap-2">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
             {items.map((ai) => (
               <AIRow key={ai.id} ai={ai} />
             ))}

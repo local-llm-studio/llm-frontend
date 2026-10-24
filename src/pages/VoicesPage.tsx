@@ -51,7 +51,7 @@ export function VoicesPage() {
         </div>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5 text-[12.5px]">
-        <div className="mx-auto grid max-w-[900px] gap-3">
+        <div className="mx-auto grid max-w-[900px] grid-cols-[minmax(0,1fr)] gap-3">
           {open ? (
             <VoiceDetail voice={open} />
           ) : (

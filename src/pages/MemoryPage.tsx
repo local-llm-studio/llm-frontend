@@ -24,7 +24,7 @@ export function MemoryPage() {
         <h2 className="flex-1 text-base font-semibold">{t("memory.title")}</h2>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[900px] gap-3">
+        <div className="mx-auto grid max-w-[900px] grid-cols-[minmax(0,1fr)] gap-3">
           <p className="text-[12.5px] text-mute wrap-anywhere">{t("memory.intro")}</p>
           {settings && (
             <label className="flex items-start gap-2 text-[12.5px]">

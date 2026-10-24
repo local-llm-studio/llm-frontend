@@ -14,10 +14,11 @@ export function PromptsCard({ bare = false }: { bare?: boolean }) {
   const [editing, setEditing] = useState<Partial<SavedPrompt> | null>(null);
 
   return (
-    <Card className="grid gap-2 text-[12.5px]">
+    // minmax(0,1fr): a long prompt is cut with "…" instead of widening the card past a phone screen
+    <Card className="grid grid-cols-[minmax(0,1fr)] gap-2 text-[12.5px]">
       {!bare && <CardTitle>{t("prompts.title")}</CardTitle>}
       <p className="text-mute wrap-anywhere">{t("prompts.intro")}</p>
-      <ul className="grid gap-1">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-1">
         {prompts.map((p) => (
           <li key={p.id} className="flex items-center gap-2 rounded-md border border-line px-2.5 py-1.5">
             <span className="min-w-0 flex-1">

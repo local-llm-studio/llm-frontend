@@ -71,7 +71,7 @@ export function StatsPage() {
       </header>
 
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] gap-4">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] gap-4">
           <p className="text-[12.5px] text-mute wrap-anywhere">{t("stats.intro")}</p>
           <Card className="flex flex-wrap items-end gap-3 text-[12.5px]">
             <label className="grid gap-1">
@@ -93,7 +93,7 @@ export function StatsPage() {
               <Card>
                 <CardTitle>{t("stats.perModel")}</CardTitle>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-[12.5px]">
+                  <table className="w-full max-[899px]:min-w-[560px] text-[12.5px]">
                     <thead className="text-mute">
                       <tr>
                         <th className="px-2 py-1 text-left">{t("stats.model")}</th>

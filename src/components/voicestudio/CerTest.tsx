@@ -51,7 +51,7 @@ export function CerTest({ voice }: { voice: Voice }) {
       {actions.start.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.start.error)}</p>}
       {data.runs.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full">
+          <table className="w-full max-[899px]:min-w-[560px]">
             <thead className="text-mute">
               <tr>
                 <th className="px-2 py-1 text-left">{t("cer.when")}</th>

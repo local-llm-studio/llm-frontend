@@ -53,7 +53,7 @@ export function CustomizePage() {
         </div>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[960px] gap-3">
+        <div className="mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)] gap-3">
           {tab === "skills" && <SkillsTab />}
           {tab === "connectors" && <Connectors />}
           {tab === "plugins" && <PluginsTab />}

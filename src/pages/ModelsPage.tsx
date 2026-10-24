@@ -38,7 +38,7 @@ export function ModelsPage() {
         </Select>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1100px] content-start gap-4">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] content-start gap-4">
           {provider && !provider.reachable && (
             <ErrorBanner>{errorText(t, "PROVIDER_UNREACHABLE", { provider: name, url: provider.base_url })}</ErrorBanner>
           )}
@@ -188,7 +188,7 @@ function InstalledCard({ provider, caps }: { provider: ProviderName; caps?: Capa
       {models.data && !models.data.length && <p className="text-mute">{t("models.none")}</p>}
       {models.data && models.data.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-[13px]">
+          <table className="w-full max-[899px]:min-w-[560px] text-left text-[13px]">
             <thead className="text-xs text-mute">
               <tr>
                 <th className="py-1.5 pr-3 font-normal">{t("models.name")}</th>
