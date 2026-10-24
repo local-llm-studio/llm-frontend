@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Mic } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useAgent } from "@/api/agent";
 import { api } from "@/api/client";
+import { useFolders } from "@/api/folders";
 import { useTraining } from "@/api/myai";
 import { usePulls } from "@/api/models";
 import { useChat, useLoadedModels, useProviders } from "@/api/chats";
@@ -125,6 +127,13 @@ function ChatStatus() {
   const providers = useProviders();
   const chatId = useUi((s) => s.selectedChatId);
   const chat = useChat(chatId);
+  const agent = useAgent();
+  const folders = useFolders();
+  // T-20b: in a project that links a folder, the AI may use the folder's files with Agent mode off
+  const projectRoot =
+    chat.data && chat.data.kind === "chat" && !chat.data.agent_mode && agent.data?.settings.enabled
+      ? ((folders.data ?? []).find((f) => f.id === chat.data?.folder_id)?.root_path ?? null)
+      : null;
   const saveFiles = settings.data?.values["storage.save_to_files"];
 
   const providerName = chat.data?.provider ?? settings.data?.values["chat.last_provider"] ?? "ollama";
@@ -163,6 +172,11 @@ function ChatStatus() {
           title={t(chat.data.agent_grants?.auto ? "status.agentAutoHint" : "status.agentHint")}
         >
           {t(chat.data.agent_grants?.auto ? "status.agentAuto" : "status.agent")}
+        </span>
+      )}
+      {projectRoot && (
+        <span className="rounded-sm border border-line px-1.5 wrap-anywhere" title={t("status.projectFolderHint", { path: projectRoot })}>
+          {t("status.projectFolder")}
         </span>
       )}
       {provider?.reachable && (

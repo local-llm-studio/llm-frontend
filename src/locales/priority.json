@@ -1919,6 +1919,8 @@
   "status.loadedUnsupported": "P1",
   "status.micHandsFree": "P1",
   "status.micOn": "P1",
+  "status.projectFolder": "P1",
+  "status.projectFolderHint": "P1",
   "status.ram": "P1",
   "status.training": "P1",
   "status.trainingStep": "P1",

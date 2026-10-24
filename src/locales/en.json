@@ -277,7 +277,9 @@
     "agentAutoHint": "Agent mode with Auto mode is on for this chat: the model reads and opens things without asking.",
     "wake": "Listening for \"{{phrase}}\"",
     "wakeHint": "The microphone is on for the wake phrase only; nothing is saved. Turn it off in Settings › Voice.",
-    "wakeHeard": "Heard: \"{{text}}\""
+    "wakeHeard": "Heard: \"{{text}}\"",
+    "projectFolder": "Project folder",
+    "projectFolderHint": "The AI may read and edit files in {{path}} (it asks before every change; no deleting, no apps, no web). Settings > Agent turns it off for all chats."
   },
   "settings": {
     "title": "Settings",

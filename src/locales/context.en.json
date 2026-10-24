@@ -9599,6 +9599,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "status.projectFolder": {
+    "where": "Status bar chip: the AI may use the files of this chat's project folder (with Agent mode off)",
+    "element": "status",
+    "maxLength": 23
+  },
+  "status.projectFolderHint": {
+    "where": "Status bar chip tooltip: what the AI may do in the project folder",
+    "element": "tooltip",
+    "maxLength": 237
+  },
   "status.ram": {
     "where": "Status bar (bottom)",
     "element": "button",
