@@ -27,8 +27,19 @@ export function formatGB(bytes: number, lang: string, digits = 1): string {
   return formatNumber(bytes / 1024 ** 3, lang, digits);
 }
 
-/** Date and time, e.g. for the Activity log. A time without a zone is taken as UTC (the backend's clock). */
+/** A time without a zone is taken as UTC (the backend's clock). */
+function zoned(iso: string): Date {
+  return new Date(/[zZ]|[+-]\d\d:\d\d$/.test(iso) ? iso : `${iso}Z`);
+}
+
+/** Date and time, e.g. for the Activity log. */
 export function formatDateTime(iso: string, lang: string): string {
-  const zoned = /[zZ]|[+-]\d\d:\d\d$/.test(iso) ? iso : `${iso}Z`;
-  return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "medium" }).format(new Date(zoned));
+  return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "medium" }).format(zoned(iso));
+}
+
+/** When a message was written: the time today ("14:32"), else the date and the time. */
+export function formatMessageTime(iso: string, lang: string, now = new Date()): string {
+  const d = zoned(iso);
+  const today = d.toDateString() === now.toDateString();
+  return new Intl.DateTimeFormat(lang, today ? { timeStyle: "short" } : { dateStyle: "medium", timeStyle: "short" }).format(d);
 }

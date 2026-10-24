@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
 import i18n from "@/i18n";
+import { formatMessageTime } from "@/lib/format";
 import { visibleMessages } from "@/pages/ChatPage";
 
 const base: Message = {
@@ -61,6 +62,16 @@ describe("assistant message", () => {
     expect(screen.getByText("Ollama")).toBeInTheDocument();
     expect(screen.getByText("3.2 s")).toBeInTheDocument();
     expect(screen.getByText("41 tok/s")).toBeInTheDocument();
+  });
+
+  it("shows when the answer was written: the time today, the date too on another day", () => {
+    const { container } = renderItem({ content: "Hello" });
+    const time = container.querySelector("time");
+    expect(time).toHaveAttribute("dateTime", base.created_at);
+    expect(time?.textContent).toBe(formatMessageTime(base.created_at, "en"));
+    const at = new Date(2026, 9, 7, 14, 32);
+    expect(formatMessageTime(at.toISOString(), "en", new Date(2026, 9, 7, 20, 0))).toBe("2:32 PM");
+    expect(formatMessageTime(at.toISOString(), "en", new Date(2026, 9, 9, 9, 0))).toBe("Oct 7, 2026, 2:32 PM");
   });
 
   it("explains an unreachable provider and offers Retry", () => {

@@ -18,7 +18,7 @@ import {
 import { Textarea } from "@/components/ui/input";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
-import { formatNumber } from "@/lib/format";
+import { formatDateTime, formatMessageTime, formatNumber } from "@/lib/format";
 import { useThrottled } from "@/lib/useThrottled";
 import { cn } from "@/lib/utils";
 import { MessageAttachments } from "./Attachments";
@@ -403,6 +403,11 @@ export function MessageItem(props: Props) {
                 </DropdownMenuContent>
               </DropdownMenu>
               <span className="ml-1.5 flex flex-wrap gap-x-2">
+                {m.created_at && (
+                  <time dateTime={m.created_at} title={formatDateTime(m.created_at, i18n.language)}>
+                    {formatMessageTime(m.created_at, i18n.language)}
+                  </time>
+                )}
                 {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
                 {m.duration_ms != null && (
                   <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
