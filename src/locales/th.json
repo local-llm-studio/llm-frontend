@@ -1185,7 +1185,8 @@
       "studio": "สร้าง ทดสอบ และเปรียบเทียบ AI ของคุณ"
     },
     "switchMode": "โหมด: {{mode}} (Alt+1, Alt+2)",
-    "chats": "แชต"
+    "chats": "แชต",
+    "menu": "เมนู"
   },
   "overview": {
     "title": "สร้างและเทรน AI",

@@ -995,6 +995,7 @@
   "header.agent": "P1",
   "header.agentHint": "P1",
   "header.chats": "P1",
+  "header.menu": "P1",
   "header.mode.chat": "P1",
   "header.modeHint.chat": "P1",
   "header.modeHint.studio": "P1",

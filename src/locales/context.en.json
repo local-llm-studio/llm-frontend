@@ -4979,6 +4979,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "header.menu": {
+    "where": "Header button on narrow windows and phones: opens the page icons and the chat list",
+    "element": "button",
+    "maxLength": 20
+  },
   "header.mode.chat": {
     "where": "Top bar: mode switcher (Chat / Create & Train), Agent badge, theme, Settings",
     "element": "button",

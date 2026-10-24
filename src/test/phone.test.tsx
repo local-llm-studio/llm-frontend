@@ -72,9 +72,19 @@ describe("chat list on narrow screens", () => {
         <Header />
       </QueryClientProvider>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Chats" }));
+    fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     expect(useUi.getState().listOpen).toBe(true);
     useUi.getState().selectChat("c1");
     expect(useUi.getState().listOpen).toBe(false);
+  });
+
+  it("the page icons are in the menu too, and choosing one closes it", async () => {
+    const { useUi } = await import("@/stores/ui");
+    const { Rail } = await import("@/components/shell/Rail");
+    const closed: boolean[] = [];
+    render(<Rail onNavigate={() => closed.push(true)} />);
+    fireEvent.click(screen.getByRole("button", { name: "Memory" }));
+    expect(useUi.getState().page).toBe("memory");
+    expect(closed).toEqual([true]);
   });
 });

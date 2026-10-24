@@ -20,13 +20,13 @@ export function Header() {
 
   return (
     <header className="col-span-full flex items-center gap-3 border-b border-white/10 bg-rail px-3 text-rail-ink">
-      {/* narrow windows and phones: the chat list is not beside the page, so it opens from here */}
+      {/* narrow windows and phones: the page icons and the chat list are not beside the page */}
       <button
         type="button"
         className="grid size-8 place-items-center rounded hover:bg-white/10 min-[900px]:hidden"
-        aria-label={t("header.chats")}
+        aria-label={t("header.menu")}
         aria-expanded={listOpen}
-        title={t("header.chats")}
+        title={t("header.menu")}
         onClick={() => setListOpen(!listOpen)}
       >
         <Menu className="size-4" aria-hidden />

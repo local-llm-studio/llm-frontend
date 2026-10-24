@@ -1185,7 +1185,8 @@
       "studio": "ສ້າງ, ທົດສອບ ແລະ ປຽບທຽບ AI ຂອງທ່ານ"
     },
     "switchMode": "ໂໝດ: {{mode}} (Alt+1, Alt+2)",
-    "chats": "ແຊັດ"
+    "chats": "ແຊັດ",
+    "menu": "ເມນູ"
   },
   "overview": {
     "title": "ສ້າງ ແລະ ຝຶກ AI",

@@ -1196,7 +1196,8 @@
       "studio": "Build, test and compare your own AIs"
     },
     "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)",
-    "chats": "Chats"
+    "chats": "Chats",
+    "menu": "Menu"
   },
   "overview": {
     "title": "Create & Train",

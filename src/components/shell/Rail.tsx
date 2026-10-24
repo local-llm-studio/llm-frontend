@@ -45,7 +45,8 @@ const GROUPS: Record<Mode, Item[][]> = {
   ],
 };
 
-export function Rail() {
+/** The page icons. `onNavigate` runs after a page is chosen (the phone menu closes itself). */
+export function Rail({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { page, mode, setPage } = useUi();
 
@@ -57,7 +58,10 @@ export function Rail() {
             <button
               key={p}
               type="button"
-              onClick={() => setPage(p)}
+              onClick={() => {
+                setPage(p);
+                onNavigate?.();
+              }}
               aria-current={page === p ? "page" : undefined}
               title={t(`nav.${label}`)}
               className={cn(

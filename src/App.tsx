@@ -39,7 +39,7 @@ import { applyTheme } from "@/theme";
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
 /** Narrow windows and phones: the chat list slides in over the page, from the header's
  * menu button; choosing a chat, the backdrop or Esc closes it. */
-function ChatListDrawer() {
+function MenuDrawer({ withList }: { withList: boolean }) {
   const { t } = useTranslation();
   const { listOpen, setListOpen } = useUi();
   useEffect(() => {
@@ -50,10 +50,15 @@ function ChatListDrawer() {
   }, [listOpen, setListOpen]);
   if (!listOpen) return null;
   return (
-    <div className="fixed inset-0 z-40 min-[900px]:hidden" role="dialog" aria-label={t("header.chats")}>
+    <div className="fixed inset-0 z-40 min-[900px]:hidden" role="dialog" aria-label={t("header.menu")}>
       <button type="button" aria-label={t("common.close")} className="absolute inset-0 bg-black/40" onClick={() => setListOpen(false)} />
-      <div className="absolute inset-y-0 left-0 flex w-[min(320px,85vw)] flex-col bg-panel shadow-2xl">
-        <ChatList />
+      <div className="absolute inset-y-0 left-0 flex max-w-[92vw] bg-panel shadow-2xl">
+        <Rail onNavigate={() => setListOpen(false)} />
+        {withList && (
+          <div className="flex w-[min(272px,calc(92vw-76px))] min-w-0 flex-col">
+            <ChatList />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -84,24 +89,27 @@ export function App() {
       className={cn(
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
+        // narrow windows and phones: the page alone; the icons and the chat list open from the menu
         isChat
           ? panelOpen
-            ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
-            : "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
+            ? "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
+            : "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
           : withList
-            ? "grid-cols-[76px_1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
-            : "grid-cols-[76px_1fr]",
+            ? "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
+            : "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr]",
       )}
     >
       <Header />
-      <Rail />
+      <div className="hidden min-h-0 min-[900px]:contents">
+        <Rail />
+      </div>
       {withList && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatList />
         </div>
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
-      <ChatListDrawer />
+      <MenuDrawer withList={withList} />
       {isChat && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />
