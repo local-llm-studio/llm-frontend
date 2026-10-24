@@ -10,11 +10,11 @@ export interface BackupManifest {
   counts: Record<string, number>;
   includes: string[];
   current_app_version?: string;
-  /** Phase 17: the My AI folders in the backup */
+  /** The My AI folders in the backup */
   myai?: { id: string; name: string; folder: string; dir: string; models: boolean }[];
 }
 
-/** What a restore did (Phase 17: where each AI folder went, paths that do not exist here). */
+/** What a restore did (where each AI folder went, paths that do not exist here). */
 export interface RestoreResult {
   restored: BackupManifest;
   before: BackupInfo;

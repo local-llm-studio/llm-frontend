@@ -28,7 +28,7 @@ function setup(followups: string[], values: Record<string, unknown> = {}) {
 
 const wrap = (ui: React.ReactElement) => render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);
 
-describe("suggested questions (Phase 12 item 93)", () => {
+describe("suggested questions", () => {
   it("asks once for a finished answer and sends a question on click", async () => {
     const posts = setup(["How much faster?", "Which is cheaper?"]);
     const onAsk = vi.fn();

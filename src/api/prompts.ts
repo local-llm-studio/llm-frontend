@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-/** Phase 12 item 95: a saved prompt, put into the message box with "/" or the Prompts button. */
+/** A saved prompt, put into the message box with "/" or the Prompts button. */
 export interface SavedPrompt {
   id: string;
   title: string;

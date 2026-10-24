@@ -14,7 +14,7 @@ afterEach(() => vi.unstubAllGlobals());
 const P = (id: string, title: string, text: string): SavedPrompt => ({ id, title, text, updated_at: "" });
 const LIB = [P("1", "Translate to Lao", "Translate into Lao:"), P("2", "Polite email", "Write a polite email")];
 
-describe("prompt library (Phase 12 item 95)", () => {
+describe("prompt library", () => {
   it("opens with / at the start, filters by every word, and moves with the keys", () => {
     expect(slashQuery("/tra")).toBe("tra");
     expect(slashQuery("hello /x")).toBeNull();

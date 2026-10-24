@@ -20,7 +20,7 @@ import { formatNumber } from "@/lib/format";
 
 const ENGINES: VoiceEngine[] = ["omnivoice", "sebridge"];
 
-/** V5: the voice made from an accepted take (a reference clip an engine clones from). */
+/** The voice made from an accepted take (a reference clip an engine clones from). */
 export function VoiceModels({ voice }: { voice: Voice }) {
   const { t, i18n } = useTranslation();
   const engines = useVoiceEngines().data;

@@ -17,7 +17,7 @@ export interface PendingFile {
   error?: string;
   /** Local preview of an image (object URL), shown before it is sent. */
   preview?: string;
-  /** Long text pasted into the composer, sent as a .txt file (like Claude's "Pasted" card). */
+  /** Long text pasted into the composer, sent as a .txt file. */
   pasted?: string;
 }
 

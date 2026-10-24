@@ -1,4 +1,4 @@
-// "Run" under a Python block (Phase 11 item 85). The code runs in the Python sandbox (see
+// "Run" under a Python block. The code runs in the Python sandbox (see
 // lib/pythonSandbox.ts), with the chat's attached files in its working folder. The output stays
 // under the block until the page is left; "Send to chat" puts it in the message box.
 import { QueryClientContext } from "@tanstack/react-query";

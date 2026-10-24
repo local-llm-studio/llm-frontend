@@ -11,7 +11,7 @@ function drawn() {
   return container;
 }
 
-describe("downloads from an answer (Phase 11 item 87)", () => {
+describe("downloads from an answer", () => {
   it("leaves out the buttons and keeps the content", () => {
     const copy = cleanClone(drawn());
     expect(copy.querySelector("button")).toBeNull();

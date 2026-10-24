@@ -9,7 +9,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
 
-/** Settings › Agent: the readiness test (Phase 10 item 70). Runs one model through fixed file
+/** Settings › Agent: the readiness test. Runs one model through fixed file
  * tasks in a sandbox and shows its score; a model that passes enough of them is "ready". */
 export function BenchCard() {
   const { t, i18n } = useTranslation();

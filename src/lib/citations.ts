@@ -1,4 +1,4 @@
-// [n] in an answer → a citation mark (Phase 12 item 92). A rehype step: it changes only text
+// [n] in an answer → a citation mark. A rehype step: it changes only text
 // outside code and links, into <sup data-cite="n">; Markdown.tsx draws it as a button when the
 // answer has that source (CiteContext), else as the plain text it was.
 import { createContext } from "react";

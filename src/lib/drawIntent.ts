@@ -1,4 +1,4 @@
-// "Draw a cat" typed as a normal message (Phase 13, like ChatGPT): a request to make a picture,
+// "Draw a cat" typed as a normal message: a request to make a picture,
 // found by its words in Lao, Thai and English (no extra model call, so it adds no wait).
 // Words that only look alike are left out: Thai รูปแบบ "form", ภาพรวม "overview", รูปร่าง "shape";
 // Lao ຮູບແບບ "form"; English "draw a conclusion" has no picture word.

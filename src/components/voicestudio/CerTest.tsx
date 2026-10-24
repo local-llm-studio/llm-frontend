@@ -1,4 +1,4 @@
-// Phase 17 item 137: how well a speech model hears this voice. It transcribes the accepted takes
+// How well a speech model hears this voice. It transcribes the accepted takes
 // and compares with their exact text: character error rate (CER), lower is better. Earlier tests
 // stay listed, so two models can be compared on the same takes.
 import { useState } from "react";

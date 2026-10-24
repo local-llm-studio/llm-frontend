@@ -1,4 +1,4 @@
-// Pictures made on this PC, shown like ChatGPT's (Phase 13): a large picture in the answer with
+// Pictures made on this PC: a large picture in the answer with
 // Edit and Download on it, and a full-screen viewer with "Describe edits" (the change starts from
 // this picture: image to image, on this PC).
 import { ArrowUp, Download, Pencil, X } from "lucide-react";
@@ -25,7 +25,7 @@ export function PictureAnswer({ m, onEdit }: { m: Message; onEdit?: (attachmentI
           <button type="button" className="block" aria-label={t("pictures.open")} onClick={() => setOpen({ pic, editing: false })}>
             <img src={attachmentUrl(pic.id)} alt={prompt || pic.filename} className="block h-auto w-full" />
           </button>
-          {/* on hover or keyboard focus, like ChatGPT */}
+          {/* on hover or keyboard focus */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-between p-2.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
             {onEdit ? (
               <button

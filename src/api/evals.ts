@@ -24,7 +24,7 @@ export interface EvalSetSummary {
   name: string;
   created_at: string;
   item_count: number;
-  /** Phase 16 (T2): a locked set cannot be edited; a new version copies it */
+  /** A locked set cannot be edited; a new version copies it */
   locked?: boolean;
   version?: number;
   parent_id?: string | null;
@@ -184,7 +184,7 @@ export function useRateResult() {
 
 export const exportRun = (id: string) => api<FilePayload>(`/api/evals/runs/${id}/export`);
 
-/** Phase 16 item 132: blind A/B rating of an evaluation run (model names hidden until finished). */
+/** Blind A/B rating of an evaluation run (model names hidden until finished). */
 export interface BlindState {
   id: string;
   run_id: string;

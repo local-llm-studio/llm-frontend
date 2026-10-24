@@ -19,7 +19,7 @@ function useNow(on: boolean): number {
 const PREVIEW_CHARS = 600;
 
 /** The model's thinking above its answer. While the model thinks, only its last lines show (the
- * top fades out, like LM Studio); the arrow opens all of it. Folded once the answer starts. The
+ * top fades out); the arrow opens all of it. Folded once the answer starts. The
  * time is the one the backend measured. */
 export function ThinkingBlock({
   text,

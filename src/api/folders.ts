@@ -6,11 +6,11 @@ export interface ChatFolder {
   id: string;
   name: string;
   created_at: string;
-  /** Phase 11 projects: added to the system prompt of its chats */
+  /** Projects: added to the system prompt of its chats */
   instructions?: string;
   /** the Knowledge documents its chats search; null: all of them */
   document_ids?: string[] | null;
-  /** Phase 13 (T-20): a folder on this PC its Agent-mode chats may read (and, with approval, change) */
+  /** T-20: a folder on this PC its Agent-mode chats may read (and, with approval, change) */
   root_path?: string | null;
 }
 

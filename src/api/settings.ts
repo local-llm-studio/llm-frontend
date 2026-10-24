@@ -17,24 +17,24 @@ export interface SettingsValues {
   "myai.folder": string;
   "providers.ollama.base_url": string;
   "providers.lmstudio.base_url": string;
-  /** Phase 13: how long Ollama keeps the chat model loaded after a reply */
+  /** How long Ollama keeps the chat model loaded after a reply */
   "providers.ollama.keep_alive": "5m" | "30m" | "2h" | "24h";
   "storage.save_to_files": boolean;
   "chat.last_system_prompt": string;
   "chat.last_provider": string;
   "chat.last_model": string;
   "chat.auto_title": boolean;
-  /** Phase 11: new chats start with "Search the web" on (the model decides per question) */
+  /** New chats start with "Search the web" on (the model decides per question) */
   "chat.web_search": boolean;
   /** how answers are laid out: rich (tables, lists, headings when they help) or plain */
   "chat.answer_style": "rich" | "plain";
-  /** Phase 12: suggested next questions under the last answer */
+  /** Suggested next questions under the last answer */
   "chat.followups": boolean;
-  /** Phase 14: how new chats think: only when the question needs it, always, or never */
+  /** How new chats think: only when the question needs it, always, or never */
   "chat.think_mode": "auto" | "on" | "off";
-  /** Phase 13: new chats use memories */
+  /** New chats use memories */
   "chat.use_memory": boolean;
-  /** Phase 13: the model picks a fitting skill for each message */
+  /** The model picks a fitting skill for each message */
   "skills.auto": boolean;
   "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
@@ -59,13 +59,13 @@ export interface SettingsValues {
   "backup.include_chat_logs": boolean;
   "backup.include_knowledge": boolean;
   "backup.include_attachments": boolean;
-  /** Phase 17 (to move to another PC) */
+  /** To move to another PC */
   "backup.include_voices": boolean;
   "backup.include_images": boolean;
   "backup.include_myai": boolean;
   "backup.include_myai_models": boolean;
   "backup.last_scheduled": string;
-  /** Phase 17: one written form for Lao spellings in the training data */
+  /** One written form for Lao spellings in the training data */
   "training.lao_normalize"?: boolean;
   "voice.whisper_model": "small" | "medium" | "large-v3" | "lao-buzzasr";
   /** where speech recognition and the voice engines run */
@@ -78,7 +78,7 @@ export interface SettingsValues {
   "voice.mic_sensitivity": "low" | "medium" | "high";
   "voice.handsfree_idle_minutes": 0 | 5 | 10 | 30;
   "voice.barge_in": boolean;
-  /** Phase 13 (rule V-1): listen for the wake phrase while the app runs */
+  /** Rule V-1: listen for the wake phrase while the app runs */
   "voice.wake_word": boolean;
   "voice.wake_phrase": string;
   /** the language the wake phrase is said in ("auto": Lao, Thai or English) */

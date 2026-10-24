@@ -1,4 +1,4 @@
-// What a reply's prompt was made of (Phase 13): each part as a share of the provider's own prompt
+// What a reply's prompt was made of: each part as a share of the provider's own prompt
 // token count (measured in characters, so the split is an estimate; the total is the provider's).
 import { useTranslation } from "react-i18next";
 import type { PromptParts } from "@/api/types";

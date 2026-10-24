@@ -1,4 +1,4 @@
-// Video (Phase 14 item 118): a short video from text, or from a picture and text, made on this PC
+// Video: a short video from text, or from a picture and text, made on this PC
 // with Wan 2.2 TI2V-5B. Setup (libraries and the model, many GB) starts only on the button; videos
 // run one at a time and are kept in DATA_DIR/videos until deleted.
 import { Clapperboard, Download, ImagePlus, Square, Trash2, X } from "lucide-react";

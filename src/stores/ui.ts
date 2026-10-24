@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-// Pages by mode (TASK_MODE_SPLIT.md): Chat holds chatting and what chats use; Create & Train
+// Pages by mode: Chat holds chatting and what chats use; Create & Train
 // ("studio") holds building and testing AIs. Only pages that exist are listed.
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
@@ -42,7 +42,7 @@ interface UiState {
   chatPanel: boolean | null;
   openData: (aiId: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
-  /** Narrow windows and phones (Phase 14): the chat list slides in over the page. */
+  /** Narrow windows and phones: the chat list slides in over the page. */
   listOpen: boolean;
   setListOpen: (open: boolean) => void;
   closeDialog: () => void;

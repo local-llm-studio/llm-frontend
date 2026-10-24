@@ -75,7 +75,7 @@ describe("chat folders", () => {
   });
 });
 
-describe("temporary chat (Phase 12 item 94)", () => {
+describe("temporary chat", () => {
   it("starts a temporary chat from the list header", async () => {
     const calls = stub();
     renderList();

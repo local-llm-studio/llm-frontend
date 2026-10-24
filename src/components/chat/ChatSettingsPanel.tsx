@@ -122,7 +122,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
 
       <ContextMeter messages={chat.messages} limit={contextLimit} />
 
-      {/* Phase 13: my documents, web search and memory are switched in the message box's + menu */}
+      {/* my documents, web search and memory are switched in the message box's + menu */}
       <fieldset disabled={locked} className="contents">
       <PivotSetting chat={chat} />
       </fieldset>

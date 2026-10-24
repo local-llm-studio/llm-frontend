@@ -1,4 +1,4 @@
-// A voice conversation in a small box in the corner (Phase 13): the wake phrase starts it on any
+// A voice conversation in a small box in the corner: the wake phrase starts it on any
 // page, without leaving that page. It talks in one dedicated chat, "Voice chat" (made on first
 // use and remembered in the setting voice.wake_chat), so it never mixes with the chat you have
 // open. "Open in chat" shows that chat. Drag the box to move it; the place is kept on this PC.

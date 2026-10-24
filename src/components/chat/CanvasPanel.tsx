@@ -1,4 +1,4 @@
-// Canvas (Phase 12 item 96): edit a code block or an answer beside the chat. Each saved edit and
+// Canvas: edit a code block or an answer beside the chat. Each saved edit and
 // each "Ask AI to change…" makes a new version; any version can be opened, compared with the
 // one before it, previewed (HTML/SVG, in the sandbox), copied or downloaded.
 import { QueryClientContext } from "@tanstack/react-query";

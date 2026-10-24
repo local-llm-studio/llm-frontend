@@ -19,7 +19,7 @@ import { CreateVoiceForm } from "@/components/voicestudio/CreateVoiceForm";
 import { VoiceRecorder } from "@/components/voicestudio/VoiceRecorder";
 import { formatDateTime, formatGB, formatNumber } from "@/lib/format";
 
-/** Voices (Create & Train, VoiceStudio_1.md): voices that belong to a named person, with their
+/** Voices (Create & Train): voices that belong to a named person, with their
  * consent; recording happens inside a voice. Nothing here leaves this PC. */
 export function VoicesPage() {
   const { t } = useTranslation();

@@ -20,7 +20,7 @@ export interface AIDraft {
   params: ChatParams;
   use_knowledge: boolean;
   use_memory: boolean;
-  /** Phase 16: its chats get the most similar reviewed examples of its data */
+  /** Its chats get the most similar reviewed examples of its data */
   example_bank?: boolean;
   agent_mode: boolean;
   pivot_lang: "" | "en" | "th";
@@ -333,13 +333,13 @@ export interface TrainBody {
   from_run?: string | null;
   /** the risks shown before training were read and accepted ("start anyway") */
   confirm_risks?: boolean;
-  /** Phase 15: "dpo" learns from the Review page's corrected answers (which answer is better) */
+  /** "dpo" learns from the Review page's corrected answers (which answer is better) */
   method?: "sft" | "dpo";
   beta?: number;
   learning_rate?: number;
-  /** Phase 16: the GGUF quantization of the exported model */
+  /** The GGUF quantization of the exported model */
   quant?: "q4_k_m" | "q5_k_m" | "q8_0" | "f16";
-  /** Phase 16: share of general "replay" answers added to the train split (SFT only) */
+  /** Share of general "replay" answers added to the train split (SFT only) */
   general_mix?: 0 | 0.1 | 0.2;
 }
 
@@ -359,7 +359,7 @@ export interface TrainCheck {
   /** how many times each training conversation is seen */
   passes?: number | null;
   risks: TrainRisk[];
-  /** Phase 15: settings that usually suit this data on this card (heuristics) */
+  /** Settings that usually suit this data on this card (heuristics) */
   suggested?: {
     epochs: number;
     max_seq_length: number;
@@ -421,7 +421,7 @@ export interface TrainRun {
   memorized?: boolean;
   /** its trained version was in a finished run of the AI's evaluation set (null: not registered) */
   evaluated?: boolean | null;
-  /** Phase 15: the checkpoint the adapter came from (lowest validation loss) */
+  /** The checkpoint the adapter came from (lowest validation loss) */
   best?: { step: number; eval_loss: number | null } | null;
   method?: "sft" | "dpo";
   /** the settings compared between runs (experiment log) */
@@ -429,11 +429,11 @@ export interface TrainRun {
   data?: { train?: number; val?: number; test?: number } | null;
   note?: string;
   finished_at?: string | null;
-  /** Phase 16 (T2): SHA-256 and rows of each data file the run used */
+  /** SHA-256 and rows of each data file the run used */
   snapshot?: Record<string, { sha256: string; rows: number }> | null;
   /** test questions almost the same as a training question (they flatter the test) */
   near_duplicates?: { checked: boolean; count: number; examples: { test: string; train: string }[] } | null;
-  /** Phase 17: Lao spellings put in one form when the data was prepared, and how many spots */
+  /** Lao spellings put in one form when the data was prepared, and how many spots */
   lao_normalized?: { on: boolean; changes: number } | null;
 }
 
@@ -520,7 +520,7 @@ export interface GeneralMixStatus {
   job: { model: string; total: number; done: number; state: "running" | "done" | "failed" | "cancelled"; error: string | null } | null;
 }
 
-/** Phase 16: the general answers (the base model's own) a run can mix in against forgetting. */
+/** The general answers (the base model's own) a run can mix in against forgetting. */
 export function useGeneralMix(id: string, enabled: boolean) {
   return useQuery({
     queryKey: [...KEY, id, "general-mix"],
@@ -604,7 +604,7 @@ export interface TrainingSetup {
   /** where the training environment and llama.cpp go (the data folder; web and desktop alike) */
   tools_folder: string;
   git: boolean;
-  /** Phase 17: the PyTorch CUDA build that suits this graphics card */
+  /** The PyTorch CUDA build that suits this graphics card */
   cuda_suggested?: string;
   task: SetupTask | null;
 }
@@ -701,7 +701,7 @@ export function useBaseModels() {
   return useQuery({ queryKey: ["training", "base-models"], queryFn: () => api<BaseModel[]>("/api/training/base-models"), staleTime: Infinity });
 }
 
-/** Phase 13: one AI as one .zip (settings, data, trained versions; training runs if asked). */
+/** One AI as one .zip (settings, data, trained versions; training runs if asked). */
 export const packageUrl = (id: string, training: boolean) => `/api/myai/${id}/package?training=${training}`;
 
 export interface PackageImport {

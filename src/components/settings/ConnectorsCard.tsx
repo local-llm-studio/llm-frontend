@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-/** Setting up Notion (Phase 12 item 100), opened from its card on the Customize page. */
+/** Setting up Notion, opened from its card on the Customize page. */
 export function ConnectorsCard({ bare = false }: { bare?: boolean }) {
   const { t } = useTranslation();
   const agent = useAgent();

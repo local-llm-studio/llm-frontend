@@ -1,4 +1,4 @@
-// Customize › Skills (Phase 13 item 101): instructions the model follows when a message fits them.
+// Customize › Skills: instructions the model follows when a message fits them.
 // Yours: switch on/off, edit, delete, create, import (.md / .zip, shown in full first).
 // Discover: the skills that come with the app.
 import { Check, Plus, Sparkles } from "lucide-react";

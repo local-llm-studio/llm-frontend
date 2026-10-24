@@ -40,7 +40,7 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
 
 const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
 
-/** One Settings page for every mode, in sections (INFORMATION_ARCHITECTURE.md §5). */
+/** One Settings page for every mode, in sections. */
 export function SettingsPage() {
   const { t } = useTranslation();
   const settings = useSettings();
@@ -209,7 +209,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
                 <span className="text-[12.5px] text-mute wrap-anywhere">{t("settings.webPagesHint")}</span>
               </div>
             </Row>
-            {/* Phase 13: what new chats start with (each chat switches them in the message box) */}
+            {/* What new chats start with (each chat switches them in the message box) */}
             <Row label={t("settings.thinkFirst")} htmlFor="s-think">
               <div className="grid gap-1">
                 <Select
@@ -240,7 +240,7 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
           <CardTitle className="col-span-full">{t("settings.providers")}</CardTitle>
           <UrlField id="s-ollama" label={t("settings.ollamaUrl")} settingKey="providers.ollama.base_url" value={v["providers.ollama.base_url"]} />
           <UrlField id="s-lms" label={t("settings.lmstudioUrl")} settingKey="providers.lmstudio.base_url" value={v["providers.lmstudio.base_url"]} />
-          {/* Phase 13: loading the model again is often most of the wait before the first word */}
+          {/* Loading the model again is often most of the wait before the first word */}
           <Row label={t("settings.keepAlive")} htmlFor="s-keep">
             <div className="grid gap-1">
               <Select

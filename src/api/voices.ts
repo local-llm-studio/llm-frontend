@@ -362,7 +362,7 @@ export function useSpeakers() {
   return useQuery({ queryKey: [...KEY, "speakers"], queryFn: () => api<{ items: Speaker[] }>("/api/voices/speakers") });
 }
 
-/** Phase 17 item 137: a speech model's character error rate on this voice's accepted takes. */
+/** A speech model's character error rate on this voice's accepted takes. */
 export interface CerRun {
   id: string;
   voice_id: string;

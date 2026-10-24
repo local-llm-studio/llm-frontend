@@ -24,7 +24,7 @@ const TONE: Record<AgentTaskInfo["status"], "ok" | "warn" | "default"> = {
   stopped: "default",
 };
 
-/** Phase 10: long tasks in one folder, like Claude Code — a goal, a plan, steps, a report. */
+/** Long tasks in one folder: a goal, a plan, steps, a report. */
 export function TasksPage() {
   const { t } = useTranslation();
   const agent = useAgent().data;

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-/** Phase 11 item 85: Pyodide for "Run" under Python code in answers, downloaded once. */
+/** Pyodide for "Run" under Python code in answers, downloaded once. */
 export interface PythonStatus {
   installed: boolean;
   version: string;

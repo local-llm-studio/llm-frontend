@@ -8,7 +8,7 @@ import { Input, Textarea } from "@/components/ui/input";
 
 const LANGS: VoiceLang[] = ["lo", "th", "en"];
 
-/** A new voice: its name, languages and the speaker's consent (VoiceStudio_1.md, V2). */
+/** A new voice: its name, languages and the speaker's consent. */
 export function CreateVoiceForm({ onDone }: { onDone: (voice: Voice | null) => void }) {
   const { t } = useTranslation();
   const create = useCreateVoice();

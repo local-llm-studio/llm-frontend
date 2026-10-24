@@ -1,4 +1,4 @@
-// Files made from an answer, in the browser (Phase 11 item 87). They start from the answer as it
+// Files made from an answer, in the browser. They start from the answer as it
 // is drawn on screen (already safe: react-markdown never renders raw HTML), minus the buttons.
 // Exported HTML gets a CSP that blocks scripts and remote loads, like shared chats.
 // Word and Excel are in exportOffice.ts, loaded only when needed.

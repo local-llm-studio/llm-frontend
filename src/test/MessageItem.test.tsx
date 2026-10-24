@@ -325,7 +325,7 @@ describe("sources", () => {
     expect(screen.getByText("Harvest in October.")).toBeInTheDocument();
   });
 
-  it("lists web pages as links, with the search text and why a search failed (Phase 11)", () => {
+  it("lists web pages as links, with the search text and why a search failed", () => {
     renderItem({
       content: "See [1].",
       sources: {
@@ -342,7 +342,7 @@ describe("sources", () => {
     expect(screen.getByText("Searched the web for: cat clinic Vientiane")).toBeInTheDocument();
   });
 
-  it("[n] in the answer opens that source; numbers without a source stay text (Phase 12)", () => {
+  it("[n] in the answer opens that source; numbers without a source stay text", () => {
     const { container } = renderItem({
       content: "Clinic [1], also [5]. Code: `[1]`",
       sources: {

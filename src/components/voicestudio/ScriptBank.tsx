@@ -20,7 +20,7 @@ import { formatNumber } from "@/lib/format";
 /** A title from a file name ("ປະໂຫຍກ ທຳມະດາ.txt" → "ປະໂຫຍກ ທຳມະດາ"); any language is fine. */
 const titleFrom = (file: string) => file.replace(/\.[^.]*$/, "").slice(0, 120);
 
-/** Sentence lists to read (VoiceStudio_1.md V3). A Lao list must be written by the user or
+/** Sentence lists to read. A Lao list must be written by the user or
  * approved by a Lao reader before it is read. */
 export function ScriptBank({ voice, onPick }: { voice: Voice; onPick: (text: string, language: VoiceLang) => void }) {
   const { t } = useTranslation();

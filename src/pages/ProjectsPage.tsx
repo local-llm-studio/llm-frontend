@@ -1,5 +1,5 @@
-// Projects (like Claude's): every chat folder as a card. A project keeps its own instructions and
-// documents (Phase 11 item 86); opening one lists its chats and starts new chats inside it.
+// Projects: every chat folder as a card. A project keeps its own instructions and
+// documents; opening one lists its chats and starts new chats inside it.
 import { ArrowLeft, FolderCog, FolderOpen, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -96,7 +96,7 @@ export function ProjectsPage() {
   );
 }
 
-/** "Create a project" (like Claude): a name, what it is for (the project's instructions), and
+/** "Create a project": a name, what it is for (the project's instructions), and
  * optionally a folder on this PC that the project works in: its chats can read, search and (with
  * your OK) change everything in it, with Agent mode on (threat model T-20). Nothing is copied. */
 function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (id: string) => void }) {

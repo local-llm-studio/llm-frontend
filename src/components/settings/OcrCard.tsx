@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { CancelDownload } from "@/components/ui/CancelDownload";
 
-/** Settings › System: reading scanned PDFs and photos of pages (Phase 14 item 114). Three parts,
+/** Settings › System: reading scanned PDFs and photos of pages. Three parts,
  * each with a button: Tesseract (its own installer), the language files, and the PDF renderer. */
 export function OcrCard() {
   const { t } = useTranslation();

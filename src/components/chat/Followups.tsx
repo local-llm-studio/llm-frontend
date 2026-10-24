@@ -1,4 +1,4 @@
-// Suggested next questions under the last answer (Phase 12 item 93). Asked for once the answer
+// Suggested next questions under the last answer. Asked for once the answer
 // is finished; a click sends the question like a typed one.
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";

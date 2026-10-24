@@ -1,4 +1,4 @@
-// Runs Python for "Run" under code in answers (Phase 11 item 85). One hidden frame, made on first
+// Runs Python for "Run" under code in answers. One hidden frame, made on first
 // use: the backend's /api/sandbox/python page inside <iframe sandbox="allow-scripts">, an opaque
 // origin that cannot read this app or call its API. Code and files go in by postMessage; the
 // result comes back the same way. A run that takes too long is stopped (its worker is ended).

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-/** Video from text or a picture (Phase 14 item 118). */
+/** Video from text or a picture. */
 export interface VideoSetupStatus {
   libraries: boolean;
   model: boolean;

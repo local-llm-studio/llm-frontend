@@ -23,7 +23,7 @@ import { formatDateTime } from "@/lib/format";
 const DIMS = ["intelligibility", "naturalness", "similarity", "pronunciation"] as const;
 const DEFAULT_COUNT = 8;
 
-/** V6: a blind listening session. The voice and the current Lao voice speak held-out sentences,
+/** A blind listening session. The voice and the current Lao voice speak held-out sentences,
  * labels hidden and order shuffled; Lao listeners score; the labels show only after finishing. */
 export function ListeningTest({ voice }: { voice: Voice }) {
   const { t } = useTranslation();

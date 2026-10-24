@@ -1,4 +1,4 @@
-// A project's folder on this PC (threat model T-20), chosen like in Claude Desktop: with Windows'
+// A project's folder on this PC (threat model T-20), chosen with Windows'
 // own folder picker, in the desktop app only. A browser cannot give a page a folder's real path,
 // so there it can only be shown or removed.
 import { FolderOpen, X } from "lucide-react";

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
 import { api } from "./client";
 
-/** Phase 12 item 96: a document or code edited beside the chat, with versions (last = current). */
+/** A document or code edited beside the chat, with versions (last = current). */
 export interface CanvasVersion {
   text: string;
   note: string;

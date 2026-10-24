@@ -18,7 +18,7 @@ const frame = () => document.querySelector(`iframe[src="${PYTHON_SRC}"]`) as HTM
 const fromFrame = (data: unknown) =>
   window.dispatchEvent(new MessageEvent("message", { data, source: frame().contentWindow }));
 
-describe("Python sandbox (Phase 11 item 85)", () => {
+describe("Python sandbox", () => {
   it("runs code in a hidden sandboxed frame, after its ready signal", async () => {
     const result = runPython("print(1)", [{ name: "a.csv", data: new ArrayBuffer(2) }]);
     await waitFor(() => expect(frame()).not.toBeNull());

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, api } from "./client";
 
-/** Phase 13: a skill (instructions the model follows when a message fits them). */
+/** A skill (instructions the model follows when a message fits them). */
 export interface Skill {
   id: string;
   name: string;

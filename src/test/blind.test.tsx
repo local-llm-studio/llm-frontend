@@ -34,7 +34,7 @@ const session = {
   next: { key: "x|y", prompt: "Capital of Laos?", a: "Vientiane", b: "Luang Prabang" },
 };
 
-describe("blind rating (Phase 16)", () => {
+describe("blind rating", () => {
   it("shows two unnamed answers and sends the vote", async () => {
     const calls = stub({ "/api/evals/blind/s1": session, "/api/evals/blind/s1/vote": { ...session, done: 2 } });
     wrap(<BlindSession sid="s1" onClose={() => {}} />);

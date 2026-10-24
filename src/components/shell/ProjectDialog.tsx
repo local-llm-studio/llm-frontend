@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/input";
 
-/** A chat folder as a project (Phase 11 item 86): instructions for all its chats, and the
+/** A chat folder as a project: instructions for all its chats, and the
  * Knowledge documents its chats search when "Use my documents" is on. */
 export function ProjectDialog({ folder, onClose }: { folder: ChatFolder; onClose: () => void }) {
   const { t } = useTranslation();
@@ -86,7 +86,7 @@ export function ProjectDialog({ folder, onClose }: { folder: ChatFolder; onClose
             )}
             <span className="text-mute wrap-anywhere">{t("project.documentsHint")}</span>
           </fieldset>
-          {/* Phase 13 (T-20): a live folder for Agent mode, checked like the Agent's allowed folders */}
+          {/* T-20: a live folder for Agent mode, checked like the Agent's allowed folders */}
           <div className="grid gap-1">
             <span className="font-semibold">{t("project.folder")}</span>
             <FolderPicker value={root} onChange={setRoot} disabled={update.isPending} />

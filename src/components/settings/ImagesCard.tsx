@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
 import { CancelDownload } from "@/components/ui/CancelDownload";
 
-/** Settings › System: pictures made on this PC (Phase 12 item 99). */
+/** Settings › System: pictures made on this PC. */
 export function ImagesCard() {
   const { t, i18n } = useTranslation();
   const status = useImageStatus().data;

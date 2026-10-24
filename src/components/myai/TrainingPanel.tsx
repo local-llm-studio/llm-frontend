@@ -53,7 +53,7 @@ const section = "grid gap-2 rounded-md border border-line p-2.5";
  * The work is done by the scripts in llm-backend/training, run by the backend. */
 export function TrainingPanel({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
-  // Phase 16: a run's "DPO from this run" fills the form (a new key starts it with those values)
+  // a run's "DPO from this run" fills the form (a new key starts it with those values)
   const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
   return (
     <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>

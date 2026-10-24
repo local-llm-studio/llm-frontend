@@ -9,7 +9,7 @@ beforeAll(async () => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("scheduled prompts (Phase 12 item 98)", () => {
+describe("scheduled prompts", () => {
   it("creates a weekly prompt with its model, and runs one now", async () => {
     const calls: { url: string; method: string; body: unknown }[] = [];
     const saved = {

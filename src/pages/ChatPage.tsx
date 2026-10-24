@@ -60,13 +60,13 @@ export function ChatPage() {
   const providers = useProviders();
   const stream = useStream();
   const [draft, setDraft] = useState("");
-  const [research, setResearch] = useState(false); // Phase 11: the next question is a deep research
-  const [promptsOpen, setPromptsOpen] = useState(false); // Phase 12: the prompt library list
-  const [imageMode, setImageMode] = useState(false); // Phase 12: the next message draws a picture
+  const [research, setResearch] = useState(false); // the next question is a deep research
+  const [promptsOpen, setPromptsOpen] = useState(false); // the prompt library list
+  const [imageMode, setImageMode] = useState(false); // the next message draws a picture
   const imageStatus = useImageStatus().data;
   const makeImage = useMakeImage(chatId);
   const imageReady = !!imageStatus?.engine && !!imageStatus.models.length;
-  // Phase 13: "draw a cat" as a normal message makes a picture (the text, to answer it instead)
+  // "draw a cat" as a normal message makes a picture (the text, to answer it instead)
   const [autoDrawn, setAutoDrawn] = useState<string | null>(null);
   const [drawHint, setDrawHint] = useState(false);
   // the chat a picture is being drawn for: its status shows only there
@@ -111,7 +111,7 @@ export function ChatPage() {
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
   const lastText = messages.at(-1)?.content;
-  // Phase 13: "/name " with a skill's name closes the list; the message then uses that skill
+  // "/name " with a skill's name closes the list; the message then uses that skill
   const skills = usableSkills(useSkills(draft.startsWith("/") || promptsOpen).data ?? []);
   const slash = skillCommand(draft, new Set(skills.map((s) => s.name))) ? null : slashQuery(draft);
   const pickerOpen = (slash !== null && dismissedFor !== draft) || promptsOpen;
@@ -137,7 +137,7 @@ export function ChatPage() {
     return () => document.removeEventListener("mousedown", onDown);
   });
 
-  // A temporary chat is deleted as soon as another chat is opened (Phase 12 item 94).
+  // A temporary chat is deleted as soon as another chat is opened.
   const temporaryOpen = useRef<string | null>(null);
   const qc = useQueryClient();
   useEffect(() => {
@@ -203,7 +203,7 @@ export function ChatPage() {
     return () => document.removeEventListener("keydown", onKey);
   });
 
-  // "Send to chat" under a Python output (Phase 11 item 85) adds that text to the message box
+  // "Send to chat" under a Python output adds that text to the message box
   useEffect(() => {
     const onInsert = (e: Event) => {
       const text = (e as CustomEvent<string>).detail;
@@ -218,7 +218,7 @@ export function ChatPage() {
     const text = (override ?? draft).trim();
     const auto = !imageMode && !voice && !files.files.length && isDrawRequest(text);
     if ((imageMode || (auto && imageReady)) && text && chatId && !makeImage.isPending) {
-      // Phase 12 item 99: draw a picture on this PC instead of asking the chat model
+      // draw a picture on this PC instead of asking the chat model
       setDraft("");
       setAtBottom(true);
       setDrawHint(false);
@@ -495,7 +495,7 @@ export function ChatPage() {
             {t("attach.noVision", { model: data?.model ?? "" })}
           </p>
         )}
-        {/* One bar like ChatGPT: + (files and options), the text, Think, mic, send. The text is
+        {/* One bar: + (files and options), the text, Think, mic, send. The text is
             one line high and grows with Shift+Enter lines up to COMPOSER_MAX_PX. */}
         <div ref={pickerBox} className="relative">
           {pickerOpen && (
@@ -545,7 +545,7 @@ export function ChatPage() {
                 }
               }}
               onKeyDown={(e) => {
-                // while the prompt list is open these keys move in it (Phase 12 item 95)
+                // while the prompt list is open these keys move in it
                 const move = pickerOpen && !e.nativeEvent.isComposing ? pickerKey(e.key, pickerActive, pickerItems.length) : null;
                 if (move !== null) {
                   e.preventDefault();
@@ -573,7 +573,7 @@ export function ChatPage() {
                 <Square aria-hidden className="size-4" fill="currentColor" />
               </Button>
             ) : !draft.trim() && !files.files.length ? (
-              // empty box: start a voice conversation (like ChatGPT); typing brings Send back
+              // empty box: start a voice conversation; typing brings Send back
               <VoiceModeButton disabled={busy} />
             ) : (
               <Button

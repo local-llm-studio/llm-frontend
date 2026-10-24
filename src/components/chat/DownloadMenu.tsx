@@ -1,4 +1,4 @@
-// "Download" under an answer (Phase 11 item 87): the answer as Markdown, Word, HTML or PDF, and
+// "Download" under an answer: the answer as Markdown, Word, HTML or PDF, and
 // its tables as Excel or CSV. Everything is made in the browser from the answer on screen.
 import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";

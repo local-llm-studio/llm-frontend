@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// Translation review workflow (PROMPT.md item 16), on a small sample in a temporary folder.
+// Translation review workflow, on a small sample in a temporary folder.
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

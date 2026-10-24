@@ -1,4 +1,4 @@
-// The wake phrase (Phase 13, rule V-1): while the app runs and the setting is on, short
+// The wake phrase (rule V-1): while the app runs and the setting is on, short
 // utterances are transcribed on this PC and dropped unless they start with the phrase ("Hey" by
 // default). Then the window comes to the front, the app greets in the chosen voice language and a
 // voice conversation starts in a small box in the corner (VoiceBubble), on whatever page is open,

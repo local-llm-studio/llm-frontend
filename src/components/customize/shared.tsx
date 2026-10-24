@@ -1,4 +1,4 @@
-// Parts shared by Customize › Skills and › Plugins (Phase 13): the Yours/Discover switch, the
+// Parts shared by Customize › Skills and › Plugins: the Yours/Discover switch, the
 // search box and the hidden file picker behind "Import".
 import { Search } from "lucide-react";
 import { useRef } from "react";

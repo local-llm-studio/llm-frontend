@@ -19,7 +19,7 @@ const status = {
   ],
 };
 
-describe("pictures (Phase 12 item 99)", () => {
+describe("pictures", () => {
   it("downloads the chosen model and warns about SDXL-Turbo", async () => {
     const posts: unknown[] = [];
     vi.stubGlobal(

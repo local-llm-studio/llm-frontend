@@ -16,7 +16,7 @@ const status = (set: boolean) => ({
     protected_extra: [], protected_off: [], notion_token: "", notion_token_set: set },
 });
 
-describe("Settings › Connectors (Phase 12 item 100)", () => {
+describe("Settings › Connectors", () => {
   it("saves the Notion secret, never shows it, and tests the connection", async () => {
     const puts: unknown[] = [];
     let saved = false;

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-/** Phone over home Wi-Fi (Phase 14 item 115, threat model T-21). */
+/** Phone over home Wi-Fi (threat model T-21). */
 export interface RemoteStatus {
   enabled: boolean;
   running: boolean;

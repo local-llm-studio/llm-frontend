@@ -1,4 +1,4 @@
-// One "+" button in the message box (like Claude's and ChatGPT's): attach files, the prompt
+// One "+" button in the message box: attach files, the prompt
 // library, and the switches for this chat and the next message. Modes that change only the next
 // message (deep research, drawing a picture) show as chips beside it. Think is its own button.
 import { AudioLines, BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
@@ -116,7 +116,6 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
             {t("memory.useInChat")}
           </DropdownMenuCheckboxItem>
           <DropdownMenuSeparator />
-          {/* Phase 13: the voice options were a row under the message box */}
           <DropdownMenuItem className="flex items-center gap-2" onSelect={() => setVoiceOpen(true)}>
             <AudioLines aria-hidden className={icon} />
             {t("voiceMode.settings")}
@@ -166,9 +165,9 @@ function Chip({ icon: Icon, label, onOff }: { icon: typeof Plus; label: string; 
 type ThinkMode = "auto" | "on" | "off";
 const NEXT_THINK: Record<ThinkMode, ThinkMode> = { auto: "on", on: "off", off: "auto" };
 
-/** Think first or answer at once, on the bar like ChatGPT's "Think" (Phase 12 item 90). Phase 14:
- * three modes, one click to the next: Auto (the app decides for each question: small talk at once,
- * hard questions think), On (always think) and Off (never; much faster on a small GPU). */
+/** Think first or answer at once, on the bar. Three modes, one click to the next: Auto (the app
+ * decides for each question: small talk at once, hard questions think), On (always think) and Off
+ * (never; much faster on a small GPU). */
 export function ThinkButton({ chat }: { chat: ChatDetail }) {
   const { t } = useTranslation();
   const update = useUpdateChat(chat.id);

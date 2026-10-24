@@ -121,7 +121,7 @@ export function VoiceCard() {
         )}
       </span>
 
-      {/* Phase 13 (rule V-1): off by default, and off stays off after a restart */}
+      {/* rule V-1: off by default, and off stays off after a restart */}
       <span className="wrap-anywhere">{t("voice.wake")}</span>
       <div className="grid gap-1.5">
         <label className="flex items-center gap-1.5">

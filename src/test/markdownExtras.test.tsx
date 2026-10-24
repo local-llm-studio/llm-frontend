@@ -9,7 +9,7 @@ beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
 
-describe("math in answers (Phase 11 item 80)", () => {
+describe("math in answers", () => {
   it("draws inline and block formulas with KaTeX", () => {
     const { container } = render(<Markdown text={"Area: $\\pi r^2$\n\n$$\\sum_{i=1}^{n} i$$"} />);
     expect(container.querySelectorAll(".katex").length).toBe(2);
@@ -39,7 +39,7 @@ describe("math in answers (Phase 11 item 80)", () => {
 const mermaidRender = vi.fn();
 vi.mock("mermaid", () => ({ default: { initialize: vi.fn(), render: (...a: unknown[]) => mermaidRender(...a) } }));
 
-describe("diagrams in answers (Phase 11 item 81)", () => {
+describe("diagrams in answers", () => {
   it("draws a mermaid block, and the code is one click away", async () => {
     mermaidRender.mockResolvedValue({ svg: '<svg data-testid="drawn"><text>A</text></svg>' });
     render(<Markdown text={"```mermaid\ngraph TD; A-->B\n```"} />);
@@ -57,7 +57,7 @@ describe("diagrams in answers (Phase 11 item 81)", () => {
   });
 });
 
-describe("live preview of html/svg (Phase 11 item 82)", () => {
+describe("live preview of html/svg", () => {
   it("opens a sandboxed frame and sends the page only after its ready signal", async () => {
     render(<Markdown text={"```html\n<h1>Hi</h1>\n```\n\n```python\nprint(1)\n```"} />);
     expect(screen.getAllByRole("button", { name: "Preview" })).toHaveLength(1); // not for python

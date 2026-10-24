@@ -1,4 +1,4 @@
-// Agent mode (Phase 6). The backend decides and runs everything; this file only shows the
+// Agent mode. The backend decides and runs everything; this file only shows the
 // state and sends the user's own decisions (approve with the exact argument hash, or deny).
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
@@ -55,9 +55,9 @@ export interface AgentSettings {
   max_steps: number;
   run_command: boolean;
   web_fetch: boolean;
-  /** Phase 14 item 116 (T-22): the agent's own browser */
+  /** T-22: the agent's own browser */
   browser?: boolean;
-  /** Phase 10 tasks: tool calls and minutes per task; share of the readiness test to pass */
+  /** Tasks: tool calls and minutes per task; share of the readiness test to pass */
   max_task_steps: number;
   max_task_minutes: number;
   ready_percent: number;
@@ -65,7 +65,7 @@ export interface AgentSettings {
   spotify_client_id: string;
   spotify_client_secret: string;
   spotify_secret_set?: boolean;
-  /** Phase 12 Notion connector: the token is never sent back */
+  /** Notion connector: the token is never sent back */
   notion_token?: string;
   notion_token_set?: boolean;
   /** Protected folders the user added, and built-in ones turned off (never the locked ones). */
@@ -92,7 +92,7 @@ export interface AgentStatus {
   tool_spec_chars?: number;
   /** The `agent` extra (send2trash), needed for delete only. */
   extra: { installed: boolean; install_command: string };
-  /** Phase 14 item 116: Playwright (the `browser` extra) and its Chromium */
+  /** Playwright (the `browser` extra) and its Chromium */
   browser?: { playwright: boolean; chromium: boolean; state: "idle" | "installing" | "error"; error: string | null };
 }
 
@@ -107,12 +107,12 @@ export function useAgent() {
   return useQuery({
     queryKey: ["agent"],
     queryFn: () => api<AgentStatus>("/api/agent"),
-    // while the agent browser's Chromium downloads (Phase 14)
+    // while the agent browser's Chromium downloads
     refetchInterval: (q) => (q.state.data?.browser?.state === "installing" ? 2000 : false),
   });
 }
 
-/** Phase 14 item 116: download the agent browser's Chromium (Settings › Agent). */
+/** Download the agent browser's Chromium (Settings › Agent). */
 export function useInstallBrowser() {
   const qc = useQueryClient();
   return useMutation({

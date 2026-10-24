@@ -1,4 +1,4 @@
-// Phase 15 training parts used by TrainingPanel: the method (SFT or DPO), suggested settings, the
+// Training parts used by TrainingPanel: the method (SFT or DPO), suggested settings, the
 // experiment log (a note per run, two runs side by side) and the forgetting check.
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -75,7 +75,7 @@ export function MethodPicker({ ai, form, onChange }: { ai: MyAI; form: TrainBody
 // bits per weight of each GGUF type (llama.cpp's figures, rounded): the size relative to Q4_K_M
 const QUANT_BITS = { q4_k_m: 4.8, q5_k_m: 5.7, q8_0: 8.5, f16: 16 } as const;
 
-/** Phase 17: one written form for Lao spellings when the data is prepared (a setting). */
+/** One written form for Lao spellings when the data is prepared (a setting). */
 export function LaoNormalizeSwitch() {
   const { t } = useTranslation();
   const values = useSettings().data?.values;
@@ -93,7 +93,7 @@ export function LaoNormalizeSwitch() {
   );
 }
 
-/** Phase 16: which GGUF the run is exported to. Higher bits stay closer to the trained model. */
+/** Which GGUF the run is exported to. Higher bits stay closer to the trained model. */
 export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f: TrainBody) => void }) {
   const { t, i18n } = useTranslation();
   const quant = form.quant ?? "q4_k_m";
@@ -114,7 +114,7 @@ export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f:
 
 const MIX_SHARES = [0, 0.1, 0.2] as const;
 
-/** Phase 16: general answers mixed into the train split so the model keeps what it could do. */
+/** General answers mixed into the train split so the model keeps what it could do. */
 export function GeneralMixPicker({ ai, form, onChange }: { ai: MyAI; form: TrainBody; onChange: (f: TrainBody) => void }) {
   const { t } = useTranslation();
   const sft = (form.method ?? "sft") === "sft";
@@ -294,7 +294,7 @@ export function CompareRuns({ runs }: { runs: TrainRun[] }) {
   if (ra && rb) {
     for (const [key, label] of SHOWN) rows.push({ label: t(label), left: v(ra.config?.[key] ?? (key === "method" ? ra.method : null)), right: v(rb.config?.[key] ?? (key === "method" ? rb.method : null)) });
     rows.push({ label: t("train15.cmp.data"), left: v(ra.data?.train), right: v(rb.data?.train) });
-    // Phase 16 (T2): the fingerprint of the exact training file (first 8 characters of its SHA-256)
+    // the fingerprint of the exact training file (first 8 characters of its SHA-256)
     const sha = (r: TrainRun) => {
       const files = r.snapshot ?? {};
       const main = files["train.jsonl"] ?? files["dpo.jsonl"];

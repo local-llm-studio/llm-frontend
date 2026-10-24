@@ -5,7 +5,7 @@ import { type Mode, type Page, useUi } from "@/stores/ui";
 
 type Item = { page: Page; icon: typeof MessageSquare; label: string };
 
-// Each mode shows only its own pages, in groups (TASK_MODE_SPLIT.md). Settings is in the header,
+// Each mode shows only its own pages, in groups. Settings is in the header,
 // for every mode. Each icon has a short visible label (its accessible name); the tooltip has the
 // full page name.
 const GROUPS: Record<Mode, Item[][]> = {
@@ -13,9 +13,9 @@ const GROUPS: Record<Mode, Item[][]> = {
   chat: [
     [
       { page: "chat", icon: MessageSquare, label: "chat" },
-      // Phase 14 item 117: show the camera or a screen and ask about it
+      // show the camera or a screen and ask about it
       { page: "look", icon: Eye, label: "look" },
-      // Phase 14 item 118: a short video from text or a picture
+      // a short video from text or a picture
       { page: "video", icon: Clapperboard, label: "video" },
     ],
     [
@@ -24,7 +24,7 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "review", icon: ClipboardCheck, label: "review" },
       { page: "models", icon: Boxes, label: "models" },
     ],
-    // Phase 12: connectors, the prompt library and scheduled prompts (like Claude's Customize)
+    // connectors, the prompt library and scheduled prompts
     [{ page: "customize", icon: SlidersHorizontal, label: "customize" }],
   ],
   // building my own AIs, then testing them
@@ -40,7 +40,7 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "evals", icon: FlaskConical, label: "evals" },
       { page: "stats", icon: BarChart3, label: "stats" },
     ],
-    // Phase 10: long agent tasks in one folder
+    // long agent tasks in one folder
     [{ page: "tasks", icon: ListChecks, label: "tasks" }],
   ],
 };

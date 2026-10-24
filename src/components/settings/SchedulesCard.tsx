@@ -10,7 +10,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
-/** Phase 12 item 98: a prompt run hourly, daily or weekly into its own chat. */
+/** A prompt run hourly, daily or weekly into its own chat. */
 export interface ScheduleInfo {
   id: string;
   title: string;

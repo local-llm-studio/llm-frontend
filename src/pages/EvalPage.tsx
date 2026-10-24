@@ -50,7 +50,7 @@ export function EvalPage() {
   const setId = picked ?? sets.data?.[0]?.id ?? null;
   const [editing, setEditing] = useState<"new" | "edit" | null>(null);
   const [runId, setRunId] = useState<string | null>(focus?.runId ?? null);
-  // Phase 16: an open blind rating session hides the run's results (they name the models)
+  // an open blind rating session hides the run's results (they name the models)
   const [blindId, setBlindId] = useState<string | null>(null);
   const current = (sets.data ?? []).find((s) => s.id === setId);
   const locking = useLockEvalSet();

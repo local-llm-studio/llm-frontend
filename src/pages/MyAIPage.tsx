@@ -27,7 +27,7 @@ import { Input } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
-/** My AI: the user's own models (PHASE9.md). Each has a folder for its data and, later, its
+/** My AI: the user's own models. Each has a folder for its data and, later, its
  * trained versions; chats use it through the provider "My AI". */
 export function MyAIPage() {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ export function MyAIPage() {
   const [uploading, setUploading] = useState<number | null>(null); // a .zip being imported (0..1)
   const qc = useQueryClient();
   const items = ais.data?.items ?? [];
-  // Phase 13: a .zip from "Download as .zip" becomes a new AI with its data and trained versions
+  // a .zip from "Download as .zip" becomes a new AI with its data and trained versions
   const importZip = (file: File) => {
     setNotice(null);
     setUploading(0);

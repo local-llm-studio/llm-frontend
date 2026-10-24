@@ -23,7 +23,7 @@ export interface StreamHandlers {
   onTranslating?: (step: "question" | "answer") => void;
   /** The answer was translated back to Lao (saved). */
   onTranslated?: () => void;
-  /** Phase 12 run_python: the app runs the code and posts the output back (nonce) */
+  /** run_python: the app runs the code and posts the output back (nonce) */
   onClientExec?: (p: { id: string; nonce: string; tool: string; args: { code?: string } }) => void;
   /** Agent mode: a tool call waits for the user's decision. */
   onToolPending?: (call: PendingCall) => void;

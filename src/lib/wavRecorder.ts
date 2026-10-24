@@ -1,4 +1,4 @@
-// Voice Studio recorder (VoiceStudio_1.md V3): raw microphone samples to an uncompressed WAV
+// Voice Studio recorder: raw microphone samples to an uncompressed WAV
 // (16-bit PCM, mono) at the device's sample rate. Automatic audio processing is requested off and
 // what the browser actually applied is read back, because it can refuse.
 

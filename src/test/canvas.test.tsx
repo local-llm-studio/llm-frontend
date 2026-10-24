@@ -37,7 +37,7 @@ function renderPanel(c: CanvasDoc) {
   return posts;
 }
 
-describe("canvas (Phase 12 item 96)", () => {
+describe("canvas", () => {
   it("compares versions line by line", () => {
     expect(lineDiff("a\nb\nc", "a\nB\nc")).toEqual([
       { text: "a", kind: "same" },

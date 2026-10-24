@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import type { ChatDetail } from "./types";
 
-/** Phase 12 item 99: pictures made on this PC with stable-diffusion.cpp. */
+/** Pictures made on this PC with stable-diffusion.cpp. */
 export interface ImageStatus {
   engine: boolean;
   models: string[];

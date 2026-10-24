@@ -12,7 +12,7 @@ import { queryClient } from "@/lib/queryClient";
 import { takeSentences } from "@/lib/speech";
 import { useVoice } from "./voice";
 
-/** run_python (Phase 12 item 97): run the model's code in the sandbox, post the output back. */
+/** run_python: run the model's code in the sandbox, post the output back. */
 async function runForAgent(
   p: { id: string; nonce: string; args: { code?: string } },
   chatId: string | null,
@@ -29,7 +29,7 @@ async function runForAgent(
 }
 
 interface StreamState {
-  /** Phase 12 run_python: charts drawn for a tool call (shown on its card this session) */
+  /** run_python: charts drawn for a tool call (shown on its card this session) */
   clientImages: Record<string, string[]>;
   chatId: string | null;
   userMessage: Message | null;
@@ -40,9 +40,9 @@ interface StreamState {
   thinkingSince: number | null;
   /** Older messages are being summarized before the reply starts. */
   summarizing: boolean;
-  /** Web search before the reply (Phase 11): the search text once the model wrote it. */
+  /** Web search before the reply: the search text once the model wrote it. */
   searchingWeb: { query: string } | null;
-  /** Deep research step (Phase 11 item 84): plan, search n/total (query), read n/total (title). */
+  /** Deep research step: plan, search n/total (query), read n/total (title). */
   researching: { step: "plan" | "search" | "read"; query?: string; title?: string; n?: number; total?: number } | null;
   /** Lao pivot translation step in progress, if any. */
   translating: "question" | "answer" | null;
@@ -98,7 +98,7 @@ export const useStream = create<StreamState>((set, get) => {
       pending: [],
       controller,
     });
-    // Spoken replies while the model writes (Phase 14 item 112): finished sentences are queued
+    // Spoken replies while the model writes: finished sentences are queued
     // as they arrive. A Lao pivot answer is translated after it is written, so it is read at the
     // end instead, as before.
     const speech = { token: null as number | null, from: 0, pivot: false };

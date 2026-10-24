@@ -1,4 +1,4 @@
-// Training data written by a bigger model (Phase 15): pick one of your chat models as the teacher, a
+// Training data written by a bigger model: pick one of your chat models as the teacher, a
 // topic and how many; it writes question-and-answer drafts. Nothing is training data until you
 // read a draft, fix it if needed and accept it. Questions already in the data or in the AI's
 // evaluation set are skipped.

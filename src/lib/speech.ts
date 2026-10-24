@@ -62,7 +62,7 @@ export function speechChunks(text: string, limit = 180): string[] {
 const SOFT_BREAK_CHARS = 80;
 
 /**
- * Spoken replies while the model writes (Phase 14 item 112): the finished sentences of `text`
+ * Spoken replies while the model writes: the finished sentences of `text`
  * after position `from`, as plain speech, and where the next take starts. A sentence ends at
  * . ! ? … (then a space), at a line break, or at a space once the text is long. Text inside an
  * unfinished code block waits until it is closed (code is not read), and a memory proposal

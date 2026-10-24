@@ -28,7 +28,7 @@ const CLIP_DB = -1;
 /** The meter's floor (dBFS); quieter shows as empty. */
 const METER_FLOOR_DB = -60;
 
-/** Recording sessions and takes of a voice (VoiceStudio_1.md V3). */
+/** Recording sessions and takes of a voice. */
 export function VoiceRecorder({ voice }: { voice: Voice }) {
   const { t } = useTranslation();
   const sessions = useVoiceSessions(voice.id);

@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { PendingCall } from "./agent";
 import { api } from "./client";
 
-/** Phase 10: a long task in one folder, run in the background (Tasks page). */
+/** A long task in one folder, run in the background (Tasks page). */
 export interface PlanItem {
   text: string;
   status: "todo" | "doing" | "done";

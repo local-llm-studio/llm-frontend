@@ -1,4 +1,4 @@
-// A ```mermaid block drawn as a diagram (Phase 11 item 81). Mermaid is loaded only when a diagram
+// A ```mermaid block drawn as a diagram. Mermaid is loaded only when a diagram
 // is shown. securityLevel "strict" makes Mermaid sanitize its SVG (DOMPurify) and turns off
 // clicks and HTML labels, so the model's text cannot add scripts or links to the page.
 import { useEffect, useId, useState } from "react";

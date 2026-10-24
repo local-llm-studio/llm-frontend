@@ -1,4 +1,4 @@
-// Prepares model text for remark-math (Phase 11 item 80), outside code only:
+// Prepares model text for remark-math, outside code only:
 // - \( … \) and \[ … \] (what many models write) become $…$ and $$…$$;
 // - a dollar amount such as "$5", "$1,000" or "$9.99 each" is escaped, so "$5 and $10" stays text;
 // - a line holding only $$ … $$ becomes a block formula.

@@ -6,7 +6,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
 import { CancelDownload } from "@/components/ui/CancelDownload";
 
-/** Settings › System: Python for "Run" under code in answers (Phase 11 item 85). */
+/** Settings › System: Python for "Run" under code in answers. */
 export function PythonCard() {
   const { t, i18n } = useTranslation();
   const status = usePythonStatus().data;

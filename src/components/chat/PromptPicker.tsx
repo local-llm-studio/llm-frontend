@@ -1,4 +1,4 @@
-// The prompt library in the message box (Phase 12 item 95): typing "/" at the start opens a list
+// The prompt library in the message box: typing "/" at the start opens a list
 // filtered by what follows; Up/Down choose, Enter or a click puts the prompt in the box. The
 // message box keeps the chosen row (pickerKey below); this only draws the list.
 import { X } from "lucide-react";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const PICKER_ROWS = 8;
 
-/** A row of the list: a saved prompt, or (Phase 13) a skill picked with "/name". */
+/** A row of the list: a saved prompt, or a skill picked with "/name". */
 export type PickerItem = (SavedPrompt & { skill?: false }) | { id: string; title: string; text: string; skill: true };
 
 /** Skills first (their "/name" matches what is typed), then saved prompts. */

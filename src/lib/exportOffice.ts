@@ -1,4 +1,4 @@
-// Word and Excel files from an answer (Phase 11 item 87), loaded only when one is downloaded.
+// Word and Excel files from an answer, loaded only when one is downloaded.
 import {
   AlignmentType,
   Document,

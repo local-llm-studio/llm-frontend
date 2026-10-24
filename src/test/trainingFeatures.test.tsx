@@ -42,7 +42,7 @@ function Form({ initial, show }: { initial: TrainBody; show: (form: TrainBody, s
 
 const formNow = () => JSON.parse(screen.getByTestId("form").textContent ?? "{}") as TrainBody;
 
-describe("training (Phase 15)", () => {
+describe("training", () => {
   it("DPO uses the Review pairs and a low learning rate", async () => {
     stub({ "/api/myai/a1/dpo": { pairs: 12, min_for_validation: 20 } });
     wrap(<Form initial={base} show={(f, set) => <MethodPicker ai={ai} form={f} onChange={set} />} />);
@@ -173,7 +173,7 @@ describe("the drafts form remembers its choices per AI", () => {
   });
 });
 
-describe("locked evaluation sets (Phase 16)", () => {
+describe("locked evaluation sets", () => {
   it("a locked set shows its version and offers a new version instead of editing", async () => {
     const { EvalPage } = await import("@/pages/EvalPage");
     const calls = stub({
@@ -189,7 +189,7 @@ describe("locked evaluation sets (Phase 16)", () => {
   });
 });
 
-describe("example bank (Phase 16)", () => {
+describe("example bank", () => {
   it("the prompt breakdown lists the examples an answer was shown", async () => {
     const { PromptBreakdown } = await import("@/components/chat/PromptBreakdown");
     render(

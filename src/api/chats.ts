@@ -17,7 +17,7 @@ export function useChat(id: string | null) {
 export function useCreateChat() {
   const qc = useQueryClient();
   return useMutation({
-    // Phase 12: a temporary chat leaves no trace (not listed, saved or remembered)
+    // a temporary chat leaves no trace (not listed, saved or remembered)
     mutationFn: (opts?: { temporary?: boolean }) =>
       api<ChatDetail>("/api/chats", { method: "POST", ...(opts?.temporary ? { body: JSON.stringify({ temporary: true }) } : {}) }),
     onSuccess: (chat) => {

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 
-/** Reading scanned documents (Phase 14 item 114): Tesseract and its Lao, Thai and English files. */
+/** Reading scanned documents: Tesseract and its Lao, Thai and English files. */
 export interface OcrStatus {
   tesseract: string | null;
   languages: string[];

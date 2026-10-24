@@ -1,4 +1,4 @@
-// Live preview of an html/svg answer block (Phase 11 item 82). The page runs in the backend's
+// Live preview of an html/svg answer block. The page runs in the backend's
 // sandbox page inside <iframe sandbox="allow-scripts">: an opaque origin with no network, so it
 // cannot read this app, its storage or the API. The content goes in by postMessage only.
 import { RotateCw, X } from "lucide-react";

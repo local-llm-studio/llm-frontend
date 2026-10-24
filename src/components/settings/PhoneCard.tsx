@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { formatDateTime } from "@/lib/format";
 
-/** Settings › System: use the app from a phone on the same Wi-Fi (Phase 14 item 115, T-21). Off by
+/** Settings › System: use the app from a phone on the same Wi-Fi (T-21). Off by
  * default; a phone pairs once by scanning a QR code; paired phones can be removed at once. */
 export function PhoneCard() {
   const { t, i18n } = useTranslation();

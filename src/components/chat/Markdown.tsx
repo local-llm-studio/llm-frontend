@@ -1,7 +1,7 @@
 // Renders model output as Markdown. Raw HTML in the text is never rendered (react-markdown
 // ignores it without rehype-raw), unsafe link schemes are dropped by its default urlTransform,
 // and images are shown as links so no remote request is made without the user clicking.
-// Math (Phase 11 item 80): KaTeX builds the formula itself; \href and other trusted commands
+// Math: KaTeX builds the formula itself; \href and other trusted commands
 // stay off (trust: false), and a formula that does not parse is shown as its source.
 import hljs from "highlight.js/lib/common";
 import "highlight.js/styles/github-dark.css";
@@ -58,7 +58,7 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
   );
 }
 
-/** [n] in the text: a button to that source when the answer has it (Phase 12 item 92). */
+/** [n] in the text: a button to that source when the answer has it. */
 function Cite({ n, children }: { n: number; children: ReactNode }) {
   const { t } = useTranslation();
   const cites = useContext(CiteContext);

@@ -11,7 +11,7 @@ import { BehaviorFields, ModelFields } from "./AIFields";
 const METHODS: AIMethod[] = ["finetune", "distill", "scratch"];
 
 /** Create AI: name and how it is made → models → instructions. The result is a draft with its
- * own folder; training is added later (Phase 9). */
+ * own folder; training is added later. */
 export function CreateAIWizard({ onDone }: { onDone: () => void }) {
   const { t } = useTranslation();
   const [step, setStep] = useState(1);

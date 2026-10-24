@@ -19,7 +19,7 @@ describe("web search decided by the model", () => {
   });
 });
 
-describe("deep research (Phase 11 item 84)", () => {
+describe("deep research", () => {
   it("sends research: true only when asked, and shows each research step", async () => {
     const bodies: unknown[] = [];
     const seen: unknown[] = [];
@@ -56,7 +56,7 @@ vi.mock("@/lib/pythonSandbox", () => ({
   runPython: vi.fn(async (code: string) => ({ stdout: `ran ${code}`, stderr: "", images: ["png1"], error: "" })),
 }));
 
-describe("run_python from the agent (Phase 12 item 97)", () => {
+describe("run_python from the agent", () => {
   it("runs the code in the sandbox and posts the output back with the nonce", async () => {
     const posts: { url: string; body: unknown }[] = [];
     const events = 'event: tool_client_exec\ndata: {"id":"tc9","nonce":"n0nce-123456","tool":"run_python","args":{"code":"print(1)"}}\n\n';

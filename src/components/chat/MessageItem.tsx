@@ -53,7 +53,7 @@ interface Props {
   onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
   /** Copy the conversation up to this message into a new chat. */
   onBranch?: (messageId: string) => void;
-  /** Phase 13: change a picture made here ("Describe edits"): its attachment id and the change */
+  /** Change a picture made here ("Describe edits"): its attachment id and the change */
   onEditImage?: (attachmentId: string, change: string) => void;
   /** The last message of the chat (Alt+R answers it again). */
   isLast?: boolean;
@@ -228,7 +228,7 @@ export function MessageItem(props: Props) {
   );
   if (m.role === "user") return <UserMessage m={m} {...props} />;
   const shown = showPivot && m.pivot?.original ? m.pivot.original : m.content;
-  // [n] in the answer opens the sources list at source n (Phase 12 item 92)
+  // [n] in the answer opens the sources list at source n
   const sourceNs = new Set((m.sources?.items ?? []).map((s) => s.n));
   const cites = sourceNs.size ? { has: (n: number) => sourceNs.has(n), open: (n: number) => openSource(m.id, n) } : null;
 
@@ -271,7 +271,7 @@ export function MessageItem(props: Props) {
         </div>
       )}
       {picture ? (
-        // Phase 13: a picture made on this PC, shown large like ChatGPT's
+        // a picture made on this PC, shown large
         <PictureAnswer m={m} onEdit={props.onEditImage} />
       ) : (
         !!m.attachments?.length && <MessageAttachments items={m.attachments} />
@@ -316,7 +316,7 @@ export function MessageItem(props: Props) {
       )}
 
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-mute">
-        {/* Phase 13: the skill the model followed for this answer */}
+        {/* the skill the model followed for this answer */}
         {m.skills?.map((name) => (
           <Pill key={name} title={t("skills.usedHint")}>
             {t("skills.used", { name })}
@@ -343,7 +343,7 @@ export function MessageItem(props: Props) {
                 {t("promptParts.trimmedPill")}
               </Pill>
             )}
-            {/* on hover or keyboard focus, like LM Studio */}
+            {/* on hover or keyboard focus */}
             <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
               {props.onContinue && !!m.content && (m.status === "stopped" || m.status === "interrupted") && (
                 <IconButton label={t("message.continue")} disabled={busy} onClick={() => props.onContinue?.(m.id)}>
@@ -426,7 +426,7 @@ export function MessageItem(props: Props) {
                 )}
                 {m.prompt_tokens != null &&
                   (m.prompt_parts ? (
-                    // Phase 13: a click shows what the prompt was made of
+                    // a click shows what the prompt was made of
                     <button
                       type="button"
                       aria-expanded={showParts}

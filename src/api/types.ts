@@ -28,9 +28,9 @@ export interface Message {
   attachments?: AttachmentInfo[];
   /** Facts the model suggested remembering; saved only if the user accepts. */
   memory_proposals?: string[];
-  /** Phase 12: suggested next questions (null until asked for) */
+  /** Suggested next questions (null until asked for) */
   followups?: string[] | null;
-  /** Phase 13: the skill(s) used for this answer */
+  /** The skill(s) used for this answer */
   skills?: string[] | null;
   /** Lao pivot translation: the question as sent to the model, or the model's answer before translation. */
   pivot?: { lang: "en" | "th"; pivot?: string; original?: string } | null;
@@ -41,9 +41,9 @@ export interface Message {
   first_token_ms?: number | null;
   /** The error's details (e.g. what the picture program said), with error_code */
   error_params?: Record<string, unknown> | null;
-  /** Phase 13: loading the model, when the provider says (Ollama) */
+  /** Loading the model, when the provider says (Ollama) */
   load_ms?: number | null;
-  /** Phase 13: characters per part of the prompt, whether reference text was cut, the context size */
+  /** Characters per part of the prompt, whether reference text was cut, the context size */
   prompt_parts?: PromptParts | null;
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
@@ -59,7 +59,7 @@ export interface ChatParams {
   temperature?: number;
   max_tokens?: number;
   num_ctx?: number;
-  /** "off": answer without thinking first; "auto" (Phase 14): the app decides per question;
+  /** "off": answer without thinking first; "auto": the app decides per question;
    * not set: think the model's own way ("on") */
   think?: "off" | "auto";
 }
@@ -82,7 +82,7 @@ export interface ChatSummary {
   use_knowledge: boolean;
   /** Search the web before answering (pages are sent to the model as untrusted sources). */
   use_web: boolean;
-  /** Phase 12: not listed, searched or saved to files; no memories; deleted when left */
+  /** Not listed, searched or saved to files; no memories; deleted when left */
   temporary?: boolean;
   /** Agent mode: the model may propose tool calls (off by default). */
   agent_mode: boolean;
@@ -192,6 +192,6 @@ export interface PromptParts {
   parts: Record<string, number>;
   trimmed: boolean;
   context: number | null;
-  /** Phase 16: the example bank's examples this answer was shown (question start, similarity) */
+  /** The example bank's examples this answer was shown (question start, similarity) */
   examples?: { question: string; score: number }[];
 }

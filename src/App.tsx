@@ -37,7 +37,7 @@ import { applyTheme } from "@/theme";
 // Header (mode switcher, Settings) on top; then labelled icon rail | chat list | main area |
 // per-chat panel; status bar below.
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
-/** Narrow windows and phones (Phase 14): the chat list slides in over the page, from the header's
+/** Narrow windows and phones: the chat list slides in over the page, from the header's
  * menu button; choosing a chat, the backdrop or Esc closes it. */
 function ChatListDrawer() {
   const { t } = useTranslation();
@@ -76,7 +76,7 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
-  // the chat list stays beside Projects too (its "Projects" row leads there, like Claude)
+  // the chat list stays beside Projects too (its "Projects" row leads there)
   const withList = isChat || page === "projects";
   const [panelOpen] = useChatPanel();
   return (

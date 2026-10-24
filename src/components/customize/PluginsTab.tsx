@@ -1,4 +1,4 @@
-// Customize › Plugins (Phase 13 item 102): bundles of skills and saved prompts. Discover lists the
+// Customize › Plugins: bundles of skills and saved prompts. Discover lists the
 // ones that come with the app; Import reads a .zip in Claude's plugin layout (skills and commands;
 // agents, hooks, MCP servers and scripts are left out and never run).
 import { ChevronDown, ChevronRight, Puzzle } from "lucide-react";

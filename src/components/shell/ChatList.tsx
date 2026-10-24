@@ -61,7 +61,7 @@ export function ChatList() {
           type="button"
           onClick={() => selectChat(c.id)}
           aria-current={selected ? "true" : undefined}
-          // the last change is in the tooltip; the row keeps to one line, like LM Studio
+          // the last change is in the tooltip; the row keeps to one line
           title={formatListDate(c.updated_at, i18n.language)}
           className="block w-full rounded-md py-1.5 pr-9 pl-2.5 text-left"
         >

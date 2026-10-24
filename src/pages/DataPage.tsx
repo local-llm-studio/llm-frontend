@@ -7,7 +7,7 @@ import { Select } from "@/components/ui/input";
 import { useUi } from "@/stores/ui";
 
 /** Training data (Create & Train): look through any AI's data (read only), and add data written by
- * a bigger model after reviewing it (Phase 15). */
+ * a bigger model after reviewing it. */
 export function DataPage() {
   const { t } = useTranslation();
   const { dataAiId, openData, setPage } = useUi();

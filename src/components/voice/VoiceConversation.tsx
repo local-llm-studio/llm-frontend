@@ -1,4 +1,4 @@
-// Voice conversation (Phase 13, like ChatGPT's voice mode): one button starts hands-free
+// Voice conversation: one button starts hands-free
 // listening, each pause sends what was said, and the reply is read aloud; then it listens again.
 // Everything runs on this PC (Whisper, the chat model, the reader). The saved voice settings are
 // not changed: ending the conversation leaves them as they were.

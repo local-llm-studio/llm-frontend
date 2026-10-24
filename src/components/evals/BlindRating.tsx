@@ -1,4 +1,4 @@
-// Phase 16 item 132: blind human rating. One person rates two hidden answers at a time (A, B or a
+// Blind human rating. One person rates two hidden answers at a time (A, B or a
 // tie); the models are named only after the session is finished. The summary counts finished
 // sessions: win rates, votes and how often two raters agreed.
 import { useState } from "react";

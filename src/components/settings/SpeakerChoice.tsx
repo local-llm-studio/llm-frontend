@@ -10,7 +10,7 @@ import { Select } from "@/components/ui/input";
 const LANGS = ["lo", "th", "en"] as const;
 const SAMPLE: Record<(typeof LANGS)[number], string> = { lo: "ສະບາຍດີ", th: "สวัสดีครับ", en: "Hello" };
 
-/** Settings > Voice (Voice Studio V7): which voice reads each language. Only ready voices are
+/** Settings > Voice: which voice reads each language. Only ready voices are
  * offered; the current voice stays the fallback. */
 export function SpeakerChoice() {
   const { t } = useTranslation();

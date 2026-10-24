@@ -3,8 +3,8 @@ import type { TrainCheck } from "@/api/myai";
 import { Pill } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
 
-/** What the run in the form would do to the data, and its risks with a plain explanation each
- * (PHASE9 item 56). The levels come from heuristics, said so in the note. */
+/** What the run in the form would do to the data, and its risks with a plain explanation each.
+ * The levels come from heuristics, said so in the note. */
 export function TrainingRisks({ check }: { check: TrainCheck }) {
   const { t, i18n } = useTranslation();
   const n = (v: number | null | undefined, digits = 0) => formatNumber(v ?? 0, i18n.language, digits);

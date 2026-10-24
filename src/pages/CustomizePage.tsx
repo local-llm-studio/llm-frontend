@@ -1,6 +1,6 @@
-// Customize (like Claude's): skills, connectors, plugins, the prompt library and scheduled prompts.
+// Customize: skills, connectors, plugins, the prompt library and scheduled prompts.
 // Connectors are shown as cards; only the ones built so far can be connected, the others say
-// "Coming soon" (Phase 12, user's choice 2026-10-17).
+// "Coming soon".
 import { Calendar, Check, FolderOpen, GitBranch, Kanban, Mail, MessagesSquare, NotebookText, Plus, Search, Table2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-// Phase 13: Skills and Plugins first, in the same order as Claude's Customize
+// Skills and Plugins first
 type Tab = "skills" | "connectors" | "plugins" | "prompts" | "schedules";
 const TABS: Tab[] = ["skills", "connectors", "plugins", "prompts", "schedules"];
 

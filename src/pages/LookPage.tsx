@@ -1,4 +1,4 @@
-// Look (Phase 14 item 117, rule V-2): show the camera or share a screen and ask about it, by text
+// Look (rule V-2): show the camera or share a screen and ask about it, by text
 // or voice. Each question sends the frame on screen at that moment, as a picture, to the chat
 // model on this PC (it must be able to see images). The camera or the screen starts only on a
 // click, shows that it is on, and stops on leaving the page. The questions go to a temporary chat

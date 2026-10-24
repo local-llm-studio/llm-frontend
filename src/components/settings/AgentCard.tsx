@@ -367,7 +367,7 @@ export function AgentCard() {
   );
 }
 
-/** Phase 14 item 116 (T-22): the agent's own browser. Off by default; needs the `browser` extra
+/** T-22: the agent's own browser. Off by default; needs the `browser` extra
  * (Playwright) and its headless Chromium, both installed here with buttons. */
 function BrowserSetting({
   on,

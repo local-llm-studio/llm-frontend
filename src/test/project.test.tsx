@@ -9,7 +9,7 @@ beforeAll(async () => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("project settings (Phase 11 item 86)", () => {
+describe("project settings", () => {
   it("saves the instructions and only the ticked documents", async () => {
     const bodies: unknown[] = [];
     vi.stubGlobal(

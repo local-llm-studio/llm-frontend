@@ -14,13 +14,13 @@ import { queryClient } from "@/lib/queryClient";
 import { BCP47, type SpeechLang, detectLang, pickVoice, speechChunks, stripMarkdown } from "@/lib/speech";
 import { type Sensitivity, SilenceDetector } from "@/lib/vad";
 
-// "wake" (Phase 13, rule V-1): listens only for the wake phrase; short utterances are
+// "wake" (rule V-1): listens only for the wake phrase; short utterances are
 // transcribed in memory and dropped unless they start with it
 export type MicMode = "press" | "always" | "wake";
 export type MicState = "idle" | "listening" | "recording" | "transcribing";
 
 export const ALWAYS_SILENCE_MS = 1200;
-/** A voice conversation answers sooner: a shorter pause ends what you said (Phase 14 item 113). */
+/** A voice conversation answers sooner: a shorter pause ends what you said. */
 export const CONVERSATION_SILENCE_MS = 900;
 export const MIN_UTTERANCE_MS = 400;
 /** Wake listening transcribes only short utterances (a wake phrase is short); longer speech is
@@ -87,14 +87,14 @@ interface VoiceState {
   toggleMic: (opts: MicOptions) => Promise<void>;
   stopMic: () => void;
   speak: (markdown: string) => Promise<void>;
-  /** Spoken replies while the model writes (Phase 14): stop what is spoken and get a token for
+  /** Spoken replies while the model writes: stop what is spoken and get a token for
    * the pieces of one reply; `enqueueSpeech` plays them in order, and does nothing once speech
    * was stopped (Esc, barge-in, the end of the conversation). */
   beginSpeech: () => number;
   enqueueSpeech: (plainText: string, token: number) => void;
   stopSpeech: () => void;
   clearError: () => void;
-  /** Phase 13 voice conversation (like ChatGPT's): hands-free listening, sending after each
+  /** Voice conversation: hands-free listening, sending after each
    * pause and reading replies aloud, whatever the saved voice settings say; nothing is saved. */
   conversation: boolean;
   /** Replies are read aloud also outside a voice conversation (Look's live talk). */
