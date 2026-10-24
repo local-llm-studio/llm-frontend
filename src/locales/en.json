@@ -3077,5 +3077,35 @@
     "running": "Making the smaller copy… (a few minutes)",
     "copy": "{{quant}} copy",
     "notRegistered": "The copy is made. Register it once LM Studio or Ollama lists it, or choose the engine in the app in Settings › My AI."
+  },
+  "trainHelp": {
+    "title": "How to set these numbers",
+    "steps": {
+      "name": "Steps",
+      "what": "How many training updates to make. -1 lets Epochs decide (the normal choice).",
+      "set": "Use -1 for a real run. Use 20–60 only to check quickly that training works on this PC."
+    },
+    "epochs": {
+      "name": "Epochs",
+      "what": "How many times the model reads all your training examples.",
+      "set": "Start with 2. Few examples (under about 200): 2–3. Many examples: 1. Too many epochs make the model learn the examples by heart: watch for the \"Memorized?\" warning and an evaluation loss that goes up."
+    },
+    "length": {
+      "name": "Max length",
+      "what": "The longest example, question and answer together, in tokens. Longer examples are cut. Lao and Thai need more tokens per word than English.",
+      "set": "512 for short questions and answers, 1024–2048 for long answers. Longer needs more graphics memory: with 4 GB keep 512."
+    },
+    "lora": {
+      "name": "LoRA r",
+      "what": "How much the model can change. Higher learns more, but uses more memory and can forget more of what it knew.",
+      "set": "Start with 16. 8 for small changes (a style, a format), 32–64 for a lot of new knowledge."
+    },
+    "recipes": "Starting points",
+    "recipe": {
+      "test": "Quick test: Steps 60, Epochs 1, Max length 512, LoRA r 16 (a few minutes; the answers are not good yet).",
+      "real": "Real run: Steps -1, Epochs 2, Max length 512 (1024 for long answers), LoRA r 16.",
+      "small": "Graphics card with 4 GB: a base model of 0.5B–1.5B, Max length 512, LoRA r 16 or less."
+    },
+    "suggested": "The line below that begins \"Suggested for …\" works these numbers out from your data and this graphics card; its button fills them in."
   }
 }

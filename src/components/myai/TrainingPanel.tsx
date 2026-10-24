@@ -216,6 +216,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             </label>
           </div>
           <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
+          <SettingsHelp />
           <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
           <QuantPicker form={form} onChange={setForm} />
           <GeneralMixPicker ai={ai} form={form} onChange={setForm} />
@@ -559,4 +560,35 @@ function OverfitWarning({ history }: { history: LossPoint[] }) {
   if (!o) return null;
   const n = (v: number) => formatNumber(v, i18n.language, 3);
   return <p className="text-warn wrap-anywhere">{t("myai.live.overfit", { step: o.bestStep, best: n(o.best), latest: n(o.latest) })}</p>;
+}
+
+const HELP_FIELDS = ["steps", "epochs", "length", "lora"] as const;
+const HELP_RECIPES = ["test", "real", "small"] as const;
+
+/** What each training number means and what to start with (folded until opened). */
+export function SettingsHelp() {
+  const { t } = useTranslation();
+  return (
+    <details className="rounded-md border border-line px-2.5 py-1.5">
+      <summary className="cursor-pointer font-semibold">{t("trainHelp.title")}</summary>
+      <dl className="mt-2 grid gap-2">
+        {HELP_FIELDS.map((f) => (
+          <div key={f} className="grid gap-0.5">
+            <dt className="font-semibold">{t(`trainHelp.${f}.name`)}</dt>
+            <dd className="text-mute wrap-anywhere">{t(`trainHelp.${f}.what`)}</dd>
+            <dd className="wrap-anywhere">{t(`trainHelp.${f}.set`)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 font-semibold">{t("trainHelp.recipes")}</p>
+      <ul className="ms-4 grid list-disc gap-0.5">
+        {HELP_RECIPES.map((r) => (
+          <li key={r} className="wrap-anywhere">
+            {t(`trainHelp.recipe.${r}`)}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-mute wrap-anywhere">{t("trainHelp.suggested")}</p>
+    </details>
+  );
 }

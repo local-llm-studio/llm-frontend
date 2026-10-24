@@ -10759,6 +10759,96 @@
     "element": "label",
     "maxLength": 82
   },
+  "trainHelp.epochs.name": {
+    "where": "Training help: field name",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainHelp.epochs.set": {
+    "where": "Training help: how to set Epochs",
+    "element": "hint",
+    "maxLength": 319
+  },
+  "trainHelp.epochs.what": {
+    "where": "Training help: what Epochs is",
+    "element": "hint",
+    "maxLength": 93
+  },
+  "trainHelp.length.name": {
+    "where": "Training help: field name",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainHelp.length.set": {
+    "where": "Training help: how to set Max length",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.length.what": {
+    "where": "Training help: what Max length is",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.lora.name": {
+    "where": "Training help: field name",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainHelp.lora.set": {
+    "where": "Training help: how to set LoRA r",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.lora.what": {
+    "where": "Training help: what LoRA r is",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.recipe.real": {
+    "where": "Training help: recipe",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainHelp.recipes": {
+    "where": "Training help: recipes heading",
+    "element": "heading",
+    "maxLength": 24
+  },
+  "trainHelp.recipe.small": {
+    "where": "Training help: recipe",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainHelp.recipe.test": {
+    "where": "Training help: recipe",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainHelp.steps.name": {
+    "where": "Training help: field name",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainHelp.steps.set": {
+    "where": "Training help: how to set Steps",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.steps.what": {
+    "where": "Training help: what Steps is",
+    "element": "hint",
+    "maxLength": 240
+  },
+  "trainHelp.suggested": {
+    "where": "Training help: points to the suggested settings below",
+    "element": "hint",
+    "maxLength": 108
+  },
+  "trainHelp.title": {
+    "where": "My AI › Train: folded help under the training numbers",
+    "element": "summary",
+    "maxLength": 40
+  },
   "trainSetup.confirmEnv": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",
