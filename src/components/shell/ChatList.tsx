@@ -1,9 +1,10 @@
-import { FolderKanban, Ghost, Search, SquarePen } from "lucide-react";
+import { FolderKanban, Ghost, PanelLeftClose, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import { useFolders } from "@/api/folders";
+import { useChatList } from "@/api/settings";
 import type { ChatSummary } from "@/api/types";
 import { IconButton } from "@/components/chat/IconButton";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,7 @@ export function ChatList() {
   const chats = useChats();
   const create = useCreateChat();
   const { selectedChatId, selectChat, page, setPage } = useUi();
+  const [, setListShown] = useChatList();
 
   // Open the most recent chat on first load.
   useEffect(() => {
@@ -105,6 +107,10 @@ export function ChatList() {
           </IconButton>
           <IconButton label={t("chatList.temporary")} onClick={newTemporary} disabled={create.isPending}>
             <Ghost aria-hidden />
+          </IconButton>
+          {/* wide windows: hide the list (☰ in the header shows it again); phones close the menu instead */}
+          <IconButton className="hidden min-[900px]:inline-flex" label={t("chatList.hide")} onClick={() => setListShown(false)}>
+            <PanelLeftClose aria-hidden />
           </IconButton>
         </div>
         <div className="relative">

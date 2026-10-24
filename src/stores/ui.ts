@@ -40,6 +40,7 @@ interface UiState {
   /** The chat panel as last switched in this session; wins over the saved setting, so the switch
    * works even when saving fails (e.g. a backend that does not know the setting yet). */
   chatPanel: boolean | null;
+  chatList: boolean | null;
   openData: (aiId: string | null) => void;
   openDialog: (kind: ChatDialog, chatId: string) => void;
   /** Narrow windows and phones: the chat list slides in over the page. */
@@ -73,6 +74,7 @@ export const useUi = create<UiState>((set, get) => ({
     set({ evalFocus: { setId, runId }, page: "evals", mode: "studio", lastPage: { ...get().lastPage, studio: "evals" } }),
   dataAiId: null,
   chatPanel: null,
+  chatList: null,
   openData: (dataAiId) =>
     set({ dataAiId, page: "data", mode: "studio", lastPage: { ...get().lastPage, studio: "data" } }),
   selectChat: (selectedChatId, focusMessageId = null) =>

@@ -2,7 +2,8 @@ import { Check, ChevronDown, Menu, Monitor, Moon, Settings, ShieldAlert, Sun } f
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent } from "@/api/agent";
-import { type Theme, useSettings, useUpdateSettings } from "@/api/settings";
+import { type Theme, useChatList, useSettings, useUpdateSettings } from "@/api/settings";
+import { useNarrow } from "@/lib/useNarrow";
 import { cn } from "@/lib/utils";
 import { MODES, useUi } from "@/stores/ui";
 
@@ -13,6 +14,10 @@ const THEME_ICON = { system: Monitor, light: Sun, dark: Moon };
 export function Header() {
   const { t } = useTranslation();
   const { page, openSettings, listOpen, setListOpen } = useUi();
+  const narrow = useNarrow();
+  const [listShown, setListShown] = useChatList();
+  // wide windows: ☰ shows or hides the chat list beside the page (chats and projects only)
+  const withList = page === "chat" || page === "projects";
   const theme = useSettings().data?.values["ui.theme"] ?? "system";
   const update = useUpdateSettings();
   const agentOn = useAgent().data?.settings.enabled;
@@ -23,11 +28,11 @@ export function Header() {
       {/* narrow windows and phones: the page icons and the chat list are not beside the page */}
       <button
         type="button"
-        className="grid size-8 place-items-center rounded hover:bg-white/10 min-[900px]:hidden"
-        aria-label={t("header.menu")}
-        aria-expanded={listOpen}
-        title={t("header.menu")}
-        onClick={() => setListOpen(!listOpen)}
+        className={cn("grid size-8 place-items-center rounded hover:bg-white/10", !withList && "min-[900px]:hidden")}
+        aria-label={t(narrow ? "header.menu" : listShown ? "chatList.hide" : "chatList.show")}
+        aria-expanded={narrow ? listOpen : listShown}
+        title={t(narrow ? "header.menu" : listShown ? "chatList.hide" : "chatList.show")}
+        onClick={() => (narrow ? setListOpen(!listOpen) : setListShown(!listShown))}
       >
         <Menu className="size-4" aria-hidden />
       </button>

@@ -78,7 +78,9 @@
       "older": "Older"
     },
     "more": "Import and export",
-    "temporary": "Temporary chat (leaves no trace)"
+    "temporary": "Temporary chat (leaves no trace)",
+    "hide": "Hide the chat list",
+    "show": "Show the chat list"
   },
   "chatMenu": {
     "label": "Actions for {{title}}",

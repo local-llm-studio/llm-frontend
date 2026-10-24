@@ -1,7 +1,7 @@
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useChatPanel, useSettings } from "@/api/settings";
+import { useChatList, useChatPanel, useSettings } from "@/api/settings";
 import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
 import { ChatSettingsPanel } from "@/components/chat/ChatSettingsPanel";
 import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
@@ -40,6 +40,13 @@ import { applyTheme } from "@/theme";
 // The chat list and panel only show on the Chat page; below 900px they are hidden.
 /** Narrow windows and phones: the chat list slides in over the page, from the header's
  * menu button; choosing a chat, the backdrop or Esc closes it. */
+const COLUMNS: Record<string, string> = {
+  "list-panel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]",
+  "list-nopanel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]",
+  "nolist-panel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr_284px]",
+  "nolist-nopanel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr]",
+};
+
 /** Phones and narrow windows: the chat's settings panel slides in from the right. */
 function PanelDrawer() {
   const { t } = useTranslation();
@@ -113,21 +120,18 @@ export function App() {
 
   const isChat = page === "chat";
   // the chat list stays beside Projects too (its "Projects" row leads there)
-  const withList = isChat || page === "projects";
+  const withListPage = isChat || page === "projects";
   const [panelOpen] = useChatPanel();
+  const [listShown] = useChatList();
+  const withList = withListPage && listShown;
   return (
     <div
       className={cn(
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
         // narrow windows and phones: the page alone; the icons and the chat list open from the menu
-        isChat
-          ? panelOpen
-            ? "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]"
-            : "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
-          : withList
-            ? "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]"
-            : "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr]",
+        // wide windows: icons, the chat list (unless hidden), the page, the chat's settings panel
+        COLUMNS[`${withList ? "list" : "nolist"}-${isChat && panelOpen ? "panel" : "nopanel"}`],
       )}
     >
       <Header />
@@ -140,7 +144,7 @@ export function App() {
         </div>
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
-      <MenuDrawer withList={withList} />
+      <MenuDrawer withList={withListPage} />
       {isChat && <PanelDrawer />}
       {isChat && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">

@@ -65,6 +65,9 @@ describe("Phone over Wi-Fi card", () => {
 describe("chat list on narrow screens", () => {
   it("opens from the header and closes when a chat is chosen", async () => {
     const { useUi } = await import("@/stores/ui");
+    // a phone-sized window: ☰ is the menu (on wide windows it shows or hides the chat list)
+    const media = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("899px"), addEventListener: () => {}, removeEventListener: () => {} })) as never;
     const { Header } = await import("@/components/shell/Header");
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ values: {}, settings: { enabled: false } }))));
     render(
@@ -74,6 +77,7 @@ describe("chat list on narrow screens", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Menu" }));
     expect(useUi.getState().listOpen).toBe(true);
+    window.matchMedia = media;
     useUi.getState().selectChat("c1");
     expect(useUi.getState().listOpen).toBe(false);
   });
@@ -86,6 +90,29 @@ describe("chat list on narrow screens", () => {
     expect(renderHook(() => useNarrow()).result.current).toBe(true);
     window.matchMedia = media;
     expect(renderHook(() => useNarrow()).result.current).toBe(false);
+  });
+
+  it("wide windows: ☰ hides and shows the chat list, and the choice is saved", async () => {
+    const { useUi } = await import("@/stores/ui");
+    const { Header } = await import("@/components/shell/Header");
+    const calls: { url: string; body: unknown }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null });
+        return new Response(JSON.stringify({ values: {}, settings: { enabled: false } }));
+      }),
+    );
+    useUi.setState({ page: "chat", chatList: null });
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <Header />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Hide the chat list" }));
+    expect(useUi.getState().chatList).toBe(false);
+    await waitFor(() => expect(calls).toContainEqual({ url: "/api/settings", body: { "ui.chat_list": false } }));
+    expect(screen.getByRole("button", { name: "Show the chat list" })).toBeInTheDocument();
   });
 
   it("the page icons are in the menu too, and choosing one closes it", async () => {

@@ -13,6 +13,7 @@ export interface SettingsValues {
   "ui.page.studio": StudioPageName;
   /** Chat page: the chat settings panel on the right is shown. */
   "ui.chat_panel": boolean;
+  "ui.chat_list"?: boolean;
   /** My AI folders ("" = LM Studio's models folder/my-ai, else DATA_DIR/ais). */
   "myai.folder": string;
   "myai.engine"?: "provider" | "builtin";
@@ -122,6 +123,18 @@ export function useHealth() {
 
 export function useSettings() {
   return useQuery({ queryKey: ["settings"], queryFn: () => api<SettingsResponse>("/api/settings") });
+}
+
+/** Wide windows: the chat list beside the page, shown (the default) or hidden (ui.chat_list). */
+export function useChatList() {
+  const saved = useSettings().data?.values?.["ui.chat_list"] ?? true;
+  const local = useUi((s) => s.chatList);
+  const { mutate } = useUpdateSettings();
+  const set = (next: boolean) => {
+    useUi.setState({ chatList: next });
+    mutate({ "ui.chat_list": next });
+  };
+  return [local ?? saved, set] as const;
 }
 
 /** The chat settings panel: shown (the default) or hidden, saved as setting ui.chat_panel. */
