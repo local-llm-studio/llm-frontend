@@ -16,9 +16,10 @@ export interface LlamaStatus {
   };
 }
 
-export function useLlamaStatus() {
+export function useLlamaStatus(enabled = true) {
   return useQuery({
     queryKey: ["llama-status"],
+    enabled,
     queryFn: () => api<LlamaStatus>("/api/llama/status"),
     refetchInterval: (q) => (q.state.data?.download.state === "downloading" ? 1500 : 10_000),
   });

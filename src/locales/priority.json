@@ -1949,6 +1949,8 @@
   "status.backendOk": "P1",
   "status.checking": "P1",
   "status.downloading": "P1",
+  "status.engineMissing": "P1",
+  "status.engineReady": "P1",
   "status.evaluating": "P1",
   "status.gpu": "P1",
   "status.label": "P1",

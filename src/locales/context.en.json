@@ -9749,6 +9749,16 @@
     "element": "button",
     "maxLength": 34
   },
+  "status.engineMissing": {
+    "where": "Status bar: the engine in the app is chosen for My AI but not downloaded",
+    "element": "status",
+    "maxLength": 74
+  },
+  "status.engineReady": {
+    "where": "Status bar: the chat's My AI answers through the engine in the app, which is downloaded (it starts with the next message)",
+    "element": "status",
+    "maxLength": 29
+  },
   "status.evaluating": {
     "where": "Status bar (bottom)",
     "element": "button",

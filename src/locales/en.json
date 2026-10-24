@@ -280,7 +280,9 @@
     "wakeHint": "The microphone is on for the wake phrase only; nothing is saved. Turn it off in Settings › Voice.",
     "wakeHeard": "Heard: \"{{text}}\"",
     "projectFolder": "Project folder",
-    "projectFolderHint": "The AI may read and edit files in {{path}} (it asks before every change; no deleting, no apps, no web). Settings > Agent turns it off for all chats."
+    "projectFolderHint": "The AI may read and edit files in {{path}} (it asks before every change; no deleting, no apps, no web). Settings > Agent turns it off for all chats.",
+    "engineReady": "{{provider}} ready",
+    "engineMissing": "{{provider}} not downloaded (Settings › My AI)"
   },
   "settings": {
     "title": "Settings",

@@ -3,6 +3,7 @@ import { Mic } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent } from "@/api/agent";
+import { useLlamaStatus } from "@/api/llama";
 import { api } from "@/api/client";
 import { useFolders } from "@/api/folders";
 import { useTraining } from "@/api/myai";
@@ -136,17 +137,33 @@ function ChatStatus() {
       : null;
   const saveFiles = settings.data?.values["storage.save_to_files"];
 
+  // a chat with a My AI answers through the engine in the app when Settings › My AI says so
+  const builtin = !!chat.data?.ai_id && settings.data?.values["myai.engine"] === "builtin";
+  const engine = useLlamaStatus(builtin).data;
   const providerName = chat.data?.provider ?? settings.data?.values["chat.last_provider"] ?? "ollama";
-  const provider = providers.data?.find((p) => p.name === providerName);
+  const provider = builtin ? undefined : providers.data?.find((p) => p.name === providerName);
   const canListLoaded = !!provider?.reachable && !!provider.capabilities.can_list_loaded;
   const loaded = useLoadedModels(provider?.name ?? null, canListLoaded);
-  const displayName = t(`providers.${providerName}`, { defaultValue: providerName });
+  const displayName = t(`providers.${builtin ? "llamacpp" : providerName}`, { defaultValue: providerName });
 
   let loadedText = t("status.loaded", { model: t("common.notAvailable") });
   if (canListLoaded && loaded.data) {
     loadedText = loaded.data.length
       ? t("status.loaded", { model: loaded.data.join(", ") })
       : t("status.loadedNone");
+  }
+  if (builtin && engine) {
+    loadedText = engine.running && engine.model ? t("status.loaded", { model: engine.model }) : t("status.loadedNone");
+  }
+  // the engine starts with the next message: downloaded is as good as connected
+  const tone = builtin ? (!engine ? "pending" : engine.installed ? "ok" : "down") : !provider ? "pending" : provider.reachable ? "ok" : "down";
+  let providerText = !provider ? t("status.checking") : t(provider.reachable ? "chat.providerOk" : "chat.providerDown", { provider: displayName });
+  if (builtin) {
+    providerText = !engine
+      ? t("status.checking")
+      : engine.installed
+        ? t("status.engineReady", { provider: displayName })
+        : t("status.engineMissing", { provider: displayName });
   }
 
   return (
@@ -158,10 +175,8 @@ function ChatStatus() {
         </span>
       ) : (
         <span role="status">
-          <Dot tone={!provider ? "pending" : provider.reachable ? "ok" : "down"} />
-          {!provider
-            ? t("status.checking")
-            : t(provider.reachable ? "chat.providerOk" : "chat.providerDown", { provider: displayName })}
+          <Dot tone={tone} />
+          {providerText}
         </span>
       )}
       <MicIndicator />
@@ -179,8 +194,8 @@ function ChatStatus() {
           {t("status.projectFolder")}
         </span>
       )}
-      {provider?.reachable && (
-        <span title={canListLoaded ? undefined : t("status.loadedUnsupported", { provider: displayName })}>
+      {(provider?.reachable || (builtin && engine?.installed)) && (
+        <span title={canListLoaded || builtin ? undefined : t("status.loadedUnsupported", { provider: displayName })}>
           {loadedText}
         </span>
       )}
