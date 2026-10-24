@@ -20,6 +20,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["src/test/setup.ts"],
+    // the first dynamic import of a large module can take seconds on a busy PC
+    testTimeout: 20_000,
     css: false,
   },
 });

@@ -139,9 +139,9 @@ describe("Recording", () => {
     stub([{ field: "device_label", before: ["Laptop mic"], now: "USB Mic" }]);
     renderIt();
     await startSession();
-    expect(screen.getByText(/The browser did not turn off: Automatic gain/)).toBeInTheDocument();
-    expect(screen.getByText(/differs from earlier ones/)).toBeInTheDocument();
-    expect(screen.getByText(/Laptop mic → USB Mic/)).toBeInTheDocument();
+    expect(await screen.findByText(/The browser did not turn off: Automatic gain/)).toBeInTheDocument();
+    expect(await screen.findByText(/differs from earlier ones/)).toBeInTheDocument();
+    expect(await screen.findByText(/Laptop mic → USB Mic/)).toBeInTheDocument();
     act(() => mic.level(-0.5));
     expect(screen.getByText(/Too loud: the sound clipped/)).toBeInTheDocument();
     act(() => mic.device());
