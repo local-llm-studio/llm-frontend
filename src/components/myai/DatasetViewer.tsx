@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useDatasetFiles, useDatasetRows } from "@/api/myai";
+import { type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useChangeRow, useDatasetFiles, useDatasetRows } from "@/api/myai";
 import { Button } from "@/components/ui/button";
 import { Pager } from "@/components/ui/Pager";
 import { Pill } from "@/components/ui/card";
-import { Input, Select } from "@/components/ui/input";
+import { Input, Select, Textarea } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
@@ -26,8 +26,9 @@ function fileLabel(t: (k: string, o?: Record<string, unknown>) => string, f: Dat
   return f.kind === "split" ? t(`myai.viewer.split.${f.name}`) : t("myai.viewer.source", { name: f.name });
 }
 
-/** A read-only table of an AI's training data, one page at a time (the server streams the
- * file), with search and the problems prepare would drop. */
+/** A table of an AI's training data, one page at a time (the server streams the file), with
+ * search and the problems prepare would drop. Rows of the source files can be corrected or
+ * deleted; the prepared split is read only. */
 export function DatasetBrowser({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
   const files = useDatasetFiles(ai.id, true);
@@ -39,6 +40,8 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
   const [offset, setOffset] = useState(0);
   const [openLine, setOpenLine] = useState<number | null>(null);
   const current = file ?? list[0]?.name ?? null;
+  // sources can be corrected row by row; the split is made from them again when training
+  const editable = list.find((f) => f.name === current)?.kind === "source";
 
   // a new file, search or filter starts at the first page
   const restart = () => {
@@ -126,7 +129,7 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
                     {openLine === row.line && (
                       <tr className="border-t border-line">
                         <td colSpan={5} className="px-2 py-2">
-                          <Details row={row} />
+                          <Details row={row} aiId={ai.id} file={editable && current ? current : null} onGone={() => setOpenLine(null)} />
                         </td>
                       </tr>
                     )}
@@ -184,9 +187,40 @@ function Row({ row, open, onToggle }: { row: DatasetRow; open: boolean; onToggle
   );
 }
 
-function Details({ row }: { row: DatasetRow }) {
+function Details({ row, aiId, file, onGone }: { row: DatasetRow; aiId: string; file: string | null; onGone: () => void }) {
   const { t } = useTranslation();
   const source = typeof row.meta?.source_model === "string" ? row.meta.source_model : null;
+  const [draft, setDraft] = useState<DatasetRow["messages"] | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const change = useChangeRow(aiId, file ?? "");
+  const canChange = !!file && row.raw === null && !row.truncated && row.messages.length > 0;
+  if (draft)
+    return (
+      <div className="grid gap-2">
+        {draft.map((m, i) => (
+          <label key={i} className="grid gap-0.5">
+            <span className="text-xs font-semibold text-mute">
+              {["system", "user", "assistant"].includes(m.role) ? t(`myai.viewer.role.${m.role}`) : m.role}
+            </span>
+            <Textarea rows={m.role === "assistant" ? 4 : 2} value={m.content} onChange={(e) => setDraft(draft.map((x, j) => (j === i ? { ...x, content: e.target.value } : x)))} />
+          </label>
+        ))}
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={change.isPending || draft.some((m) => !m.content.trim())}
+            onClick={() => change.mutate({ line: row.line, original: row.messages, messages: draft }, { onSuccess: () => setDraft(null) })}
+          >
+            {t("rowEdit.save")}
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => setDraft(null)}>
+            {t("common.cancel")}
+          </Button>
+        </div>
+        {change.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, change.error)}</p>}
+      </div>
+    );
   return (
     <div className="grid gap-2">
       {row.raw !== null && <pre className="rounded-md bg-bg p-2 text-xs whitespace-pre-wrap wrap-anywhere">{row.raw}</pre>}
@@ -200,6 +234,29 @@ function Details({ row }: { row: DatasetRow }) {
       ))}
       {source && <code className="text-xs text-mute wrap-anywhere">{source}</code>}
       {row.truncated && <p className="text-xs text-mute">{t("myai.viewer.truncated")}</p>}
+      {canChange && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" onClick={() => setDraft(row.messages)}>
+            {t("rowEdit.edit")}
+          </Button>
+          {confirmDelete ? (
+            <>
+              <span className="text-warn">{t("rowEdit.deleteConfirm", { line: row.line })}</span>
+              <Button size="sm" variant="danger" disabled={change.isPending} onClick={() => change.mutate({ line: row.line, original: row.messages }, { onSuccess: onGone })}>
+                {t("rowEdit.deleteYes")}
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setConfirmDelete(false)}>
+                {t("common.cancel")}
+              </Button>
+            </>
+          ) : (
+            <Button size="sm" variant="ghost" onClick={() => setConfirmDelete(true)}>
+              {t("rowEdit.delete")}
+            </Button>
+          )}
+        </div>
+      )}
+      {change.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, change.error)}</p>}
     </div>
   );
 }

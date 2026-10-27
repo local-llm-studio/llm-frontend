@@ -98,6 +98,43 @@ describe("Data viewer", () => {
   });
 });
 
+describe("Correcting rows", () => {
+  it("a source row is edited and saved; the split has no edit buttons", async () => {
+    const sent: { method: string; url: string; body: unknown }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string, init?: RequestInit) => {
+        const url = new URL(input, "http://x");
+        const json = (d: unknown) => new Response(JSON.stringify(d));
+        if (init?.method === "PUT" || init?.method === "POST") {
+          sent.push({ method: init.method, url: url.pathname, body: JSON.parse(String(init.body)) });
+          return json({ files: [], records: 1, card: null });
+        }
+        if (url.pathname === "/api/myai/a1/dataset/view")
+          return json({ files: [{ name: "train", kind: "split", bytes: 10 }, { name: "manual.jsonl", kind: "source", bytes: 5 }] });
+        return json(page({ file: url.pathname.split("/").pop(), total: 1, matches: 1, rows: [row(3, "ລາຄາ", "100")] }));
+      }),
+    );
+    open();
+    fireEvent.click(await screen.findByRole("button", { name: "Show the whole conversation of line 3" }));
+    expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument(); // the split is read only
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "manual.jsonl" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Show the whole conversation of line 3" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Edit" }));
+    const boxes = screen.getAllByRole("textbox");
+    fireEvent.change(boxes[boxes.length - 1], { target: { value: "100 ກີບ" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(sent[0]).toMatchObject({ method: "PUT", url: "/api/myai/a1/dataset/view/manual.jsonl/3" }));
+    expect(sent[0].body).toEqual({
+      original: [{ role: "user", content: "ລາຄາ" }, { role: "assistant", content: "100" }],
+      messages: [{ role: "user", content: "ລາຄາ" }, { role: "assistant", content: "100 ກີບ" }],
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Delete row" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(sent[1]).toMatchObject({ method: "POST", url: "/api/myai/a1/dataset/view/manual.jsonl/3/delete" }));
+  });
+});
+
 describe("Training data page", () => {
   it("View data in My AI opens the page on that AI; another AI can be picked", async () => {
     stub(() => page({ rows: [row(1, "q", "a")] }));

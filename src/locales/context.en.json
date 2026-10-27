@@ -3399,6 +3399,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.DATASET_ROW_CHANGED": {
+    "where": "Error: a row edited in the data viewer was changed meanwhile",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.DISK_SPACE_LOW": {
     "where": "Error banners and messages",
     "element": "error",
@@ -9348,6 +9353,31 @@
     "where": "Review answers page / rating and correction under a chat answer",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "rowEdit.delete": {
+    "where": "Data viewer: remove this conversation from its source file",
+    "element": "button",
+    "maxLength": 20
+  },
+  "rowEdit.deleteConfirm": {
+    "where": "Data viewer: confirm deleting a row",
+    "element": "confirmation",
+    "maxLength": 56
+  },
+  "rowEdit.deleteYes": {
+    "where": "Data viewer: confirm the delete",
+    "element": "button",
+    "maxLength": 20
+  },
+  "rowEdit.edit": {
+    "where": "Data viewer: correct this conversation of a source file",
+    "element": "button",
+    "maxLength": 20
+  },
+  "rowEdit.save": {
+    "where": "Data viewer: save the corrected conversation",
+    "element": "button",
+    "maxLength": 20
   },
   "runsList.again": {
     "where": "Training runs list: fill the training form with a cut-off run's settings",

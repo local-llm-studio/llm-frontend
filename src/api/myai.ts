@@ -285,6 +285,18 @@ export function useDatasetRows(id: string, file: string | null, q: string, offse
   });
 }
 
+type Msg = { role: string; content: string };
+
+/** One conversation of a source file, corrected (messages) or deleted (no messages) in the viewer;
+ * `original` is the row as shown, so a file changed meanwhile is not edited in the wrong place. */
+export const useChangeRow = (id: string, file: string) =>
+  useDatasetMutation(id, ({ line, original, messages }: { line: number; original: Msg[]; messages?: Msg[] }) => {
+    const url = `/api/myai/${id}/dataset/view/${encodeURIComponent(file)}/${line}`;
+    return messages
+      ? api<DatasetSummary>(url, { method: "PUT", body: JSON.stringify({ original, messages }) })
+      : api<DatasetSummary>(`${url}/delete`, { method: "POST", body: JSON.stringify({ original }) });
+  });
+
 export const useImportReview = (id: string) =>
   useDatasetMutation(id, (sources: ("corrections" | "thumbs_up")[]) =>
     api<DatasetSummary>(`/api/myai/${id}/dataset/from-review`, { method: "POST", body: JSON.stringify({ sources }) }),
