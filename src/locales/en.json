@@ -3213,5 +3213,31 @@
       "duplicate_data": "Row {{row}}: this question is already in the data",
       "long": "Row {{row}}: longer than training reads"
     }
+  },
+  "continueTrain": {
+    "button": "Continue training",
+    "hint": "Fill the training form to train {{run}} further on your data as it is now (no teacher needed). Check the settings, then start.",
+    "counts": "Your data now: {{fresh}} new questions, {{seen}} already trained in {{run}}.",
+    "allSeen": "Every question in your data was already trained in {{run}}: training again only repeats it (and may learn it by heart). Add new data first.",
+    "unknown": "{{total}} questions in your data. Which of them {{run}} trained on is not on record (runs before this version), so new ones cannot be counted."
+  },
+  "trainSteps": {
+    "title": "Steps of training (how the parts fit)",
+    "first": {
+      "title": "First run:",
+      "text": "train the base model on your data (typed in, imported, or written by a teacher model on the Training data page)."
+    },
+    "more": {
+      "title": "More runs:",
+      "text": "add new questions, then press Continue training on the best run. It learns the new data from where it stopped; no teacher is needed."
+    },
+    "dpo": {
+      "title": "Polish with DPO:",
+      "text": "correct answers on the Review answers page, then press DPO from this run: it learns which answer is better."
+    },
+    "board": {
+      "title": "Compare:",
+      "text": "open the runs in the Training board (loss and evaluation side by side) and keep the best one."
+    }
   }
 }

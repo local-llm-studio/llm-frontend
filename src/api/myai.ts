@@ -706,6 +706,22 @@ export function useRuns(id: string, refresh: unknown) {
   return useQuery({ queryKey: [...KEY, id, "runs", refresh], queryFn: () => api<TrainRun[]>(`/api/myai/${id}/runs`) });
 }
 
+/** Questions in the AI's data now that a run has not trained on (known: the run's questions are on record). */
+export interface RunNewData {
+  known: boolean;
+  total: number;
+  new?: number;
+  seen?: number;
+}
+
+export function useRunNewData(id: string, run: string | null) {
+  return useQuery({
+    queryKey: [...KEY, id, "new-data", run],
+    queryFn: () => api<RunNewData>(`/api/myai/${id}/runs/${encodeURIComponent(run ?? "")}/new-data`),
+    enabled: !!run,
+  });
+}
+
 // --- Getting ready to train (first-time setup) --------------------------------------------
 
 export interface SetupTask {

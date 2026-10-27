@@ -16,6 +16,7 @@ import {
   useImportReview,
   useRegisterExport,
   useRemoveDatasetFile,
+  useRunNewData,
   useRuns,
   useStartTraining,
   useStopTraining,
@@ -57,13 +58,23 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
   // a run's "DPO from this run" fills the form (a new key starts it with those values)
   const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
+  const form = useRef<HTMLDivElement>(null);
   return (
     <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
       <span className="font-semibold">{t("myai.trainTitle")}</span>
+      <TrainSteps />
       <DataSection ai={ai} />
       {/* keyed: a new base model in the AI's settings resets the form */}
-      <TrainSection key={`${trainBaseOf(ai)}-${preset?.n ?? 0}`} ai={ai} preset={preset?.body} />
-      <RunsSection ai={ai} onPreset={(body) => setPreset({ n: (preset?.n ?? 0) + 1, body })} />
+      <div ref={form} className="grid">
+        <TrainSection key={`${trainBaseOf(ai)}-${preset?.n ?? 0}`} ai={ai} preset={preset?.body} />
+      </div>
+      <RunsSection
+        ai={ai}
+        onPreset={(body) => {
+          setPreset({ n: (preset?.n ?? 0) + 1, body });
+          form.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+        }}
+      />
       <ManualSteps ai={ai} />
     </div>
   );
@@ -193,6 +204,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model, from_run: null })} />
           <span className="text-mute wrap-anywhere">{t("trainBase.fromAi")}</span>
           <StartFrom
+            aiId={ai.id}
             runs={(runs.data ?? []).filter((r) => r.status === "finished" && r.adapter && r.base_model === form.base_model)}
             value={form.from_run ?? null}
             onChange={(from_run) => setForm({ ...form, from_run })}
@@ -412,6 +424,25 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   </Button>
                 ))}
               <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
+              {r.status === "finished" && r.adapter && r.base_model && (
+                <Button
+                  size="sm"
+                  disabled={busy}
+                  title={t("continueTrain.hint", { run: r.run })}
+                  onClick={() =>
+                    onPreset({
+                      base_model: r.base_model!,
+                      method: "sft",
+                      from_run: r.run,
+                      max_steps: -1,
+                      epochs: 1,
+                      lora_r: Number(r.config?.lora_r ?? 16),
+                    })
+                  }
+                >
+                  {t("continueTrain.button")}
+                </Button>
+              )}
               {r.status === "finished" && r.adapter && r.method !== "dpo" && r.base_model && (
                 <Button
                   size="sm"
@@ -534,8 +565,9 @@ function ManualSteps({ ai }: { ai: MyAI }) {
 
 /** Where a new run starts: new adapters on the base model, or a finished run's adapter trained
  * further (same base model; its LoRA rank is kept). */
-function StartFrom({ runs, value, onChange }: { runs: TrainRun[]; value: string | null; onChange: (run: string | null) => void }) {
+function StartFrom({ aiId, runs, value, onChange }: { aiId: string; runs: TrainRun[]; value: string | null; onChange: (run: string | null) => void }) {
   const { t } = useTranslation();
+  const fresh = useRunNewData(aiId, value).data;
   return (
     <div className="grid gap-1">
       <label className="flex min-w-0 flex-wrap items-center gap-2">
@@ -550,7 +582,33 @@ function StartFrom({ runs, value, onChange }: { runs: TrainRun[]; value: string 
         </Select>
       </label>
       <span className="text-mute wrap-anywhere">{value ? t("myai.fromRun.hintRun", { run: value }) : t("myai.fromRun.hintBase")}</span>
+      {value && fresh && (
+        <span role="status" className={fresh.known && fresh.new === 0 ? "text-warn wrap-anywhere" : "text-mute wrap-anywhere"}>
+          {!fresh.known
+            ? t("continueTrain.unknown", { run: value, total: fresh.total })
+            : fresh.new === 0
+              ? t("continueTrain.allSeen", { run: value })
+              : t("continueTrain.counts", { fresh: fresh.new, seen: fresh.seen, run: value })}
+        </span>
+      )}
     </div>
+  );
+}
+
+/** The usual order of work, folded: a first run, more runs on new data, DPO, then the board. */
+function TrainSteps() {
+  const { t } = useTranslation();
+  return (
+    <details className="rounded-md border border-line px-2.5 py-1.5">
+      <summary className="cursor-pointer font-semibold">{t("trainSteps.title")}</summary>
+      <ol className="mt-1.5 grid list-decimal gap-1 ps-5">
+        {(["first", "more", "dpo", "board"] as const).map((k) => (
+          <li key={k} className="wrap-anywhere">
+            <span className="font-semibold">{t(`trainSteps.${k}.title`)}</span> <span className="text-mute">{t(`trainSteps.${k}.text`)}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }
 

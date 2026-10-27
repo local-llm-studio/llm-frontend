@@ -2709,6 +2709,31 @@
     "element": "placeholder",
     "maxLength": 48
   },
+  "continueTrain.allSeen": {
+    "where": "Training form: warning when continuing a run without new data",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "continueTrain.button": {
+    "where": "Training runs list: start a new run from this run's adapter",
+    "element": "button",
+    "maxLength": 28
+  },
+  "continueTrain.counts": {
+    "where": "Training form: new versus already-trained questions when starting from a run",
+    "element": "status",
+    "maxLength": 240
+  },
+  "continueTrain.hint": {
+    "where": "Training runs list: tooltip of the continue-training button",
+    "element": "tooltip",
+    "maxLength": 202
+  },
+  "continueTrain.unknown": {
+    "where": "Training form: an older run without a record of its questions",
+    "element": "status",
+    "maxLength": 240
+  },
   "customize.add": {
     "where": "Customize page: + button on a skill or plugin card",
     "element": "button",
@@ -11503,6 +11528,51 @@
     "where": "Visual Studio C++ help, step 5",
     "element": "list item",
     "maxLength": 240
+  },
+  "trainSteps.board.text": {
+    "where": "Training steps overview: step 4",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSteps.board.title": {
+    "where": "Training steps overview: step 4 title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSteps.dpo.text": {
+    "where": "Training steps overview: step 3",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSteps.dpo.title": {
+    "where": "Training steps overview: step 3 title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSteps.first.text": {
+    "where": "Training steps overview: step 1",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSteps.first.title": {
+    "where": "Training steps overview: step 1 title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSteps.more.text": {
+    "where": "Training steps overview: step 2",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainSteps.more.title": {
+    "where": "Training steps overview: step 2 title",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainSteps.title": {
+    "where": "Training panel: folded overview of the usual order of work",
+    "element": "summary",
+    "maxLength": 60
   },
   "updates.available": {
     "where": "Settings > Updates card (off by default; check, download, verify, open installer)",

@@ -160,6 +160,8 @@ describe("Train panel", () => {
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
         if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
         if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
+        if (url.endsWith("/run-001/new-data")) return json({ known: true, total: 12, new: 0, seen: 12 });
+        if (url.endsWith("/new-data")) return json({ known: false, total: 12 });
         if (url.endsWith("/train")) return json({ status: "running" });
         return json(AI({ trained: true }));
       }),
@@ -255,6 +257,19 @@ describe("Train panel", () => {
     await waitFor(() =>
       expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ method: "dpo", from_run: "run-001", learning_rate: 5e-6 }),
     );
+  });
+
+  it("Continue training fills the form to train a run further and warns when no question is new", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const buttons = await screen.findAllByRole("button", { name: "Continue training" });
+    fireEvent.click(buttons[0]);
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Start from" })).toHaveValue("run-001"));
+    expect(screen.getByRole("combobox", { name: "Method" })).toHaveValue("sft");
+    expect(await screen.findByText(/Every question in your data was already trained in run-001/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Start training" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ method: "sft", from_run: "run-001" }));
+    expect(screen.getByText("Steps of training (how the parts fit)")).toBeInTheDocument();
   });
 
   it("the base model list shows what is already downloaded on this PC", async () => {
