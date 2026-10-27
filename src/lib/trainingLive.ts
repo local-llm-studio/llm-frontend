@@ -1,6 +1,7 @@
 // What the Train panel shows while a run goes: time left, and whether the validation loss has
 // turned up (overfitting). Only from the numbers the trainer reported.
 import type { LossPoint } from "@/api/myai";
+import { evalPoints } from "@/lib/board";
 
 /** 75 -> "1:15", 3725 -> "1:02:05". */
 export function formatDuration(seconds: number): string {
@@ -22,7 +23,7 @@ const RISE = 1.03; // the latest validation loss is 3% above its lowest: a rise,
 
 /** The validation loss went up from its lowest point while the training loss kept falling. */
 export function overfitting(history: LossPoint[]): { bestStep: number; best: number; latest: number } | null {
-  const evals = history.filter((p): p is LossPoint & { eval_loss: number } => p.eval_loss != null);
+  const evals = evalPoints(history);
   if (evals.length < 3) return null;
   const best = evals.reduce((b, p) => (p.eval_loss < b.eval_loss ? p : b));
   const latest = evals[evals.length - 1];

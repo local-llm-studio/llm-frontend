@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LossPoint } from "@/api/myai";
 import { Select } from "@/components/ui/input";
+import { evalPoints } from "@/lib/board";
 import { formatNumber } from "@/lib/format";
 
 /** What the chart draws: the losses, or one of the trainer's other numbers. */
@@ -59,7 +60,7 @@ export function LossChart({
   const [metric, setMetric] = useState<Metric>("loss");
   const key = metric === "loss" ? "loss" : metric;
   const train = history.filter((p) => p[key] != null).map((p) => ({ ...p, loss: p[key] as number }));
-  const evals = metric === "loss" ? history.filter((p): p is LossPoint & { eval_loss: number } => p.eval_loss != null) : [];
+  const evals = metric === "loss" ? evalPoints(history) : [];
   const fmt = (v: number) => (metric === "learning_rate" ? v.toExponential(2) : formatNumber(v, i18n.language, 3));
   const has = (m: Metric) => m === "loss" || history.some((p) => p[m] != null);
 

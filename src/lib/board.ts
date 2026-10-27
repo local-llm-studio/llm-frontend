@@ -34,6 +34,18 @@ function axisOfStep(history: LossPoint[], axis: BoardAxis): (step: number) => nu
 }
 
 /** One run's points of a metric on an axis. */
+/** The validation points of a run's curve: one per step. At the end the trainer loads its best
+ * checkpoint and measures it again, logged at the last step: that repeat is the best checkpoint's
+ * value, not a new point of the curve (drawn, it is a drop straight down at the end). */
+export function evalPoints<T extends LossPoint>(history: T[]): (T & { eval_loss: number })[] {
+  const seen = new Set<number>();
+  return history.filter((p): p is T & { eval_loss: number } => {
+    if (p.eval_loss == null || seen.has(p.step)) return false;
+    seen.add(p.step);
+    return true;
+  });
+}
+
 export function series(history: LossPoint[], metric: BoardMetric, axis: BoardAxis): XY[] {
   const at = axisOfStep(history, axis);
   const out: XY[] = [];
@@ -44,10 +56,12 @@ export function series(history: LossPoint[], metric: BoardMetric, axis: BoardAxi
   const train = history.filter((p) => p.loss != null);
   if (metric === "gap") {
     // validation loss minus the training loss just before it: growing means learning by heart
-    for (const e of history.filter((p) => p.eval_loss != null)) {
+    for (const e of evalPoints(history)) {
       const before = [...train].reverse().find((p) => p.step <= e.step);
-      if (before) push(e.step, (e.eval_loss as number) - (before.loss as number));
+      if (before) push(e.step, e.eval_loss - (before.loss as number));
     }
+  } else if (metric === "eval_loss") {
+    for (const e of evalPoints(history)) push(e.step, e.eval_loss);
   } else if (metric === "speed") {
     // training steps per minute between two timed points
     const timed = train.filter((p) => p.t != null);

@@ -32,6 +32,16 @@ describe("training board numbers", () => {
     expect(series(H, "loss", "time")).toEqual([{ x: 1, y: 2 }, { x: 2, y: 1.5 }, { x: 2.5, y: 1.2 }]);
   });
 
+  it("the best checkpoint measured again at the end is not drawn as a drop at the last step", () => {
+    const h: LossPoint[] = [
+      { step: 25, loss: 1, eval_loss: 4.051 },
+      { step: 50, loss: 0.5, eval_loss: 4.084 },
+      { step: 50, eval_loss: 4.051 }, // the trainer's final evaluate() of its best checkpoint
+    ];
+    expect(series(h, "eval_loss", "step")).toEqual([{ x: 25, y: 4.051 }, { x: 50, y: 4.084 }]);
+    expect(series(h, "gap", "step").map((p) => p.x)).toEqual([25, 50]);
+  });
+
   it("smooths like TensorBoard: 0 keeps the line, the start is not pulled to zero", () => {
     const pts = [{ x: 1, y: 10 }, { x: 2, y: 0 }, { x: 3, y: 10 }];
     expect(smooth(pts, 0)).toBe(pts);
