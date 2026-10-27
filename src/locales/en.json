@@ -1456,7 +1456,10 @@
         "no_question": "No question",
         "too_long": "Too long (over 8,000 characters)"
       },
-      "duplicates": "Duplicates"
+      "duplicates": "Duplicates",
+      "answerLang": "Language of the answer",
+      "answerLangAny": "Answers in any language",
+      "answerIn": "Answers in {{lang}}"
     },
     "fromRun": {
       "label": "Start from",

@@ -190,7 +190,7 @@
     "title": "แชตนี้",
     "provider": "ผู้ให้บริการ",
     "model": "โมเดล",
-    "systemPrompt": "System prompt",
+    "systemPrompt": "คำสั่งระบบ",
     "temperature": "Temperature",
     "maxTokens": "Max tokens",
     "contextLength": "ความยาว context",
@@ -234,7 +234,7 @@
     "selected_other": "ข้อความที่เลือก ({{count}})",
     "pick": "ข้อความที่จะรวม",
     "pickHint": "ติ๊กเลือกข้อความที่ต้องการแชร์",
-    "system": "System prompt",
+    "system": "คำสั่งระบบ",
     "versions": "คำตอบเวอร์ชันอื่น",
     "meta": "ชื่อโมเดลและเวลา",
     "redact": "พยายามซ่อนอีเมล เบอร์โทรศัพท์ และเลขบัตรประชาชนไทย",
@@ -1445,7 +1445,10 @@
         "no_question": "ไม่มีคำถาม",
         "too_long": "ยาวเกินไป (เกิน 8,000 ตัวอักษร)"
       },
-      "duplicates": "ข้อมูลซ้ำ"
+      "duplicates": "ข้อมูลซ้ำ",
+      "answerLang": "ภาษาของคำตอบ",
+      "answerLangAny": "คำตอบทุกภาษา",
+      "answerIn": "คำตอบภาษา{{lang}}"
     },
     "fromRun": {
       "label": "เริ่มจาก",

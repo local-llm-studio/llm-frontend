@@ -190,7 +190,7 @@
     "title": "ແຊັດນີ້",
     "provider": "ຜູ້ໃຫ້ບໍລິການ",
     "model": "ໂມເດວ",
-    "systemPrompt": "System prompt",
+    "systemPrompt": "ຄຳສັ່ງລະບົບ",
     "temperature": "Temperature",
     "maxTokens": "Max tokens",
     "contextLength": "ຄວາມຍາວ context",
@@ -234,7 +234,7 @@
     "selected_other": "ຂໍ້ຄວາມທີ່ເລືອກ ({{count}})",
     "pick": "ຂໍ້ຄວາມທີ່ຈະລວມ",
     "pickHint": "ໝາຍເລືອກຂໍ້ຄວາມທີ່ຕ້ອງການແບ່ງປັນ",
-    "system": "System prompt",
+    "system": "ຄຳສັ່ງລະບົບ",
     "versions": "ຄຳຕອບເວີຊັນອື່ນ",
     "meta": "ຊື່ໂມເດວ ແລະ ເວລາ",
     "redact": "ພະຍາຍາມເຊື່ອງອີເມວ ເບີໂທລະສັບ ແລະ ເລກບັດປະຈຳຕົວໄທ",
@@ -1445,7 +1445,10 @@
         "no_question": "ບໍ່ມີຄຳຖາມ",
         "too_long": "ຍາວເກີນໄປ (ເກີນ 8,000 ຕົວອັກສອນ)"
       },
-      "duplicates": "ຂໍ້ມູນຊ້ຳ"
+      "duplicates": "ຂໍ້ມູນຊ້ຳ",
+      "answerLang": "ພາສາຂອງຄຳຕອບ",
+      "answerLangAny": "ຄຳຕອບທຸກພາສາ",
+      "answerIn": "ຄຳຕອບພາສາ{{lang}}"
     },
     "fromRun": {
       "label": "ເລີ່ມຈາກ",

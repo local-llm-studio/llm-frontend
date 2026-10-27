@@ -272,12 +272,16 @@ export function useDatasetFiles(id: string, enabled: boolean) {
   });
 }
 
-export function useDatasetRows(id: string, file: string | null, q: string, offset: number, problems: boolean) {
+/** The language of a row's last answer, for the data viewer's filter ("" = any). */
+export type AnswerLang = "" | "lo" | "th" | "en" | "other";
+
+export function useDatasetRows(id: string, file: string | null, q: string, offset: number, problems: boolean, lang: AnswerLang = "") {
   return useQuery({
-    queryKey: [...KEY, id, "view", file, q, offset, problems],
+    queryKey: [...KEY, id, "view", file, q, offset, problems, lang],
     queryFn: () => {
       const params = new URLSearchParams({ q, offset: String(offset), limit: String(VIEW_PAGE) });
       if (problems) params.set("problems", "true");
+      if (lang) params.set("lang", lang);
       return api<DatasetPage>(`/api/myai/${id}/dataset/view/${encodeURIComponent(file ?? "")}?${params}`);
     },
     enabled: !!file,

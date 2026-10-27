@@ -59,7 +59,7 @@ describe("Data viewer", () => {
     );
     open();
     expect(await screen.findByText("60 of 60 rows")).toBeInTheDocument();
-    expect(screen.getByRole("combobox")).toHaveValue("train");
+    expect(screen.getByRole("combobox", { name: "File" })).toHaveValue("train");
     expect(screen.getByText("1–10 of 60")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
@@ -85,7 +85,7 @@ describe("Data viewer", () => {
     await screen.findByText("60 of 60 rows");
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await screen.findByText("11–20 of 60");
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "collected.jsonl" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "File" }), { target: { value: "collected.jsonl" } });
     await waitFor(() => expect(urls.at(-1)?.pathname).toBe("/api/myai/a1/dataset/view/collected.jsonl"));
     expect(urls.at(-1)?.searchParams.get("offset")).toBe("0");
     expect(await screen.findByText("Duplicate of line 1")).toBeInTheDocument();
@@ -94,6 +94,9 @@ describe("Data viewer", () => {
     await waitFor(() => expect(urls.at(-1)?.searchParams.get("q")).toBe("ຍິນດີ"));
     fireEvent.click(screen.getByRole("checkbox", { name: "Only rows with a problem" }));
     await waitFor(() => expect(urls.at(-1)?.searchParams.get("problems")).toBe("true"));
+    fireEvent.change(screen.getByRole("combobox", { name: "Language of the answer" }), { target: { value: "th" } });
+    await waitFor(() => expect(urls.at(-1)?.searchParams.get("lang")).toBe("th"));
+    expect(urls.at(-1)?.searchParams.get("offset")).toBe("0");
     expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(3);
   });
 });
@@ -118,7 +121,7 @@ describe("Correcting rows", () => {
     open();
     fireEvent.click(await screen.findByRole("button", { name: "Show the whole conversation of line 3" }));
     expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument(); // the split is read only
-    fireEvent.change(screen.getByRole("combobox"), { target: { value: "manual.jsonl" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "File" }), { target: { value: "manual.jsonl" } });
     fireEvent.click(await screen.findByRole("button", { name: "Show the whole conversation of line 3" }));
     fireEvent.click(await screen.findByRole("button", { name: "Edit" }));
     const boxes = screen.getAllByRole("textbox");

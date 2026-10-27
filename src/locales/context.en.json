@@ -7594,6 +7594,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.viewer.answerIn": {
+    "where": "Data viewer: only rows whose answer is in this language",
+    "element": "option",
+    "maxLength": 31
+  },
+  "myai.viewer.answerLang": {
+    "where": "Data viewer: filter rows by the language of their answer",
+    "element": "select",
+    "maxLength": 36
+  },
+  "myai.viewer.answerLangAny": {
+    "where": "Data viewer: no language filter",
+    "element": "option",
+    "maxLength": 40
+  },
   "myai.viewer.col.answer": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",

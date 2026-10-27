@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useChangeRow, useDatasetFiles, useDatasetRows } from "@/api/myai";
+import { type AnswerLang, type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useChangeRow, useDatasetFiles, useDatasetRows } from "@/api/myai";
 import { Button } from "@/components/ui/button";
 import { Pager } from "@/components/ui/Pager";
 import { Pill } from "@/components/ui/card";
@@ -37,6 +37,7 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const [problems, setProblems] = useState(false);
+  const [lang, setLang] = useState<AnswerLang>("");
   const [offset, setOffset] = useState(0);
   const [openLine, setOpenLine] = useState<number | null>(null);
   const current = file ?? list[0]?.name ?? null;
@@ -57,7 +58,7 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
     return () => clearTimeout(id);
   }, [text, q]);
 
-  const page = useDatasetRows(ai.id, current, q, offset, problems);
+  const page = useDatasetRows(ai.id, current, q, offset, problems, lang);
   const data = page.data;
   const n = (v: number) => formatNumber(v, i18n.language, 0);
   const error = files.error ?? page.error;
@@ -89,6 +90,21 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
               aria-label={t("myai.viewer.search")}
               className="min-w-40 flex-1"
             />
+            <Select
+              value={lang}
+              aria-label={t("myai.viewer.answerLang")}
+              onChange={(e) => {
+                setLang(e.target.value as AnswerLang);
+                restart();
+              }}
+            >
+              <option value="">{t("myai.viewer.answerLangAny")}</option>
+              {(["lo", "th", "en", "other"] as const).map((l) => (
+                <option key={l} value={l}>
+                  {t("myai.viewer.answerIn", { lang: t(`quickTest.lang.${l}`) })}
+                </option>
+              ))}
+            </Select>
             <label className="flex items-center gap-1.5">
               <input type="checkbox" checked={problems} onChange={(e) => {
                   setProblems(e.target.checked);
