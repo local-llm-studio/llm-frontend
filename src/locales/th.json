@@ -3251,5 +3251,10 @@
     "delete": "ลบแถว",
     "deleteConfirm": "ลบแถว {{line}} ออกจากไฟล์ไหม?",
     "deleteYes": "ลบ"
+  },
+  "riskFix": {
+    "epochs": "ใช้ {{epochs}} รอบ (epochs) แทน",
+    "addData": "ไปเพิ่มข้อมูล",
+    "fromBase": "เริ่มจากโมเดลต้นแบบ"
   }
 }

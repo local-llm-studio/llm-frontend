@@ -234,6 +234,24 @@ describe("Train panel", () => {
     expect(screen.getByText("Not evaluated yet")).toBeInTheDocument();
   });
 
+  it("a risk with a fix sets the form: whole passes instead of too many steps", async () => {
+    stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/train/check"))
+          return new Response(JSON.stringify({ records: 7, train: 7, val: 0, test: 0, steps: 120, passes: 68, risks: [
+            { code: "MANY_PASSES", level: "high", params: { passes: 68, steps: 120 } }] }));
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.change(await screen.findByRole("spinbutton", { name: "Steps" }), { target: { value: "120" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Use 3 passes instead" }));
+    await waitFor(() => expect(screen.getByRole("spinbutton", { name: "Steps" })).toHaveValue(-1));
+  });
+
   it("a new run can start from a finished run of the same base model and train it further", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

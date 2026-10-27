@@ -1,11 +1,24 @@
 import { useTranslation } from "react-i18next";
-import type { TrainCheck } from "@/api/myai";
+import type { TrainBody, TrainCheck } from "@/api/myai";
+import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { formatNumber } from "@/lib/format";
 
-/** What the run in the form would do to the data, and its risks with a plain explanation each.
- * The levels come from heuristics, said so in the note. */
-export function TrainingRisks({ check }: { check: TrainCheck }) {
+// a fix for a risk: settings for the form, or going to the Training data page
+type Fix = Partial<TrainBody> | "addData";
+const FIX_EPOCHS = 3; // passes over the data that usually suit a small set
+
+/** The one-click fix offered for a risk, if any. */
+function fixFor(code: string): { fix: Fix; label: string } | null {
+  if (code === "MANY_PASSES") return { fix: { max_steps: -1, epochs: FIX_EPOCHS }, label: "riskFix.epochs" };
+  if (code === "FEW_RECORDS") return { fix: "addData", label: "riskFix.addData" };
+  if (code === "FROM_MEMORIZED") return { fix: { from_run: null }, label: "riskFix.fromBase" };
+  return null;
+}
+
+/** What the run in the form would do to the data, and its risks with a plain explanation each
+ * (and a fix where there is one). The levels come from heuristics, said so in the note. */
+export function TrainingRisks({ check, onFix }: { check: TrainCheck; onFix?: (fix: Fix) => void }) {
   const { t, i18n } = useTranslation();
   const n = (v: number | null | undefined, digits = 0) => formatNumber(v ?? 0, i18n.language, digits);
   const risks = check.risks ?? [];
@@ -39,6 +52,11 @@ export function TrainingRisks({ check }: { check: TrainCheck }) {
                   steps: n(Number(r.params.steps ?? 0)),
                 })}
               </span>
+              {onFix && fixFor(r.code) && (
+                <Button size="sm" variant="ghost" onClick={() => onFix(fixFor(r.code)!.fix)}>
+                  {t(fixFor(r.code)!.label, { epochs: FIX_EPOCHS })}
+                </Button>
+              )}
             </li>
           ))}
         </ul>

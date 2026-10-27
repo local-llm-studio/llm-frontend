@@ -3288,5 +3288,10 @@
     "delete": "Delete row",
     "deleteConfirm": "Delete line {{line}} from the file?",
     "deleteYes": "Delete"
+  },
+  "riskFix": {
+    "epochs": "Use {{epochs}} passes instead",
+    "addData": "Add data",
+    "fromBase": "Start from the base model"
   }
 }

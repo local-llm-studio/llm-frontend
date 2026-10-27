@@ -135,6 +135,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
   const start = useStartTraining(ai.id);
   const runs = useRuns(ai.id, status?.job?.status);
   const stop = useStopTraining();
+  const openData = useUi((s) => s.openData);
   const [doctor, setDoctor] = useState<Awaited<ReturnType<typeof trainingDoctor>> | null>(null);
   const [doctorError, setDoctorError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
@@ -254,7 +255,12 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             {t("myai.job.unload")}
           </label>
           <p className="text-mute wrap-anywhere">{t("myai.job.licenseReminder")}</p>
-          {plan.data && <TrainingRisks check={plan.data} />}
+          {plan.data && (
+            <TrainingRisks
+              check={plan.data}
+              onFix={(change) => (change === "addData" ? openData(ai.id) : setForm({ ...form, ...change }))}
+            />
+          )}
           {risks.length > 0 && (
             <label className="flex items-start gap-1.5">
               <input type="checkbox" className="mt-0.5" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />

@@ -9354,6 +9354,21 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "riskFix.addData": {
+    "where": "Training risks: open the Training data page to add rows",
+    "element": "button",
+    "maxLength": 20
+  },
+  "riskFix.epochs": {
+    "where": "Training risks: set the form to whole passes over the data instead of a fixed step count",
+    "element": "button",
+    "maxLength": 47
+  },
+  "riskFix.fromBase": {
+    "where": "Training risks: do not continue a run that memorized its data",
+    "element": "button",
+    "maxLength": 40
+  },
   "rowEdit.delete": {
     "where": "Data viewer: remove this conversation from its source file",
     "element": "button",

@@ -3251,5 +3251,10 @@
     "delete": "ລຶບແຖວ",
     "deleteConfirm": "ລຶບແຖວ {{line}} ອອກຈາກໄຟລ໌ບໍ?",
     "deleteYes": "ລຶບ"
+  },
+  "riskFix": {
+    "epochs": "ໃຊ້ {{epochs}} ຮອບ (epochs) ແທນ",
+    "addData": "ໄປເພີ່ມຂໍ້ມູນ",
+    "fromBase": "ເລີ່ມຈາກໂມເດວຕົ້ນແບບ"
   }
 }
