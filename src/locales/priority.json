@@ -1420,6 +1420,8 @@
   "myai.lockedHint": "P2",
   "myai.markDraft": "P2",
   "myai.markReady": "P2",
+  "myai.maxTokens": "P2",
+  "myai.maxTokensHint": "P2",
   "myai.measured": "P2",
   "myai.methods.distill.hint": "P2",
   "myai.methods.distill.title": "P2",

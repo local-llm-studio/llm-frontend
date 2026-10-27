@@ -7104,6 +7104,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.maxTokens": {
+    "where": "My AI settings: the longest answer its chats may write",
+    "element": "label",
+    "maxLength": 40
+  },
+  "myai.maxTokensHint": {
+    "where": "My AI settings: hint under the longest-answer field",
+    "element": "hint",
+    "maxLength": 242
+  },
   "myai.measured": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "label",

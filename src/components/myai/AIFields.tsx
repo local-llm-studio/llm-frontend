@@ -115,10 +115,19 @@ export function ModelFields({ draft, setDraft, selfId }: Props) {
   );
 }
 
+const MY_AI_MAX_TOKENS = 1024; // the backend's limit when the AI sets none (routers/chats.py)
+
 /** What the AI is told and what its chats use. */
 export function BehaviorFields({ draft, setDraft }: Props) {
   const { t } = useTranslation();
   const temperature = draft.params.temperature;
+  const maxTokens = draft.params.max_tokens;
+  // one parameter set or cleared; the others are kept
+  const setParam = (key: "temperature" | "max_tokens", value: string) => {
+    const rest = { ...draft.params };
+    delete rest[key];
+    setDraft({ ...draft, params: value === "" ? rest : { ...rest, [key]: Number(value) } });
+  };
   return (
     <div className="grid gap-2.5">
       <label className={label}>
@@ -137,8 +146,22 @@ export function BehaviorFields({ draft, setDraft }: Props) {
           max={2}
           step={0.1}
           value={temperature ?? ""}
-          onChange={(e) => setDraft({ ...draft, params: e.target.value === "" ? {} : { ...draft.params, temperature: Number(e.target.value) } })}
+          onChange={(e) => setParam("temperature", e.target.value)}
         />
+      </label>
+      <label className={label}>
+        {t("myai.maxTokens")}
+        <Input
+          type="number"
+          className="w-36"
+          min={16}
+          max={32768}
+          step={64}
+          placeholder={String(MY_AI_MAX_TOKENS)}
+          value={maxTokens ?? ""}
+          onChange={(e) => setParam("max_tokens", e.target.value)}
+        />
+        <span className="text-mute wrap-anywhere">{t("myai.maxTokensHint", { tokens: MY_AI_MAX_TOKENS })}</span>
       </label>
       <div className="flex flex-wrap gap-x-4 gap-y-1.5">
         <label className="flex items-center gap-1.5">
