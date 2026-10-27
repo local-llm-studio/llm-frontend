@@ -333,7 +333,15 @@ export function MessageItem(props: Props) {
           <>
             {/* always shown: where you are among versions, and what happened to this answer */}
             <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
-            {m.status === "stopped" && <Pill>{t("message.stopped")}</Pill>}
+            {m.status === "stopped" &&
+              (m.error_code === "REPLY_REPEATING" ? (
+                // the app stopped a reply that kept repeating the same text
+                <Pill tone="warn" title={t("message.repeatingHint")}>
+                  {t("message.repeating")}
+                </Pill>
+              ) : (
+                <Pill>{t("message.stopped")}</Pill>
+              ))}
             {!!m.corrections_used && (
               <Pill title={t("review.usedHint")}>{t("review.used", { count: m.corrections_used })}</Pill>
             )}
@@ -345,7 +353,7 @@ export function MessageItem(props: Props) {
             )}
             {/* on hover or keyboard focus */}
             <div className={cn("flex flex-wrap items-center gap-0.5", revealOnHover)}>
-              {props.onContinue && !!m.content && (m.status === "stopped" || m.status === "interrupted") && (
+              {props.onContinue && !!m.content && (m.status === "stopped" || m.status === "interrupted") && m.error_code !== "REPLY_REPEATING" && (
                 <IconButton label={t("message.continue")} disabled={busy} onClick={() => props.onContinue?.(m.id)}>
                   <StepForward aria-hidden />
                 </IconButton>

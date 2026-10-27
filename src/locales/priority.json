@@ -1236,6 +1236,8 @@
   "message.promptTokens": "P1",
   "message.promptTokensHint": "P1",
   "message.regenerate": "P1",
+  "message.repeating": "P1",
+  "message.repeatingHint": "P1",
   "message.saveAndSend": "P1",
   "message.seconds": "P1",
   "message.stop": "P1",

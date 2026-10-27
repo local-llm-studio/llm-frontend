@@ -6184,6 +6184,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "message.repeating": {
+    "where": "Chat answer: the app stopped an answer that kept repeating the same text",
+    "element": "pill",
+    "maxLength": 40
+  },
+  "message.repeatingHint": {
+    "where": "Chat answer: tooltip of the repeating pill",
+    "element": "tooltip",
+    "maxLength": 402
+  },
   "message.saveAndSend": {
     "where": "Chat page, message and its buttons",
     "element": "button",
