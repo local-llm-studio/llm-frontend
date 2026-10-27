@@ -9020,7 +9020,7 @@
     "maxLength": 240
   },
   "quickTest.notAllGood": {
-    "where": "Quick test result: answers empty or in another language",
+    "where": "Quick test result: answers empty, in another language or with made-up words",
     "element": "warning",
     "maxLength": 240
   },
@@ -9044,10 +9044,20 @@
     "element": "pill",
     "maxLength": 28
   },
+  "quickTest.problem.mixed": {
+    "where": "Quick test: a Lao or Thai answer holds letters of other scripts (é, 保…), words the model made up",
+    "element": "pill",
+    "maxLength": 34
+  },
   "quickTest.problem.repeating": {
     "where": "Quick test: the answer looped",
     "element": "pill",
     "maxLength": 26
+  },
+  "quickTest.problem.wrong_language": {
+    "where": "Quick test: the answer is not in the language of the question",
+    "element": "pill",
+    "maxLength": 45
   },
   "quickTest.running": {
     "where": "Training runs list: the quick test is running",

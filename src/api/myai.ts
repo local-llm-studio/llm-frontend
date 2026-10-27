@@ -587,7 +587,7 @@ export interface TrainRun {
 export interface QuickTest {
   run: string;
   target: { provider: string; model: string };
-  answers: { question: string; answer: string; seconds: number; language: string | null; problems: ("error" | "empty" | "repeating")[]; error: string | null }[];
+  answers: { question: string; answer: string; seconds: number; language: string | null; problems: ("error" | "empty" | "repeating" | "wrong_language" | "mixed")[]; error: string | null }[];
   good: number;
   repeating: number;
   lao: number;

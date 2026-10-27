@@ -3271,11 +3271,13 @@
     "allGood": "Every answer came back, ended by itself and is mostly in Lao. Check what they say, then use it in a chat or run the evaluation set.",
     "loops_one": "{{count}} answer repeated itself: the model needs more (and more varied) training data, or fewer training steps.",
     "loops_other": "{{count}} answers repeated themselves: the model needs more (and more varied) training data, or fewer training steps.",
-    "notAllGood": "Some answers are missing or not in Lao: read them before using this version.",
+    "notAllGood": "Some answers are missing, in another language than the question, or full of made-up words: do not use this version yet. More training data in Lao usually fixes it.",
     "problem": {
       "error": "No answer (error)",
       "empty": "Empty answer",
-      "repeating": "Repeating itself"
+      "repeating": "Repeating itself",
+      "wrong_language": "Answered in another language",
+      "mixed": "Made-up foreign words"
     },
     "lang": {
       "lo": "Lao",
