@@ -12,6 +12,7 @@ import {
   deleteRunPreview,
   useDataset,
   useDeleteRun,
+  useExportAgain,
   useExports,
   useImportReview,
   useRegisterExport,
@@ -345,6 +346,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   const exports = useExports(ai.id);
   const register = useRegisterExport(ai.id);
   const start = useStartTraining(ai.id);
+  const exportAgain = useExportAgain(ai.id);
   const startEval = useStartRun();
   const openEval = useUi((s) => s.openEval);
   const openBoard = useUi((s) => s.openBoard);
@@ -411,6 +413,11 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   {t("myai.runs.resume")}
                 </Button>
               )}
+              {r.status === "finished" && r.adapter && !r.exported && (
+                <Button size="sm" variant="primary" disabled={busy || exportAgain.isPending} title={t("exportAgain.hint")} onClick={() => exportAgain.mutate(r.run)}>
+                  {t("exportAgain.button")}
+                </Button>
+              )}
               {exp &&
                 (exp.registered ? (
                   <Pill tone="ok">{t("myai.registered")}</Pill>
@@ -475,7 +482,9 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
         })}
       </ul>
       <CompareRuns runs={runs.data ?? []} />
-      {(register.error ?? start.error) && <p className="text-rec wrap-anywhere">{errorMessage(t, register.error ?? start.error)}</p>}
+      {(register.error ?? start.error ?? exportAgain.error) && (
+        <p className="text-rec wrap-anywhere">{errorMessage(t, register.error ?? start.error ?? exportAgain.error)}</p>
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" onClick={() => (void runs.refetch(), void exports.refetch())}>
           {t("myai.refreshExports")}

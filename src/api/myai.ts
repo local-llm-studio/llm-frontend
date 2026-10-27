@@ -505,6 +505,15 @@ export function useStartTraining(id: string) {
   });
 }
 
+/** Export (GGUF) and register a finished run again, without training: its export had failed. */
+export function useExportAgain(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (run: string) => api<TrainJob>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/export`, { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
 export function useStopTraining() {
   const qc = useQueryClient();
   return useMutation({

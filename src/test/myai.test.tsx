@@ -272,6 +272,16 @@ describe("Train panel", () => {
     expect(screen.getByText("Steps of training (how the parts fit)")).toBeInTheDocument();
   });
 
+  it("a finished run without an exported model can be exported again", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    // run-000 finished with an adapter but was not exported; run-001 was
+    const again = await screen.findAllByRole("button", { name: "Export again" });
+    expect(again).toHaveLength(1);
+    fireEvent.click(again[0]);
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/runs/run-000/export")?.method).toBe("POST"));
+  });
+
   it("the base model list shows what is already downloaded on this PC", async () => {
     stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

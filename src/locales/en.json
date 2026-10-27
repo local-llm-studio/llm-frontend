@@ -2295,7 +2295,8 @@
     "QUANTIZE_BUSY": "Another smaller copy is being made. Wait until it is done.",
     "QUANTIZE_FAILED": "The smaller copy could not be made. ({{detail}})",
     "QUANTIZE_SAME": "This model is already {{quant}}.",
-    "QUANTIZE_EXISTS": "The file {{file}} already exists in the AI's folder, so it was not written over."
+    "QUANTIZE_EXISTS": "The file {{file}} already exists in the AI's folder, so it was not written over.",
+    "TRAINING_EXPORT_NOT_NEEDED": "{{run}} cannot be exported again: it must be a finished run with a saved adapter and no exported version yet."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3239,5 +3240,9 @@
       "title": "Compare:",
       "text": "open the runs in the Training board (loss and evaluation side by side) and keep the best one."
     }
+  },
+  "exportAgain": {
+    "button": "Export again",
+    "hint": "Training finished but the model file was not made. This makes it again from the saved adapter (no training), frees the graphics card first, then adds the version."
   }
 }

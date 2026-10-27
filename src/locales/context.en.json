@@ -4574,6 +4574,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TRAINING_EXPORT_NOT_NEEDED": {
+    "where": "Error: export again was asked for a run that does not need it",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TRAINING_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -5228,6 +5233,16 @@
     "where": "Evaluate models page (prompt sets, runs, results, ratings)",
     "element": "button",
     "maxLength": 20
+  },
+  "exportAgain.button": {
+    "where": "Training runs list: export a trained run whose export failed",
+    "element": "button",
+    "maxLength": 20
+  },
+  "exportAgain.hint": {
+    "where": "Training runs list: tooltip of the export-again button",
+    "element": "tooltip",
+    "maxLength": 260
   },
   "fileButton.none": {
     "where": "Next to a choose-file button: nothing chosen yet",
