@@ -3258,5 +3258,27 @@
     "prev": "Previous",
     "next": "Next",
     "label": "Pages"
+  },
+  "quickTest": {
+    "button": "Quick test",
+    "running": "Testing…",
+    "hint": "Five questions to this run's model (three it did not train on, two general ones in Lao). Each answer is checked: no answer, the same text again and again, its language. Done by itself after a run is trained.",
+    "pill": "Quick test {{good}}/{{total}}",
+    "pillHint": "Answers in Lao: {{lao}} · repeating: {{repeating}}",
+    "allGood": "Every answer came back, ended by itself and is mostly in Lao. Check what they say, then use it in a chat or run the evaluation set.",
+    "loops_one": "{{count}} answer repeated itself: the model needs more (and more varied) training data, or fewer training steps.",
+    "loops_other": "{{count}} answers repeated themselves: the model needs more (and more varied) training data, or fewer training steps.",
+    "notAllGood": "Some answers are missing or not in Lao: read them before using this version.",
+    "problem": {
+      "error": "No answer (error)",
+      "empty": "Empty answer",
+      "repeating": "Repeating itself"
+    },
+    "lang": {
+      "lo": "Lao",
+      "th": "Thai",
+      "en": "English",
+      "other": "Other"
+    }
   }
 }

@@ -4,6 +4,7 @@ import { errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
   type LossPoint,
+  type QuickTest,
   type MyAI,
   type TrainBody,
   type TrainJob,
@@ -13,6 +14,7 @@ import {
   useDataset,
   useDeleteRun,
   useExportAgain,
+  useQuickTest,
   useExports,
   useImportReview,
   useRegisterExport,
@@ -350,6 +352,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   const register = useRegisterExport(ai.id);
   const start = useStartTraining(ai.id);
   const exportAgain = useExportAgain(ai.id);
+  const quick = useQuickTest(ai.id);
   const startEval = useStartRun();
   const openEval = useUi((s) => s.openEval);
   const openBoard = useUi((s) => s.openBoard);
@@ -367,6 +370,15 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   useEffect(() => {
     if (job?.status === "finished") void refetch();
   }, [job?.status, refetch]);
+  // a run of this AI just finished and was registered: test it once at once (the GPU is free)
+  const tested = useRef<string | null>(null);
+  const { mutate: quickTest } = quick;
+  useEffect(() => {
+    if (job?.status !== "finished" || !job.registered || job.ai_id !== ai.id || tested.current === job.run) return;
+    tested.current = job.run;
+    setOpen((o) => new Set(o).add(job.run));
+    quickTest(job.run);
+  }, [job?.status, job?.registered, job?.ai_id, job?.run, ai.id, quickTest]);
 
   const trained = (ai.versions ?? []).filter((v) => v.deploy_provider && v.deploy_model);
   const compareVersions = () => {
@@ -428,6 +440,11 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                 )}
                 {r.evaluated === true && <Pill tone="ok">{t("myai.risks.evaluated")}</Pill>}
                 {exp?.registered && <Pill tone="ok">{t("myai.registered")}</Pill>}
+                {r.quick_test && (
+                  <Pill tone={r.quick_test.good === r.quick_test.total && r.quick_test.lao * 2 >= r.quick_test.total ? "ok" : "warn"} title={t("quickTest.pillHint", { lao: r.quick_test.lao, repeating: r.quick_test.repeating })}>
+                    {t("quickTest.pill", { good: r.quick_test.good, total: r.quick_test.total })}
+                  </Pill>
+                )}
                 {r.note && !expanded && <span className="min-w-0 max-w-64 truncate text-mute italic" title={r.note}>{r.note}</span>}
                 <span className="flex-1" />
                 {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
@@ -518,11 +535,18 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                         {t("train16.dpoFrom")}
                       </Button>
                     )}
+                    {r.exported && (
+                      <Button size="sm" disabled={busy || quick.isPending} title={t("quickTest.hint")} onClick={() => quick.mutate(r.run)}>
+                        {quick.isPending && quick.variables === r.run ? t("quickTest.running") : t("quickTest.button")}
+                      </Button>
+                    )}
                     <Button size="sm" onClick={() => openBoard([`${ai.id}/${r.run}`])}>
                       {t("board.open")}
                     </Button>
                     <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
                   </div>
+                  {quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
+                  {quick.isError && quick.variables === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, quick.error)}</p>}
                   <RunDetails aiId={ai.id} run={r} />
                   <ForgettingCheck ai={ai} run={r} />
                   <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
@@ -548,6 +572,35 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
         <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
+    </section>
+  );
+}
+
+/** The answers of a quick test, each with what was wrong with it. */
+function QuickTestResult({ result }: { result: QuickTest }) {
+  const { t } = useTranslation();
+  const ok = result.good === result.answers.length && result.lao * 2 >= result.answers.length;
+  return (
+    <section className="grid gap-1 rounded-md border border-line p-2" aria-label={t("quickTest.button")} role="status">
+      <p className={ok ? "text-ok wrap-anywhere" : "text-warn wrap-anywhere"}>
+        {ok ? t("quickTest.allGood") : result.repeating > 0 ? t("quickTest.loops", { count: result.repeating }) : t("quickTest.notAllGood")}
+      </p>
+      <ol className="grid gap-1 text-[12px]">
+        {result.answers.map((a, i) => (
+          <li key={i} className="grid gap-0.5 border-t border-line pt-1">
+            <span className="font-semibold wrap-anywhere">{a.question}</span>
+            <span className="line-clamp-3 text-mute wrap-anywhere">{a.answer || "—"}</span>
+            <span className="flex flex-wrap gap-1">
+              {a.problems.map((p) => (
+                <Pill key={p} tone="warn">
+                  {t(`quickTest.problem.${p}`)}
+                </Pill>
+              ))}
+              {a.language && <Pill>{t(`quickTest.lang.${a.language}`)}</Pill>}
+            </span>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

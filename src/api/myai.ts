@@ -565,6 +565,26 @@ export interface TrainRun {
   near_duplicates?: { checked: boolean; count: number; examples: { test: string; train: string }[] } | null;
   /** Lao spellings put in one form when the data was prepared, and how many spots */
   lao_normalized?: { on: boolean; changes: number } | null;
+  /** the last quick test: answers without a problem, answers that looped, answers in Lao */
+  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
+}
+
+/** Five questions to a trained run's model right after training, each answer checked. */
+export interface QuickTest {
+  run: string;
+  target: { provider: string; model: string };
+  answers: { question: string; answer: string; seconds: number; language: string | null; problems: ("error" | "empty" | "repeating")[]; error: string | null }[];
+  good: number;
+  repeating: number;
+  lao: number;
+}
+
+export function useQuickTest(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (run: string) => api<QuickTest>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/quick-test`, { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: [...KEY, id, "runs"] }),
+  });
 }
 
 /** Experiment log: the user's note on a run. */

@@ -8964,6 +8964,81 @@
     "element": "option",
     "maxLength": 69
   },
+  "quickTest.allGood": {
+    "where": "Quick test result: nothing wrong was found",
+    "element": "status",
+    "maxLength": 240
+  },
+  "quickTest.button": {
+    "where": "Training runs list: ask a trained run's model five questions",
+    "element": "button",
+    "maxLength": 20
+  },
+  "quickTest.hint": {
+    "where": "Training runs list: tooltip of the quick test button",
+    "element": "tooltip",
+    "maxLength": 332
+  },
+  "quickTest.lang.en": {
+    "where": "Quick test: language of an answer",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "quickTest.lang.lo": {
+    "where": "Quick test: language of an answer",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "quickTest.lang.other": {
+    "where": "Quick test: language of an answer",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "quickTest.lang.th": {
+    "where": "Quick test: language of an answer",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "quickTest.loops": {
+    "where": "Quick test result: some answers looped",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "quickTest.notAllGood": {
+    "where": "Quick test result: answers empty or in another language",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "quickTest.pill": {
+    "where": "Training runs list: answers without a problem in the last quick test",
+    "element": "pill",
+    "maxLength": 47
+  },
+  "quickTest.pillHint": {
+    "where": "Training runs list: tooltip of the quick test pill",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "quickTest.problem.empty": {
+    "where": "Quick test: the answer was empty",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "quickTest.problem.error": {
+    "where": "Quick test: the model could not answer",
+    "element": "pill",
+    "maxLength": 28
+  },
+  "quickTest.problem.repeating": {
+    "where": "Quick test: the answer looped",
+    "element": "pill",
+    "maxLength": 26
+  },
+  "quickTest.running": {
+    "where": "Training runs list: the quick test is running",
+    "element": "button",
+    "maxLength": 20
+  },
   "restart.busy": {
     "where": "Other",
     "element": "label",

@@ -318,6 +318,29 @@ describe("Train panel", () => {
     await waitFor(() => expect(screen.getByRole("spinbutton", { name: "Steps" })).toHaveValue(120));
   });
 
+  it("a quick test asks the run's model and shows each answer's problems", async () => {
+    const calls = stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    const answer = (q: string, problems: string[], language: string) => ({ question: q, answer: "ສະບາຍດີ", seconds: 1, language, problems, error: null });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/quick-test")) {
+          calls.push({ url, method: "POST", body: null });
+          return new Response(JSON.stringify({ run: "run-001", target: { provider: "llamacpp", model: "x" }, good: 4, repeating: 1, lao: 5,
+            answers: [answer("q1", ["repeating"], "lo"), ...["q2", "q3", "q4", "q5"].map((q) => answer(q, [], "lo"))] }));
+        }
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Quick test" }));
+    expect(await screen.findByText(/1 answer repeated itself/)).toBeInTheDocument();
+    expect(screen.getByText("Repeating itself")).toBeInTheDocument();
+    expect(calls.some((c) => c.url === "/api/myai/a1/runs/run-001/quick-test")).toBe(true);
+  });
+
   it("a finished run without an exported model can be exported again", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
