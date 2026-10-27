@@ -3158,5 +3158,11 @@
       "time": "Time",
       "vram": "Peak graphics memory"
     }
+  },
+  "earlyStop": {
+    "label": "Stop when the validation loss stops improving",
+    "hint": "After 3 checks in a row without a lower validation loss the run ends, so it does not learn the examples by heart. The best checkpoint is kept. Needs validation data; checks come every 25 steps.",
+    "stopped": "Stopped early",
+    "stoppedHint": "The validation loss stopped improving, so training ended early. The best checkpoint was kept."
   }
 }

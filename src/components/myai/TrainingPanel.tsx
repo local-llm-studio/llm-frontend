@@ -221,6 +221,15 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
           <QuantPicker form={form} onChange={setForm} />
           <GeneralMixPicker ai={ai} form={form} onChange={setForm} />
+          {(form.method ?? "sft") === "sft" && (
+            <label className="flex items-start gap-2">
+              <input type="checkbox" className="mt-0.5" checked={form.early_stop ?? true} onChange={(e) => setForm({ ...form, early_stop: e.target.checked })} />
+              <span className="grid gap-0.5">
+                <span>{t("earlyStop.label")}</span>
+                <span className="text-mute wrap-anywhere">{t("earlyStop.hint")}</span>
+              </span>
+            </label>
+          )}
           <LaoNormalizeSwitch />
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
@@ -293,6 +302,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             </>
           )}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
+          {ours.early_stopped && <p className="text-ok wrap-anywhere">{t("earlyStop.stoppedHint")}</p>}
           {ours.status === "finished" &&
             (ours.warning === "MYAI_DUPLICATE_RUN" ? (
               // the same model file as an earlier run: nothing to register (same base, data, settings and seed)
@@ -378,6 +388,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                 </Pill>
               )}
               {r.evaluated === true && <Pill tone="ok">{t("myai.risks.evaluated")}</Pill>}
+              {r.early_stopped && <Pill title={t("earlyStop.stoppedHint")}>{t("earlyStop.stopped")}</Pill>}
               <span className="flex-1" />
               {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
                 <Button

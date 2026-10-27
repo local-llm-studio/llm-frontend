@@ -346,6 +346,8 @@ export interface TrainJob {
   error: { code: string; params: Record<string, unknown> } | null;
   log: string[];
   history?: LossPoint[];
+  /** the validation loss stopped improving and the run ended early */
+  early_stopped?: boolean;
 }
 
 export interface TrainingStatus {
@@ -386,6 +388,8 @@ export interface TrainBody {
   quant?: "q4_k_m" | "q5_k_m" | "q8_0" | "f16";
   /** Share of general "replay" answers added to the train split (SFT only) */
   general_mix?: 0 | 0.1 | 0.2;
+  /** stop when the validation loss stops improving (3 evaluations in a row); on unless false */
+  early_stop?: boolean;
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
@@ -466,6 +470,8 @@ export interface TrainRun {
   memorized?: boolean;
   /** its trained version was in a finished run of the AI's evaluation set (null: not registered) */
   evaluated?: boolean | null;
+  /** the validation loss stopped improving and the run ended before its planned end */
+  early_stopped?: boolean;
   /** The checkpoint the adapter came from (lowest validation loss) */
   best?: { step: number; eval_loss: number | null } | null;
   method?: "sft" | "dpo";

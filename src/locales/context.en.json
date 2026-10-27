@@ -2844,6 +2844,26 @@
     "element": "menuitem",
     "maxLength": 20
   },
+  "earlyStop.hint": {
+    "where": "My AI › Train: what early stopping does",
+    "element": "hint",
+    "maxLength": 309
+  },
+  "earlyStop.label": {
+    "where": "My AI › Train: early stopping checkbox",
+    "element": "checkbox",
+    "maxLength": 80
+  },
+  "earlyStop.stopped": {
+    "where": "My AI › training run: the run ended early by early stopping",
+    "element": "badge",
+    "maxLength": 21
+  },
+  "earlyStop.stoppedHint": {
+    "where": "My AI › training: why the run ended early",
+    "element": "status",
+    "maxLength": 149
+  },
   "errors.ADAPTER_MISSING": {
     "where": "Error banners and messages",
     "element": "error",
