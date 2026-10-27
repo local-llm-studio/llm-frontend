@@ -1494,6 +1494,21 @@
     "element": "button",
     "maxLength": 24
   },
+  "board.evalHint": {
+    "where": "Training board: tooltip of the evaluation cell",
+    "element": "tooltip",
+    "maxLength": 170
+  },
+  "board.evalNone": {
+    "where": "Training board: tooltip when a run has no evaluation",
+    "element": "tooltip",
+    "maxLength": 240
+  },
+  "board.evalValue": {
+    "where": "Training board: a run's evaluation in one cell (manual good ratings, automatic checks passed)",
+    "element": "label",
+    "maxLength": 71
+  },
   "board.live": {
     "where": "Training board: a chosen run is being trained (updates live)",
     "element": "status",
@@ -1591,6 +1606,11 @@
   },
   "board.table.epochs": {
     "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.eval": {
+    "where": "Training board table column: the run's newest evaluation",
     "element": "column",
     "maxLength": 20
   },

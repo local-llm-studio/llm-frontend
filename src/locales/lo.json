@@ -3126,8 +3126,12 @@
       "trainLoss": "Train loss",
       "evalLoss": "Eval loss",
       "time": "ເວລາ",
-      "vram": "ໜ່ວຍຄວາມຈຳກາດຈໍສູງສຸດ"
-    }
+      "vram": "ໜ່ວຍຄວາມຈຳກາດຈໍສູງສຸດ",
+      "eval": "ຜົນປະເມີນ"
+    },
+    "evalValue": "ດີ {{good}}/{{answers}} · ກວດຜ່ານ {{auto}}%",
+    "evalHint": "ການປະເມີນລ່າສຸດຂອງໂມເດວນີ້: ດີ {{good}}, ພໍໃຊ້ {{ok}}, ບໍ່ດີ {{bad}} ຈາກ {{answers}} ຄຳຕອບ.",
+    "evalNone": "ຍັງບໍ່ໄດ້ປະເມີນ: ແລ່ນຊຸດປະເມີນຂອງ AI ດ້ວຍໂມເດວນີ້ (ປະເມີນ)."
   },
   "earlyStop": {
     "label": "ຢຸດເມື່ອ validation loss ບໍ່ດີຂຶ້ນອີກ",

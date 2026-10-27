@@ -6,6 +6,8 @@ import type { LossPoint, TrainRun } from "./myai";
 export interface BoardRun extends TrainRun {
   ai_id: string;
   ai_name: string;
+  /** the newest finished run of the AI's evaluation set that answered with this run's model */
+  eval?: { answers: number; good: number; ok: number; bad: number; auto: number | null; at: string | null } | null;
 }
 
 /** The key of a run on the board (runs are named per AI). */

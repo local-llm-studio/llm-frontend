@@ -3156,8 +3156,12 @@
       "trainLoss": "Train loss",
       "evalLoss": "Eval loss",
       "time": "Time",
-      "vram": "Peak graphics memory"
-    }
+      "vram": "Peak graphics memory",
+      "eval": "Evaluation"
+    },
+    "evalValue": "{{good}}/{{answers}} good · checks {{auto}}%",
+    "evalHint": "Newest evaluation set run with this model: {{good}} good, {{ok}} fair, {{bad}} bad of {{answers}} answers.",
+    "evalNone": "Not evaluated yet: run the AI's evaluation set with this model (Evaluate)."
   },
   "earlyStop": {
     "label": "Stop when the validation loss stops improving",

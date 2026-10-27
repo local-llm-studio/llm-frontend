@@ -169,10 +169,10 @@ function RunTable({ rows }: { rows: { key: string; run: BoardRun; color: string;
   const num = (v: unknown, digits = 3) => (typeof v === "number" ? formatNumber(v, i18n.language, digits) : "–");
   return (
     <div className="overflow-x-auto rounded-lg border border-line bg-panel">
-      <table className="w-full min-w-[760px] text-left text-[12.5px]">
+      <table className="w-full min-w-[860px] text-left text-[12.5px]">
         <thead className="text-mute">
           <tr>
-            {["run", "status", "base", "method", "epochs", "length", "lora", "trainLoss", "evalLoss", "time", "vram"].map((c) => (
+            {["run", "status", "base", "method", "epochs", "length", "lora", "trainLoss", "evalLoss", "eval", "time", "vram"].map((c) => (
               <th key={c} className="px-2.5 py-1.5 font-normal">
                 {t(`board.table.${c}`)}
               </th>
@@ -198,6 +198,15 @@ function RunTable({ rows }: { rows: { key: string; run: BoardRun; color: string;
               <td className="px-2.5 py-1.5 tabular-nums">{num(r.config?.lora_r, 0)}</td>
               <td className="px-2.5 py-1.5 tabular-nums">{num(r.metrics.train_loss)}</td>
               <td className="px-2.5 py-1.5 tabular-nums">{num(r.metrics.eval_loss)}</td>
+              <td className="px-2.5 py-1.5" title={r.eval ? t("board.evalHint", { good: r.eval.good, ok: r.eval.ok, bad: r.eval.bad, answers: r.eval.answers }) : t("board.evalNone")}>
+                {r.eval
+                  ? t("board.evalValue", {
+                      good: r.eval.good,
+                      answers: r.eval.answers,
+                      auto: r.eval.auto != null ? formatNumber(r.eval.auto * 100, i18n.language, 0) : "–",
+                    })
+                  : "–"}
+              </td>
               <td className="px-2.5 py-1.5 tabular-nums">{r.measured?.seconds != null ? formatDuration(r.measured.seconds) : "–"}</td>
               <td className="px-2.5 py-1.5 tabular-nums">{r.measured?.vram_peak_bytes != null ? `${num(r.measured.vram_peak_bytes / 1024 ** 3, 2)} GB` : "–"}</td>
             </tr>
