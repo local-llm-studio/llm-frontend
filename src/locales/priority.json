@@ -949,6 +949,7 @@
   "errors.UPDATE_NOT_READY": "P1",
   "errors.UPDATE_OPEN_FAILED": "P1",
   "errors.UPDATES_DISABLED": "P1",
+  "errors.UPDATE_TRAINING_RUNNING": "P1",
   "errors.URL_NOT_ALLOWED": "P1",
   "errors.VIDEO_FAILED": "P1",
   "errors.VIDEO_INTERRUPTED": "P1",

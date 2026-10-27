@@ -4749,6 +4749,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.UPDATE_TRAINING_RUNNING": {
+    "where": "Error: installing an update was refused while a model trains",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.URL_NOT_ALLOWED": {
     "where": "Error banners and messages",
     "element": "error",

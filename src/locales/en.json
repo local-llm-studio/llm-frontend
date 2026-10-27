@@ -2295,7 +2295,8 @@
     "QUANTIZE_FAILED": "The smaller copy could not be made. ({{detail}})",
     "QUANTIZE_SAME": "This model is already {{quant}}.",
     "QUANTIZE_EXISTS": "The file {{file}} already exists in the AI's folder, so it was not written over.",
-    "TRAINING_EXPORT_NOT_NEEDED": "{{run}} cannot be exported again: it must be a finished run with a saved adapter and no exported version yet."
+    "TRAINING_EXPORT_NOT_NEEDED": "{{run}} cannot be exported again: it must be a finished run with a saved adapter and no exported version yet.",
+    "UPDATE_TRAINING_RUNNING": "A model is training. Installing the update closes the app and stops the training: install it after the run ends (or stop the run first)."
   },
   "folders": {
     "nameLabel": "Project name",
