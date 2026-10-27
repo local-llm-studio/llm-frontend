@@ -17,6 +17,7 @@ import {
   useSaveRunNote,
 } from "@/api/myai";
 import { useRunAction } from "@/api/evals";
+import { type TargetProvider, useTargetModels, useTargetProviders } from "@/api/llama";
 import { useSettings, useUpdateSettings } from "@/api/settings";
 import type { ProviderName } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -360,9 +361,11 @@ export function ForgettingCheck({ ai, run }: { ai: MyAI; run: TrainRun }) {
   const { t } = useTranslation();
   const trained = (ai.versions ?? []).filter((v) => v.deploy_provider && v.deploy_model);
   const others = trained.filter((v) => !v.deploy_model?.includes(run.run));
-  const [provider, setProvider] = useState<ProviderName>((others.at(-1)?.deploy_provider as ProviderName) ?? "lmstudio");
+  const [provider, setProvider] = useState<TargetProvider>((others.at(-1)?.deploy_provider as ProviderName) ?? "lmstudio");
   const [model, setModel] = useState(others.at(-1)?.deploy_model ?? "");
-  const listed = useModels(provider).data;
+  // the engine in the app too, once it is downloaded and a trained file exists
+  const providers = useTargetProviders();
+  const listed = useTargetModels(provider).data;
   const models = Array.isArray(listed) ? listed : []; // (a provider that is not running answers with an error)
   const start = useForgettingCheck(ai.id);
   const [evalRunId, setEvalRunId] = useState<string | null>(null);
@@ -375,9 +378,12 @@ export function ForgettingCheck({ ai, run }: { ai: MyAI; run: TrainRun }) {
         <span className="text-mute wrap-anywhere">{t("train15.forget.intro")}</span>
         <div className="flex flex-wrap items-center gap-2">
           {t("train15.forget.compareWith")}
-          <Select value={provider} onChange={(e) => (setProvider(e.target.value as ProviderName), setModel(""))}>
-            <option value="lmstudio">LM Studio</option>
-            <option value="ollama">Ollama</option>
+          <Select value={provider} onChange={(e) => (setProvider(e.target.value as TargetProvider), setModel(""))}>
+            {(providers.includes(provider) ? providers : [provider, ...providers]).map((p) => (
+              <option key={p} value={p}>
+                {t(`providers.${p}`)}
+              </option>
+            ))}
           </Select>
           <Select className="max-w-64" value={model} onChange={(e) => setModel(e.target.value)} aria-label={t("train15.forget.model")}>
             <option value="">{t("train15.forget.pick")}</option>
