@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useModels, useProviders } from "@/api/chats";
+import { type TargetProvider, useTargetModels, useTargetProviders } from "@/api/llama";
 import { errorMessage, errorText } from "@/api/client";
 import { useUi } from "@/stores/ui";
 import {
@@ -24,7 +24,6 @@ import {
   useStartRun,
 } from "@/api/evals";
 import { saveFile } from "@/api/io";
-import type { ProviderName } from "@/api/types";
 import { BlindRating, BlindSession } from "@/components/evals/BlindRating";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
@@ -240,9 +239,9 @@ function SetForm({
   );
 }
 
-function ModelChecklist({ provider, picked, onToggle }: { provider: ProviderName; picked: Target[]; onToggle: (t: Target) => void }) {
+function ModelChecklist({ provider, picked, onToggle }: { provider: TargetProvider; picked: Target[]; onToggle: (t: Target) => void }) {
   const { t } = useTranslation();
-  const models = useModels(provider);
+  const models = useTargetModels(provider);
   return (
     <fieldset className="grid gap-1">
       <legend className="font-semibold">{t(`providers.${provider}`)}</legend>
@@ -263,7 +262,7 @@ function ModelChecklist({ provider, picked, onToggle }: { provider: ProviderName
 
 function RunPanel({ setId, onStarted }: { setId: string; onStarted: (id: string) => void }) {
   const { t } = useTranslation();
-  const providers = useProviders();
+  const providers = useTargetProviders();
   const start = useStartRun();
   const [picked, setPicked] = useState<Target[]>([]);
   const [judge, setJudge] = useState("");
@@ -276,8 +275,8 @@ function RunPanel({ setId, onStarted }: { setId: string; onStarted: (id: string)
     <Card className="grid gap-3 text-[12.5px]">
       <CardTitle>{t("evals.run")}</CardTitle>
       <div className="flex flex-wrap gap-6">
-        {(providers.data ?? []).map((p) => (
-          <ModelChecklist key={p.name} provider={p.name} picked={picked} onToggle={toggle} />
+        {providers.map((p) => (
+          <ModelChecklist key={p} provider={p} picked={picked} onToggle={toggle} />
         ))}
       </div>
       <p className="text-mute">{t("evals.oneAtATime")}</p>

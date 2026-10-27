@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import type { FilePayload } from "./io";
-import type { ProviderName } from "./types";
+import type { TargetProvider } from "./llama";
 
 export type CheckType = "contains" | "regex" | "exact";
 export interface Check {
@@ -35,7 +35,7 @@ export interface EvalSet extends EvalSetSummary {
 }
 
 export interface Target {
-  provider: ProviderName;
+  provider: TargetProvider;
   model: string;
 }
 

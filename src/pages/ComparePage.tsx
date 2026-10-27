@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useBranch, useModels, useProviders } from "@/api/chats";
+import { type TargetProvider, useTargetModels, useTargetProviders } from "@/api/llama";
 import { api, errorMessage, errorText } from "@/api/client";
 import {
   type CompareRun,
@@ -29,7 +30,7 @@ import { useUi } from "@/stores/ui";
 const MAX_TARGETS = 3;
 
 /** Total size of the chosen models, when every size is known. */
-export function totalSize(targets: CompareTarget[], models: Partial<Record<ProviderName, ModelInfo[]>>): number | null {
+export function totalSize(targets: CompareTarget[], models: Partial<Record<TargetProvider, ModelInfo[]>>): number | null {
   let sum = 0;
   for (const t of targets) {
     const size = models[t.provider]?.find((m) => m.name === t.model)?.size_bytes;
@@ -64,8 +65,9 @@ export function ComparePage() {
 
   const ollama = useModels("ollama").data;
   const lmstudio = useModels("lmstudio").data;
+  const llamacpp = useTargetModels("llamacpp").data;
   const gpu = useSystem().data?.gpu;
-  const size = totalSize(targets, { ollama, lmstudio });
+  const size = totalSize(targets, { ollama, lmstudio, llamacpp });
   const vramTotal = gpu?.status === "ok" ? gpu.vram_total_bytes : null;
 
   const setAnswer = (i: number, m: Message | null) => setAnswers((prev) => prev.map((a, j) => (j === i ? m : a)));
@@ -235,19 +237,19 @@ function TargetPicker({
   onRemove?: () => void;
 }) {
   const { t } = useTranslation();
-  const providers = useProviders();
-  const models = useModels(target.provider);
+  const providers = useTargetProviders();
+  const models = useTargetModels(target.provider);
   const label = t("compare.model", { n: index + 1 });
   return (
     <span className="flex items-center gap-1" role="group" aria-label={label}>
       <Select
         aria-label={`${label}: ${t("panel.provider")}`}
         value={target.provider}
-        onChange={(e) => onChange({ provider: e.target.value as ProviderName, model: "" })}
+        onChange={(e) => onChange({ provider: e.target.value as TargetProvider, model: "" })}
       >
-        {(providers.data ?? []).map((p) => (
-          <option key={p.name} value={p.name}>
-            {t(`providers.${p.name}`)}
+        {providers.map((p) => (
+          <option key={p} value={p}>
+            {t(`providers.${p}`)}
           </option>
         ))}
       </Select>

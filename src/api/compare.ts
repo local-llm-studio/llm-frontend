@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./client";
-import type { Message, ProviderName } from "./types";
+import type { TargetProvider } from "./llama";
+import type { Message } from "./types";
 
 export interface CompareTarget {
-  provider: ProviderName;
+  provider: TargetProvider;
   model: string;
 }
 
