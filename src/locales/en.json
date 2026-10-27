@@ -3245,7 +3245,12 @@
     "hint": "Training finished but the model file was not made. This makes it again from the saved adapter (no training), frees the graphics card first, then adds the version."
   },
   "runsList": {
-    "details": "{{run}}: show or hide details"
+    "details": "{{run}}: show or hide details",
+    "training": "Training now",
+    "cutOff": "Cut off before it started",
+    "cutOffHint": "Not a single step was trained, so there is nothing to resume: the app was closed or restarted (or the job ended) while the model was still loading. Delete it, or start again with the same settings.",
+    "again": "Start again with these settings",
+    "againHint": "Fills the training form with this run's settings. Check them, then start: it becomes a new run."
   },
   "pager": {
     "range": "{{from}}–{{to}} of {{count}}",

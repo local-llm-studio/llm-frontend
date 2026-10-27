@@ -390,6 +390,9 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
           const exp = exports.data?.find((x) => x.run === r.run);
           const expanded = open.has(r.run);
           const trained = r.status === "finished" && r.adapter && r.base_model;
+          const training = busy && job?.ai_id === ai.id && job?.run === r.run;
+          // no step trained and no job on it: the app closed (or the job ended) before training began
+          const cutOff = r.status === "empty" && !training;
           return (
             <li key={r.run} className="grid gap-1.5 rounded-md border border-line px-2 py-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -405,7 +408,15 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   </span>
                   {r.run}
                 </button>
-                <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
+                {training ? (
+                  <Pill tone="ok">{t("runsList.training")}</Pill>
+                ) : cutOff ? (
+                  <Pill tone="warn" title={t("runsList.cutOffHint")}>
+                    {t("runsList.cutOff")}
+                  </Pill>
+                ) : (
+                  <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
+                )}
                 {r.base_model && <span className="max-w-56 truncate text-mute" title={r.base_model}>{r.base_model.split("/").pop()}</span>}
                 {r.method === "dpo" && !expanded && <Pill>{t("train15.dpoPill")}</Pill>}
                 {r.from_run && <Pill className="whitespace-normal wrap-anywhere">{t("myai.fromRun.pill", { run: r.from_run })}</Pill>}
@@ -426,6 +437,11 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                     onClick={() => start.mutate({ base_model: r.base_model ?? trainBaseOf(ai), max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
                   >
                     {t("myai.runs.resume")}
+                  </Button>
+                )}
+                {cutOff && r.config?.base_model && (
+                  <Button size="sm" disabled={busy} title={t("runsList.againHint")} onClick={() => onPreset(sameSettings(r))}>
+                    {t("runsList.again")}
                   </Button>
                 )}
                 {r.status === "finished" && r.adapter && !r.exported && (
@@ -534,6 +550,26 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>
   );
+}
+
+/** The training form filled with a run's settings (to start it again as a new run). */
+function sameSettings(r: TrainRun): Partial<TrainBody> {
+  const c = r.config ?? {};
+  const num = (k: string) => (typeof c[k] === "number" ? (c[k] as number) : undefined);
+  const body: Partial<TrainBody> = {
+    base_model: String(c.base_model),
+    method: c.method === "dpo" ? "dpo" : "sft",
+    from_run: typeof c.from_run === "string" ? c.from_run : null,
+    max_steps: num("max_steps"),
+    epochs: num("epochs"),
+    max_seq_length: num("max_seq_length"),
+    lora_r: num("lora_r"),
+    learning_rate: num("learning_rate"),
+    beta: num("beta"),
+    quant: (c.quant as TrainBody["quant"]) ?? undefined,
+    general_mix: (num("general_mix") as TrainBody["general_mix"]) ?? undefined,
+  };
+  return Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) as Partial<TrainBody>;
 }
 
 /** Delete a run (its GGUF, checkpoints and trained version), after showing what goes. */

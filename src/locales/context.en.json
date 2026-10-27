@@ -9269,10 +9269,35 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "runsList.again": {
+    "where": "Training runs list: fill the training form with a cut-off run's settings",
+    "element": "button",
+    "maxLength": 50
+  },
+  "runsList.againHint": {
+    "where": "Training runs list: tooltip of start-again",
+    "element": "tooltip",
+    "maxLength": 152
+  },
+  "runsList.cutOff": {
+    "where": "Training runs list: a run with no trained step and no job (the app closed first)",
+    "element": "pill",
+    "maxLength": 40
+  },
+  "runsList.cutOffHint": {
+    "where": "Training runs list: tooltip of the cut-off pill",
+    "element": "tooltip",
+    "maxLength": 316
+  },
   "runsList.details": {
     "where": "Training runs list: accessible name of the button that opens a run's details",
     "element": "button",
     "maxLength": 47
+  },
+  "runsList.training": {
+    "where": "Training runs list: the run the current job is training",
+    "element": "pill",
+    "maxLength": 20
   },
   "schedules.add": {
     "where": "Settings > Scheduled: button that starts a new schedule",

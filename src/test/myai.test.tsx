@@ -299,6 +299,25 @@ describe("Train panel", () => {
     expect(names()).toEqual(["run-002", "run-001"]);
   });
 
+  it("a run cut off before its first step says so and starts again with its settings", async () => {
+    stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/runs"))
+          return new Response(JSON.stringify([{ run: "run-005", status: "empty", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 0,
+            measured: null, metrics: {}, exported: false, adapter: false, error: null,
+            config: { base_model: "unsloth/Qwen2.5-0.5B-Instruct", method: "sft", max_steps: 120, epochs: 1, lora_r: 16, quant: "q5_k_m" } }]));
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText("Cut off before it started")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Start again with these settings" }));
+    await waitFor(() => expect(screen.getByRole("spinbutton", { name: "Steps" })).toHaveValue(120));
+  });
+
   it("a finished run without an exported model can be exported again", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
