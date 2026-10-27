@@ -108,7 +108,9 @@ export function MultiChart({
   const tipX = near.length ? near[0].p.x : null;
 
   const chart = (
-    <figure className="grid gap-1.5 rounded-lg border border-line bg-panel p-2.5" aria-label={title}>
+    // minmax(0,1fr) and overflow-hidden: the chart follows the card's width and never widens it
+    // (else a chart drawn wider once, e.g. before a scroll bar appeared, would keep the card wide)
+    <figure className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5 rounded-lg border border-line bg-panel p-2.5" aria-label={title}>
       <figcaption className="flex items-center gap-2">
         <span className="flex-1 font-semibold wrap-anywhere">{title}</span>
         <button
@@ -124,7 +126,7 @@ export function MultiChart({
       {shown.length === 0 ? (
         <p className="text-mute wrap-anywhere">{t("board.noData")}</p>
       ) : (
-        <div ref={ref} className="relative">
+        <div ref={ref} className="relative min-w-0 overflow-hidden">
           <svg width={width} height={h} role="img" aria-label={title} className="block touch-none" onPointerMove={onMove} onPointerLeave={() => setHoverX(null)}>
             {ticks.map((v) => (
               <g key={v}>
