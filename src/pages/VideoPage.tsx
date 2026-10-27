@@ -12,11 +12,13 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Select, Textarea } from "@/components/ui/input";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { CancelDownload } from "@/components/ui/CancelDownload";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 export function VideoPage() {
   const { t, i18n } = useTranslation();
   const setup = useVideoSetup().data;
   const videos = useVideos().data ?? [];
+  const page = usePage(videos);
   const actions = useVideoActions();
   const [prompt, setPrompt] = useState("");
   const [shape, setShape] = useState<VideoRequest["shape"]>("landscape");
@@ -158,10 +160,11 @@ export function VideoPage() {
       )}
 
       <ul aria-label={t("video.list")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {videos.map((v) => (
+        {page.items.map((v) => (
           <VideoItem key={v.id} v={v} onStop={() => actions.stop.mutate(v.id)} onDelete={() => actions.remove.mutate(v.id)} when={formatDateTime(v.created_at, i18n.language)} />
         ))}
       </ul>
+      <Pager {...page.pager} />
     </div>
   );
 }

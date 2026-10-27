@@ -34,7 +34,7 @@ function stub(pages: (url: URL) => DatasetPage) {
 }
 
 const page = (over: Partial<DatasetPage>): DatasetPage => ({
-  file: "train", total: 60, matches: 60, offset: 0, limit: 25, problems: {}, rows: [], ...over,
+  file: "train", total: 60, matches: 60, offset: 0, limit: 10, problems: {}, rows: [], ...over,
 });
 
 function renderWith(ui: React.ReactElement) {
@@ -60,12 +60,12 @@ describe("Data viewer", () => {
     open();
     expect(await screen.findByText("60 of 60 rows")).toBeInTheDocument();
     expect(screen.getByRole("combobox")).toHaveValue("train");
-    expect(screen.getByText("1–25 of 60")).toBeInTheDocument();
+    expect(screen.getByText("1–10 of 60")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await screen.findByText("26–50 of 60");
-    expect(urls.at(-1)?.searchParams.get("offset")).toBe("25");
-    const details = screen.getByRole("button", { name: "Show the whole conversation of line 26" });
+    await screen.findByText("11–20 of 60");
+    expect(urls.at(-1)?.searchParams.get("offset")).toBe("10");
+    const details = screen.getByRole("button", { name: "Show the whole conversation of line 11" });
     fireEvent.click(details);
     expect(details).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("qwen3:4b")).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe("Data viewer", () => {
     open();
     await screen.findByText("60 of 60 rows");
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await screen.findByText("26–50 of 60");
+    await screen.findByText("11–20 of 60");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "collected.jsonl" } });
     await waitFor(() => expect(urls.at(-1)?.pathname).toBe("/api/myai/a1/dataset/view/collected.jsonl"));
     expect(urls.at(-1)?.searchParams.get("offset")).toBe("0");

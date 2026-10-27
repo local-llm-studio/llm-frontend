@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const STATUSES: ToolCallStatus[] = ["pending", "approved", "denied", "expired", "running", "done", "failed", "cancelled"];
 const TIERS: Tier[] = ["T0", "T1", "T2", "T3"];
@@ -25,6 +26,7 @@ export function ActivityPage() {
   const clear = useClearCalls();
   const set = (k: keyof CallFilters, v: string) => setFilters((f) => ({ ...f, [k]: v }));
   const items = calls.data?.items ?? [];
+  const page = usePage(items, JSON.stringify(filters));
 
   return (
     <div className="grid gap-3">
@@ -113,7 +115,7 @@ export function ActivityPage() {
             <p className="text-[12.5px] text-mute">{t("activity.showing", { shown: items.length, total: calls.data.total })}</p>
           )}
           <ul className="grid gap-2">
-            {items.map((c) => (
+            {page.items.map((c) => (
               <li key={c.id}>
                 <ToolCallCard
                   call={c}
@@ -127,6 +129,7 @@ export function ActivityPage() {
               </li>
             ))}
           </ul>
+          <Pager {...page.pager} />
     </div>
   );
 }

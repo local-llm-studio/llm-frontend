@@ -15,6 +15,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
 import { useStream } from "@/stores/stream";
 import { useUi } from "@/stores/ui";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const TONE: Record<AgentTaskInfo["status"], "ok" | "warn" | "default"> = {
   running: "warn",
@@ -31,6 +32,7 @@ export function TasksPage() {
   const tasks = useTasks();
   const [selected, setSelected] = useState<string | null>(null);
   const current = selected ?? tasks.data?.[0]?.id ?? null;
+  const page = usePage(tasks.data);
 
   if (agent && !agent.settings.enabled)
     return (
@@ -53,7 +55,7 @@ export function TasksPage() {
           <CardTitle>{t("tasks.list")}</CardTitle>
           {tasks.data?.length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.none")}</p>}
           <ul className="grid gap-1">
-            {(tasks.data ?? []).map((task) => (
+            {page.items.map((task) => (
               <li key={task.id}>
                 <button
                   type="button"
@@ -70,6 +72,7 @@ export function TasksPage() {
               </li>
             ))}
           </ul>
+          <Pager {...page.pager} />
         </Card>
       </div>
       {current ? <TaskDetail id={current} /> : null}

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** Usage per model and per day, from the replies already saved. Nothing extra is recorded. */
 export function StatsPage() {
@@ -20,6 +21,7 @@ export function StatsPage() {
   const n = (v: number | null, digits = 1) => (v == null ? "—" : formatNumber(v, i18n.language, digits));
   const seconds = (ms: number | null) => (ms == null ? "—" : t("message.seconds", { value: n(ms / 1000) }));
   const maxDay = Math.max(1, ...(data?.days.map((d) => d.replies) ?? []));
+  const page = usePage(data?.days, range);
 
   const cells = (r: StatsRow) => (
     <>
@@ -124,7 +126,7 @@ export function StatsPage() {
               <Card>
                 <CardTitle>{t("stats.perDay")}</CardTitle>
                 <ul className="grid gap-1 text-[12.5px]" aria-label={t("stats.perDay")}>
-                  {data.days.map((d) => (
+                  {page.items.map((d) => (
                     <li key={d.day} className="grid grid-cols-[96px_1fr_auto] items-center gap-2">
                       <span className="text-mute">{d.day}</span>
                       <span className="h-3 rounded-sm bg-acc" style={{ width: `${(d.replies / maxDay) * 100}%` }} aria-hidden />
@@ -134,6 +136,7 @@ export function StatsPage() {
                     </li>
                   ))}
                 </ul>
+                <Pager {...page.pager} />
               </Card>
             </>
           )}

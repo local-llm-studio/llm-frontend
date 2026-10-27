@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Input, Textarea } from "@/components/ui/input";
 import { IgnoredFiles, ImportButton, SearchBox, type View, ViewSwitch, matches } from "./shared";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 type Draft = { id?: string; name: string; description: string; body: string };
 
@@ -78,6 +79,7 @@ function YourSkills({ query, onEdit, onDiscover }: { query: string; onEdit: (d: 
   const { toggle, remove } = useSkillActions();
   const list = (skills.data ?? []).filter((s) => matches(`${s.name} ${s.description}`, query));
   const failed = toggle.error ?? remove.error;
+  const page = usePage(list, query);
 
   if (skills.isSuccess && !skills.data.length) {
     return (
@@ -98,7 +100,7 @@ function YourSkills({ query, onEdit, onDiscover }: { query: string; onEdit: (d: 
       )}
       {skills.isSuccess && !list.length && <p className="text-[12.5px] text-mute">{t("skills.noMatch")}</p>}
       <ul className="grid gap-2">
-        {list.map((s: Skill) => (
+        {page.items.map((s: Skill) => (
           <li key={s.id} className="flex flex-wrap items-start gap-3 rounded-lg border border-line bg-panel p-3">
             <input
               type="checkbox"
@@ -132,6 +134,7 @@ function YourSkills({ query, onEdit, onDiscover }: { query: string; onEdit: (d: 
           </li>
         ))}
       </ul>
+      <Pager {...page.pager} />
     </>
   );
 }

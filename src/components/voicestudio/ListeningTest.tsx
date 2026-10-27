@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatDateTime } from "@/lib/format";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const DIMS = ["intelligibility", "naturalness", "similarity", "pronunciation"] as const;
 const DEFAULT_COUNT = 8;
@@ -36,6 +37,7 @@ export function ListeningTest({ voice }: { voice: Voice }) {
   const [count, setCount] = useState(DEFAULT_COUNT);
   const [openId, setOpenId] = useState<string | null>(null);
   const open = evals.find((e) => e.id === openId) ?? null;
+  const page = usePage(evals);
 
   return (
     <Card className="grid gap-2">
@@ -80,7 +82,7 @@ export function ListeningTest({ voice }: { voice: Voice }) {
       {create.isPending && <p className="text-mute wrap-anywhere">{t("voices.eval.makingHint")}</p>}
       {create.error && <p className="text-rec wrap-anywhere">{errorMessage(t, create.error)}</p>}
       <ul className="grid gap-1">
-        {evals.map((e) => (
+        {page.items.map((e) => (
           <li key={e.id} className="flex flex-wrap items-center gap-2">
             <Pill tone={e.status === "approved" ? "ok" : e.status === "rejected" ? "warn" : "default"}>{t(`voices.eval.status.${e.status}`)}</Pill>
             <EvalLabel e={e} />
@@ -90,6 +92,7 @@ export function ListeningTest({ voice }: { voice: Voice }) {
           </li>
         ))}
       </ul>
+      <Pager {...page.pager} />
       {open && <Session voice={voice} ev={open} />}
     </Card>
   );

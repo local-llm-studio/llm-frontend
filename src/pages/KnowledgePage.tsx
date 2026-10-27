@@ -25,6 +25,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const TOP_K = [2, 4, 6, 8] as const;
 
@@ -158,6 +159,7 @@ function DocumentsCard({ status }: { status: KnowledgeStatus }) {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const ready = !!status.embed_model;
+  const page = usePage(docs.data);
 
   const upload = async (files: FileList | File[] | null) => {
     if (!files?.length) return;
@@ -227,11 +229,12 @@ function DocumentsCard({ status }: { status: KnowledgeStatus }) {
               </tr>
             </thead>
             <tbody>
-              {docs.data.map((d) => (
+              {page.items.map((d) => (
                 <DocRow key={d.id} doc={d} canIndex={ready} />
               ))}
             </tbody>
           </table>
+          <Pager {...page.pager} />
         </div>
       )}
     </Card>

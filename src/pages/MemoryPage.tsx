@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** Long-term memory: facts the user approved. Enabled ones go into chats that use memory. */
 export function MemoryPage() {
@@ -15,6 +16,7 @@ export function MemoryPage() {
   const [query, setQuery] = useState("");
   const q = useDebounced(query.trim(), 250);
   const memories = useMemories(q);
+  const page = usePage(memories.data, q);
   const settings = useSettings().data?.values;
   const updateSettings = useUpdateSettings();
 
@@ -52,10 +54,11 @@ export function MemoryPage() {
           {memories.isError && <p className="text-rec">{errorMessage(t, memories.error)}</p>}
           {memories.isSuccess && memories.data.length === 0 && <p className="text-mute">{t("memory.empty")}</p>}
           <ul className="grid gap-2">
-            {memories.data?.map((m) => (
+            {page.items.map((m) => (
               <MemoryRow key={m.id} fact={m} />
             ))}
           </ul>
+          <Pager {...page.pager} />
         </div>
       </div>
     </section>

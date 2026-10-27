@@ -8,6 +8,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { charDiff } from "@/lib/charDiff";
 import { formatNumber } from "@/lib/format";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 type Filter = "all" | VoiceTake["review_status"];
 /** Silence kept around the speech when trimming (ms); a heuristic. */
@@ -19,6 +20,7 @@ export function TakeList({ voice, onRepeat }: { voice: Voice; onRepeat: (text: s
   const takes = useVoiceTakes(voice.id);
   const [filter, setFilter] = useState<Filter>("all");
   const items = (takes.data?.items ?? []).filter((x) => filter === "all" || x.review_status === filter).slice().reverse();
+  const page = usePage(items, filter);
   return (
     <Card className="grid gap-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -35,10 +37,11 @@ export function TakeList({ voice, onRepeat }: { voice: Voice; onRepeat: (text: s
       {takes.error && <p className="text-rec wrap-anywhere">{errorMessage(t, takes.error)}</p>}
       {takes.data && items.length === 0 && <p className="text-mute">{t("voices.takes.none")}</p>}
       <ul className="grid gap-2">
-        {items.map((take) => (
+        {page.items.map((take) => (
           <TakeItem key={take.id} voice={voice} take={take} onRepeat={onRepeat} />
         ))}
       </ul>
+      <Pager {...page.pager} />
     </Card>
   );
 }

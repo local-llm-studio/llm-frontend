@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
 import { type DatasetFileInfo, type DatasetRow, type MyAI, VIEW_PAGE, useDatasetFiles, useDatasetRows } from "@/api/myai";
 import { Button } from "@/components/ui/button";
+import { Pager } from "@/components/ui/Pager";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
@@ -135,23 +136,7 @@ export function DatasetBrowser({ ai }: { ai: MyAI }) {
             </table>
           </div>
         )}
-        {data && data.matches > VIEW_PAGE && (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <span className="text-mute">
-              {t("myai.viewer.range", {
-                from: n(data.offset + 1),
-                to: n(Math.min(data.offset + VIEW_PAGE, data.matches)),
-                count: n(data.matches),
-              })}
-            </span>
-            <Button size="sm" variant="ghost" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - VIEW_PAGE))}>
-              {t("myai.viewer.prev")}
-            </Button>
-            <Button size="sm" variant="ghost" disabled={offset + VIEW_PAGE >= data.matches} onClick={() => setOffset(offset + VIEW_PAGE)}>
-              {t("myai.viewer.next")}
-            </Button>
-          </div>
-        )}
+        {data && <Pager offset={data.offset} total={data.matches} size={VIEW_PAGE} onOffset={setOffset} />}
     </div>
   );
 }

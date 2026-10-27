@@ -1421,9 +1421,6 @@
       "search": "Search text",
       "problemsOnly": "Only rows with a problem",
       "count": "{{matches}} of {{total}} rows",
-      "range": "{{from}}–{{to}} of {{count}}",
-      "prev": "Previous",
-      "next": "Next",
       "none": "No rows match.",
       "noFiles": "No training data yet.",
       "col": {
@@ -3244,5 +3241,14 @@
   "exportAgain": {
     "button": "Export again",
     "hint": "Training finished but the model file was not made. This makes it again from the saved adapter (no training), frees the graphics card first, then adds the version."
+  },
+  "runsList": {
+    "details": "{{run}}: show or hide details"
+  },
+  "pager": {
+    "range": "{{from}}–{{to}} of {{count}}",
+    "prev": "Previous",
+    "next": "Next",
+    "label": "Pages"
   }
 }

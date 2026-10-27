@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** A title from a file name ("ປະໂຫຍກ ທຳມະດາ.txt" → "ປະໂຫຍກ ທຳມະດາ"); any language is fine. */
 const titleFrom = (file: string) => file.replace(/\.[^.]*$/, "").slice(0, 120);
@@ -28,6 +29,7 @@ export function ScriptBank({ voice, onPick }: { voice: Voice; onPick: (text: str
   const [adding, setAdding] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const items = scripts.data?.items ?? [];
+  const page = usePage(items);
   return (
     <Card className="grid gap-2">
       <div className="flex flex-wrap items-center gap-2">
@@ -41,10 +43,11 @@ export function ScriptBank({ voice, onPick }: { voice: Voice; onPick: (text: str
       {adding && <AddScript voice={voice} onDone={() => setAdding(false)} />}
       {scripts.data && items.length === 0 && !adding && <p className="text-mute">{t("voices.scripts.none")}</p>}
       <ul className="grid gap-2">
-        {items.map((s) => (
+        {page.items.map((s) => (
           <ScriptItem key={s.name} voice={voice} script={s} open={open === s.name} onOpen={() => setOpen(open === s.name ? null : s.name)} onPick={onPick} />
         ))}
       </ul>
+      <Pager {...page.pager} />
     </Card>
   );
 }

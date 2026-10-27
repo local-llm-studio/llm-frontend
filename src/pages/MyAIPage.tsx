@@ -26,6 +26,7 @@ import { Card, Pill } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
 import { useUi } from "@/stores/ui";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** My AI: the user's own models. Each has a folder for its data and, later, its
  * trained versions; chats use it through the provider "My AI". */
@@ -39,6 +40,7 @@ export function MyAIPage() {
   const [uploading, setUploading] = useState<number | null>(null); // a .zip being imported (0..1)
   const qc = useQueryClient();
   const items = ais.data?.items ?? [];
+  const page = usePage(items);
   // a .zip from "Download as .zip" becomes a new AI with its data and trained versions
   const importZip = (file: File) => {
     setNotice(null);
@@ -101,10 +103,11 @@ export function MyAIPage() {
           {creating && <CreateAIWizard onDone={() => setCreating(false)} />}
           {ais.isSuccess && !items.length && !creating && <p className="text-mute">{t("myai.empty")}</p>}
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
-            {items.map((ai) => (
+            {page.items.map((ai) => (
               <AIRow key={ai.id} ai={ai} />
             ))}
           </ul>
+          <Pager {...page.pager} />
         </div>
       </div>
     </section>

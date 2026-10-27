@@ -21,6 +21,7 @@ import { Input, Select } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 type Tab = "queue" | "corrections" | "export";
 
@@ -137,6 +138,7 @@ function CorrectionsTab() {
   const [kind, setKind] = useState<CorrectionKind | "">("");
   const [adding, setAdding] = useState(false);
   const list = useCorrections(useDebounced(q, 250), kind);
+  const page = usePage(list.data, `${q}|${kind}`);
   const save = useSaveCorrection();
 
   return (
@@ -182,7 +184,10 @@ function CorrectionsTab() {
       )}
       {list.isError && <ErrorBanner>{errorMessage(t, list.error)}</ErrorBanner>}
       {list.data && !list.data.length && <p className="text-mute wrap-anywhere">{t("review.correctionsEmpty")}</p>}
-      {list.data?.map((c) => <CorrectionCard key={c.id} c={c} />)}
+      {page.items.map((c) => (
+        <CorrectionCard key={c.id} c={c} />
+      ))}
+      <Pager {...page.pager} />
     </>
   );
 }

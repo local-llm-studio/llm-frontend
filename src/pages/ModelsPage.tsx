@@ -12,6 +12,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
 import { useQueryClient } from "@tanstack/react-query";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** Warn before downloading when the model folder's drive has less than this free. */
 export const LOW_DISK_BYTES = 10 * 1024 ** 3;
@@ -179,6 +180,7 @@ function InstalledCard({ provider, caps }: { provider: ProviderName; caps?: Capa
   const models = useModels(provider);
   const loaded = useLoadedModels(provider, !!caps?.can_list_loaded);
   const loadedNames = new Set(loaded.data ?? []);
+  const page = usePage(models.data, provider);
 
   return (
     <Card className="grid gap-2">
@@ -198,11 +200,12 @@ function InstalledCard({ provider, caps }: { provider: ProviderName; caps?: Capa
               </tr>
             </thead>
             <tbody>
-              {models.data.map((m) => (
+              {page.items.map((m) => (
                 <ModelRow key={m.name} provider={provider} m={m} loaded={loadedNames.has(m.name)} caps={caps} />
               ))}
             </tbody>
           </table>
+          <Pager {...page.pager} />
         </div>
       )}
     </Card>

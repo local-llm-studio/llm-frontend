@@ -186,6 +186,8 @@ describe("Train panel", () => {
     await waitFor(() =>
       expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ base_model: "unsloth/Qwen2.5-0.5B-Instruct", max_steps: 30, unload_models: true }),
     );
+    // a run is one line; its details and less used actions open under it
+    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
     expect(await screen.findByText(/10 min, peak VRAM 3 GB/)).toBeInTheDocument();
     fireEvent.click(await screen.findByRole("button", { name: "Register" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/myai/a1/register" && c.method === "POST")).toBe(true));
@@ -228,6 +230,7 @@ describe("Train panel", () => {
     fireEvent.click(startBtn);
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ confirm_risks: true }));
     expect(await screen.findByText("Memorized? (loss 0.002)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "run-006: show or hide details" }));
     expect(screen.getByText("Not evaluated yet")).toBeInTheDocument();
   });
 
@@ -249,6 +252,7 @@ describe("Train panel", () => {
   it("DPO from this run fills the form for preference training from that run", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
     const buttons = await screen.findAllByRole("button", { name: "DPO from this run" });
     fireEvent.click(buttons[0]);
     await waitFor(() => expect(screen.getByRole("combobox", { name: "Method" })).toHaveValue("dpo"));
@@ -270,6 +274,29 @@ describe("Train panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ method: "sft", from_run: "run-001" }));
     expect(screen.getByText("Steps of training (how the parts fit)")).toBeInTheDocument();
+  });
+
+  it("lists runs as one line each, 10 a page", async () => {
+    stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    const run = (n: number) => ({ run: `run-${String(n).padStart(3, "0")}`, status: "finished", base_model: "unsloth/Qwen3-1.7B",
+      checkpoints: 0, measured: null, metrics: {}, exported: true, adapter: true, error: null });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/runs")) return new Response(JSON.stringify(Array.from({ length: 12 }, (_, i) => run(12 - i))));
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const names = () => screen.getAllByRole("button", { name: /: show or hide details$/ }).map((b) => b.textContent?.replace(/[▸▾]/, ""));
+    await waitFor(() => expect(names()).toHaveLength(10));
+    expect(names()[0]).toBe("run-012");
+    expect(screen.getAllByText("Qwen3-1.7B")).toHaveLength(10); // the repository's name only
+    const pages = screen.getByRole("navigation", { name: "Pages" });
+    expect(within(pages).getByText("1–10 of 12")).toBeInTheDocument();
+    fireEvent.click(within(pages).getByRole("button", { name: "Next" }));
+    expect(names()).toEqual(["run-002", "run-001"]);
   });
 
   it("a finished run without an exported model can be exported again", async () => {

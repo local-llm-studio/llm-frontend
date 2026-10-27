@@ -49,6 +49,7 @@ import {
   RunDetails,
   SuggestedSettings,
 } from "@/components/myai/TrainingExtras";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 const section = "grid gap-2 rounded-md border border-line p-2.5";
@@ -87,6 +88,7 @@ function DataSection({ ai }: { ai: MyAI }) {
   const review = useImportReview(ai.id);
   const remove = useRemoveDatasetFile(ai.id);
   const error = data.error ?? review.error ?? remove.error;
+  const files = usePage(data.data?.files);
   return (
     <section className={section} aria-label={t("myai.data.title")}>
       <span className="font-semibold">{t("myai.data.title")}</span>
@@ -95,7 +97,7 @@ function DataSection({ ai }: { ai: MyAI }) {
         <>
           <span>{t("myai.data.total", { count: data.data.records })}</span>
           <ul className="grid gap-1">
-            {data.data.files.map((f) => (
+            {files.items.map((f) => (
               <li key={f.name} className="flex flex-wrap items-center gap-2">
                 <code className="wrap-anywhere">{f.name}</code>
                 <span className="text-mute">
@@ -107,6 +109,7 @@ function DataSection({ ai }: { ai: MyAI }) {
               </li>
             ))}
           </ul>
+          <Pager {...files.pager} />
           {data.data.card?.counts && <SplitBar counts={data.data.card.counts} />}
         </>
       )}
@@ -351,6 +354,15 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   const openEval = useUi((s) => s.openEval);
   const openBoard = useUi((s) => s.openBoard);
   const busy = !!job && ["running", "stopping"].includes(job.status);
+  // one line per run; a click opens its details and its less used actions
+  const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const toggle = (run: string) =>
+    setOpen((o) => {
+      const next = new Set(o);
+      if (!next.delete(run)) next.add(run);
+      return next;
+    });
+  const page = usePage(runs.data); // newest first, 10 a page
   const { refetch } = exports;
   useEffect(() => {
     if (job?.status === "finished") void refetch();
@@ -374,113 +386,137 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
       <span className="font-semibold">{t("myai.runs.title")}</span>
       {runs.data?.length === 0 && <p className="text-mute">{t("myai.runs.none")}</p>}
       <ul className="grid gap-1.5">
-        {(runs.data ?? []).map((r) => {
+        {page.items.map((r) => {
           const exp = exports.data?.find((x) => x.run === r.run);
+          const expanded = open.has(r.run);
+          const trained = r.status === "finished" && r.adapter && r.base_model;
           return (
-            <li key={r.run} className="flex flex-wrap items-center gap-2 rounded-md border border-line px-2 py-1.5">
-              <span className="font-semibold">{r.run}</span>
-              <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
-              {r.base_model && <span className="text-mute wrap-anywhere">{r.base_model}</span>}
-              {r.from_run && <Pill className="whitespace-normal wrap-anywhere">{t("myai.fromRun.pill", { run: r.from_run })}</Pill>}
-              {r.measured?.seconds != null && (
-                <span className="text-mute">
-                  {t("myai.measured", {
-                    minutes: formatNumber(r.measured.seconds / 60, i18n.language, 1),
-                    vram: formatGB(r.measured.vram_peak_bytes ?? 0, i18n.language, 2),
-                  })}
-                </span>
-              )}
-              {r.metrics.eval_loss != null && <span className="text-mute">eval loss {formatNumber(r.metrics.eval_loss, i18n.language, 3)}</span>}
-              {r.memorized && (
-                <Pill tone="warn" title={t("myai.risks.memorizedHint")}>
-                  {t("myai.risks.memorized", { loss: formatNumber(r.metrics.train_loss ?? 0, i18n.language, 4) })}
-                </Pill>
-              )}
-              {r.evaluated === false && (
-                <Pill tone="warn" title={t("myai.risks.notEvaluatedHint")}>
-                  {t("myai.risks.notEvaluated")}
-                </Pill>
-              )}
-              {r.evaluated === true && <Pill tone="ok">{t("myai.risks.evaluated")}</Pill>}
-              {r.early_stopped && <Pill title={t("earlyStop.stoppedHint")}>{t("earlyStop.stopped")}</Pill>}
-              <span className="flex-1" />
-              {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
-                <Button
-                  size="sm"
-                  disabled={busy || start.isPending}
-                  onClick={() => start.mutate({ base_model: r.base_model ?? trainBaseOf(ai), max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
+            <li key={r.run} className="grid gap-1.5 rounded-md border border-line px-2 py-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 font-semibold"
+                  aria-expanded={expanded}
+                  aria-label={t("runsList.details", { run: r.run })}
+                  onClick={() => toggle(r.run)}
                 >
-                  {t("myai.runs.resume")}
-                </Button>
-              )}
-              {r.status === "finished" && r.adapter && !r.exported && (
-                <Button size="sm" variant="primary" disabled={busy || exportAgain.isPending} title={t("exportAgain.hint")} onClick={() => exportAgain.mutate(r.run)}>
-                  {t("exportAgain.button")}
-                </Button>
-              )}
-              {exp &&
-                (exp.registered ? (
-                  <Pill tone="ok">{t("myai.registered")}</Pill>
-                ) : exp.duplicate_of ? (
-                  <Pill tone="warn" title={t("myai.runs.duplicateHint")}>
-                    {t("myai.runs.duplicate", { run: exp.duplicate_of })}
+                  <span aria-hidden className="inline-block w-3 text-mute">
+                    {expanded ? "▾" : "▸"}
+                  </span>
+                  {r.run}
+                </button>
+                <Pill tone={r.status === "finished" ? "ok" : r.status === "interrupted" ? "warn" : "default"}>{t(`myai.runStatus.${r.status}`)}</Pill>
+                {r.base_model && <span className="max-w-56 truncate text-mute" title={r.base_model}>{r.base_model.split("/").pop()}</span>}
+                {r.method === "dpo" && !expanded && <Pill>{t("train15.dpoPill")}</Pill>}
+                {r.from_run && <Pill className="whitespace-normal wrap-anywhere">{t("myai.fromRun.pill", { run: r.from_run })}</Pill>}
+                {r.metrics.eval_loss != null && <span className="text-mute">eval loss {formatNumber(r.metrics.eval_loss, i18n.language, 3)}</span>}
+                {r.memorized && (
+                  <Pill tone="warn" title={t("myai.risks.memorizedHint")}>
+                    {t("myai.risks.memorized", { loss: formatNumber(r.metrics.train_loss ?? 0, i18n.language, 4) })}
                   </Pill>
-                ) : (
+                )}
+                {r.evaluated === true && <Pill tone="ok">{t("myai.risks.evaluated")}</Pill>}
+                {exp?.registered && <Pill tone="ok">{t("myai.registered")}</Pill>}
+                {r.note && !expanded && <span className="min-w-0 max-w-64 truncate text-mute italic" title={r.note}>{r.note}</span>}
+                <span className="flex-1" />
+                {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
+                  <Button
+                    size="sm"
+                    disabled={busy || start.isPending}
+                    onClick={() => start.mutate({ base_model: r.base_model ?? trainBaseOf(ai), max_steps: -1, epochs: 1, max_seq_length: 512, lora_r: 16, unload_models: true, resume_run: r.run })}
+                  >
+                    {t("myai.runs.resume")}
+                  </Button>
+                )}
+                {r.status === "finished" && r.adapter && !r.exported && (
+                  <Button size="sm" variant="primary" disabled={busy || exportAgain.isPending} title={t("exportAgain.hint")} onClick={() => exportAgain.mutate(r.run)}>
+                    {t("exportAgain.button")}
+                  </Button>
+                )}
+                {exp && !exp.registered && !exp.duplicate_of && (
                   <Button size="sm" variant="primary" disabled={register.isPending} onClick={() => register.mutate(r.run)}>
                     {t("myai.register")}
                   </Button>
-                ))}
-              <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
-              {r.status === "finished" && r.adapter && r.base_model && (
-                <Button
-                  size="sm"
-                  disabled={busy}
-                  title={t("continueTrain.hint", { run: r.run })}
-                  onClick={() =>
-                    onPreset({
-                      base_model: r.base_model!,
-                      method: "sft",
-                      from_run: r.run,
-                      max_steps: -1,
-                      epochs: 1,
-                      lora_r: Number(r.config?.lora_r ?? 16),
-                    })
-                  }
-                >
-                  {t("continueTrain.button")}
-                </Button>
+                )}
+                {trained && (
+                  <Button
+                    size="sm"
+                    disabled={busy}
+                    title={t("continueTrain.hint", { run: r.run })}
+                    onClick={() =>
+                      onPreset({
+                        base_model: r.base_model!,
+                        method: "sft",
+                        from_run: r.run,
+                        max_steps: -1,
+                        epochs: 1,
+                        lora_r: Number(r.config?.lora_r ?? 16),
+                      })
+                    }
+                  >
+                    {t("continueTrain.button")}
+                  </Button>
+                )}
+              </div>
+              {expanded && (
+                <div className="grid gap-1.5 border-t border-line pt-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {r.measured?.seconds != null && (
+                      <span className="text-mute">
+                        {t("myai.measured", {
+                          minutes: formatNumber(r.measured.seconds / 60, i18n.language, 1),
+                          vram: formatGB(r.measured.vram_peak_bytes ?? 0, i18n.language, 2),
+                        })}
+                      </span>
+                    )}
+                    {r.evaluated === false && (
+                      <Pill tone="warn" title={t("myai.risks.notEvaluatedHint")}>
+                        {t("myai.risks.notEvaluated")}
+                      </Pill>
+                    )}
+                    {r.early_stopped && <Pill title={t("earlyStop.stoppedHint")}>{t("earlyStop.stopped")}</Pill>}
+                    {exp?.duplicate_of && (
+                      <Pill tone="warn" title={t("myai.runs.duplicateHint")}>
+                        {t("myai.runs.duplicate", { run: exp.duplicate_of })}
+                      </Pill>
+                    )}
+                    <span className="flex-1" />
+                    {trained && r.method !== "dpo" && (
+                      <Button
+                        size="sm"
+                        disabled={busy}
+                        title={t("train16.dpoFromHint")}
+                        onClick={() =>
+                          onPreset({
+                            base_model: r.base_model!,
+                            method: "dpo",
+                            from_run: r.run,
+                            beta: 0.1,
+                            learning_rate: 5e-6,
+                            max_steps: -1,
+                            epochs: 1,
+                            lora_r: Number(r.config?.lora_r ?? 16),
+                          })
+                        }
+                      >
+                        {t("train16.dpoFrom")}
+                      </Button>
+                    )}
+                    <Button size="sm" onClick={() => openBoard([`${ai.id}/${r.run}`])}>
+                      {t("board.open")}
+                    </Button>
+                    <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
+                  </div>
+                  <RunDetails aiId={ai.id} run={r} />
+                  <ForgettingCheck ai={ai} run={r} />
+                  <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
+                </div>
               )}
-              {r.status === "finished" && r.adapter && r.method !== "dpo" && r.base_model && (
-                <Button
-                  size="sm"
-                  disabled={busy}
-                  title={t("train16.dpoFromHint")}
-                  onClick={() =>
-                    onPreset({
-                      base_model: r.base_model!,
-                      method: "dpo",
-                      from_run: r.run,
-                      beta: 0.1,
-                      learning_rate: 5e-6,
-                      max_steps: -1,
-                      epochs: 1,
-                      lora_r: Number(r.config?.lora_r ?? 16),
-                    })
-                  }
-                >
-                  {t("train16.dpoFrom")}
-                </Button>
-              )}
-              <Button size="sm" onClick={() => openBoard([`${ai.id}/${r.run}`])}>
-                {t("board.open")}
-              </Button>
-              <RunDetails aiId={ai.id} run={r} />
-              <ForgettingCheck ai={ai} run={r} />
-              <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
             </li>
           );
         })}
       </ul>
+      <Pager {...page.pager} />
       <CompareRuns runs={runs.data ?? []} />
       {(register.error ?? start.error ?? exportAgain.error) && (
         <p className="text-rec wrap-anywhere">{errorMessage(t, register.error ?? start.error ?? exportAgain.error)}</p>

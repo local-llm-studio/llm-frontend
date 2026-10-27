@@ -12,6 +12,7 @@ import { CancelDownload } from "@/components/ui/CancelDownload";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 const CHOICES_KEY = "genChoices"; // per AI: the teacher, language and number used last time
 
@@ -63,6 +64,7 @@ export function GenerateData({ ai }: { ai: MyAI }) {
   const job = data?.job;
   const running = job?.state === "running";
   const drafts = data?.drafts ?? [];
+  const page = usePage(drafts);
 
   return (
     <Card className="mb-4 grid gap-2 text-[12.5px]">
@@ -156,10 +158,11 @@ export function GenerateData({ ai }: { ai: MyAI }) {
           )}
           {actions.all.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.all.error)}</p>}
           <ul className="grid gap-2">
-            {drafts.map((d) => (
+            {page.items.map((d) => (
               <DraftItem key={d.id} d={d} aiId={ai.id} />
             ))}
           </ul>
+          <Pager {...page.pager} />
         </section>
       )}
     </Card>

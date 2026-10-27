@@ -262,7 +262,7 @@ export interface DatasetPage {
   rows: DatasetRow[];
 }
 
-export const VIEW_PAGE = 25;
+export const VIEW_PAGE = 10;
 
 export function useDatasetFiles(id: string, enabled: boolean) {
   return useQuery({

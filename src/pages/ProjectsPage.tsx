@@ -14,6 +14,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { formatListDate } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 import { useQueryClient } from "@tanstack/react-query";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 export const isProject = (f: ChatFolder) => !!f.instructions || f.document_ids != null || !!f.root_path;
 
@@ -29,6 +30,7 @@ export function ProjectsPage() {
   const open = list.find((f) => f.id === openId);
   const q = query.trim().toLowerCase();
   const shown = list.filter((f) => !q || `${f.name} ${f.instructions ?? ""}`.toLowerCase().includes(q));
+  const page = usePage(shown, q);
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -61,7 +63,7 @@ export function ProjectsPage() {
               {folders.isSuccess && list.length === 0 && <p className="text-mute wrap-anywhere">{t("projects.empty")}</p>}
               {list.length > 0 && shown.length === 0 && <p className="text-mute">{t("projects.noMatch")}</p>}
               <ul className="grid gap-2.5 sm:grid-cols-2">
-                {shown.map((f) => {
+                {page.items.map((f) => {
                   const count = chats.filter((c) => c.folder_id === f.id).length;
                   return (
                     <li key={f.id}>
@@ -87,6 +89,7 @@ export function ProjectsPage() {
                   );
                 })}
               </ul>
+              <Pager {...page.pager} />
             </>
           )}
         </div>
@@ -185,6 +188,7 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
   const [settings, setSettings] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const chats = (useChats().data ?? []).filter((c) => c.folder_id === folder.id);
+  const page = usePage(chats, folder.id);
 
   const newChat = () =>
     create.mutate(undefined, {
@@ -239,8 +243,9 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
       {chats.length === 0 ? (
         <p className="text-mute wrap-anywhere">{t("projects.noChats")}</p>
       ) : (
+        <>
         <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
-          {chats.map((c) => (
+          {page.items.map((c) => (
             <li key={c.id}>
               <button type="button" onClick={() => selectChat(c.id)} className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-acc-soft/60">
                 <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
@@ -250,6 +255,8 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
             </li>
           ))}
         </ul>
+        <Pager {...page.pager} />
+      </>
       )}
       {settings && <ProjectDialog folder={folder} onClose={() => setSettings(false)} />}
     </>

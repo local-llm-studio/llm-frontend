@@ -5,11 +5,13 @@ import { type SavedPrompt, usePromptActions, usePrompts } from "@/api/prompts";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** The prompt library, on the Customize page (`bare`: no card title). */
 export function PromptsCard({ bare = false }: { bare?: boolean }) {
   const { t } = useTranslation();
   const prompts = usePrompts().data ?? [];
+  const page = usePage(prompts);
   const { save, remove } = usePromptActions();
   const [editing, setEditing] = useState<Partial<SavedPrompt> | null>(null);
 
@@ -19,7 +21,7 @@ export function PromptsCard({ bare = false }: { bare?: boolean }) {
       {!bare && <CardTitle>{t("prompts.title")}</CardTitle>}
       <p className="text-mute wrap-anywhere">{t("prompts.intro")}</p>
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-1">
-        {prompts.map((p) => (
+        {page.items.map((p) => (
           <li key={p.id} className="flex items-center gap-2 rounded-md border border-line px-2.5 py-1.5">
             <span className="min-w-0 flex-1">
               <span className="font-semibold">{p.title}</span>
@@ -34,6 +36,7 @@ export function PromptsCard({ bare = false }: { bare?: boolean }) {
           </li>
         ))}
       </ul>
+      <Pager {...page.pager} />
       {editing ? (
         <form
           className="grid gap-1.5"

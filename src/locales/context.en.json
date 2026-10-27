@@ -7629,11 +7629,6 @@
     "element": "button",
     "maxLength": 21
   },
-  "myai.viewer.next": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "button",
-    "maxLength": 20
-  },
   "myai.viewer.noFiles": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
@@ -7650,11 +7645,6 @@
     "maxLength": 20
   },
   "myai.viewer.open": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "button",
-    "maxLength": 20
-  },
-  "myai.viewer.prev": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
     "maxLength": 20
@@ -7708,11 +7698,6 @@
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "button",
     "maxLength": 29
-  },
-  "myai.viewer.range": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "label",
-    "maxLength": 45
   },
   "myai.viewer.role.assistant": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
@@ -8058,6 +8043,26 @@
     "where": "Create & Train mode: Overview page",
     "element": "heading",
     "maxLength": 40
+  },
+  "pager.label": {
+    "where": "Accessible name of the page buttons under a long list",
+    "element": "navigation",
+    "maxLength": 80
+  },
+  "pager.next": {
+    "where": "Under a long list: the next 10 items",
+    "element": "button",
+    "maxLength": 20
+  },
+  "pager.prev": {
+    "where": "Under a long list: the previous 10 items",
+    "element": "button",
+    "maxLength": 20
+  },
+  "pager.range": {
+    "where": "Under a long list shown 10 at a time: which items are shown",
+    "element": "status",
+    "maxLength": 45
   },
   "panel.contextLength": {
     "where": "Chat settings panel (right column)",
@@ -9253,6 +9258,11 @@
     "where": "Review answers page / rating and correction under a chat answer",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "runsList.details": {
+    "where": "Training runs list: accessible name of the button that opens a run's details",
+    "element": "button",
+    "maxLength": 47
   },
   "schedules.add": {
     "where": "Settings > Scheduled: button that starts a new schedule",

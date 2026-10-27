@@ -11,6 +11,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { AddButton } from "./SkillsTab";
 import { IgnoredFiles, ImportButton, SearchBox, type View, ViewSwitch, matches } from "./shared";
+import { Pager, usePage } from "@/components/ui/Pager";
 
 /** Banner colors (white text on all of them, light and dark theme). */
 const BANNER: Record<string, string> = {
@@ -131,6 +132,7 @@ function YourPlugins({ query, onDiscover }: { query: string; onDiscover: () => v
   const [removing, setRemoving] = useState<Plugin | null>(null);
   const list = (plugins.data ?? []).filter((p) => matches(`${p.name} ${p.description}`, query));
   const failed = togglePlugin.error ?? removePlugin.error;
+  const page = usePage(list, query);
 
   if (plugins.isSuccess && !plugins.data.length) {
     return (
@@ -151,7 +153,7 @@ function YourPlugins({ query, onDiscover }: { query: string; onDiscover: () => v
       )}
       {plugins.isSuccess && !list.length && <p className="text-[12.5px] text-mute">{t("plugins.noMatch")}</p>}
       <ul className="grid gap-2">
-        {list.map((p) => {
+        {page.items.map((p) => {
           const expanded = open === p.id;
           return (
             <li key={p.id} className="rounded-lg border border-line bg-panel p-3 text-[12.5px]">
@@ -225,6 +227,7 @@ function YourPlugins({ query, onDiscover }: { query: string; onDiscover: () => v
           );
         })}
       </ul>
+      <Pager {...page.pager} />
       {removing && (
         <Dialog open onOpenChange={(o) => !o && setRemoving(null)}>
           <DialogContent
