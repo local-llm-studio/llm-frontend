@@ -3168,5 +3168,50 @@
     "hint": "After 3 checks in a row without a lower validation loss the run ends, so it does not learn the examples by heart. The best checkpoint is kept. Needs validation data; checks come every 25 steps.",
     "stopped": "Stopped early",
     "stoppedHint": "The validation loss stopped improving, so training ended early. The best checkpoint was kept."
+  },
+  "addData": {
+    "title": "Add your own data",
+    "intro": "Type question-and-answer pairs yourself, or import them from an Excel, CSV or JSONL file. Everything is checked before it is saved: empty rows and questions already in the data are left out.",
+    "manual": "Type a question and its answer",
+    "save": "Save",
+    "saveAnyway": "Save anyway",
+    "savedOne": "Saved. Type the next one.",
+    "import": "Import a file",
+    "importHint": "Excel (first sheet), CSV or JSONL, up to 20 MB and 20,000 rows. Pick which column is the question and which is the answer.",
+    "pickFile": "Data file",
+    "header": "First row is column titles",
+    "column": {
+      "question": "Question",
+      "answer": "Answer",
+      "system": "System prompt (optional)"
+    },
+    "pickColumn": "Pick a column",
+    "none": "None",
+    "columnN": "Column {{n}}",
+    "rows_one": "{{count}} row in the file (first 5 shown).",
+    "rows_other": "{{count}} rows in the file (first 5 shown).",
+    "conversations_one": "{{count}} conversation in the file.",
+    "conversations_other": "{{count}} conversations in the file.",
+    "noRows": "The file has no rows.",
+    "check": "Check",
+    "saveRows_one": "Save {{count}} row",
+    "saveRows_other": "Save {{count}} rows",
+    "savedRows_one": "Saved {{count}} row in {{file}}.",
+    "savedRows_other": "Saved {{count}} rows in {{file}}.",
+    "nothingSaved": "Nothing was saved: no row passed the checks.",
+    "reportOk": "{{ok}} of {{total}} rows can be saved",
+    "reportLeft_one": "{{count}} left out",
+    "reportLeft_other": "{{count}} left out",
+    "languages": "Answers: Lao {{lo}} · Thai {{th}} · English {{en}} · other {{other}}",
+    "fewLao": "Fewer than half of the answers are in Lao: an AI that should answer in Lao learns the language of its answers.",
+    "long_one": "{{count}} row is longer than training reads (512 tokens by default): its end is cut off.",
+    "long_other": "{{count}} rows are longer than training reads (512 tokens by default): their ends are cut off.",
+    "problem": {
+      "empty": "Row {{row}}: question or answer is empty",
+      "invalid": "Row {{row}}: not a question followed by an answer",
+      "duplicate_file": "Row {{row}}: same question as row {{of}}",
+      "duplicate_data": "Row {{row}}: this question is already in the data",
+      "long": "Row {{row}}: longer than training reads"
+    }
   }
 }

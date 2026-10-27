@@ -69,6 +69,171 @@
     "element": "button",
     "maxLength": 20
   },
+  "addData.check": {
+    "where": "Data page import: check rows before saving",
+    "element": "button",
+    "maxLength": 20
+  },
+  "addData.column.answer": {
+    "where": "Data page import: the column holding answers",
+    "element": "label",
+    "maxLength": 20
+  },
+  "addData.columnN": {
+    "where": "Data page import: a column without a title",
+    "element": "label",
+    "maxLength": 20
+  },
+  "addData.column.question": {
+    "where": "Data page import: the column holding questions",
+    "element": "label",
+    "maxLength": 20
+  },
+  "addData.column.system": {
+    "where": "Data page import: optional column with a system prompt per row",
+    "element": "label",
+    "maxLength": 40
+  },
+  "addData.conversations": {
+    "where": "Data page import: a JSONL file of conversations",
+    "element": "hint",
+    "maxLength": 58
+  },
+  "addData.fewLao": {
+    "where": "Data check result: warning when most answers are not Lao",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "addData.header": {
+    "where": "Data page import: whether the first row holds titles",
+    "element": "checkbox",
+    "maxLength": 42
+  },
+  "addData.import": {
+    "where": "Data page: section for importing a data file",
+    "element": "heading",
+    "maxLength": 21
+  },
+  "addData.importHint": {
+    "where": "Data page: limits and steps of importing a file",
+    "element": "hint",
+    "maxLength": 196
+  },
+  "addData.intro": {
+    "where": "Data page: intro of the add-your-own-data card",
+    "element": "description",
+    "maxLength": 304
+  },
+  "addData.languages": {
+    "where": "Data check result: language of the answers that pass",
+    "element": "status",
+    "maxLength": 109
+  },
+  "addData.long": {
+    "where": "Data check result: rows longer than the training length",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "addData.manual": {
+    "where": "Data page: section for one pair typed by hand",
+    "element": "heading",
+    "maxLength": 48
+  },
+  "addData.none": {
+    "where": "Data page import: no system prompt column",
+    "element": "option",
+    "maxLength": 20
+  },
+  "addData.noRows": {
+    "where": "Data page import: empty file",
+    "element": "message",
+    "maxLength": 34
+  },
+  "addData.nothingSaved": {
+    "where": "Data page import: save found nothing to save",
+    "element": "status",
+    "maxLength": 71
+  },
+  "addData.pickColumn": {
+    "where": "Data page import: empty choice of a column",
+    "element": "option",
+    "maxLength": 21
+  },
+  "addData.pickFile": {
+    "where": "Data page: file picker for importing",
+    "element": "label",
+    "maxLength": 20
+  },
+  "addData.problem.duplicate_data": {
+    "where": "Data check: a row left out",
+    "element": "list item",
+    "maxLength": 79
+  },
+  "addData.problem.duplicate_file": {
+    "where": "Data check: a row left out",
+    "element": "list item",
+    "maxLength": 64
+  },
+  "addData.problem.empty": {
+    "where": "Data check: a row left out",
+    "element": "list item",
+    "maxLength": 64
+  },
+  "addData.problem.invalid": {
+    "where": "Data check: a row left out",
+    "element": "list item",
+    "maxLength": 79
+  },
+  "addData.problem.long": {
+    "where": "Data check: a row kept but cut",
+    "element": "list item",
+    "maxLength": 63
+  },
+  "addData.reportLeft": {
+    "where": "Data check result: rows that will not be saved",
+    "element": "status",
+    "maxLength": 29
+  },
+  "addData.reportOk": {
+    "where": "Data check result: rows that pass",
+    "element": "status",
+    "maxLength": 60
+  },
+  "addData.rows": {
+    "where": "Data page import: rows found under the preview table",
+    "element": "hint",
+    "maxLength": 69
+  },
+  "addData.save": {
+    "where": "Data page: save the typed question and answer",
+    "element": "button",
+    "maxLength": 20
+  },
+  "addData.saveAnyway": {
+    "where": "Data page: save a typed question that is already in the data",
+    "element": "button",
+    "maxLength": 20
+  },
+  "addData.savedOne": {
+    "where": "Data page: after a typed pair was saved",
+    "element": "status",
+    "maxLength": 40
+  },
+  "addData.savedRows": {
+    "where": "Data page import: after saving",
+    "element": "status",
+    "maxLength": 53
+  },
+  "addData.saveRows": {
+    "where": "Data page import: save the rows that passed the checks",
+    "element": "button",
+    "maxLength": 31
+  },
+  "addData.title": {
+    "where": "Data page: card for typing question-answer pairs or importing a file",
+    "element": "heading",
+    "maxLength": 40
+  },
   "agent.add": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",

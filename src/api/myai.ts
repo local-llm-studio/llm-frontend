@@ -299,9 +299,79 @@ export const useRemoveDatasetFile = (id: string) =>
 export function useAddRecord() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...body }: { id: string; messages: { role: string; content: string }[]; source_kind: "human" | "compare" | "teacher"; source_model?: string | null }) =>
-      api<DatasetSummary>(`/api/myai/${id}/dataset/records`, { method: "POST", body: JSON.stringify(body) }),
-    onSuccess: (d, v) => qc.setQueryData([...KEY, v.id, "dataset"], d),
+    mutationFn: ({
+      id,
+      ...body
+    }: {
+      id: string;
+      messages: { role: string; content: string }[];
+      source_kind: "human" | "compare" | "teacher";
+      source_model?: string | null;
+      file?: "collected.jsonl" | "manual.jsonl";
+    }) => api<DatasetSummary>(`/api/myai/${id}/dataset/records`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: (d, v) => {
+      qc.setQueryData([...KEY, v.id, "dataset"], d);
+      void qc.invalidateQueries({ queryKey: [...KEY, v.id, "view"] });
+    },
+  });
+}
+
+// --- Data typed in by hand or imported from a file -----------------------------------------
+
+export type DataProblem = "empty" | "invalid" | "duplicate_file" | "duplicate_data" | "long";
+
+/** The checks before saving: rows (1-based) left out or too long, and the answers' languages. */
+export interface DataCheck {
+  total: number;
+  ok: number;
+  counts: Record<DataProblem, number>;
+  languages: { lo: number; th: number; en: number; other: number };
+  problems: { row: number; problem: DataProblem; of?: number }[];
+}
+
+export interface ColumnMap {
+  question: number;
+  answer: number;
+  system: number;
+}
+
+export interface ImportResult {
+  kind: "table" | "messages";
+  columns?: string[];
+  sample: string[][] | { role: string; content: string }[][];
+  guess?: Partial<ColumnMap>;
+  total: number;
+  report?: DataCheck;
+  saved?: number;
+  file?: string;
+  summary?: DatasetSummary;
+}
+
+export const useCheckRecord = (id: string) =>
+  useMutation({
+    mutationFn: (body: { messages: { role: string; content: string }[]; max_seq_length?: number }) =>
+      api<DataCheck>(`/api/myai/${id}/dataset/check`, { method: "POST", body: JSON.stringify(body) }),
+  });
+
+/** A file read (no columns), checked (with columns) or saved (save). The file is sent each time. */
+export function useImportFile(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ file, columns, header, save }: { file: File; columns?: ColumnMap; header: boolean; save?: boolean }) => {
+      const params = new URLSearchParams({ filename: file.name, header: String(header) });
+      if (columns) for (const [k, v] of Object.entries(columns)) params.set(k, String(v));
+      if (save) params.set("save", "true");
+      return api<ImportResult>(`/api/myai/${id}/dataset/import?${params}`, {
+        method: "POST",
+        body: file,
+        headers: { "Content-Type": "application/octet-stream" },
+      });
+    },
+    onSuccess: (r) => {
+      if (!r.summary) return;
+      qc.setQueryData([...KEY, id, "dataset"], r.summary);
+      void qc.invalidateQueries({ queryKey: [...KEY, id, "view"] });
+    },
   });
 }
 

@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useMyAIs } from "@/api/myai";
+import { AddData } from "@/components/myai/AddData";
 import { DatasetBrowser } from "@/components/myai/DatasetViewer";
 import { GenerateData } from "@/components/myai/GenerateData";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/input";
 import { useUi } from "@/stores/ui";
 
-/** Training data (Create & Train): look through any AI's data (read only), and add data written by
- * a bigger model after reviewing it. */
+/** Training data (Create & Train): add your own (typed in or from a file), add data written by a
+ * bigger model after reviewing it, and look through any AI's data (read only). */
 export function DataPage() {
   const { t } = useTranslation();
   const { dataAiId, openData, setPage } = useUi();
@@ -36,6 +37,7 @@ export function DataPage() {
           {ai ? (
             // keyed: another AI starts with its own files, search and page
             <>
+              <AddData key={`add-${ai.id}`} ai={ai} />
               <GenerateData key={`gen-${ai.id}`} ai={ai} />
               <DatasetBrowser key={ai.id} ai={ai} />
             </>
