@@ -3206,8 +3206,8 @@
     "reportLeft_other": "{{count}} left out",
     "languages": "Answers: Lao {{lo}} · Thai {{th}} · English {{en}} · other {{other}}",
     "fewLao": "Fewer than half of the answers are in Lao: an AI that should answer in Lao learns the language of its answers.",
-    "long_one": "{{count}} row is longer than training reads (512 tokens by default): its end is cut off.",
-    "long_other": "{{count}} rows are longer than training reads (512 tokens by default): their ends are cut off.",
+    "long_one": "{{count}} row is longer than training reads ({{limit}} tokens, as in your last run): its end is cut off.",
+    "long_other": "{{count}} rows are longer than training reads ({{limit}} tokens, as in your last run): their ends are cut off.",
     "problem": {
       "empty": "Row {{row}}: question or answer is empty",
       "invalid": "Row {{row}}: not a question followed by an answer",

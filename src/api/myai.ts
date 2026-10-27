@@ -339,6 +339,8 @@ export interface DataCheck {
   counts: Record<DataProblem, number>;
   languages: { lo: number; th: number; en: number; other: number };
   problems: { row: number; problem: DataProblem; of?: number }[];
+  /** the training length (tokens) long rows were judged against: the AI's last run's */
+  max_seq_length?: number;
 }
 
 export interface ColumnMap {

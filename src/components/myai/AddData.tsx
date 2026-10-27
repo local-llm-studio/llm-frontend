@@ -40,7 +40,7 @@ export function CheckReport({ report }: { report: DataCheck }) {
         {t("addData.languages", { lo: languages.lo, th: languages.th, en: languages.en, other: languages.other })}
       </p>
       {report.ok > 0 && languages.lo < report.ok / 2 && <p className="text-warn wrap-anywhere">{t("addData.fewLao")}</p>}
-      {counts.long > 0 && <p className="text-warn wrap-anywhere">{t("addData.long", { count: counts.long })}</p>}
+      {counts.long > 0 && <p className="text-warn wrap-anywhere">{t("addData.long", { count: counts.long, limit: report.max_seq_length ?? 512 })}</p>}
       {report.problems.some((p) => p.problem !== "long") && (
         <ul className="grid max-h-40 gap-0.5 overflow-auto text-xs text-mute">
           {report.problems
