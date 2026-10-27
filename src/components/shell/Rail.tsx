@@ -1,4 +1,4 @@
-import { BarChart3, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
+import { BarChart3, ChartLine, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -39,6 +39,8 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "compare", icon: Columns3, label: "compare" },
       { page: "evals", icon: FlaskConical, label: "evals" },
       { page: "stats", icon: BarChart3, label: "stats" },
+      // every training run's numbers side by side
+      { page: "board", icon: ChartLine, label: "board" },
     ],
     // long agent tasks in one folder
     [{ page: "tasks", icon: ListChecks, label: "tasks" }],

@@ -52,7 +52,8 @@
       "tasks": "Tasks",
       "customize": "Customize",
       "look": "Look",
-      "video": "Video"
+      "video": "Video",
+      "board": "Board"
     },
     "myai": "My AI",
     "data": "Training data",
@@ -60,7 +61,8 @@
     "tasks": "Agent tasks",
     "customize": "Customize",
     "look": "Look: show the camera or a screen and ask about it",
-    "video": "Video: make a short video from text or a picture"
+    "video": "Video: make a short video from text or a picture",
+    "board": "Training board"
   },
   "chatList": {
     "label": "Chats",
@@ -3107,5 +3109,54 @@
       "small": "Graphics card with 4 GB: a base model of 0.5B–1.5B, Max length 512, LoRA r 16 or less."
     },
     "suggested": "The line below that begins \"Suggested for …\" works these numbers out from your data and this graphics card; its button fills them in."
+  },
+  "board": {
+    "runs": "Runs",
+    "search": "Search runs",
+    "ai": "AI",
+    "allAis": "All AIs",
+    "all": "Select all",
+    "none": "Clear",
+    "empty": "No training runs yet. Train a My AI and its runs show here.",
+    "pick": "Choose one or more runs on the left to see their charts.",
+    "noData": "No numbers to show yet.",
+    "smoothing": "Smoothing",
+    "axis": "Horizontal axis",
+    "axes": {
+      "step": "Step",
+      "epoch": "Epoch",
+      "time": "Time (minutes)"
+    },
+    "live": "Training now",
+    "atStep": "step {{step}}",
+    "atEpoch": "epoch {{epoch}}",
+    "atMinute": "{{minutes}} min",
+    "enlarge": "Fill the screen",
+    "shrink": "Back to normal size",
+    "open": "Open in board",
+    "metrics": {
+      "loss": "Training loss",
+      "eval_loss": "Validation loss",
+      "gap": "Gap: validation minus training loss (growing = learning by heart)",
+      "learning_rate": "Learning rate",
+      "grad_norm": "Gradient norm (spikes = unsteady)",
+      "speed": "Speed (steps per minute)",
+      "vram_used": "Graphics memory in use",
+      "gpu_util": "Graphics card load",
+      "gpu_temp": "Graphics card temperature"
+    },
+    "table": {
+      "run": "Run",
+      "status": "Status",
+      "base": "Base model",
+      "method": "Method",
+      "epochs": "Epochs",
+      "length": "Max length",
+      "lora": "LoRA r",
+      "trainLoss": "Train loss",
+      "evalLoss": "Eval loss",
+      "time": "Time",
+      "vram": "Peak graphics memory"
+    }
   }
 }

@@ -5,13 +5,13 @@ import { create } from "zustand";
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
 export type ChatPageName = "chat" | "look" | "video" | "projects" | "memory" | "knowledge" | "review" | "models" | "customize";
-export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "tasks";
+export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "board" | "tasks";
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "myai" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
 
 export const CHAT_PAGES: Page[] = ["chat", "look", "video", "projects", "memory", "knowledge", "review", "models", "customize"];
-export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "tasks"];
+export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "board", "tasks"];
 export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 
 interface UiState {
@@ -48,6 +48,9 @@ interface UiState {
   setListOpen: (open: boolean) => void;
   /** phones and narrow windows: the chat's settings panel as a drawer from the right */
   panelDrawer: boolean;
+  /** training board: the runs "Open in board" chose (ai_id/run), until the user picks others */
+  boardRuns: string[] | null;
+  openBoard: (runs: string[]) => void;
   setPanelDrawer: (open: boolean) => void;
   closeDialog: () => void;
 }
@@ -82,6 +85,11 @@ export const useUi = create<UiState>((set, get) => ({
   listOpen: false,
   setListOpen: (listOpen) => set({ listOpen }),
   panelDrawer: false,
+  boardRuns: null,
+  openBoard: (boardRuns) => {
+    set({ boardRuns });
+    get().setPage("board");
+  },
   setPanelDrawer: (panelDrawer) => set({ panelDrawer }),
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),
   closeDialog: () => set({ dialog: null }),

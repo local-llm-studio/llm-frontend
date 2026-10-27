@@ -25,6 +25,7 @@ import {
 import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
+import { LiveCharts } from "@/components/board/LiveCharts";
 import { LossChart } from "@/components/myai/LossChart";
 import { SmallerCopy } from "@/components/myai/SmallerCopy";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
@@ -286,7 +287,10 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           ) : null}
           {/* kept after training ends, so the curve can be read once the job has finished */}
           {(ours.stage === "train" || (ours.history?.length ?? 0) > 0) && (
-            <LossChart history={ours.history ?? []} maxSteps={ours.max_steps} checkpoints={ours.checkpoints} bestStep={ours.best_step} />
+            <>
+              <LossChart history={ours.history ?? []} maxSteps={ours.max_steps} checkpoints={ours.checkpoints} bestStep={ours.best_step} />
+              <LiveCharts history={ours.history ?? []} name={ours.run} />
+            </>
           )}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
           {ours.status === "finished" &&
@@ -321,6 +325,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   const start = useStartTraining(ai.id);
   const startEval = useStartRun();
   const openEval = useUi((s) => s.openEval);
+  const openBoard = useUi((s) => s.openBoard);
   const busy = !!job && ["running", "stopping"].includes(job.status);
   const { refetch } = exports;
   useEffect(() => {
@@ -417,6 +422,9 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   {t("train16.dpoFrom")}
                 </Button>
               )}
+              <Button size="sm" onClick={() => openBoard([`${ai.id}/${r.run}`])}>
+                {t("board.open")}
+              </Button>
               <RunDetails aiId={ai.id} run={r} />
               <ForgettingCheck ai={ai} run={r} />
               <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />

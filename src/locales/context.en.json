@@ -1434,6 +1434,211 @@
     "element": "column",
     "maxLength": 20
   },
+  "board.ai": {
+    "where": "Training board: filter by AI",
+    "element": "select",
+    "maxLength": 20
+  },
+  "board.all": {
+    "where": "Training board: select every listed run",
+    "element": "button",
+    "maxLength": 20
+  },
+  "board.allAis": {
+    "where": "Training board: AI filter option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.atEpoch": {
+    "where": "Training board: x axis label",
+    "element": "label",
+    "maxLength": 24
+  },
+  "board.atMinute": {
+    "where": "Training board: x axis label",
+    "element": "label",
+    "maxLength": 24
+  },
+  "board.atStep": {
+    "where": "Training board: x axis label",
+    "element": "label",
+    "maxLength": 21
+  },
+  "board.axes.epoch": {
+    "where": "Training board: x axis option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.axes.step": {
+    "where": "Training board: x axis option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.axes.time": {
+    "where": "Training board: x axis option",
+    "element": "option",
+    "maxLength": 23
+  },
+  "board.axis": {
+    "where": "Training board: x axis choice",
+    "element": "select",
+    "maxLength": 24
+  },
+  "board.empty": {
+    "where": "Training board: no runs",
+    "element": "status",
+    "maxLength": 95
+  },
+  "board.enlarge": {
+    "where": "Training board: enlarge a chart",
+    "element": "button",
+    "maxLength": 24
+  },
+  "board.live": {
+    "where": "Training board: a chosen run is being trained (updates live)",
+    "element": "status",
+    "maxLength": 20
+  },
+  "board.metrics.eval_loss": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 24
+  },
+  "board.metrics.gap": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 104
+  },
+  "board.metrics.gpu_temp": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "board.metrics.gpu_util": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 29
+  },
+  "board.metrics.grad_norm": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 53
+  },
+  "board.metrics.learning_rate": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 21
+  },
+  "board.metrics.loss": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 21
+  },
+  "board.metrics.speed": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "board.metrics.vram_used": {
+    "where": "Training board chart title",
+    "element": "heading",
+    "maxLength": 36
+  },
+  "board.noData": {
+    "where": "Training board: a chart without points",
+    "element": "status",
+    "maxLength": 40
+  },
+  "board.none": {
+    "where": "Training board: unselect every run",
+    "element": "button",
+    "maxLength": 20
+  },
+  "board.open": {
+    "where": "My AI › training run: open this run on the training board",
+    "element": "button",
+    "maxLength": 21
+  },
+  "board.pick": {
+    "where": "Training board: nothing chosen",
+    "element": "status",
+    "maxLength": 90
+  },
+  "board.runs": {
+    "where": "Training board: list of runs to choose",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "board.search": {
+    "where": "Training board: search box",
+    "element": "input",
+    "maxLength": 20
+  },
+  "board.shrink": {
+    "where": "Training board: shrink a chart",
+    "element": "button",
+    "maxLength": 31
+  },
+  "board.smoothing": {
+    "where": "Training board: smoothing slider (0 = the measured line)",
+    "element": "slider",
+    "maxLength": 20
+  },
+  "board.table.base": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.epochs": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.evalLoss": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.length": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.lora": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.method": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.run": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.status": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.time": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.trainLoss": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.vram": {
+    "where": "Training board table column",
+    "element": "column",
+    "maxLength": 32
+  },
   "canvas.ask": {
     "where": "Canvas side panel: button that sends the change request (and the field's name)",
     "element": "button",
@@ -7319,6 +7524,11 @@
     "element": "button",
     "maxLength": 23
   },
+  "nav.board": {
+    "where": "Create & Train page: compare the numbers of past training runs (like TensorBoard)",
+    "element": "heading",
+    "maxLength": 23
+  },
   "nav.chat": {
     "where": "Left icon rail",
     "element": "button",
@@ -7387,6 +7597,11 @@
   "nav.settings": {
     "where": "Left icon rail",
     "element": "button",
+    "maxLength": 20
+  },
+  "nav.short.board": {
+    "where": "Rail: short label of the training board",
+    "element": "nav",
     "maxLength": 20
   },
   "nav.short.chat": {

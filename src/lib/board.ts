@@ -1,0 +1,100 @@
+import type { LossPoint } from "@/api/myai";
+import { formatNumber } from "@/lib/format";
+
+/** What a chart of the training board shows. Some are measured as they are; gap and speed are
+ * worked out from the measured points. */
+export type BoardMetric = "loss" | "eval_loss" | "gap" | "learning_rate" | "grad_norm" | "speed" | "vram_used" | "gpu_util" | "gpu_temp";
+export const BOARD_METRICS: BoardMetric[] = ["loss", "eval_loss", "gap", "learning_rate", "grad_norm", "speed", "vram_used", "gpu_util", "gpu_temp"];
+
+/** The horizontal axis: training steps, passes over the data, or minutes since the start. */
+export type BoardAxis = "step" | "epoch" | "time";
+
+export interface XY {
+  x: number;
+  y: number;
+}
+
+/** A point's position on the chosen axis, or null when the run did not report it. */
+function xOf(p: LossPoint, axis: BoardAxis): number | null {
+  if (axis === "step") return p.step;
+  if (axis === "epoch") return p.epoch ?? null;
+  return p.t != null ? p.t / 60 : null;
+}
+
+/** The axis value of every step, taken from the training points (evaluation points have only a
+ * step: they get the epoch or time of the training point at or just before them). */
+function axisOfStep(history: LossPoint[], axis: BoardAxis): (step: number) => number | null {
+  if (axis === "step") return (s) => s;
+  const known = history.filter((p) => xOf(p, axis) != null).map((p) => [p.step, xOf(p, axis) as number] as const);
+  return (s) => {
+    let found: number | null = null;
+    for (const [step, v] of known) if (step <= s) found = v;
+    return found;
+  };
+}
+
+/** One run's points of a metric on an axis. */
+export function series(history: LossPoint[], metric: BoardMetric, axis: BoardAxis): XY[] {
+  const at = axisOfStep(history, axis);
+  const out: XY[] = [];
+  const push = (step: number, y: number | undefined | null) => {
+    const x = at(step);
+    if (x != null && y != null && Number.isFinite(y)) out.push({ x, y });
+  };
+  const train = history.filter((p) => p.loss != null);
+  if (metric === "gap") {
+    // validation loss minus the training loss just before it: growing means learning by heart
+    for (const e of history.filter((p) => p.eval_loss != null)) {
+      const before = [...train].reverse().find((p) => p.step <= e.step);
+      if (before) push(e.step, (e.eval_loss as number) - (before.loss as number));
+    }
+  } else if (metric === "speed") {
+    // training steps per minute between two timed points
+    const timed = train.filter((p) => p.t != null);
+    for (let i = 1; i < timed.length; i++) {
+      const dt = (timed[i].t as number) - (timed[i - 1].t as number);
+      if (dt > 0) push(timed[i].step, ((timed[i].step - timed[i - 1].step) / dt) * 60);
+    }
+  } else if (metric === "vram_used") {
+    for (const p of train) push(p.step, p.vram_used != null ? p.vram_used / 1024 ** 3 : null);
+  } else {
+    for (const p of history) push(p.step, p[metric]);
+  }
+  return out.sort((a, b) => a.x - b.x);
+}
+
+/** TensorBoard's smoothing: an exponential moving average, debiased so the start is not pulled
+ * towards zero. 0 leaves the points as they are. */
+export function smooth(points: XY[], weight: number): XY[] {
+  if (weight <= 0 || points.length < 2) return points;
+  let last = 0;
+  let n = 0;
+  return points.map((p) => {
+    last = last * weight + (1 - weight) * p.y;
+    n++;
+    return { x: p.x, y: last / (1 - weight ** n) };
+  });
+}
+
+/** The runs' chart points as CSV: one row per run and step, every reported number. */
+export function historyCsv(runs: { name: string; history: LossPoint[] }[]): string {
+  const cols = ["step", "epoch", "t", "loss", "eval_loss", "learning_rate", "grad_norm", "vram_used", "gpu_util", "gpu_temp"] as const;
+  const quote = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const rows = [["run", ...cols].join(",")];
+  for (const r of runs) for (const p of r.history) rows.push([quote(r.name), ...cols.map((c) => (p[c] ?? "").toString())].join(","));
+  return rows.join("\n") + "\n";
+}
+
+const COLORS = 8;
+export const runColor = (i: number) => `var(--run-${(i % COLORS) + 1})`;
+
+/** How a metric's numbers are written on the chart. */
+export function metricFormat(metric: BoardMetric, lang: string): (v: number) => string {
+  if (metric === "learning_rate") return (v) => (v === 0 ? "0" : v.toExponential(1));
+  if (metric === "vram_used") return (v) => `${formatNumber(v, lang, 2)} GB`;
+  if (metric === "gpu_util") return (v) => `${formatNumber(v, lang, 0)}%`;
+  if (metric === "gpu_temp") return (v) => `${formatNumber(v, lang, 0)}°C`;
+  if (metric === "speed") return (v) => formatNumber(v, lang, 1);
+  return (v) => formatNumber(v, lang, 3);
+}
+

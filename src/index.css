@@ -36,6 +36,15 @@
   /* chart series (training vs validation), checked for colour-blind separation on --panel */
   --series-1: #2b50c8;
   --series-2: #c2610f;
+  /* training board: one colour per chosen run (distinct hues, readable on --panel) */
+  --run-1: #2b50c8;
+  --run-2: #c2610f;
+  --run-3: #1b8a5a;
+  --run-4: #b8326b;
+  --run-5: #7a4fc4;
+  --run-6: #0f8fa3;
+  --run-7: #8a6d00;
+  --run-8: #5a6772;
 }
 
 .dark {
@@ -57,6 +66,14 @@
   --code-ink: #d7e3ee;
   --series-1: #6a85ec;
   --series-2: #d7782a;
+  --run-1: #6a85ec;
+  --run-2: #d7782a;
+  --run-3: #4fc28a;
+  --run-4: #e2649a;
+  --run-5: #a88bf0;
+  --run-6: #45bfd1;
+  --run-7: #d4b23c;
+  --run-8: #9aa8b5;
 }
 
 @theme inline {

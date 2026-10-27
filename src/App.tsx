@@ -27,6 +27,7 @@ import { ProjectsPage } from "@/pages/ProjectsPage";
 import { VideoPage } from "@/pages/VideoPage";
 import { ReviewPage } from "@/pages/ReviewPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { BoardPage } from "@/pages/BoardPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { DataPage } from "@/pages/DataPage";
 import { CustomizePage } from "@/pages/CustomizePage";
@@ -167,6 +168,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "knowledge") return <KnowledgePage />;
   if (page === "review") return <ReviewPage />;
   if (page === "stats") return <StatsPage />;
+  if (page === "board") return <BoardPage />;
   if (page === "memory") return <MemoryPage />;
   if (page === "evals") return <EvalPage />;
   if (page === "overview") return <OverviewPage />;

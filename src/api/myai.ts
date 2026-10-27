@@ -316,6 +316,11 @@ export interface LossPoint {
   learning_rate?: number;
   grad_norm?: number;
   epoch?: number;
+  /** with a training loss: seconds since the start, and the graphics card at that moment (when read) */
+  t?: number;
+  vram_used?: number;
+  gpu_util?: number;
+  gpu_temp?: number;
 }
 
 export interface TrainJob {
