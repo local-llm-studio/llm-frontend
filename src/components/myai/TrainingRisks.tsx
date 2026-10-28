@@ -11,7 +11,7 @@ const FIX_EPOCHS = 3; // passes over the data that usually suit a small set
 /** The one-click fix offered for a risk, if any. */
 function fixFor(code: string): { fix: Fix; label: string } | null {
   if (code === "MANY_PASSES") return { fix: { max_steps: -1, epochs: FIX_EPOCHS }, label: "riskFix.epochs" };
-  if (code === "FEW_RECORDS") return { fix: "addData", label: "riskFix.addData" };
+  if (code === "FEW_RECORDS" || code === "NO_VALIDATION") return { fix: "addData", label: "riskFix.addData" };
   if (code === "FROM_MEMORIZED") return { fix: { from_run: null }, label: "riskFix.fromBase" };
   return null;
 }

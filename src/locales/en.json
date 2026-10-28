@@ -1505,7 +1505,7 @@
       "codes": {
         "FEW_RECORDS": "Only {{records}} conversations (fewer than {{min}}). The model will learn them by heart instead of learning the language. A better step first: a system prompt, corrected answers (Review) or documents (Knowledge); collect more reviewed conversations before training.",
         "MANY_PASSES": "Each conversation would be seen about {{passes}} times ({{steps}} steps). Seeing the same data this often makes the model memorize it; use fewer steps or more data.",
-        "NO_VALIDATION": "Too few conversations for a validation part ({{records}}): there will be no validation loss to show whether the model is memorizing.",
+        "NO_VALIDATION": "Too few conversations for a validation part ({{records}}; at least 3 are needed): training cannot start, because nothing would show whether the model learns or only memorizes.",
         "THINKING_BASE": "{{base}} is a thinking model. A model trained from it may answer inside a thinking block (LM Studio then shows it as thinking). For answering questions, an instruct model without thinking is usually a better base.",
         "FROM_MEMORIZED": "The run you start from ended with a training loss of {{loss}}: it most likely memorized its data. Training further from it builds on that; start from the base model instead.",
         "LOW_DISK": "Only {{free_gb}} GB free on the AI's drive (about {{need_gb}} GB is safe): checkpoints and the model file may not fit.",
@@ -2303,7 +2303,8 @@
     "QUANTIZE_EXISTS": "The file {{file}} already exists in the AI's folder, so it was not written over.",
     "TRAINING_EXPORT_NOT_NEEDED": "{{run}} cannot be exported again: it must be a finished run with a saved adapter and no exported version yet.",
     "UPDATE_TRAINING_RUNNING": "A model is training. Installing the update closes the app and stops the training: install it after the run ends (or stop the run first).",
-    "DATASET_ROW_CHANGED": "Line {{line}} changed in the file since it was shown. Search again and try once more."
+    "DATASET_ROW_CHANGED": "Line {{line}} changed in the file since it was shown. Search again and try once more.",
+    "TRAINING_NO_VALIDATION": "Training needs a validation part: add data until there are at least 3 conversations (there are {{records}})."
   },
   "folders": {
     "nameLabel": "Project name",

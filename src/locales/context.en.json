@@ -4679,6 +4679,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.TRAINING_NO_VALIDATION": {
+    "where": "Error: a run without a validation split was refused",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TRAINING_PREFLIGHT_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -7380,8 +7385,8 @@
     "maxLength": 263
   },
   "myai.risks.codes.NO_VALIDATION": {
-    "where": "My AI, Train panel: risk explanation",
-    "element": "message",
+    "where": "Training risks: no validation split, so the run is refused",
+    "element": "risk",
     "maxLength": 240
   },
   "myai.risks.codes.ON_BATTERY": {
