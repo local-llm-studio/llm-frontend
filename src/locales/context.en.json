@@ -1699,6 +1699,11 @@
     "element": "select",
     "maxLength": 24
   },
+  "board.batchHint": {
+    "where": "Training board table: tooltip of the batch column",
+    "element": "tooltip",
+    "maxLength": 120
+  },
   "board.empty": {
     "where": "Training board: no runs",
     "element": "status",
@@ -1849,6 +1854,16 @@
     "element": "column",
     "maxLength": 20
   },
+  "board.table.batch": {
+    "where": "Training board table column: examples per update",
+    "element": "column",
+    "maxLength": 20
+  },
+  "board.table.data": {
+    "where": "Training board table column: training rows and the start of the data file's SHA-256 (same code = same data)",
+    "element": "column",
+    "maxLength": 29
+  },
   "board.table.epochs": {
     "where": "Training board table column",
     "element": "column",
@@ -1873,6 +1888,11 @@
     "where": "Training board table column",
     "element": "column",
     "maxLength": 20
+  },
+  "board.table.lr": {
+    "where": "Training board table column: the run's learning rate",
+    "element": "column",
+    "maxLength": 21
   },
   "board.table.method": {
     "where": "Training board table column",

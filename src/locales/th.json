@@ -3139,7 +3139,10 @@
       "evalLoss": "Eval loss",
       "time": "เวลา",
       "vram": "หน่วยความจำการ์ดจอสูงสุด",
-      "eval": "ผลประเมิน"
+      "eval": "ผลประเมิน",
+      "lr": "Learning rate",
+      "batch": "Batch",
+      "data": "ข้อมูล (แถว · รหัส)"
     },
     "evalValue": "ดี {{good}}/{{answers}} · ตรวจผ่าน {{auto}}%",
     "evalHint": "การประเมินล่าสุดของโมเดลนี้: ดี {{good}} พอใช้ {{ok}} ไม่ดี {{bad}} จาก {{answers}} คำตอบ",
@@ -3150,7 +3153,8 @@
       "system": "ระบบ"
     },
     "train": "เทรน",
-    "val": "ตรวจ"
+    "val": "ตรวจ",
+    "batchHint": "จำนวนตัวอย่างต่อการอัปเดต: batch size × gradient accumulation"
   },
   "earlyStop": {
     "label": "หยุดเมื่อ validation loss ไม่ดีขึ้นอีก",

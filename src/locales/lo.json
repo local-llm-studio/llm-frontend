@@ -3139,7 +3139,10 @@
       "evalLoss": "Eval loss",
       "time": "ເວລາ",
       "vram": "ໜ່ວຍຄວາມຈຳກາດຈໍສູງສຸດ",
-      "eval": "ຜົນປະເມີນ"
+      "eval": "ຜົນປະເມີນ",
+      "lr": "Learning rate",
+      "batch": "Batch",
+      "data": "ຂໍ້ມູນ (ແຖວ · ລະຫັດ)"
     },
     "evalValue": "ດີ {{good}}/{{answers}} · ກວດຜ່ານ {{auto}}%",
     "evalHint": "ການປະເມີນລ່າສຸດຂອງໂມເດວນີ້: ດີ {{good}}, ພໍໃຊ້ {{ok}}, ບໍ່ດີ {{bad}} ຈາກ {{answers}} ຄຳຕອບ.",
@@ -3150,7 +3153,8 @@
       "system": "ລະບົບ"
     },
     "train": "ຝຶກ",
-    "val": "ກວດ"
+    "val": "ກວດ",
+    "batchHint": "ຈຳນວນຕົວຢ່າງຕໍ່ການອັບເດດ: batch size × gradient accumulation."
   },
   "earlyStop": {
     "label": "ຢຸດເມື່ອ validation loss ບໍ່ດີຂຶ້ນອີກ",

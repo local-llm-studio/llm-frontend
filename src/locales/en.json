@@ -3169,7 +3169,10 @@
       "evalLoss": "Eval loss",
       "time": "Time",
       "vram": "Peak graphics memory",
-      "eval": "Evaluation"
+      "eval": "Evaluation",
+      "lr": "Learning rate",
+      "batch": "Batch",
+      "data": "Data (rows · code)"
     },
     "evalValue": "{{good}}/{{answers}} good · checks {{auto}}%",
     "evalHint": "Newest evaluation set run with this model: {{good}} good, {{ok}} fair, {{bad}} bad of {{answers}} answers.",
@@ -3180,7 +3183,8 @@
       "system": "System"
     },
     "train": "train",
-    "val": "validation"
+    "val": "validation",
+    "batchHint": "Examples per update: batch size × gradient accumulation."
   },
   "earlyStop": {
     "label": "Stop when the validation loss stops improving",

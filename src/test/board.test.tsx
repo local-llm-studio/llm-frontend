@@ -60,7 +60,7 @@ describe("training board numbers", () => {
 });
 
 const RUNS = [
-  { ai_id: "a1", ai_name: "Eco", run: "run-002", status: "finished", base_model: "gemma", checkpoints: 1, measured: { seconds: 600, vram_peak_bytes: 3 * 1024 ** 3 }, metrics: { train_loss: 1.2, eval_loss: 1.8 }, exported: true, error: null, config: { epochs: 2, max_seq_length: 512, lora_r: 16 }, eval: { answers: 9, good: 4, ok: 4, bad: 1, auto: 0.43, at: null } },
+  { ai_id: "a1", ai_name: "Eco", run: "run-002", status: "finished", base_model: "gemma", checkpoints: 1, measured: { seconds: 600, vram_peak_bytes: 3 * 1024 ** 3 }, metrics: { train_loss: 1.2, eval_loss: 1.8 }, exported: true, error: null, config: { epochs: 2, max_seq_length: 512, lora_r: 16, learning_rate: 0.0002, batch_size: 1, grad_accum: 4 }, snapshot: { "train.jsonl": { sha256: "06de76c8abcdef", rows: 7 } }, eval: { answers: 9, good: 4, ok: 4, bad: 1, auto: 0.43, at: null } },
   { ai_id: "a1", ai_name: "Eco", run: "run-001", status: "finished", base_model: "gemma", checkpoints: 1, measured: null, metrics: {}, exported: false, error: null },
   { ai_id: "a2", ai_name: "Lao helper", run: "run-001", status: "failed", base_model: "qwen", checkpoints: 0, measured: null, metrics: {}, exported: false, error: null },
 ];
@@ -98,6 +98,8 @@ describe("training board page", () => {
     expect(screen.getByRole("figure", { name: /Gap: validation minus training loss/ })).toBeInTheDocument();
     expect(screen.getByRole("figure", { name: "Graphics card temperature" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "512" })).toBeInTheDocument(); // the run's settings in the table
+    expect(screen.getByRole("cell", { name: "2.0e-4" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "7 · 06de76c8" })).toBeInTheDocument(); // rows and the data's code
     expect(screen.getByRole("cell", { name: "4/9 good · checks 43%" })).toBeInTheDocument(); // its newest evaluation
     fireEvent.click(screen.getByRole("checkbox", { name: /Lao helper · run-001/ }));
     await waitFor(() => expect(calls).toContain("/api/board/runs/a2/run-001/history"));
