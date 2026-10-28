@@ -301,9 +301,16 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               {t(`myai.jobStatus.${ours.status}`)} · {ours.run}
             </span>
             {busy && (
-              <Button size="sm" variant="danger" disabled={ours.status === "stopping"} onClick={() => stop.mutate()}>
-                {ours.status === "stopping" ? (ours.step ? t("myai.job.stopping") : t("myai.job.stoppingNow")) : t("myai.job.stop")}
-              </Button>
+              <>
+                {ours.stage === "train" && ours.status === "running" && (
+                  <Button size="sm" disabled={!!ours.stop_at_checkpoint} title={t("stopAt.hint")} onClick={() => stop.mutate(true)}>
+                    {ours.stop_at_checkpoint ? t("stopAt.waiting") : t("stopAt.button")}
+                  </Button>
+                )}
+                <Button size="sm" variant="danger" disabled={ours.status === "stopping"} onClick={() => stop.mutate(false)}>
+                  {ours.status === "stopping" ? (ours.step ? t("myai.job.stopping") : t("myai.job.stoppingNow")) : t("myai.job.stop")}
+                </Button>
+              </>
             )}
           </div>
           {ours.stage === "train" && ours.max_steps ? (

@@ -451,6 +451,8 @@ describe("Train panel", () => {
     renderWith(<TrainingPanel ai={AI({})} />);
     expect(await screen.findByText(/Step 12 of 60 \(20%\) · loss 1.234/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Start training" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Stop at the next checkpoint" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/training/stop?at_checkpoint=true")).toBe(true));
     fireEvent.click(screen.getByRole("button", { name: "Stop" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/training/stop")).toBe(true));
   });

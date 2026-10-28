@@ -3346,5 +3346,10 @@
     "problems_other": "({{count}} warnings or errors)",
     "only": "Only warnings and errors",
     "none": "No warnings or errors."
+  },
+  "stopAt": {
+    "button": "Stop at the next checkpoint",
+    "waiting": "Stops at the next checkpoint…",
+    "hint": "The run goes on until it next saves a checkpoint (every 25 steps), then ends there; it can be resumed from it. Stop ends sooner and saves at once."
   }
 }

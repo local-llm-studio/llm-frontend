@@ -449,6 +449,8 @@ export interface TrainJob {
   /** the validation loss stopped improving and the run ended early */
   early_stopped?: boolean;
   /** stopped by its watchdog (a broken loss, a gradient spike, a hot or full graphics card) */
+  /** asked to end at its next checkpoint */
+  stop_at_checkpoint?: boolean;
   auto_stop?: AutoStop | null;
 }
 
@@ -551,7 +553,9 @@ export function useExportAgain(id: string) {
 export function useStopTraining() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: () => api<{ job: TrainJob | null }>("/api/training/stop", { method: "POST" }),
+    // now (saved at once), or at the run's next checkpoint
+    mutationFn: (atCheckpoint: boolean = false) =>
+      api<{ job: TrainJob | null }>(`/api/training/stop${atCheckpoint ? "?at_checkpoint=true" : ""}`, { method: "POST" }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
   });
 }

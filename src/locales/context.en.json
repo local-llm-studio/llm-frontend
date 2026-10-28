@@ -10714,6 +10714,21 @@
     "element": "tooltip",
     "maxLength": 156
   },
+  "stopAt.button": {
+    "where": "Training: let the run go on to its next checkpoint, then end",
+    "element": "button",
+    "maxLength": 44
+  },
+  "stopAt.hint": {
+    "where": "Training: tooltip of stop-at-next-checkpoint",
+    "element": "tooltip",
+    "maxLength": 234
+  },
+  "stopAt.waiting": {
+    "where": "Training: the run will end at its next checkpoint",
+    "element": "button",
+    "maxLength": 47
+  },
   "system.copySpecs": {
     "where": "Settings > System card",
     "element": "button",
