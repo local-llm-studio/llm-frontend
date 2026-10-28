@@ -60,7 +60,7 @@ import { Pager, usePage } from "@/components/ui/Pager";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
 // each numbered part (1. data, 2. train, 3. runs) a box of its own, set apart from the next
-const section = "grid gap-2 rounded-lg border border-line bg-bg p-3";
+const section = "grid gap-2 rounded-lg border border-line p-3";
 const sectionTitle = "border-b border-line pb-1.5 text-[14px] font-semibold";
 
 /** Train an AI in the app: its data, a training job with live progress, its runs and versions.
