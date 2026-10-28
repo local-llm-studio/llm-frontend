@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { type BoardRun, runKey, useBoardRuns, useRunHistories } from "@/api/board";
 import type { LossPoint } from "@/api/myai";
 import { type ChartSeries, MultiChart } from "@/components/board/MultiChart";
+import { JobLog } from "@/components/myai/JobLog";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -59,7 +60,7 @@ export function BoardPage() {
   const color = (k: string) => runColor(chosen.indexOf(k));
   const name = (r: BoardRun) => `${r.ai_name} · ${r.run}`;
 
-  const loaded = selected.map((k, i) => ({ key: k, run: byKey.get(k) as BoardRun, history: (histories[i]?.data?.history ?? []) as LossPoint[], live: !!histories[i]?.data?.live }));
+  const loaded = selected.map((k, i) => ({ key: k, run: byKey.get(k) as BoardRun, history: (histories[i]?.data?.history ?? []) as LossPoint[], live: !!histories[i]?.data?.live, log: histories[i]?.data?.log ?? [] }));
   const xLabel = (v: number) =>
     axis === "step"
       ? t("board.atStep", { step: formatNumber(v, i18n.language, 0) })
@@ -196,6 +197,24 @@ export function BoardPage() {
                 );
               })}
               {groups.length === 0 && <p className="text-mute wrap-anywhere">{t("board.noData")}</p>}
+              {loaded.some((l) => l.log.length > 0) && (
+                // each chosen run's log (the last lines its training scripts wrote), folding like the charts
+                <section className="grid gap-2" aria-label={t("board.groups.log")}>
+                  <button type="button" aria-expanded={!folded.includes("log")} onClick={() => fold("log")} className="flex items-center gap-1.5 justify-self-start border-b border-line pb-1 text-[13px] font-semibold">
+                    {folded.includes("log") ? <ChevronRight aria-hidden className="size-4" /> : <ChevronDown aria-hidden className="size-4" />}
+                    {t("board.groups.log")}
+                    <span className="rounded bg-acc-soft px-1.5 text-[11px] font-normal tabular-nums">{loaded.filter((l) => l.log.length > 0).length}</span>
+                  </button>
+                  {!folded.includes("log") &&
+                    loaded
+                      .filter((l) => l.log.length > 0)
+                      .map((l) => (
+                        <div key={l.key} className="rounded-lg border border-line bg-panel p-2.5">
+                          <JobLog lines={l.log} open={loaded.length === 1} title={name(l.run)} />
+                        </div>
+                      ))}
+                </section>
+              )}
               <RunTable rows={loaded.map((l) => ({ ...l, color: color(l.key) }))} />
             </>
           )}

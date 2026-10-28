@@ -3151,7 +3151,8 @@
     "groups": {
       "loss": "Loss (ຄວາມຜິດພາດ)",
       "training": "ການຝຶກ",
-      "system": "ລະບົບ"
+      "system": "ລະບົບ",
+      "log": "Log"
     },
     "train": "ຝຶກ",
     "val": "ກວດ",

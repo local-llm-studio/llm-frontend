@@ -1729,6 +1729,11 @@
     "element": "label",
     "maxLength": 71
   },
+  "board.groups.log": {
+    "where": "Training board: folding group with each chosen run's log",
+    "element": "heading",
+    "maxLength": 20
+  },
   "board.groups.loss": {
     "where": "Training board: folding group of the loss charts",
     "element": "heading",

@@ -3181,7 +3181,8 @@
     "groups": {
       "loss": "Loss",
       "training": "Training",
-      "system": "System"
+      "system": "System",
+      "log": "Log"
     },
     "train": "train",
     "val": "validation",

@@ -345,6 +345,7 @@
   "board.evalHint": "P2",
   "board.evalNone": "P2",
   "board.evalValue": "P2",
+  "board.groups.log": "P2",
   "board.groups.loss": "P2",
   "board.groups.system": "P2",
   "board.groups.training": "P2",

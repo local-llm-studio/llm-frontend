@@ -82,7 +82,7 @@ function stub() {
       calls.push(url);
       const json = (d: unknown) => new Response(JSON.stringify(d));
       if (url === "/api/board/runs") return json(RUNS);
-      if (url.endsWith("/history")) return json({ history: H, live: url.includes("a2/") });
+      if (url.endsWith("/history")) return json({ history: H, live: url.includes("a2/"), log: ["llama_quantize: WARNING: 130 of 340 tensors", "done"] });
       return json({});
     }),
   );
@@ -130,6 +130,17 @@ describe("training board page", () => {
     expect(JSON.parse(localStorage.getItem("boardFolded") ?? "[]")).toEqual(["system"]); // kept for next time
     fireEvent.click(system);
     expect(screen.getByRole("figure", { name: "Graphics card temperature" })).toBeInTheDocument();
+  });
+
+  it("shows the chosen run's log in its own folding group", async () => {
+    act(() => useUi.setState({ boardRuns: null }));
+    localStorage.removeItem("boardFolded");
+    stub();
+    renderBoard();
+    const group = await screen.findByRole("region", { name: "Log" });
+    expect(group).toHaveTextContent("Eco · run-002");
+    expect(group).toHaveTextContent("(1 warning or error)");
+    expect(group).toHaveTextContent("llama_quantize: WARNING");
   });
 
   it("opens with the runs that Open in board chose", async () => {

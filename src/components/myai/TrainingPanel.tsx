@@ -33,6 +33,7 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { BaseModelPicker, trainBaseOf } from "@/components/myai/BaseModelPicker";
 import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LiveCharts } from "@/components/board/LiveCharts";
+import { JobLog } from "@/components/myai/JobLog";
 import { LossChart } from "@/components/myai/LossChart";
 import { SmallerCopy } from "@/components/myai/SmallerCopy";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
@@ -937,31 +938,6 @@ function LiveTimes({ job }: { job: TrainJob }) {
         .filter(Boolean)
         .join(" · ")}
     </span>
-  );
-}
-
-// lines of the scripts' output that are worth a look: warnings, errors, tracebacks, memory
-const PROBLEM_LINE = /warn|error|traceback|exception|nan\b|out of memory|cuda|killed/i;
-
-/** The scripts' own output (not the progress events), with only the warnings and errors on
- * demand; opened by itself when the run failed or stopped by itself. */
-function JobLog({ lines, open }: { lines: string[]; open: boolean }) {
-  const { t } = useTranslation();
-  const [problemsOnly, setProblemsOnly] = useState(false);
-  const problems = lines.filter((l) => PROBLEM_LINE.test(l));
-  const shown = problemsOnly ? problems : lines;
-  return (
-    <details open={open || undefined}>
-      <summary className="cursor-pointer text-mute">
-        {t("myai.job.log")}
-        {problems.length > 0 && <span className="ms-1.5 text-warn">{t("jobLog.problems", { count: problems.length })}</span>}
-      </summary>
-      <label className="my-1 flex items-center gap-1.5">
-        <input type="checkbox" checked={problemsOnly} onChange={(e) => setProblemsOnly(e.target.checked)} />
-        {t("jobLog.only")}
-      </label>
-      <pre className="max-h-48 overflow-auto rounded bg-code p-2 text-[11px] whitespace-pre-wrap text-code-ink">{shown.join("\n") || t("jobLog.none")}</pre>
-    </details>
   );
 }
 

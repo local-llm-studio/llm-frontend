@@ -3151,7 +3151,8 @@
     "groups": {
       "loss": "Loss (ความผิดพลาด)",
       "training": "การเทรน",
-      "system": "ระบบ"
+      "system": "ระบบ",
+      "log": "Log"
     },
     "train": "เทรน",
     "val": "ตรวจ",
