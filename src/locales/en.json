@@ -1535,7 +1535,8 @@
       "elapsed": "{{time}} so far",
       "left": "about {{time}} left ({{pace}} s per step)",
       "epoch": "{{epoch}} passes over the data",
-      "overfit": "Validation loss is going up ({{best}} at step {{step}}, now {{latest}}) while the training loss keeps falling: the model is starting to learn the data by heart. Stopping now is the usual choice."
+      "overfit": "Validation loss is going up ({{best}} at step {{step}}, now {{latest}}) while the training loss keeps falling: the model is starting to learn the data by heart. Stopping now is the usual choice.",
+      "endsAt": "ends about {{time}}"
     },
     "maxTokens": "Longest answer (tokens)",
     "maxTokensHint": "Empty: {{tokens}}. A small trained model may not end its answer by itself; this stops it. Raise it for long answers (a Lao letter is often 1–2 tokens)."

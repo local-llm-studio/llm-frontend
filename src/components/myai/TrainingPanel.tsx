@@ -307,6 +307,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               <progress className="w-full" max={ours.max_steps} value={ours.step ?? 0} aria-label={t("myai.job.progress")} />
               <span className="text-mute">
                 {t("myai.job.stepOf", { step: ours.step ?? 0, total: ours.max_steps })}
+                {` (${formatNumber(((ours.step ?? 0) / ours.max_steps) * 100, i18n.language, 0)}%)`}
                 {ours.loss != null && ` · loss ${formatNumber(ours.loss, i18n.language, 3)}`}
                 {ours.eval_loss != null && ` · eval ${formatNumber(ours.eval_loss, i18n.language, 3)}`}
                 {ours.vram_peak_bytes != null && ` · VRAM ${formatGB(ours.vram_peak_bytes, i18n.language, 2)} GB`}
@@ -762,6 +763,10 @@ function LiveTimes({ job }: { job: TrainJob }) {
       {[
         job.elapsed != null && t("myai.live.elapsed", { time: formatDuration(job.elapsed) }),
         pace && job.status === "running" && t("myai.live.left", { time: formatDuration(pace.left), pace: formatNumber(pace.perStep, i18n.language, 1) }),
+        // the clock time it should end at, at the pace so far
+        pace &&
+          job.status === "running" &&
+          t("myai.live.endsAt", { time: new Date(Date.now() + pace.left * 1000).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" }) }),
         job.epoch != null && t("myai.live.epoch", { epoch: formatNumber(job.epoch, i18n.language, 2) }),
       ]
         .filter(Boolean)

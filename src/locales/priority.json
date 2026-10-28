@@ -1420,6 +1420,7 @@
   "myai.licenseNote": "P2",
   "myai.licenseNotePlaceholder": "P2",
   "myai.live.elapsed": "P2",
+  "myai.live.endsAt": "P2",
   "myai.live.epoch": "P2",
   "myai.live.left": "P2",
   "myai.live.overfit": "P2",

@@ -252,6 +252,14 @@ describe("Train panel", () => {
     await waitFor(() => expect(screen.getByRole("spinbutton", { name: "Steps" })).toHaveValue(-1));
   });
 
+  it("a running job shows its share done, time left and the clock time it should end", async () => {
+    stubPanel({ ai_id: "a1", ai_name: "Eco", run: "run-009", stage: "train", status: "running", step: 25, max_steps: 100, elapsed: 250,
+      loss: 1.2, eval_loss: null, history: [], log: [], checkpoints: [] });
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText(/Step 25 of 100 \(25%\)/)).toBeInTheDocument();
+    expect(screen.getByText(/about 12:30 left .* ends about/)).toBeInTheDocument();
+  });
+
   it("a new run can start from a finished run of the same base model and train it further", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
@@ -416,7 +424,7 @@ describe("Train panel", () => {
       loss: 1.234, eval_loss: null, vram_peak_bytes: 2 ** 30, elapsed: 30, registered: false, warning: null, error: null, log: ["Unsloth: x"] };
     const calls = stubPanel(job);
     renderWith(<TrainingPanel ai={AI({})} />);
-    expect(await screen.findByText(/Step 12 of 60 · loss 1.234/)).toBeInTheDocument();
+    expect(await screen.findByText(/Step 12 of 60 \(20%\) · loss 1.234/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Start training" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Stop" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/training/stop")).toBe(true));

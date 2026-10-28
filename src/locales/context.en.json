@@ -7104,6 +7104,11 @@
     "element": "label",
     "maxLength": 24
   },
+  "myai.live.endsAt": {
+    "where": "Training progress: the clock time the run should end at the pace so far",
+    "element": "status",
+    "maxLength": 31
+  },
   "myai.live.epoch": {
     "where": "Training progress line: epochs so far",
     "element": "label",
