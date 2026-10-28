@@ -59,8 +59,8 @@ import {
 import { Pager, usePage } from "@/components/ui/Pager";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
-// each numbered part (1. data, 2. train, 3. runs) a box of its own, set apart from the next
-const section = "grid gap-2 rounded-lg border border-line p-3";
+// each numbered part (1. data, 2. train, 3. runs) a card of its own on the page, like the AI's card
+const section = "grid gap-2 rounded-lg border border-line bg-panel p-3.5";
 const sectionTitle = "border-b border-line pb-1.5 text-[14px] font-semibold";
 
 /** Train an AI in the app: its data, a training job with live progress, its runs and versions.
@@ -71,8 +71,7 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
   const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
   const form = useRef<HTMLDivElement>(null);
   return (
-    <div className="grid gap-6 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
-      <span className="font-semibold">{t("myai.trainTitle")}</span>
+    <div className="grid gap-6" role="region" aria-label={t("myai.trainTitle")}>
       <TrainSteps />
       <DataSection ai={ai} />
       {/* keyed: a new base model in the AI's settings resets the form */}
@@ -825,7 +824,7 @@ function ManualSteps({ ai }: { ai: MyAI }) {
     { title: t("myai.trainSteps.export"), cmd: `${py} -m training.export --ai "${ai.folder}" --run run-001` },
   ];
   return (
-    <details>
+    <details className="rounded-lg border border-line bg-panel px-3.5 py-2">
       <summary className="cursor-pointer text-mute">{t("myai.trainManual")}</summary>
       <p className="my-1.5 text-mute wrap-anywhere">{t("myai.trainIntro")}</p>
       <ol className="grid gap-2">
@@ -894,7 +893,7 @@ function StartFrom({
 function TrainSteps() {
   const { t } = useTranslation();
   return (
-    <details className="rounded-md border border-line px-2.5 py-1.5">
+    <details className="rounded-lg border border-line bg-panel px-3.5 py-2">
       <summary className="cursor-pointer font-semibold">{t("trainSteps.title")}</summary>
       <ol className="mt-1.5 grid list-decimal gap-1 ps-5">
         {(["first", "more", "dpo", "board"] as const).map((k) => (

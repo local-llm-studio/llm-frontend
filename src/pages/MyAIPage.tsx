@@ -178,7 +178,7 @@ function AIRow({ ai }: { ai: MyAI }) {
   const base = ai.base_model ? `${t(`providers.${ai.base_provider}`)} · ${ai.base_model}` : null;
 
   return (
-    <li>
+    <li className="grid gap-6">
       <Card className="grid gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[13px] font-semibold wrap-anywhere">{ai.name}</span>
@@ -259,9 +259,10 @@ function AIRow({ ai }: { ai: MyAI }) {
         {ai.unusable_reason && <p className="text-mute wrap-anywhere">{t(`myai.unusable.${ai.unusable_reason}`)}</p>}
         {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
         {editing && <AIEditor ai={ai} onDone={() => setEditing(false)} />}
-        {training && <TrainingPanel ai={ai} />}
         {deleting && <DeleteAI ai={ai} onDone={() => setDeleting(false)} />}
       </Card>
+      {/* under the AI's card: each part of training is a card of its own on the page */}
+      {training && <TrainingPanel ai={ai} />}
     </li>
   );
 }
