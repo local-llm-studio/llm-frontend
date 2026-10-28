@@ -149,4 +149,14 @@ describe("charts while training", () => {
       expect(screen.getByRole("figure", { name: title })).toBeInTheDocument();
     render(<LiveCharts history={[{ step: 1, loss: 2 }]} name="run-004" />);
   });
+
+  it("shows the computer's memory, free disk space and tokens per second while training", () => {
+    const h: LossPoint[] = [
+      { step: 1, loss: 2, t: 10, tokens: 1000, ram_used: 11e9, disk_free: 200e9 },
+      { step: 2, loss: 1.9, t: 20, tokens: 3000, ram_used: 12e9, disk_free: 199e9 },
+    ];
+    render(<LiveCharts history={h} name="run-005" />);
+    for (const title of [/Computer memory in use/, /Free disk space/, /Tokens per second/])
+      expect(screen.getByRole("figure", { name: title })).toBeInTheDocument();
+  });
 });

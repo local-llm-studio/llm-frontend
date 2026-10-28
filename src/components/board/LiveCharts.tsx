@@ -6,7 +6,7 @@ import { formatNumber } from "@/lib/format";
 
 // besides the loss chart: how the run is going (learning rate, stability, learning by heart)
 // and how the PC copes (speed, graphics memory, load, temperature)
-const LIVE: BoardMetric[] = ["learning_rate", "grad_norm", "gap", "speed", "vram_used", "gpu_util", "gpu_temp"];
+const LIVE: BoardMetric[] = ["learning_rate", "grad_norm", "gap", "speed", "tokens_per_sec", "vram_used", "gpu_util", "gpu_temp", "ram_used", "disk_free"];
 
 /** Small charts of one run while it trains (and after), each only once it has numbers. */
 export function LiveCharts({ history, name }: { history: LossPoint[]; name: string }) {
