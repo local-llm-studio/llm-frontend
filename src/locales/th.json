@@ -3125,7 +3125,8 @@
       "gpu_temp": "อุณหภูมิการ์ดจอ",
       "both": "Training และ validation loss (validation เป็นเส้นประ)",
       "ram_used": "หน่วยความจำคอมที่ใช้ (GB): ถ้าใกล้เต็ม การเทรนจะช้าหรือล่ม",
-      "disk_free": "พื้นที่ดิสก์ที่เหลือ (GB): checkpoint กินพื้นที่"
+      "disk_free": "พื้นที่ดิสก์ที่เหลือ (GB): checkpoint กินพื้นที่",
+      "tokens_per_sec": "Tokens ต่อวินาที (เทียบระหว่างรอบได้)"
     },
     "table": {
       "run": "การฝึก",

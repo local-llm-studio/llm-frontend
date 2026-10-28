@@ -42,6 +42,15 @@ describe("training board numbers", () => {
     expect(series(h, "gap", "step").map((p) => p.x)).toEqual([25, 50]);
   });
 
+  it("works out tokens per second between counted points", () => {
+    const h: LossPoint[] = [
+      { step: 1, loss: 2, t: 10, tokens: 1000 },
+      { step: 2, loss: 1.9, t: 20, tokens: 3000 },
+      { step: 3, loss: 1.8, t: 25, tokens: 4000 },
+    ];
+    expect(series(h, "tokens_per_sec", "step")).toEqual([{ x: 2, y: 200 }, { x: 3, y: 200 }]);
+  });
+
   it("smooths like TensorBoard: 0 keeps the line, the start is not pulled to zero", () => {
     const pts = [{ x: 1, y: 10 }, { x: 2, y: 0 }, { x: 3, y: 10 }];
     expect(smooth(pts, 0)).toBe(pts);
@@ -54,7 +63,7 @@ describe("training board numbers", () => {
   it("writes every reported number to CSV, one row per point", () => {
     const csv = historyCsv([{ name: 'Eco, "v2" · run-001', history: H.slice(0, 1) }]);
     const [head, row] = csv.trim().split("\n");
-    expect(head).toBe("run,step,epoch,t,loss,eval_loss,learning_rate,grad_norm,vram_used,gpu_util,gpu_temp,ram_used,disk_free");
+    expect(head).toBe("run,step,epoch,t,loss,eval_loss,learning_rate,grad_norm,vram_used,gpu_util,gpu_temp,ram_used,disk_free,tokens");
     expect(row.startsWith('"Eco, ""v2"" · run-001",10,0.5,60,2,,0.0002,1.1,')).toBe(true);
   });
 });

@@ -3155,7 +3155,8 @@
       "gpu_temp": "Graphics card temperature",
       "both": "Training and validation loss (validation dashed)",
       "ram_used": "Computer memory in use (GB): rising toward full slows training or crashes it",
-      "disk_free": "Free disk space (GB): checkpoints fill it"
+      "disk_free": "Free disk space (GB): checkpoints fill it",
+      "tokens_per_sec": "Tokens per second (compares across runs)"
     },
     "table": {
       "run": "Run",

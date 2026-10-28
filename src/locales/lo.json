@@ -3125,7 +3125,8 @@
       "gpu_temp": "ອຸນຫະພູມກາດຈໍ",
       "both": "Training ແລະ validation loss (validation ເປັນເສັ້ນປະ)",
       "ram_used": "ໜ່ວຍຄວາມຈຳຄອມທີ່ໃຊ້ (GB): ຖ້າໃກ້ເຕັມ ການຝຶກຈະຊ້າ ຫຼື ລົ້ມ",
-      "disk_free": "ພື້ນທີ່ດິສກ໌ທີ່ເຫຼືອ (GB): checkpoint ກິນພື້ນທີ່"
+      "disk_free": "ພື້ນທີ່ດິສກ໌ທີ່ເຫຼືອ (GB): checkpoint ກິນພື້ນທີ່",
+      "tokens_per_sec": "Tokens ຕໍ່ວິນາທີ (ທຽບລະຫວ່າງຮອບໄດ້)"
     },
     "table": {
       "run": "ການຝຶກ",

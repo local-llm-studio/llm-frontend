@@ -360,6 +360,7 @@
   "board.metrics.loss": "P2",
   "board.metrics.ram_used": "P2",
   "board.metrics.speed": "P2",
+  "board.metrics.tokens_per_sec": "P2",
   "board.metrics.vram_used": "P2",
   "board.noData": "P2",
   "board.none": "P2",

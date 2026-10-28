@@ -416,6 +416,8 @@ export interface LossPoint {
   vram_used?: number;
   /** the computer's memory in use and the free space on the drive of the AI's folder (bytes) */
   ram_used?: number;
+  /** tokens trained on so far (not padding), when the trainer counts them */
+  tokens?: number;
   disk_free?: number;
   gpu_util?: number;
   gpu_temp?: number;

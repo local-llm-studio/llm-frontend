@@ -1804,6 +1804,11 @@
     "element": "heading",
     "maxLength": 40
   },
+  "board.metrics.tokens_per_sec": {
+    "where": "Training board chart: training throughput",
+    "element": "chart title",
+    "maxLength": 64
+  },
   "board.metrics.vram_used": {
     "where": "Training board chart title",
     "element": "heading",
