@@ -263,9 +263,15 @@ describe("Train panel", () => {
 
   it("a run its watchdog stopped says why", async () => {
     stubPanel({ ai_id: "a1", ai_name: "Eco", run: "run-009", stage: "train", status: "stopped", step: 40, max_steps: 100, elapsed: 400,
-      loss: 1.2, eval_loss: null, history: [], log: [], checkpoints: [40], auto_stop: { reason: "gpu_hot", value: 91, step: 40 } });
+      loss: 1.2, eval_loss: null, history: [], log: ["Unsloth: loading", "UserWarning: something odd", "step 40"], checkpoints: [40],
+      auto_stop: { reason: "gpu_hot", value: 91, step: 40 } });
     renderWith(<TrainingPanel ai={AI({})} />);
     expect(await screen.findByText(/the graphics card stayed at 91°C for a minute/)).toBeInTheDocument();
+    // its log opens by itself, and shows only the warnings on demand
+    expect(screen.getByText("(1 warning or error)")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Only warnings and errors" }));
+    expect(screen.getByText("UserWarning: something odd")).toBeInTheDocument();
+    expect(screen.queryByText(/Unsloth: loading/)).not.toBeInTheDocument();
   });
 
   it("lists a run's checkpoints and starts a new run from one", async () => {

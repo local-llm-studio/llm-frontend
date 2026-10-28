@@ -5724,6 +5724,21 @@
     "element": "aria",
     "maxLength": 80
   },
+  "jobLog.none": {
+    "where": "Training log: the filter found nothing",
+    "element": "message",
+    "maxLength": 36
+  },
+  "jobLog.only": {
+    "where": "Training log: filter",
+    "element": "checkbox",
+    "maxLength": 40
+  },
+  "jobLog.problems": {
+    "where": "Training log summary: lines that look like warnings or errors",
+    "element": "label",
+    "maxLength": 48
+  },
   "knowledge.chooseModelFirst": {
     "where": "Knowledge page (documents for answers), chat panel switch, sources under answers",
     "element": "label",
