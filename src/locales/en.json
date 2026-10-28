@@ -3358,5 +3358,9 @@
     "title": "Answers at each checkpoint",
     "question": "Question",
     "atStep": "Step {{step}}"
+  },
+  "replay": {
+    "title": "How it trained (charts and log)",
+    "noPoints": "No training numbers were kept for this run."
   }
 }

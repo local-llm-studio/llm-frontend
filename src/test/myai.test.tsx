@@ -160,6 +160,8 @@ describe("Train panel", () => {
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
         if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
         if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
+        if (url.endsWith("/a1/run-001/history"))
+          return json({ history: [{ step: 1, loss: 2, t: 10, ram_used: 8e9 }, { step: 2, loss: 1.5, t: 20, ram_used: 9e9 }], live: false, log: ["UserWarning: x"] });
         if (url.endsWith("/run-001/samples"))
           return json([{ step: 25, answers: [{ prompt: "ສະບາຍດີ", answer: "สวัสดี" }] }, { step: 50, answers: [{ prompt: "ສະບາຍດີ", answer: "ສະບາຍດີ ທ່ານ" }] }]);
         if (url.endsWith("/run-001/checkpoints")) return json([{ step: 25, bytes: 2 ** 27, eval_loss: 1.25, best: true, adapter: true }]);
@@ -274,6 +276,18 @@ describe("Train panel", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Only warnings and errors" }));
     expect(screen.getByText("UserWarning: something odd")).toBeInTheDocument();
     expect(screen.queryByText(/Unsloth: loading/)).not.toBeInTheDocument();
+  });
+
+  it("a finished run's charts and log can be looked at again", async () => {
+    stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
+    const summary = await screen.findByText("How it trained (charts and log)");
+    const details = summary.closest("details") as HTMLDetailsElement;
+    details.open = true;
+    fireEvent(details, new Event("toggle"));
+    expect(await screen.findByRole("figure", { name: /Computer memory in use/ })).toBeInTheDocument();
+    expect(screen.getByText("(1 warning or error)")).toBeInTheDocument();
   });
 
   it("lists a run's checkpoints and starts a new run from one", async () => {

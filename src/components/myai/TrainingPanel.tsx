@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
+import { useRunHistory } from "@/api/board";
 import { useStartRun } from "@/api/evals";
 import {
   type LossPoint,
@@ -588,6 +589,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                       onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
                     />
                   )}
+                  <RunReplay aiId={ai.id} run={r} />
                   <SampleAnswers aiId={ai.id} run={r.run} />
                   <RunDetails aiId={ai.id} run={r} />
                   <ForgettingCheck ai={ai} run={r} />
@@ -615,6 +617,33 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>
+  );
+}
+
+/** How a finished run trained, to look back at: its charts and the last lines of its log
+ * (from its job.json; fetched once opened). */
+function RunReplay({ aiId, run }: { aiId: string; run: TrainRun }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const data = useRunHistory(`${aiId}/${run.run}`, open).data;
+  return (
+    <details onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary className="cursor-pointer font-semibold">{t("replay.title")}</summary>
+      {open && !data && <p className="text-mute">{t("common.loading")}</p>}
+      {data && (
+        <div className="mt-1.5 grid gap-2">
+          {data.history.length > 0 ? (
+            <>
+              <LossChart history={data.history} maxSteps={null} bestStep={run.best?.step ?? null} />
+              <LiveCharts history={data.history} name={run.run} />
+            </>
+          ) : (
+            <p className="text-mute">{t("replay.noPoints")}</p>
+          )}
+          {(data.log?.length ?? 0) > 0 && <JobLog lines={data.log ?? []} open={false} />}
+        </div>
+      )}
+    </details>
   );
 }
 

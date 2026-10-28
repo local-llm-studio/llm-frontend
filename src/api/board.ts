@@ -17,12 +17,24 @@ export function useBoardRuns() {
   return useQuery({ queryKey: ["board-runs"], queryFn: () => api<BoardRun[]>("/api/board/runs"), refetchInterval: 15_000 });
 }
 
+/** A run's chart points and the last lines of its scripts' output (live while it trains). */
+export interface RunHistory {
+  history: LossPoint[];
+  live: boolean;
+  log?: string[];
+}
+
+/** One run's points and log, to look back at how it trained (fetched once opened). */
+export function useRunHistory(key: string, enabled: boolean) {
+  return useQuery({ queryKey: ["board-history", key], queryFn: () => api<RunHistory>(`/api/board/runs/${key}/history`), enabled });
+}
+
 /** The chart points of each chosen run; the one being trained is read again every few seconds. */
 export function useRunHistories(keys: string[]) {
   return useQueries({
     queries: keys.map((key) => ({
       queryKey: ["board-history", key],
-      queryFn: () => api<{ history: LossPoint[]; live: boolean }>(`/api/board/runs/${key}/history`),
+      queryFn: () => api<RunHistory>(`/api/board/runs/${key}/history`),
       refetchInterval: (q: { state: { data?: { live: boolean } } }) => (q.state.data?.live ? 3000 : false),
     })),
   });

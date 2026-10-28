@@ -1850,6 +1850,8 @@
   "quickTest.problem.repeating": "P2",
   "quickTest.problem.wrong_language": "P2",
   "quickTest.running": "P2",
+  "replay.noPoints": "P2",
+  "replay.title": "P2",
   "restart.busy": "P2",
   "restart.button": "P2",
   "restart.confirm": "P2",
