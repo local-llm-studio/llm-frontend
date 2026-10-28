@@ -58,7 +58,9 @@ import {
 import { Pager, usePage } from "@/components/ui/Pager";
 
 const STAGES = ["doctor", "prepare", "train", "export", "register"] as const;
-const section = "grid gap-2 rounded-md border border-line p-2.5";
+// each numbered part (1. data, 2. train, 3. runs) a box of its own, set apart from the next
+const section = "grid gap-2 rounded-lg border border-line bg-bg p-3";
+const sectionTitle = "border-b border-line pb-1.5 text-[14px] font-semibold";
 
 /** Train an AI in the app: its data, a training job with live progress, its runs and versions.
  * The work is done by the scripts in llm-backend/training, run by the backend. */
@@ -68,7 +70,7 @@ export function TrainingPanel({ ai }: { ai: MyAI }) {
   const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
   const form = useRef<HTMLDivElement>(null);
   return (
-    <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
+    <div className="grid gap-6 border-t border-line pt-3" role="region" aria-label={t("myai.trainTitle")}>
       <span className="font-semibold">{t("myai.trainTitle")}</span>
       <TrainSteps />
       <DataSection ai={ai} />
@@ -97,7 +99,7 @@ function DataSection({ ai }: { ai: MyAI }) {
   const files = usePage(data.data?.files);
   return (
     <section className={section} aria-label={t("myai.data.title")}>
-      <span className="font-semibold">{t("myai.data.title")}</span>
+      <span className={sectionTitle}>{t("myai.data.title")}</span>
       <p className="text-mute wrap-anywhere">{t("myai.data.hint")}</p>
       {data.data && (
         <>
@@ -184,7 +186,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
 
   return (
     <section ref={formRef} className={section} aria-label={t("myai.job.title")}>
-      <span className="font-semibold">{t("myai.job.title")}</span>
+      <span className={sectionTitle}>{t("myai.job.title")}</span>
       {status && !status.python_found && (
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-warn wrap-anywhere">{t("myai.job.noEnv", { path: status.python })}</span>
@@ -424,7 +426,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
 
   return (
     <section className={section} aria-label={t("myai.runs.title")}>
-      <span className="font-semibold">{t("myai.runs.title")}</span>
+      <span className={sectionTitle}>{t("myai.runs.title")}</span>
       {runs.data?.length === 0 && <p className="text-mute">{t("myai.runs.none")}</p>}
       <ul className="grid gap-1.5">
         {page.items.map((r) => {
