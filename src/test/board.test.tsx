@@ -106,6 +106,21 @@ describe("training board page", () => {
     expect(await screen.findByText(/Choose one or more runs/)).toBeInTheDocument();
   });
 
+  it("groups the charts in folding sections and draws both losses on one chart", async () => {
+    act(() => useUi.setState({ boardRuns: null }));
+    localStorage.removeItem("boardFolded");
+    stub();
+    renderBoard();
+    expect(await screen.findByRole("figure", { name: /Training and validation loss/ })).toBeInTheDocument();
+    const system = screen.getByRole("button", { name: /^System/ });
+    expect(system).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(system);
+    expect(screen.queryByRole("figure", { name: "Graphics card temperature" })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("boardFolded") ?? "[]")).toEqual(["system"]); // kept for next time
+    fireEvent.click(system);
+    expect(screen.getByRole("figure", { name: "Graphics card temperature" })).toBeInTheDocument();
+  });
+
   it("opens with the runs that Open in board chose", async () => {
     act(() => useUi.setState({ boardRuns: ["a1/run-001"] }));
     const calls = stub();

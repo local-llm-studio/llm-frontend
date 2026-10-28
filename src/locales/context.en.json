@@ -1674,10 +1674,30 @@
     "element": "label",
     "maxLength": 71
   },
+  "board.groups.loss": {
+    "where": "Training board: folding group of the loss charts",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "board.groups.system": {
+    "where": "Training board: folding group of graphics card and computer charts",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "board.groups.training": {
+    "where": "Training board: folding group of learning rate, gradient norm and speed",
+    "element": "heading",
+    "maxLength": 20
+  },
   "board.live": {
     "where": "Training board: a chosen run is being trained (updates live)",
     "element": "status",
     "maxLength": 20
+  },
+  "board.metrics.both": {
+    "where": "Training board: both losses on one chart",
+    "element": "chart title",
+    "maxLength": 77
   },
   "board.metrics.eval_loss": {
     "where": "Training board chart title",
@@ -1823,6 +1843,16 @@
     "where": "Training board table column",
     "element": "column",
     "maxLength": 32
+  },
+  "board.train": {
+    "where": "Training board: legend of a run's training line",
+    "element": "label",
+    "maxLength": 20
+  },
+  "board.val": {
+    "where": "Training board: legend of a run's validation line",
+    "element": "label",
+    "maxLength": 20
   },
   "canvas.ask": {
     "where": "Canvas side panel: button that sends the change request (and the field's name)",

@@ -3150,7 +3150,8 @@
       "speed": "Speed (steps per minute)",
       "vram_used": "Graphics memory in use",
       "gpu_util": "Graphics card load",
-      "gpu_temp": "Graphics card temperature"
+      "gpu_temp": "Graphics card temperature",
+      "both": "Training and validation loss (validation dashed)"
     },
     "table": {
       "run": "Run",
@@ -3168,7 +3169,14 @@
     },
     "evalValue": "{{good}}/{{answers}} good · checks {{auto}}%",
     "evalHint": "Newest evaluation set run with this model: {{good}} good, {{ok}} fair, {{bad}} bad of {{answers}} answers.",
-    "evalNone": "Not evaluated yet: run the AI's evaluation set with this model (Evaluate)."
+    "evalNone": "Not evaluated yet: run the AI's evaluation set with this model (Evaluate).",
+    "groups": {
+      "loss": "Loss",
+      "training": "Training",
+      "system": "System"
+    },
+    "train": "train",
+    "val": "validation"
   },
   "earlyStop": {
     "label": "Stop when the validation loss stops improving",

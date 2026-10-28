@@ -9,6 +9,8 @@ export interface ChartSeries {
   /** a CSS colour, e.g. var(--run-1) */
   color: string;
   points: XY[];
+  /** drawn dashed: the validation line next to the training line of the same run */
+  dashed?: boolean;
 }
 
 const PAD = { top: 10, right: 14, bottom: 24, left: 52 };
@@ -146,7 +148,7 @@ export function MultiChart({
               <g key={s.key}>
                 {smoothing > 0 && s.points.length > 1 && <path d={path(s.points)} fill="none" stroke={s.color} strokeOpacity={0.25} strokeWidth={1.5} />}
                 {s.line.length > 1 ? (
-                  <path d={path(s.line)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+                  <path d={path(s.line)} fill="none" stroke={s.color} strokeWidth={2} strokeDasharray={s.dashed ? "6 4" : undefined} strokeLinejoin="round" strokeLinecap="round" />
                 ) : (
                   <circle cx={x(s.line[0].x)} cy={y(s.line[0].y)} r={4} fill={s.color} />
                 )}

@@ -1,7 +1,7 @@
 // Training board: choose any runs of any AI and see their training numbers side by side, like
 // TensorBoard's scalars (smoothing, step / epoch / time axis), with a table and a download. The
 // run being trained updates live.
-import { Download } from "lucide-react";
+import { ChevronDown, ChevronRight, Download } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type BoardRun, runKey, useBoardRuns, useRunHistories } from "@/api/board";
@@ -10,10 +10,21 @@ import { type ChartSeries, MultiChart } from "@/components/board/MultiChart";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
-import { BOARD_METRICS, type BoardAxis, historyCsv, metricFormat, runColor, series } from "@/lib/board";
+import { BOARD_GROUPS, type BoardAxis, type BoardChart, historyCsv, metricFormat, runColor, series } from "@/lib/board";
 import { formatDuration } from "@/lib/trainingLive";
 import { formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
+
+const FOLDED_KEY = "boardFolded"; // the chart groups the user folded
+
+function readFolded(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(FOLDED_KEY) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return []; // no storage (private window): all open
+  }
+}
 
 function download(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -55,10 +66,27 @@ export function BoardPage() {
       : axis === "epoch"
         ? t("board.atEpoch", { epoch: formatNumber(v, i18n.language, 2) })
         : t("board.atMinute", { minutes: formatNumber(v, i18n.language, 1) });
-  const charts = BOARD_METRICS.map((m) => ({
-    metric: m,
-    series: loaded.map((l): ChartSeries => ({ key: l.key, name: name(l.run), color: color(l.key), points: series(l.history, m, axis) })),
-  })).filter((c) => c.series.some((s) => s.points.length > 0));
+  const seriesOf = (chart: BoardChart): ChartSeries[] =>
+    chart === "both"
+      ? loaded.flatMap((l) => [
+          { key: `${l.key}/train`, name: `${name(l.run)} · ${t("board.train")}`, color: color(l.key), points: series(l.history, "loss", axis) },
+          { key: `${l.key}/val`, name: `${name(l.run)} · ${t("board.val")}`, color: color(l.key), points: series(l.history, "eval_loss", axis), dashed: true },
+        ])
+      : loaded.map((l) => ({ key: l.key, name: name(l.run), color: color(l.key), points: series(l.history, chart, axis) }));
+  const groups = BOARD_GROUPS.map((g) => ({
+    id: g.id,
+    charts: g.charts.map((c) => ({ chart: c, series: seriesOf(c) })).filter((c) => c.series.some((s) => s.points.length > 0)),
+  })).filter((g) => g.charts.length > 0);
+  const [folded, setFolded] = useState<string[]>(readFolded);
+  const fold = (id: string) => {
+    const next = folded.includes(id) ? folded.filter((x) => x !== id) : [...folded, id];
+    setFolded(next);
+    try {
+      localStorage.setItem(FOLDED_KEY, JSON.stringify(next));
+    } catch {
+      // not kept: open again next time
+    }
+  };
 
   const exportCsv = () => download("training-board.csv", historyCsv(loaded.map((l) => ({ name: name(l.run), history: l.history }))), "text/csv");
   const exportJson = () =>
@@ -141,19 +169,33 @@ export function BoardPage() {
             <p className="text-mute wrap-anywhere">{t("board.pick")}</p>
           ) : (
             <>
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-[1200px]:grid-cols-2">
-                {charts.map((c) => (
-                  <MultiChart
-                    key={c.metric}
-                    title={t(`board.metrics.${c.metric}`)}
-                    series={c.series}
-                    smoothing={smoothing}
-                    xLabel={xLabel}
-                    format={metricFormat(c.metric, i18n.language)}
-                  />
-                ))}
-              </div>
-              {charts.length === 0 && <p className="text-mute wrap-anywhere">{t("board.noData")}</p>}
+              {groups.map((g) => {
+                const open = !folded.includes(g.id);
+                return (
+                  <section key={g.id} className="grid gap-2" aria-label={t(`board.groups.${g.id}`)}>
+                    <button type="button" aria-expanded={open} onClick={() => fold(g.id)} className="flex items-center gap-1.5 justify-self-start border-b border-line pb-1 text-[13px] font-semibold">
+                      {open ? <ChevronDown aria-hidden className="size-4" /> : <ChevronRight aria-hidden className="size-4" />}
+                      {t(`board.groups.${g.id}`)}
+                      <span className="rounded bg-acc-soft px-1.5 text-[11px] font-normal tabular-nums">{g.charts.length}</span>
+                    </button>
+                    {open && (
+                      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 min-[1200px]:grid-cols-2">
+                        {g.charts.map((c) => (
+                          <MultiChart
+                            key={c.chart}
+                            title={t(`board.metrics.${c.chart}`)}
+                            series={c.series}
+                            smoothing={smoothing}
+                            xLabel={xLabel}
+                            format={metricFormat(c.chart === "both" ? "loss" : c.chart, i18n.language)}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+              {groups.length === 0 && <p className="text-mute wrap-anywhere">{t("board.noData")}</p>}
               <RunTable rows={loaded.map((l) => ({ ...l, color: color(l.key) }))} />
             </>
           )}

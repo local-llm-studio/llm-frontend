@@ -6,6 +6,15 @@ import { formatNumber } from "@/lib/format";
 export type BoardMetric = "loss" | "eval_loss" | "gap" | "learning_rate" | "grad_norm" | "speed" | "vram_used" | "gpu_util" | "gpu_temp";
 export const BOARD_METRICS: BoardMetric[] = ["loss", "eval_loss", "gap", "learning_rate", "grad_norm", "speed", "vram_used", "gpu_util", "gpu_temp"];
 
+/** The board's charts in folding groups, like W&B's sections: "both" is training and validation
+ * loss on one chart (the validation line dashed). */
+export type BoardChart = BoardMetric | "both";
+export const BOARD_GROUPS: { id: "loss" | "training" | "system"; charts: BoardChart[] }[] = [
+  { id: "loss", charts: ["both", "loss", "eval_loss", "gap"] },
+  { id: "training", charts: ["learning_rate", "grad_norm", "speed"] },
+  { id: "system", charts: ["vram_used", "gpu_util", "gpu_temp"] },
+];
+
 /** The horizontal axis: training steps, passes over the data, or minutes since the start. */
 export type BoardAxis = "step" | "epoch" | "time";
 
