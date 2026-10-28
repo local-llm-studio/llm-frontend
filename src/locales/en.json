@@ -3309,5 +3309,19 @@
     "epochs": "Use {{epochs}} passes instead",
     "addData": "Add data",
     "fromBase": "Start from the base model"
+  },
+  "autoStop": {
+    "title": "Stop by itself when the graphics card is",
+    "temp": "hotter than",
+    "vram": "or its memory over",
+    "off": "Off",
+    "hint": "The run saves and ends like Stop: when the card stays above the temperature for a minute, its memory is nearly full, the loss is not a number, or the gradient norm jumps far above its usual size. It can be resumed from the saved checkpoint.",
+    "pill": "Stopped by itself",
+    "why": {
+      "nan_loss": "Stopped by itself at step {{step}}: the loss is no longer a number, so the weights are broken from here. Start again with a lower learning rate (or from the last good checkpoint).",
+      "grad_spike": "Stopped by itself at step {{step}}: the gradient norm jumped to {{value}}, far above its usual size (training became unstable). Try a lower learning rate.",
+      "gpu_hot": "Stopped by itself at step {{step}}: the graphics card stayed at {{value}}°C for a minute. Let it cool, check its fans, then resume.",
+      "vram_full": "Stopped by itself at step {{step}}: {{value}}% of the graphics memory was in use. Close other programs using the card, or lower the training length or LoRA rank, then resume."
+    }
   }
 }

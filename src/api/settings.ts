@@ -71,6 +71,8 @@ export interface SettingsValues {
   "backup.last_scheduled": string;
   /** One written form for Lao spellings in the training data */
   "training.lao_normalize"?: boolean;
+  "training.stop_gpu_temp"?: number;
+  "training.stop_vram_pct"?: number;
   "voice.whisper_model": "small" | "medium" | "large-v3" | "lao-buzzasr";
   /** where speech recognition and the voice engines run */
   "voice.device"?: "auto" | "gpu" | "cpu";

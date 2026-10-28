@@ -395,6 +395,13 @@ export function useImportFile(id: string) {
 
 // --- Training jobs ------------------------------------------------------------------------
 
+/** Why a run stopped by itself, the value that tripped it and the step. */
+export interface AutoStop {
+  reason: "nan_loss" | "grad_spike" | "gpu_hot" | "vram_full";
+  value: number | null;
+  step: number | null;
+}
+
 /** One reported training point: training loss at a logging step, or validation loss at an evaluation. */
 export interface LossPoint {
   step: number;
@@ -436,6 +443,8 @@ export interface TrainJob {
   history?: LossPoint[];
   /** the validation loss stopped improving and the run ended early */
   early_stopped?: boolean;
+  /** stopped by its watchdog (a broken loss, a gradient spike, a hot or full graphics card) */
+  auto_stop?: AutoStop | null;
 }
 
 export interface TrainingStatus {
@@ -569,6 +578,8 @@ export interface TrainRun {
   evaluated?: boolean | null;
   /** the validation loss stopped improving and the run ended before its planned end */
   early_stopped?: boolean;
+  /** stopped by its watchdog (a broken loss, a gradient spike, a hot or full graphics card) */
+  auto_stop?: AutoStop | null;
   /** The checkpoint the adapter came from (lowest validation loss) */
   best?: { step: number; eval_loss: number | null } | null;
   method?: "sft" | "dpo";

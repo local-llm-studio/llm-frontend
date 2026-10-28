@@ -1069,6 +1069,56 @@
     "element": "button",
     "maxLength": 20
   },
+  "autoStop.hint": {
+    "where": "Training form: tooltip of the automatic stop limits",
+    "element": "tooltip",
+    "maxLength": 384
+  },
+  "autoStop.off": {
+    "where": "Training form: no limit",
+    "element": "option",
+    "maxLength": 20
+  },
+  "autoStop.pill": {
+    "where": "Training runs list: the run's watchdog stopped it",
+    "element": "pill",
+    "maxLength": 28
+  },
+  "autoStop.temp": {
+    "where": "Training form: temperature limit (held for a minute)",
+    "element": "label",
+    "maxLength": 20
+  },
+  "autoStop.title": {
+    "where": "Training form: graphics card limits a run stops at",
+    "element": "label",
+    "maxLength": 64
+  },
+  "autoStop.vram": {
+    "where": "Training form: graphics memory limit",
+    "element": "label",
+    "maxLength": 29
+  },
+  "autoStop.why.gpu_hot": {
+    "where": "Training: why the watchdog stopped the run",
+    "element": "warning",
+    "maxLength": 240
+  },
+  "autoStop.why.grad_spike": {
+    "where": "Training: why the watchdog stopped the run",
+    "element": "warning",
+    "maxLength": 247
+  },
+  "autoStop.why.nan_loss": {
+    "where": "Training: why the watchdog stopped the run",
+    "element": "warning",
+    "maxLength": 287
+  },
+  "autoStop.why.vram_full": {
+    "where": "Training: why the watchdog stopped the run",
+    "element": "warning",
+    "maxLength": 279
+  },
   "backup.aiAside": {
     "where": "After a restore: an existing folder was moved aside, not overwritten",
     "element": "label",

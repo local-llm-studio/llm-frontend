@@ -260,6 +260,13 @@ describe("Train panel", () => {
     expect(screen.getByText(/about 12:30 left .* ends about/)).toBeInTheDocument();
   });
 
+  it("a run its watchdog stopped says why", async () => {
+    stubPanel({ ai_id: "a1", ai_name: "Eco", run: "run-009", stage: "train", status: "stopped", step: 40, max_steps: 100, elapsed: 400,
+      loss: 1.2, eval_loss: null, history: [], log: [], checkpoints: [40], auto_stop: { reason: "gpu_hot", value: 91, step: 40 } });
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText(/the graphics card stayed at 91°C for a minute/)).toBeInTheDocument();
+  });
+
   it("a new run can start from a finished run of the same base model and train it further", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

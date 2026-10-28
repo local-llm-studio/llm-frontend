@@ -45,6 +45,7 @@ import {
   CompareRuns,
   ForgettingCheck,
   GeneralMixPicker,
+  AutoStopLimits,
   LaoNormalizeSwitch,
   MethodPicker,
   QuantPicker,
@@ -250,6 +251,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             </label>
           )}
           <LaoNormalizeSwitch />
+          <AutoStopLimits />
           <label className="flex items-center gap-1.5">
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
             {t("myai.job.unload")}
@@ -328,6 +330,11 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           )}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
           {ours.early_stopped && <p className="text-ok wrap-anywhere">{t("earlyStop.stoppedHint")}</p>}
+          {ours.auto_stop && (
+            <p role="alert" className="text-warn wrap-anywhere">
+              {t(`autoStop.why.${ours.auto_stop.reason}`, { value: ours.auto_stop.value ?? "", step: ours.auto_stop.step ?? "" })}
+            </p>
+          )}
           {ours.status === "finished" &&
             (ours.warning === "MYAI_DUPLICATE_RUN" ? (
               // the same model file as an earlier run: nothing to register (same base, data, settings and seed)
@@ -515,6 +522,11 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                       </Pill>
                     )}
                     {r.early_stopped && <Pill title={t("earlyStop.stoppedHint")}>{t("earlyStop.stopped")}</Pill>}
+                    {r.auto_stop && (
+                      <Pill tone="warn" title={t(`autoStop.why.${r.auto_stop.reason}`, { value: r.auto_stop.value ?? "", step: r.auto_stop.step ?? "" })}>
+                        {t("autoStop.pill")}
+                      </Pill>
+                    )}
                     {exp?.duplicate_of && (
                       <Pill tone="warn" title={t("myai.runs.duplicateHint")}>
                         {t("myai.runs.duplicate", { run: exp.duplicate_of })}
@@ -754,8 +766,19 @@ function TrainSteps() {
 }
 
 /** Time so far, time left at the pace so far, and the passes over the data. */
+/** The time now, read again every `ms` (render stays pure: the clock is state). */
+function useClock(ms: number) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), ms);
+    return () => clearInterval(id);
+  }, [ms]);
+  return now;
+}
+
 function LiveTimes({ job }: { job: TrainJob }) {
   const { t, i18n } = useTranslation();
+  const now = useClock(15_000);
   const pace = timeLeft(job.elapsed, job.step, job.max_steps);
   if (job.elapsed == null && job.epoch == null) return null;
   return (
@@ -766,7 +789,7 @@ function LiveTimes({ job }: { job: TrainJob }) {
         // the clock time it should end at, at the pace so far
         pace &&
           job.status === "running" &&
-          t("myai.live.endsAt", { time: new Date(Date.now() + pace.left * 1000).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" }) }),
+          t("myai.live.endsAt", { time: new Date(now + pace.left * 1000).toLocaleTimeString(i18n.language, { hour: "2-digit", minute: "2-digit" }) }),
         job.epoch != null && t("myai.live.epoch", { epoch: formatNumber(job.epoch, i18n.language, 2) }),
       ]
         .filter(Boolean)

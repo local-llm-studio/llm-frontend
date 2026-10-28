@@ -94,6 +94,32 @@ export function LaoNormalizeSwitch() {
   );
 }
 
+/** The graphics card limits a run stops at by itself (saved, like Stop); 0 is off. */
+export function AutoStopLimits() {
+  const { t } = useTranslation();
+  const values = useSettings().data?.values;
+  const update = useUpdateSettings();
+  if (!values) return null;
+  const pick = (key: "training.stop_gpu_temp" | "training.stop_vram_pct", options: number[], unit: string) => (
+    <Select aria-label={t(`autoStop.${key === "training.stop_gpu_temp" ? "temp" : "vram"}`)} value={values[key] ?? 0} onChange={(e) => update.mutate({ [key]: Number(e.target.value) })}>
+      {options.map((v) => (
+        <option key={v} value={v}>
+          {v === 0 ? t("autoStop.off") : `${v}${unit}`}
+        </option>
+      ))}
+    </Select>
+  );
+  return (
+    <div className="flex flex-wrap items-center gap-2" title={t("autoStop.hint")}>
+      <span>{t("autoStop.title")}</span>
+      <span>{t("autoStop.temp")}</span>
+      {pick("training.stop_gpu_temp", [80, 85, 90, 0], "°C")}
+      <span>{t("autoStop.vram")}</span>
+      {pick("training.stop_vram_pct", [95, 97, 99, 0], "%")}
+    </div>
+  );
+}
+
 /** Which GGUF the run is exported to. Higher bits stay closer to the trained model. */
 export function QuantPicker({ form, onChange }: { form: TrainBody; onChange: (f: TrainBody) => void }) {
   const { t, i18n } = useTranslation();
