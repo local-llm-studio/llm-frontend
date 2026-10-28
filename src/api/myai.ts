@@ -496,6 +496,8 @@ export interface TrainBody {
   general_mix?: 0 | 0.1 | 0.2;
   /** stop when the validation loss stops improving (3 evaluations in a row); on unless false */
   early_stop?: boolean;
+  /** SFT: ask a few questions at every checkpoint (slower); their answers show how it learns */
+  samples?: boolean;
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
@@ -773,6 +775,20 @@ export function useDraftActions(id: string) {
 
 export function useRuns(id: string, refresh: unknown) {
   return useQuery({ queryKey: [...KEY, id, "runs", refresh], queryFn: () => api<TrainRun[]>(`/api/myai/${id}/runs`) });
+}
+
+/** A run's answers to the same few questions at each checkpoint. */
+export interface CheckpointSamples {
+  step: number;
+  answers: { prompt: string; answer: string }[];
+}
+
+export function useSamples(id: string, run: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "samples", run],
+    queryFn: () => api<CheckpointSamples[]>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/samples`),
+    enabled,
+  });
 }
 
 /** A checkpoint a run kept (the newest and the best are kept), with its validation loss. */

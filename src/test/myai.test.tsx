@@ -160,6 +160,8 @@ describe("Train panel", () => {
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
         if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
         if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
+        if (url.endsWith("/run-001/samples"))
+          return json([{ step: 25, answers: [{ prompt: "ສະບາຍດີ", answer: "สวัสดี" }] }, { step: 50, answers: [{ prompt: "ສະບາຍດີ", answer: "ສະບາຍດີ ທ່ານ" }] }]);
         if (url.endsWith("/run-001/checkpoints")) return json([{ step: 25, bytes: 2 ** 27, eval_loss: 1.25, best: true, adapter: true }]);
         if (url.endsWith("/run-001/new-data")) return json({ known: true, total: 12, new: 0, seen: 12 });
         if (url.endsWith("/new-data")) return json({ known: false, total: 12 });
@@ -279,6 +281,9 @@ describe("Train panel", () => {
     renderWith(<TrainingPanel ai={AI({})} />);
     fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
     expect(await screen.findByRole("region", { name: "Saved checkpoints" })).toHaveTextContent("1.25");
+    const answers = screen.getByRole("region", { name: "Answers at each checkpoint" });
+    expect(answers).toHaveTextContent("Step 25");
+    expect(answers).toHaveTextContent("ສະບາຍດີ ທ່ານ");
     fireEvent.click(screen.getByRole("button", { name: "Train further from here" }));
     expect(await screen.findByText(/From the checkpoint at step 25 of run-001/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));

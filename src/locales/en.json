@@ -3351,5 +3351,12 @@
     "button": "Stop at the next checkpoint",
     "waiting": "Stops at the next checkpoint…",
     "hint": "The run goes on until it next saves a checkpoint (every 25 steps), then ends there; it can be resumed from it. Stop ends sooner and saves at once."
+  },
+  "samples": {
+    "label": "Ask a few questions at every checkpoint",
+    "hint": "Three questions (two it does not train on, one general) are answered each time a checkpoint is saved, so you can read how the answers change. Slower: each checkpoint waits for the answers; on a 4 GB card it can add a minute or more per checkpoint.",
+    "title": "Answers at each checkpoint",
+    "question": "Question",
+    "atStep": "Step {{step}}"
   }
 }

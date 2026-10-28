@@ -14,6 +14,7 @@ import {
   useDataset,
   useDeleteRun,
   useCheckpoints,
+  useSamples,
   useExportAgain,
   useQuickTest,
   useExports,
@@ -249,6 +250,15 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               <span className="grid gap-0.5">
                 <span>{t("earlyStop.label")}</span>
                 <span className="text-mute wrap-anywhere">{t("earlyStop.hint")}</span>
+              </span>
+            </label>
+          )}
+          {(form.method ?? "sft") === "sft" && (
+            <label className="flex items-start gap-2">
+              <input type="checkbox" className="mt-0.5" checked={form.samples ?? false} onChange={(e) => setForm({ ...form, samples: e.target.checked })} />
+              <span className="grid gap-0.5">
+                <span>{t("samples.label")}</span>
+                <span className="text-mute wrap-anywhere">{t("samples.hint")}</span>
               </span>
             </label>
           )}
@@ -578,6 +588,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                       onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
                     />
                   )}
+                  <SampleAnswers aiId={ai.id} run={r.run} />
                   <RunDetails aiId={ai.id} run={r} />
                   <ForgettingCheck ai={ai} run={r} />
                   <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
@@ -603,6 +614,48 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
         <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
+    </section>
+  );
+}
+
+const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
+
+/** The same questions answered at each checkpoint, side by side: how the answers changed while
+ * it trained (what loss cannot show). Only for runs started with "ask at every checkpoint". */
+function SampleAnswers({ aiId, run }: { aiId: string; run: string }) {
+  const { t } = useTranslation();
+  const rows = (useSamples(aiId, run, true).data ?? []).slice(-SAMPLE_STEPS);
+  if (!rows.length) return null;
+  const prompts = rows[rows.length - 1].answers.map((a) => a.prompt);
+  return (
+    <section className="grid gap-1" aria-label={t("samples.title")}>
+      <span className="font-semibold">{t("samples.title")}</span>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[560px] text-left text-[12px]">
+          <thead className="text-mute">
+            <tr>
+              <th className="px-1.5 font-normal">{t("samples.question")}</th>
+              {rows.map((r) => (
+                <th key={r.step} className="px-1.5 font-normal">
+                  {t("samples.atStep", { step: r.step })}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {prompts.map((p) => (
+              <tr key={p} className="border-t border-line align-top">
+                <td className="px-1.5 py-1 font-semibold wrap-anywhere">{p}</td>
+                {rows.map((r) => (
+                  <td key={r.step} className="px-1.5 py-1 wrap-anywhere">
+                    <span className="line-clamp-4">{r.answers.find((a) => a.prompt === p)?.answer ?? "–"}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

@@ -9634,6 +9634,31 @@
     "element": "pill",
     "maxLength": 20
   },
+  "samples.atStep": {
+    "where": "Sample answers table: a checkpoint's column",
+    "element": "column",
+    "maxLength": 21
+  },
+  "samples.hint": {
+    "where": "Training form: what sample answers cost",
+    "element": "hint",
+    "maxLength": 396
+  },
+  "samples.label": {
+    "where": "Training form: generate sample answers at each checkpoint",
+    "element": "checkbox",
+    "maxLength": 80
+  },
+  "samples.question": {
+    "where": "Sample answers table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "samples.title": {
+    "where": "Training run details: sample answers side by side",
+    "element": "heading",
+    "maxLength": 42
+  },
   "schedules.add": {
     "where": "Settings > Scheduled: button that starts a new schedule",
     "element": "button",
