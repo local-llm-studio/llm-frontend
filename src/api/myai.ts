@@ -414,6 +414,9 @@ export interface LossPoint {
   /** with a training loss: seconds since the start, and the graphics card at that moment (when read) */
   t?: number;
   vram_used?: number;
+  /** the computer's memory in use and the free space on the drive of the AI's folder (bytes) */
+  ram_used?: number;
+  disk_free?: number;
   gpu_util?: number;
   gpu_temp?: number;
 }

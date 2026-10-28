@@ -54,7 +54,7 @@ describe("training board numbers", () => {
   it("writes every reported number to CSV, one row per point", () => {
     const csv = historyCsv([{ name: 'Eco, "v2" · run-001', history: H.slice(0, 1) }]);
     const [head, row] = csv.trim().split("\n");
-    expect(head).toBe("run,step,epoch,t,loss,eval_loss,learning_rate,grad_norm,vram_used,gpu_util,gpu_temp");
+    expect(head).toBe("run,step,epoch,t,loss,eval_loss,learning_rate,grad_norm,vram_used,gpu_util,gpu_temp,ram_used,disk_free");
     expect(row.startsWith('"Eco, ""v2"" · run-001",10,0.5,60,2,,0.0002,1.1,')).toBe(true);
   });
 });

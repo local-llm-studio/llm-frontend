@@ -1749,6 +1749,11 @@
     "element": "chart title",
     "maxLength": 77
   },
+  "board.metrics.disk_free": {
+    "where": "Training board chart: free space on the drive of the AI's folder",
+    "element": "chart title",
+    "maxLength": 66
+  },
   "board.metrics.eval_loss": {
     "where": "Training board chart title",
     "element": "heading",
@@ -1783,6 +1788,11 @@
     "where": "Training board chart title",
     "element": "heading",
     "maxLength": 21
+  },
+  "board.metrics.ram_used": {
+    "where": "Training board chart: system RAM in use",
+    "element": "chart title",
+    "maxLength": 240
   },
   "board.metrics.speed": {
     "where": "Training board chart title",

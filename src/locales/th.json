@@ -3123,7 +3123,9 @@
       "vram_used": "หน่วยความจำการ์ดจอที่ใช้",
       "gpu_util": "การใช้งานการ์ดจอ",
       "gpu_temp": "อุณหภูมิการ์ดจอ",
-      "both": "Training และ validation loss (validation เป็นเส้นประ)"
+      "both": "Training และ validation loss (validation เป็นเส้นประ)",
+      "ram_used": "หน่วยความจำคอมที่ใช้ (GB): ถ้าใกล้เต็ม การเทรนจะช้าหรือล่ม",
+      "disk_free": "พื้นที่ดิสก์ที่เหลือ (GB): checkpoint กินพื้นที่"
     },
     "table": {
       "run": "การฝึก",

@@ -3123,7 +3123,9 @@
       "vram_used": "ໜ່ວຍຄວາມຈຳກາດຈໍທີ່ໃຊ້",
       "gpu_util": "ການໃຊ້ງານກາດຈໍ",
       "gpu_temp": "ອຸນຫະພູມກາດຈໍ",
-      "both": "Training ແລະ validation loss (validation ເປັນເສັ້ນປະ)"
+      "both": "Training ແລະ validation loss (validation ເປັນເສັ້ນປະ)",
+      "ram_used": "ໜ່ວຍຄວາມຈຳຄອມທີ່ໃຊ້ (GB): ຖ້າໃກ້ເຕັມ ການຝຶກຈະຊ້າ ຫຼື ລົ້ມ",
+      "disk_free": "ພື້ນທີ່ດິສກ໌ທີ່ເຫຼືອ (GB): checkpoint ກິນພື້ນທີ່"
     },
     "table": {
       "run": "ການຝຶກ",

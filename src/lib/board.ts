@@ -3,8 +3,19 @@ import { formatNumber } from "@/lib/format";
 
 /** What a chart of the training board shows. Some are measured as they are; gap and speed are
  * worked out from the measured points. */
-export type BoardMetric = "loss" | "eval_loss" | "gap" | "learning_rate" | "grad_norm" | "speed" | "vram_used" | "gpu_util" | "gpu_temp";
-export const BOARD_METRICS: BoardMetric[] = ["loss", "eval_loss", "gap", "learning_rate", "grad_norm", "speed", "vram_used", "gpu_util", "gpu_temp"];
+export type BoardMetric =
+  | "loss"
+  | "eval_loss"
+  | "gap"
+  | "learning_rate"
+  | "grad_norm"
+  | "speed"
+  | "vram_used"
+  | "gpu_util"
+  | "gpu_temp"
+  | "ram_used"
+  | "disk_free";
+export const BOARD_METRICS: BoardMetric[] = ["loss", "eval_loss", "gap", "learning_rate", "grad_norm", "speed", "vram_used", "gpu_util", "gpu_temp", "ram_used", "disk_free"];
 
 /** The board's charts in folding groups, like W&B's sections: "both" is training and validation
  * loss on one chart (the validation line dashed). */
@@ -12,7 +23,7 @@ export type BoardChart = BoardMetric | "both";
 export const BOARD_GROUPS: { id: "loss" | "training" | "system"; charts: BoardChart[] }[] = [
   { id: "loss", charts: ["both", "loss", "eval_loss", "gap"] },
   { id: "training", charts: ["learning_rate", "grad_norm", "speed"] },
-  { id: "system", charts: ["vram_used", "gpu_util", "gpu_temp"] },
+  { id: "system", charts: ["vram_used", "gpu_util", "gpu_temp", "ram_used", "disk_free"] },
 ];
 
 /** The horizontal axis: training steps, passes over the data, or minutes since the start. */
@@ -78,8 +89,8 @@ export function series(history: LossPoint[], metric: BoardMetric, axis: BoardAxi
       const dt = (timed[i].t as number) - (timed[i - 1].t as number);
       if (dt > 0) push(timed[i].step, ((timed[i].step - timed[i - 1].step) / dt) * 60);
     }
-  } else if (metric === "vram_used") {
-    for (const p of train) push(p.step, p.vram_used != null ? p.vram_used / 1024 ** 3 : null);
+  } else if (metric === "vram_used" || metric === "ram_used" || metric === "disk_free") {
+    for (const p of train) push(p.step, p[metric] != null ? (p[metric] as number) / 1024 ** 3 : null);
   } else {
     for (const p of history) push(p.step, p[metric]);
   }
@@ -101,7 +112,7 @@ export function smooth(points: XY[], weight: number): XY[] {
 
 /** The runs' chart points as CSV: one row per run and step, every reported number. */
 export function historyCsv(runs: { name: string; history: LossPoint[] }[]): string {
-  const cols = ["step", "epoch", "t", "loss", "eval_loss", "learning_rate", "grad_norm", "vram_used", "gpu_util", "gpu_temp"] as const;
+  const cols = ["step", "epoch", "t", "loss", "eval_loss", "learning_rate", "grad_norm", "vram_used", "gpu_util", "gpu_temp", "ram_used", "disk_free"] as const;
   const quote = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   const rows = [["run", ...cols].join(",")];
   for (const r of runs) for (const p of r.history) rows.push([quote(r.name), ...cols.map((c) => (p[c] ?? "").toString())].join(","));
@@ -114,7 +125,7 @@ export const runColor = (i: number) => `var(--run-${(i % COLORS) + 1})`;
 /** How a metric's numbers are written on the chart. */
 export function metricFormat(metric: BoardMetric, lang: string): (v: number) => string {
   if (metric === "learning_rate") return (v) => (v === 0 ? "0" : v.toExponential(1));
-  if (metric === "vram_used") return (v) => `${formatNumber(v, lang, 2)} GB`;
+  if (metric === "vram_used" || metric === "ram_used" || metric === "disk_free") return (v) => `${formatNumber(v, lang, 2)} GB`;
   if (metric === "gpu_util") return (v) => `${formatNumber(v, lang, 0)}%`;
   if (metric === "gpu_temp") return (v) => `${formatNumber(v, lang, 0)}°C`;
   if (metric === "speed") return (v) => formatNumber(v, lang, 1);

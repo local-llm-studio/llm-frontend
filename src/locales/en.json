@@ -3153,7 +3153,9 @@
       "vram_used": "Graphics memory in use",
       "gpu_util": "Graphics card load",
       "gpu_temp": "Graphics card temperature",
-      "both": "Training and validation loss (validation dashed)"
+      "both": "Training and validation loss (validation dashed)",
+      "ram_used": "Computer memory in use (GB): rising toward full slows training or crashes it",
+      "disk_free": "Free disk space (GB): checkpoints fill it"
     },
     "table": {
       "run": "Run",
