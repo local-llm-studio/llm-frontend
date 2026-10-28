@@ -344,6 +344,9 @@ describe("Train panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ method: "sft", from_run: "run-001" }));
     expect(screen.getByText("Steps of training (how the parts fit)")).toBeInTheDocument();
+    // with a checklist, how to read the results and the usual problems with their fix
+    expect(screen.getByRole("region", { name: "Before you train" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Usual problems and their fix" })).toHaveTextContent("Repeats itself, does not stop");
   });
 
   it("lists runs as one line each, 10 a page", async () => {

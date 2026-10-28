@@ -3365,5 +3365,59 @@
   "replay": {
     "title": "Training log",
     "noLog": "No log was kept for this run."
+  },
+  "trainGuide": {
+    "before": {
+      "title": "Before you train",
+      "data": "Hundreds of question-and-answer pairs or more, each question different (Training data page).",
+      "language": "More than half of the answers in the language it should answer in: filter the data viewer by the language of the answer to find the others.",
+      "system": "A system prompt in the AI's settings, e.g. \"Always answer in Lao\".",
+      "start": "The first run starts from the base model, with Steps -1 and 1–3 epochs (whole passes over the data)."
+    },
+    "read": {
+      "title": "Reading the results",
+      "quick": "Quick test: 4–5 of 5 is good, without \"Answered in another language\", \"Repeating itself\" or \"Made-up foreign words\".",
+      "chart": "Training board: the validation loss goes down, then levels off. A line flat from the start means it is not learning anything new.",
+      "memorized": "A training loss near 0 (the \"Memorized?\" pill) means it learned the data by heart and will not answer new questions well."
+    },
+    "problems": {
+      "title": "Usual problems and their fix",
+      "col": {
+        "sign": "What you see",
+        "cause": "Usual cause",
+        "fix": "Fix"
+      },
+      "language": {
+        "sign": "Answers in the wrong language",
+        "cause": "Many answers in the data are in another language",
+        "fix": "Translate those answers, add a system prompt"
+      },
+      "loop": {
+        "sign": "Repeats itself, does not stop",
+        "cause": "Too little data, or trained too long",
+        "fix": "Add data, fewer epochs"
+      },
+      "mixed": {
+        "sign": "Made-up or foreign words mixed in",
+        "cause": "A small model that knows little of the language",
+        "fix": "Add data, or try a bigger base model"
+      },
+      "memorized": {
+        "sign": "The \"Memorized?\" pill",
+        "cause": "The same data seen dozens of times",
+        "fix": "1–3 epochs, start from the base model"
+      },
+      "flat": {
+        "sign": "Validation loss does not go down",
+        "cause": "Too little or too similar data",
+        "fix": "Add new kinds of questions"
+      },
+      "gpu": {
+        "sign": "Stopped: graphics memory full or card too hot",
+        "cause": "The card is too small or busy",
+        "fix": "Lower the length or LoRA rank, close other programs, then resume"
+      }
+    },
+    "note": "The numbers here are rules of thumb from small models on small graphics cards, not fixed limits. What each training setting means is in \"How to set these numbers\" in the training form."
   }
 }

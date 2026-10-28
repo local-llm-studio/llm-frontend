@@ -11664,6 +11664,166 @@
     "element": "label",
     "maxLength": 82
   },
+  "trainGuide.before.data": {
+    "where": "Training checklist item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.before.language": {
+    "where": "Training checklist item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.before.start": {
+    "where": "Training checklist item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.before.system": {
+    "where": "Training checklist item",
+    "element": "list item",
+    "maxLength": 106
+  },
+  "trainGuide.before.title": {
+    "where": "Training steps guide: checklist heading",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "trainGuide.note": {
+    "where": "Training steps guide: footnote",
+    "element": "note",
+    "maxLength": 295
+  },
+  "trainGuide.problems.col.cause": {
+    "where": "Problems table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "trainGuide.problems.col.fix": {
+    "where": "Problems table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "trainGuide.problems.col.sign": {
+    "where": "Problems table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "trainGuide.problems.flat.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 48
+  },
+  "trainGuide.problems.flat.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 42
+  },
+  "trainGuide.problems.flat.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 52
+  },
+  "trainGuide.problems.gpu.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 47
+  },
+  "trainGuide.problems.gpu.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 103
+  },
+  "trainGuide.problems.gpu.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 72
+  },
+  "trainGuide.problems.language.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 77
+  },
+  "trainGuide.problems.language.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 71
+  },
+  "trainGuide.problems.language.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 47
+  },
+  "trainGuide.problems.loop.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 58
+  },
+  "trainGuide.problems.loop.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 36
+  },
+  "trainGuide.problems.loop.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 47
+  },
+  "trainGuide.problems.memorized.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 55
+  },
+  "trainGuide.problems.memorized.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 60
+  },
+  "trainGuide.problems.memorized.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 34
+  },
+  "trainGuide.problems.mixed.cause": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 76
+  },
+  "trainGuide.problems.mixed.fix": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 58
+  },
+  "trainGuide.problems.mixed.sign": {
+    "where": "Problems table row",
+    "element": "cell",
+    "maxLength": 53
+  },
+  "trainGuide.problems.title": {
+    "where": "Training steps guide: problems table heading",
+    "element": "heading",
+    "maxLength": 45
+  },
+  "trainGuide.read.chart": {
+    "where": "Reading results item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.read.memorized": {
+    "where": "Reading results item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.read.quick": {
+    "where": "Reading results item",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "trainGuide.read.title": {
+    "where": "Training steps guide: how to read a finished run",
+    "element": "heading",
+    "maxLength": 40
+  },
   "trainHelp.epochs.name": {
     "where": "Training help: field name",
     "element": "label",

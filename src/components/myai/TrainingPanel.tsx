@@ -902,11 +902,73 @@ function TrainSteps() {
           </li>
         ))}
       </ol>
+      <TrainGuide />
     </details>
   );
 }
 
-/** Time so far, time left at the pace so far, and the passes over the data. */
+const GUIDE_BEFORE = ["data", "language", "system", "start"] as const;
+const GUIDE_READ = ["quick", "chart", "memorized"] as const;
+const GUIDE_PROBLEMS = ["language", "loop", "mixed", "memorized", "flat", "gpu"] as const;
+
+/** What to check before a run, how to read its results, and the usual problems with their fix
+ * (rules of thumb, said so: not fixed limits). */
+function TrainGuide() {
+  const { t } = useTranslation();
+  return (
+    <div className="mt-3 grid gap-3">
+      <section className="grid gap-1" aria-label={t("trainGuide.before.title")}>
+        <h4 className="font-semibold">{t("trainGuide.before.title")}</h4>
+        <ul className="grid list-disc gap-0.5 ps-5">
+          {GUIDE_BEFORE.map((k) => (
+            <li key={k} className="wrap-anywhere">
+              {t(`trainGuide.before.${k}`)}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="grid gap-1" aria-label={t("trainGuide.read.title")}>
+        <h4 className="font-semibold">{t("trainGuide.read.title")}</h4>
+        <ul className="grid list-disc gap-0.5 ps-5">
+          {GUIDE_READ.map((k) => (
+            <li key={k} className="wrap-anywhere">
+              {t(`trainGuide.read.${k}`)}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="grid gap-1" aria-label={t("trainGuide.problems.title")}>
+        <h4 className="font-semibold">{t("trainGuide.problems.title")}</h4>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[12px]">
+            <thead className="text-mute">
+              <tr>
+                {(["sign", "cause", "fix"] as const).map((c) => (
+                  <th key={c} className="px-1.5 py-1 font-normal">
+                    {t(`trainGuide.problems.col.${c}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {GUIDE_PROBLEMS.map((k) => (
+                <tr key={k} className="border-t border-line align-top">
+                  {(["sign", "cause", "fix"] as const).map((c) => (
+                    <td key={c} className="px-1.5 py-1 wrap-anywhere">
+                      {t(`trainGuide.problems.${k}.${c}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p className="text-xs text-mute wrap-anywhere">{t("trainGuide.note")}</p>
+    </div>
+  );
+}
+
 /** The time now, read again every `ms` (render stays pure: the clock is state). */
 function useClock(ms: number) {
   const [now, setNow] = useState(() => Date.now());
@@ -917,6 +979,7 @@ function useClock(ms: number) {
   return now;
 }
 
+/** Time so far, time left at the pace so far, and the passes over the data. */
 function LiveTimes({ job }: { job: TrainJob }) {
   const { t, i18n } = useTranslation();
   const now = useClock(15_000);
