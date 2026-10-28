@@ -1539,7 +1539,9 @@
       "endsAt": "ends about {{time}}"
     },
     "maxTokens": "Longest answer (tokens)",
-    "maxTokensHint": "Empty: {{tokens}}. A small trained model may not end its answer by itself; this stops it. Raise it for long answers (a Lao letter is often 1–2 tokens)."
+    "maxTokensHint": "Empty: {{tokens}}. A small trained model may not end its answer by itself; this stops it. Raise it for long answers (a Lao letter is often 1–2 tokens).",
+    "trainingOf": "Training: {{name}}",
+    "backToList": "All AIs"
   },
   "trainSetup": {
     "title": "Get ready to train",

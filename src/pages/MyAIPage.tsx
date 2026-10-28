@@ -1,4 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
@@ -36,11 +37,14 @@ export function MyAIPage() {
   const importer = useImportAIs();
   const fileInput = useRef<HTMLInputElement>(null);
   const [creating, setCreating] = useState(false);
+  // the AI whose training page is open (like a voice in Voices), else the list
+  const [trainingId, setTrainingId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState<number | null>(null); // a .zip being imported (0..1)
   const qc = useQueryClient();
   const items = ais.data?.items ?? [];
   const page = usePage(items);
+  const trainingAI = items.find((a) => a.id === trainingId) ?? null;
   // a .zip from "Download as .zip" becomes a new AI with its data and trained versions
   const importZip = (file: File) => {
     setNotice(null);
@@ -61,11 +65,20 @@ export function MyAIPage() {
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
-        <h2 className="flex-1 text-base font-semibold">{t("nav.myai")}</h2>
-        <Button variant="primary" onClick={() => setCreating(true)}>
-          {t("myai.create")}
-        </Button>
-        <Button disabled={uploading !== null} onClick={() => fileInput.current?.click()}>
+        <h2 className="flex-1 text-base font-semibold wrap-anywhere">
+          {trainingAI ? t("myai.trainingOf", { name: trainingAI.name }) : t("nav.myai")}
+        </h2>
+        {trainingAI ? (
+          <Button onClick={() => setTrainingId(null)}>
+            <ArrowLeft aria-hidden className="size-4" />
+            {t("myai.backToList")}
+          </Button>
+        ) : (
+          <Button variant="primary" onClick={() => setCreating(true)}>
+            {t("myai.create")}
+          </Button>
+        )}
+        <Button className={trainingAI ? "hidden" : undefined} disabled={uploading !== null} onClick={() => fileInput.current?.click()}>
           {uploading !== null ? t("myai.packageUploading", { percent: Math.round(uploading * 100) }) : t("myai.import")}
         </Button>
         <input
@@ -91,23 +104,31 @@ export function MyAIPage() {
 
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] gap-3 text-[12.5px]">
-          <p className="text-mute wrap-anywhere">{t("myai.intro")}</p>
-          <p className="text-mute wrap-anywhere">{t("myai.packageHint")}</p>
-          {notice && (
-            <p role="status" className="wrap-anywhere">
-              {notice}
-            </p>
+          {trainingAI ? (
+            <ul className="grid grid-cols-[minmax(0,1fr)]">
+              <AIRow ai={trainingAI} training />
+            </ul>
+          ) : (
+            <>
+              <p className="text-mute wrap-anywhere">{t("myai.intro")}</p>
+              <p className="text-mute wrap-anywhere">{t("myai.packageHint")}</p>
+              {notice && (
+                <p role="status" className="wrap-anywhere">
+                  {notice}
+                </p>
+              )}
+              {ais.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, ais.error)}</p>}
+              {ais.data && <FolderSetting root={ais.data.root} />}
+              {creating && <CreateAIWizard onDone={() => setCreating(false)} />}
+              {ais.isSuccess && !items.length && !creating && <p className="text-mute">{t("myai.empty")}</p>}
+              <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
+                {page.items.map((ai) => (
+                  <AIRow key={ai.id} ai={ai} onTrain={() => setTrainingId(ai.id)} />
+                ))}
+              </ul>
+              <Pager {...page.pager} />
+            </>
           )}
-          {ais.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, ais.error)}</p>}
-          {ais.data && <FolderSetting root={ais.data.root} />}
-          {creating && <CreateAIWizard onDone={() => setCreating(false)} />}
-          {ais.isSuccess && !items.length && !creating && <p className="text-mute">{t("myai.empty")}</p>}
-          <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
-            {page.items.map((ai) => (
-              <AIRow key={ai.id} ai={ai} />
-            ))}
-          </ul>
-          <Pager {...page.pager} />
         </div>
       </div>
     </section>
@@ -117,7 +138,7 @@ export function MyAIPage() {
 /** Where new AI folders go. Existing AIs keep their folder. */
 function FolderSetting({ root }: { root: string }) {
   const { t } = useTranslation();
-  const saved = useSettings().data?.values["myai.folder"] ?? "";
+  const saved = useSettings().data?.values?.["myai.folder"] ?? "";
   const update = useUpdateSettings();
   const [value, setValue] = useState<string | null>(null);
   return (
@@ -162,7 +183,9 @@ function FolderSetting({ root }: { root: string }) {
 // a button whose panel is open below the row: clearly marked, so it is plain which one it is
 const OPEN = "border-acc bg-acc-soft font-semibold text-acc";
 
-function AIRow({ ai }: { ai: MyAI }) {
+/** One AI's card. On its training page (`training`) the parts of training follow under it;
+ * in the list, Train opens that page (`onTrain`). */
+function AIRow({ ai, training = false, onTrain }: { ai: MyAI; training?: boolean; onTrain?: () => void }) {
   const { t } = useTranslation();
   const chat = useChatWithAI();
   const duplicate = useDuplicateAI();
@@ -170,7 +193,6 @@ function AIRow({ ai }: { ai: MyAI }) {
   const selectChat = useUi((s) => s.selectChat);
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [training, setTraining] = useState(false);
   const [packing, setPacking] = useState(false); // the "Download as .zip" choices are open
   const [withRuns, setWithRuns] = useState(false);
   const error = chat.error ?? duplicate.error ?? status.error;
@@ -196,9 +218,11 @@ function AIRow({ ai }: { ai: MyAI }) {
           >
             {t("myai.openInChat")}
           </Button>
-          <Button size="sm" aria-expanded={training} className={training ? OPEN : undefined} onClick={() => setTraining(!training)}>
-            {t("myai.train")}
-          </Button>
+          {onTrain && (
+            <Button size="sm" onClick={onTrain}>
+              {t("myai.train")}
+            </Button>
+          )}
           <Button size="sm" aria-expanded={editing} className={editing ? OPEN : undefined} onClick={() => setEditing(!editing)}>
             {t("myai.edit")}
           </Button>

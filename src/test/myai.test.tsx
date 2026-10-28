@@ -477,6 +477,20 @@ describe("Train panel", () => {
   });
 });
 
+describe("an AI's training page", () => {
+  it("Train opens the AI's own page, like a voice in Voices, and goes back to the list", async () => {
+    stub(CHAT, [AI({ trained: true, status: "ready" })]);
+    const { MyAIPage } = await import("@/pages/MyAIPage");
+    renderWith(<MyAIPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Train" }));
+    expect(await screen.findByRole("heading", { name: /^Training: / })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Train this AI" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Train" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "All AIs" }));
+    expect(await screen.findByRole("button", { name: "Train" })).toBeInTheDocument();
+  });
+});
+
 describe("moving an AI to another PC", () => {
   it("downloads the AI as one .zip, with the training runs when asked", async () => {
     stub(CHAT, [AI({ trained: true, status: "ready" })]);

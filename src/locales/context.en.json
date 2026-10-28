@@ -6594,6 +6594,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "myai.backToList": {
+    "where": "My AI training page: back to the list of AIs",
+    "element": "button",
+    "maxLength": 20
+  },
   "myai.base": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
@@ -7713,6 +7718,11 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
     "maxLength": 20
+  },
+  "myai.trainingOf": {
+    "where": "My AI: header of an AI's training page",
+    "element": "heading",
+    "maxLength": 29
   },
   "myai.trainIntro": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
