@@ -629,16 +629,15 @@ function RunReplay({ aiId, run }: { aiId: string; run: TrainRun }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const data = useRunHistory(`${aiId}/${run.run}`, open).data;
+  // one folding row: the log's own (no box around it)
   return (
-    <details onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="cursor-pointer font-semibold">{t("replay.title")}</summary>
-      {open && !data && <p className="text-mute">{t("common.loading")}</p>}
-      {data && (
-        <div className="mt-1.5">
-          {(data.log?.length ?? 0) > 0 ? <JobLog lines={data.log ?? []} open /> : <p className="text-mute">{t("replay.noLog")}</p>}
-        </div>
-      )}
-    </details>
+    <JobLog
+      lines={data?.log ?? []}
+      open={false}
+      title={t("replay.title")}
+      empty={open && !data ? t("common.loading") : t("replay.noLog")}
+      onToggle={setOpen}
+    />
   );
 }
 
