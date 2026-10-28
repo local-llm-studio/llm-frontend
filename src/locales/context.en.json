@@ -9254,13 +9254,13 @@
     "element": "button",
     "maxLength": 20
   },
-  "replay.noPoints": {
-    "where": "Training run details: an old run without saved points",
+  "replay.noLog": {
+    "where": "Training run details: an old run without a saved log",
     "element": "message",
-    "maxLength": 69
+    "maxLength": 47
   },
   "replay.title": {
-    "where": "Training run details: look back at a finished run's charts and log",
+    "where": "Training run details: look back at a finished run's log",
     "element": "summary",
     "maxLength": 50
   },

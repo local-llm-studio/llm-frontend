@@ -622,8 +622,8 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   );
 }
 
-/** How a finished run trained, to look back at: its charts and the last lines of its log
- * (from its job.json; fetched once opened). */
+/** The last lines of a finished run's log, to look back at (from its job.json; fetched once
+ * opened). Its charts are on the training board ("Open in board"). */
 function RunReplay({ aiId, run }: { aiId: string; run: TrainRun }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -633,16 +633,8 @@ function RunReplay({ aiId, run }: { aiId: string; run: TrainRun }) {
       <summary className="cursor-pointer font-semibold">{t("replay.title")}</summary>
       {open && !data && <p className="text-mute">{t("common.loading")}</p>}
       {data && (
-        <div className="mt-1.5 grid gap-2">
-          {data.history.length > 0 ? (
-            <>
-              <LossChart history={data.history} maxSteps={null} bestStep={run.best?.step ?? null} />
-              <LiveCharts history={data.history} name={run.run} />
-            </>
-          ) : (
-            <p className="text-mute">{t("replay.noPoints")}</p>
-          )}
-          {(data.log?.length ?? 0) > 0 && <JobLog lines={data.log ?? []} open={false} />}
+        <div className="mt-1.5">
+          {(data.log?.length ?? 0) > 0 ? <JobLog lines={data.log ?? []} open /> : <p className="text-mute">{t("replay.noLog")}</p>}
         </div>
       )}
     </details>
