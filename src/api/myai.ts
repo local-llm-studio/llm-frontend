@@ -475,6 +475,8 @@ export interface TrainBody {
   resume_run?: string | null;
   /** start from this finished run's adapter and train it further (same base model) */
   from_run?: string | null;
+  /** with from_run: start from this saved checkpoint of it instead of its final adapter */
+  from_step?: number | null;
   /** the risks shown before training were read and accepted ("start anyway") */
   confirm_risks?: boolean;
   /** "dpo" learns from the Review page's corrected answers (which answer is better) */
@@ -762,6 +764,23 @@ export function useDraftActions(id: string) {
 
 export function useRuns(id: string, refresh: unknown) {
   return useQuery({ queryKey: [...KEY, id, "runs", refresh], queryFn: () => api<TrainRun[]>(`/api/myai/${id}/runs`) });
+}
+
+/** A checkpoint a run kept (the newest and the best are kept), with its validation loss. */
+export interface RunCheckpoint {
+  step: number;
+  bytes: number;
+  eval_loss: number | null;
+  best: boolean;
+  adapter: boolean;
+}
+
+export function useCheckpoints(id: string, run: string, enabled: boolean) {
+  return useQuery({
+    queryKey: [...KEY, id, "checkpoints", run],
+    queryFn: () => api<RunCheckpoint[]>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/checkpoints`),
+    enabled,
+  });
 }
 
 /** Questions in the AI's data now that a run has not trained on (known: the run's questions are on record). */

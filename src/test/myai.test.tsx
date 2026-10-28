@@ -160,6 +160,7 @@ describe("Train panel", () => {
         if (url.endsWith("/exports")) return json([{ run: "run-001", registered: false }]);
         if (url.endsWith("/delete-preview")) return json({ bytes: 1.5 * 2 ** 30, gguf: "x.gguf", registered: true, chats: 2 });
         if (url.endsWith("/runs/run-001") && init?.method === "DELETE") return json({ deleted: "run-001", bytes: 1, chats_moved: 2 });
+        if (url.endsWith("/run-001/checkpoints")) return json([{ step: 25, bytes: 2 ** 27, eval_loss: 1.25, best: true, adapter: true }]);
         if (url.endsWith("/run-001/new-data")) return json({ known: true, total: 12, new: 0, seen: 12 });
         if (url.endsWith("/new-data")) return json({ known: false, total: 12 });
         if (url.endsWith("/train")) return json({ status: "running" });
@@ -265,6 +266,17 @@ describe("Train panel", () => {
       loss: 1.2, eval_loss: null, history: [], log: [], checkpoints: [40], auto_stop: { reason: "gpu_hot", value: 91, step: 40 } });
     renderWith(<TrainingPanel ai={AI({})} />);
     expect(await screen.findByText(/the graphics card stayed at 91°C for a minute/)).toBeInTheDocument();
+  });
+
+  it("lists a run's checkpoints and starts a new run from one", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
+    expect(await screen.findByRole("region", { name: "Saved checkpoints" })).toHaveTextContent("1.25");
+    fireEvent.click(screen.getByRole("button", { name: "Train further from here" }));
+    expect(await screen.findByText(/From the checkpoint at step 25 of run-001/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Start training" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ from_run: "run-001", from_step: 25 }));
   });
 
   it("a new run can start from a finished run of the same base model and train it further", async () => {

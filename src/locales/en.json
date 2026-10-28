@@ -3324,5 +3324,14 @@
       "gpu_hot": "Stopped by itself at step {{step}}: the graphics card stayed at {{value}}°C for a minute. Let it cool, check its fans, then resume.",
       "vram_full": "Stopped by itself at step {{step}}: {{value}}% of the graphics memory was in use. Close other programs using the card, or lower the training length or LoRA rank, then resume."
     }
+  },
+  "checkpoints": {
+    "title": "Saved checkpoints",
+    "step": "Step",
+    "val": "Validation loss",
+    "size": "Size",
+    "best": "best",
+    "start": "Train further from here",
+    "fromStep": "From the checkpoint at step {{step}} of {{run}} (not its final adapter)."
   }
 }

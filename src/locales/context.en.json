@@ -2514,6 +2514,41 @@
     "element": "heading",
     "maxLength": 40
   },
+  "checkpoints.best": {
+    "where": "Checkpoints table: the checkpoint with the lowest validation loss",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "checkpoints.fromStep": {
+    "where": "Training form: the new run starts from a chosen checkpoint",
+    "element": "status",
+    "maxLength": 240
+  },
+  "checkpoints.size": {
+    "where": "Checkpoints table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "checkpoints.start": {
+    "where": "Checkpoints table: fill the training form to start a new run from this checkpoint",
+    "element": "button",
+    "maxLength": 40
+  },
+  "checkpoints.step": {
+    "where": "Checkpoints table: column",
+    "element": "column",
+    "maxLength": 20
+  },
+  "checkpoints.title": {
+    "where": "Training run details: the checkpoints the run kept (the newest and the best)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "checkpoints.val": {
+    "where": "Checkpoints table: column",
+    "element": "column",
+    "maxLength": 24
+  },
   "common.cancel": {
     "where": "Buttons and labels used everywhere",
     "element": "button",

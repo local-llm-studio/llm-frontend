@@ -3287,5 +3287,14 @@
       "gpu_hot": "ຢຸດເອງທີ່ step {{step}}: ກາດຈໍຮ້ອນ {{value}}°C ດົນ 1 ນາທີ. ປ່ອຍໃຫ້ເຢັນ, ກວດພັດລົມ ແລ້ວເຮັດຕໍ່.",
       "vram_full": "ຢຸດເອງທີ່ step {{step}}: ໃຊ້ໜ່ວຍຄວາມຈຳກາດຈໍ {{value}}%. ປິດໂປຣແກຣມອື່ນທີ່ໃຊ້ກາດຈໍ ຫຼື ຫຼຸດຄວາມຍາວ/LoRA rank ແລ້ວເຮັດຕໍ່."
     }
+  },
+  "checkpoints": {
+    "title": "Checkpoint ທີ່ບັນທຶກໄວ້",
+    "step": "Step",
+    "val": "Validation loss",
+    "size": "ຂະໜາດ",
+    "best": "ດີທີ່ສຸດ",
+    "start": "ຝຶກຕໍ່ຈາກຈຸດນີ້",
+    "fromStep": "ຈາກ checkpoint ທີ່ step {{step}} ຂອງ {{run}} (ບໍ່ແມ່ນ adapter ສຸດທ້າຍ)."
   }
 }

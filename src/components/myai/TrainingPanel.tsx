@@ -13,6 +13,7 @@ import {
   deleteRunPreview,
   useDataset,
   useDeleteRun,
+  useCheckpoints,
   useExportAgain,
   useQuickTest,
   useExports,
@@ -215,7 +216,8 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             aiId={ai.id}
             runs={(runs.data ?? []).filter((r) => r.status === "finished" && r.adapter && r.base_model === form.base_model)}
             value={form.from_run ?? null}
-            onChange={(from_run) => setForm({ ...form, from_run })}
+            step={form.from_step ?? null}
+            onChange={(from_run) => setForm({ ...form, from_run, from_step: null })}
           />
           <MethodPicker ai={ai} form={form} onChange={setForm} />
           <div className="flex flex-wrap gap-3">
@@ -566,6 +568,14 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   </div>
                   {quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
                   {quick.isError && quick.variables === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, quick.error)}</p>}
+                  {r.checkpoints > 0 && (
+                    <CheckpointList
+                      aiId={ai.id}
+                      run={r}
+                      busy={busy}
+                      onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
+                    />
+                  )}
                   <RunDetails aiId={ai.id} run={r} />
                   <ForgettingCheck ai={ai} run={r} />
                   <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
@@ -591,6 +601,47 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
         <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
+    </section>
+  );
+}
+
+/** The checkpoints a run kept (the newest and the best): validation loss, size, and a new run
+ * that starts from one of them. */
+function CheckpointList({ aiId, run, busy, onStart }: { aiId: string; run: TrainRun; busy: boolean; onStart: (step: number) => void }) {
+  const { t, i18n } = useTranslation();
+  const list = useCheckpoints(aiId, run.run, true).data ?? [];
+  if (!list.length) return null;
+  return (
+    <section className="grid gap-1" aria-label={t("checkpoints.title")}>
+      <span className="font-semibold">{t("checkpoints.title")}</span>
+      <table className="w-full text-left text-[12px]">
+        <thead className="text-mute">
+          <tr>
+            <th className="px-1.5 font-normal">{t("checkpoints.step")}</th>
+            <th className="px-1.5 font-normal">{t("checkpoints.val")}</th>
+            <th className="px-1.5 font-normal">{t("checkpoints.size")}</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {list.map((c) => (
+            <tr key={c.step} className="border-t border-line">
+              <td className="px-1.5 py-1 tabular-nums">
+                {c.step} {c.best && <Pill tone="ok">{t("checkpoints.best")}</Pill>}
+              </td>
+              <td className="px-1.5 py-1 tabular-nums">{c.eval_loss != null ? formatNumber(c.eval_loss, i18n.language, 3) : "–"}</td>
+              <td className="px-1.5 py-1 tabular-nums">{formatGB(c.bytes, i18n.language, 2)} GB</td>
+              <td className="px-1.5 py-1 text-right">
+                {c.adapter && run.base_model && (
+                  <Button size="sm" variant="ghost" disabled={busy} onClick={() => onStart(c.step)}>
+                    {t("checkpoints.start")}
+                  </Button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   );
 }
@@ -718,7 +769,19 @@ function ManualSteps({ ai }: { ai: MyAI }) {
 
 /** Where a new run starts: new adapters on the base model, or a finished run's adapter trained
  * further (same base model; its LoRA rank is kept). */
-function StartFrom({ aiId, runs, value, onChange }: { aiId: string; runs: TrainRun[]; value: string | null; onChange: (run: string | null) => void }) {
+function StartFrom({
+  aiId,
+  runs,
+  value,
+  step,
+  onChange,
+}: {
+  aiId: string;
+  runs: TrainRun[];
+  value: string | null;
+  step: number | null;
+  onChange: (run: string | null) => void;
+}) {
   const { t } = useTranslation();
   const fresh = useRunNewData(aiId, value).data;
   return (
@@ -735,6 +798,7 @@ function StartFrom({ aiId, runs, value, onChange }: { aiId: string; runs: TrainR
         </Select>
       </label>
       <span className="text-mute wrap-anywhere">{value ? t("myai.fromRun.hintRun", { run: value }) : t("myai.fromRun.hintBase")}</span>
+      {value && step && <span className="wrap-anywhere">{t("checkpoints.fromStep", { run: value, step })}</span>}
       {value && fresh && (
         <span role="status" className={fresh.known && fresh.new === 0 ? "text-warn wrap-anywhere" : "text-mute wrap-anywhere"}>
           {!fresh.known
