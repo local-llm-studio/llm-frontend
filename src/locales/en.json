@@ -2306,7 +2306,8 @@
     "TRAINING_EXPORT_NOT_NEEDED": "{{run}} cannot be exported again: it must be a finished run with a saved adapter and no exported version yet.",
     "UPDATE_TRAINING_RUNNING": "A model is training. Installing the update closes the app and stops the training: install it after the run ends (or stop the run first).",
     "DATASET_ROW_CHANGED": "Line {{line}} changed in the file since it was shown. Search again and try once more.",
-    "TRAINING_NO_VALIDATION": "Training needs a validation part: add data until there are at least 3 conversations (there are {{records}})."
+    "TRAINING_NO_VALIDATION": "Training needs a validation part: add data until there are at least 3 conversations (there are {{records}}).",
+    "REWORK_NO_ROWS": "Nothing to do in {{file}}: no row needs it (for a translation, every answer is in Lao already)."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3435,5 +3436,26 @@
     "logEmpty": "Nothing heard yet.",
     "woke": "woke",
     "ignored": "ignored"
+  },
+  "rework": {
+    "title": "Rework the data you have",
+    "hint": {
+      "translate": "The teacher writes rows whose answer is not in Lao again in Lao. Each one is a draft: accepted, it replaces its row (the original is gone), so read it first.",
+      "rephrase": "The teacher writes other ways to ask each question, with the row's own answer. Accepted, they are new rows: more ways of asking teach the meaning, not one sentence."
+    },
+    "mode": "What to do",
+    "modes": {
+      "translate": "Translate answers into Lao",
+      "rephrase": "Other ways to ask each question"
+    },
+    "file": "File",
+    "limit": "Rows",
+    "start": {
+      "translate": "Translate",
+      "rephrase": "Write other ways to ask"
+    },
+    "running": "Working on row {{made}} of {{count}}…",
+    "replaces": "Translation: replaces line {{line}} of {{file}}",
+    "rephrased": "Another way to ask (new row)"
   }
 }

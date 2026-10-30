@@ -4599,6 +4599,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.REWORK_NO_ROWS": {
+    "where": "Error: rework found no rows",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.SCHEDULE_FAILED": {
     "where": "Error kept on a schedule after a failed run",
     "element": "error",
@@ -9598,6 +9603,71 @@
     "where": "Review answers page / rating and correction under a chat answer",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "rework.file": {
+    "where": "Rework: the source file to rework",
+    "element": "label",
+    "maxLength": 20
+  },
+  "rework.hint.rephrase": {
+    "where": "Rework: what rephrase does",
+    "element": "hint",
+    "maxLength": 263
+  },
+  "rework.hint.translate": {
+    "where": "Rework: what translate does",
+    "element": "hint",
+    "maxLength": 252
+  },
+  "rework.limit": {
+    "where": "Rework: how many rows at most",
+    "element": "label",
+    "maxLength": 20
+  },
+  "rework.mode": {
+    "where": "Rework: mode",
+    "element": "label",
+    "maxLength": 20
+  },
+  "rework.modes.rephrase": {
+    "where": "Rework mode option",
+    "element": "option",
+    "maxLength": 50
+  },
+  "rework.modes.translate": {
+    "where": "Rework mode option",
+    "element": "option",
+    "maxLength": 42
+  },
+  "rework.rephrased": {
+    "where": "Draft: a rephrased question",
+    "element": "label",
+    "maxLength": 45
+  },
+  "rework.replaces": {
+    "where": "Draft: a translation that replaces a row when accepted",
+    "element": "label",
+    "maxLength": 76
+  },
+  "rework.running": {
+    "where": "Rework: progress",
+    "element": "status",
+    "maxLength": 60
+  },
+  "rework.start.rephrase": {
+    "where": "Rework: start rephrasing",
+    "element": "button",
+    "maxLength": 40
+  },
+  "rework.start.translate": {
+    "where": "Rework: start translating",
+    "element": "button",
+    "maxLength": 20
+  },
+  "rework.title": {
+    "where": "Training data page, teacher card: rework existing rows with the teacher model",
+    "element": "heading",
+    "maxLength": 40
   },
   "riskFix.addData": {
     "where": "Training risks: open the Training data page to add rows",

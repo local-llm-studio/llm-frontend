@@ -124,6 +124,28 @@ describe("training", () => {
   });
 });
 
+describe("reworking the data with the teacher", () => {
+  it("translates a file's answers into Lao as drafts that say which row they replace", async () => {
+    const draft = { id: "d2", question: "AI ແມ່ນຫຍັງ", answer: "ປັນຍາປະດິດ",
+      meta: { source_model: "lmstudio:qwen3-14b", language: "lo", created_at: "", mode: "translate", replaces: { file: "manual.jsonl", line: 2 } } };
+    const calls = stub({
+      "/api/providers/lmstudio/models": [{ name: "qwen3-14b", size_bytes: null, context_length: null }],
+      "/api/myai/a1/dataset/view": { files: [{ name: "train", kind: "split", bytes: 1 }, { name: "manual.jsonl", kind: "source", bytes: 1 }] },
+      "/api/myai/a1/drafts/rework": { drafts: [draft], job: { state: "running", made: 1, count: 4, dropped: 0, teacher: "lmstudio:qwen3-14b", mode: "translate" } },
+      "/api/myai/a1/drafts": { drafts: [draft], job: null },
+    });
+    wrap(<GenerateData ai={ai} />);
+    expect(await screen.findByText("Translation: replaces line 2 of manual.jsonl")).toBeInTheDocument();
+    await screen.findByRole("option", { name: "qwen3-14b" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Teacher model" }), { target: { value: "qwen3-14b" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Translate" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/rework"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/drafts/rework"))!.body!)).toEqual({
+      provider: "lmstudio", model: "qwen3-14b", mode: "translate", file: "manual.jsonl", target: "lo", limit: 20,
+    });
+  });
+});
+
 describe("adding drafts quickly", () => {
   it("uses the AI's teacher, writes drafts like the data without a topic, and accepts all after a warning", async () => {
     localStorage.clear(); // nothing chosen before for this AI: its own teacher is picked

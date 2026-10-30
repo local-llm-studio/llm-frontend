@@ -688,7 +688,15 @@ export interface Draft {
   id: string;
   question: string;
   answer: string;
-  meta: { source_model: string; topic: string; language: string; created_at: string };
+  meta: {
+    source_model: string;
+    topic?: string;
+    language: string;
+    created_at: string;
+    /** a draft made from a row: a translation (it replaces the row) or another way to ask */
+    mode?: "generate" | "translate" | "rephrase";
+    replaces?: { file: string; line: number };
+  };
 }
 
 export interface DraftJob {
@@ -701,6 +709,8 @@ export interface DraftJob {
   made: number;
   dropped: number;
   error: string | null;
+  /** generate (from a topic; count = drafts) or translate / rephrase (rows of a file; count = rows) */
+  mode?: "generate" | "translate" | "rephrase";
 }
 
 export function useDrafts(id: string) {
@@ -754,6 +764,11 @@ export function useDraftActions(id: string) {
     generate: useMutation({
       mutationFn: (body: { provider: string; model: string; topic: string; count: number; language: string }) =>
         api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/generate`, { method: "POST", body: JSON.stringify(body) }),
+      onSuccess: set,
+    }),
+    rework: useMutation({
+      mutationFn: (body: { provider: string; model: string; mode: "translate" | "rephrase"; file: string; target: string; limit: number }) =>
+        api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/rework`, { method: "POST", body: JSON.stringify(body) }),
       onSuccess: set,
     }),
     cancel: useMutation({

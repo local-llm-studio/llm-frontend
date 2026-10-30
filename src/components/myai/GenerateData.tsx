@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
-import { type Draft, type MyAI, useDraftActions, useDrafts } from "@/api/myai";
+import { type Draft, type MyAI, useDatasetFiles, useDraftActions, useDrafts } from "@/api/myai";
 import type { ProviderName } from "@/api/types";
 import { CancelDownload } from "@/components/ui/CancelDownload";
 import { Button } from "@/components/ui/button";
@@ -115,7 +115,11 @@ export function GenerateData({ ai }: { ai: MyAI }) {
         </Button>
         {running && (
           <>
-            <span role="status">{t("gen.running", { made: job.made, count: job.count })}</span>
+            <span role="status">
+              {job.mode === "translate" || job.mode === "rephrase"
+                ? t("rework.running", { made: job.made, count: job.count })
+                : t("gen.running", { made: job.made, count: job.count })}
+            </span>
             <CancelDownload url={`/api/myai/${ai.id}/drafts/cancel`} refresh={[["myai", ai.id, "drafts"]]} />
           </>
         )}
@@ -128,6 +132,7 @@ export function GenerateData({ ai }: { ai: MyAI }) {
         </p>
       )}
       {actions.generate.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.generate.error)}</p>}
+      <Rework ai={ai} provider={provider} model={model} running={running} />
 
       {drafts.length > 0 && (
         <section className="grid gap-2" aria-label={t("gen.drafts")}>
@@ -186,8 +191,61 @@ function DraftItem({ d, aiId }: { d: Draft; aiId: string }) {
         <Button size="sm" variant="danger" disabled={busy} onClick={() => reject.mutate(d.id)}>
           {t("gen.reject")}
         </Button>
+        {d.meta.mode === "translate" && d.meta.replaces && (
+          <span className="text-xs text-warn wrap-anywhere">{t("rework.replaces", { file: d.meta.replaces.file, line: d.meta.replaces.line })}</span>
+        )}
+        {d.meta.mode === "rephrase" && <span className="text-xs text-mute">{t("rework.rephrased")}</span>}
         <span className="text-xs text-mute wrap-anywhere">{d.meta.source_model}</span>
       </div>
     </li>
+  );
+}
+
+/** The same teacher reworks rows the AI already has: answers in another language translated into
+ * Lao (an accepted draft replaces its row), or other ways to ask each question (new rows). */
+function Rework({ ai, provider, model, running }: { ai: MyAI; provider: string; model: string; running: boolean }) {
+  const { t } = useTranslation();
+  const actions = useDraftActions(ai.id);
+  const files = (useDatasetFiles(ai.id, true).data?.files ?? []).filter((f) => f.kind === "source");
+  const [mode, setMode] = useState<"translate" | "rephrase">("translate");
+  const [file, setFile] = useState("");
+  const [limit, setLimit] = useState(20);
+  const chosen = file || files[0]?.name || "";
+  if (!files.length) return null;
+  return (
+    <section className="grid gap-1.5 border-t border-line pt-2" aria-label={t("rework.title")}>
+      <h4 className="font-semibold">{t("rework.title")}</h4>
+      <p className="text-mute wrap-anywhere">{t(`rework.hint.${mode}`)}</p>
+      <div className="flex flex-wrap items-end gap-2">
+        <label className="grid gap-1">
+          {t("rework.mode")}
+          <Select value={mode} onChange={(e) => setMode(e.target.value as "translate" | "rephrase")}>
+            <option value="translate">{t("rework.modes.translate")}</option>
+            <option value="rephrase">{t("rework.modes.rephrase")}</option>
+          </Select>
+        </label>
+        <label className="grid gap-1">
+          {t("rework.file")}
+          <Select value={chosen} onChange={(e) => setFile(e.target.value)}>
+            {files.map((f) => (
+              <option key={f.name} value={f.name}>
+                {f.name}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <label className="grid w-24 gap-1">
+          {t("rework.limit")}
+          <Input type="number" min={1} max={50} value={limit} onChange={(e) => setLimit(Math.max(1, Math.min(50, Number(e.target.value))))} />
+        </label>
+        <Button
+          disabled={!model || running || actions.rework.isPending}
+          onClick={() => actions.rework.mutate({ provider, model, mode, file: chosen, target: "lo", limit })}
+        >
+          {t(`rework.start.${mode}`)}
+        </Button>
+      </div>
+      {actions.rework.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.rework.error)}</p>}
+    </section>
   );
 }
