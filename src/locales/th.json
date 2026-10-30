@@ -3325,10 +3325,6 @@
     "question": "คำถาม",
     "atStep": "Step {{step}}"
   },
-  "replay": {
-    "title": "ดู log ย้อนหลัง",
-    "noLog": "ไม่มี log ที่บันทึกไว้สำหรับรอบนี้"
-  },
   "trainGuide": {
     "before": {
       "title": "ก่อนกดเทรน",

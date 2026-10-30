@@ -3363,10 +3363,6 @@
     "question": "Question",
     "atStep": "Step {{step}}"
   },
-  "replay": {
-    "title": "Training log",
-    "noLog": "No log was kept for this run."
-  },
   "trainGuide": {
     "before": {
       "title": "Before you train",

@@ -9324,16 +9324,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "replay.noLog": {
-    "where": "Training run details: an old run without a saved log",
-    "element": "message",
-    "maxLength": 47
-  },
-  "replay.title": {
-    "where": "Training run details: look back at a finished run's log",
-    "element": "summary",
-    "maxLength": 50
-  },
   "restart.busy": {
     "where": "Other",
     "element": "label",

@@ -284,18 +284,6 @@ describe("Train panel", () => {
     expect(screen.queryByText(/Unsloth: loading/)).not.toBeInTheDocument();
   });
 
-  it("a finished run's log can be looked at again", async () => {
-    stubPanel();
-    renderWith(<TrainingPanel ai={AI({})} />);
-    fireEvent.click(await screen.findByRole("button", { name: "run-001: show or hide details" }));
-    const summary = await screen.findByText("Training log");
-    const details = summary.closest("details") as HTMLDetailsElement;
-    details.open = true;
-    fireEvent(details, new Event("toggle"));
-    expect(await screen.findByText("(1 warning or error)")).toBeInTheDocument();
-    expect(screen.queryByRole("figure", { name: /Computer memory in use/ })).not.toBeInTheDocument(); // charts: the board
-  });
-
   it("lists a run's checkpoints and starts a new run from one", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

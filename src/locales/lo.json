@@ -3325,10 +3325,6 @@
     "question": "ຄຳຖາມ",
     "atStep": "Step {{step}}"
   },
-  "replay": {
-    "title": "ເບິ່ງ log ຍ້ອນຫຼັງ",
-    "noLog": "ບໍ່ມີ log ທີ່ບັນທຶກໄວ້ສຳລັບຮອບນີ້."
-  },
   "trainGuide": {
     "before": {
       "title": "ກ່ອນກົດຝຶກ",

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
-import { useRunHistory } from "@/api/board";
 import { useStartRun } from "@/api/evals";
 import {
   type LossPoint,
@@ -607,7 +606,6 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                       onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
                     />
                   )}
-                  <RunReplay aiId={ai.id} run={r} />
                   <SampleAnswers aiId={ai.id} run={r.run} />
                   <RunDetails aiId={ai.id} run={r} />
                   <ForgettingCheck ai={ai} run={r} />
@@ -635,24 +633,6 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>
-  );
-}
-
-/** The last lines of a finished run's log, to look back at (from its job.json; fetched once
- * opened). Its charts are on the training board ("Open in board"). */
-function RunReplay({ aiId, run }: { aiId: string; run: TrainRun }) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const data = useRunHistory(`${aiId}/${run.run}`, open).data;
-  // one folding row: the log's own (no box around it)
-  return (
-    <JobLog
-      lines={data?.log ?? []}
-      open={false}
-      title={t("replay.title")}
-      empty={open && !data ? t("common.loading") : t("replay.noLog")}
-      onToggle={setOpen}
-    />
   );
 }
 
