@@ -3419,5 +3419,9 @@
       }
     },
     "note": "The numbers here are rules of thumb from small models on small graphics cards, not fixed limits. What each training setting means is in \"How to set these numbers\" in the training form."
+  },
+  "quality": {
+    "low": "low quality",
+    "warn": "This AI's quick test: {{good}} of {{total}} answers without a problem, or most not in Lao. It may answer wrongly or repeat itself; train it with more data (My AI)."
   }
 }

@@ -95,13 +95,18 @@ describe("Create AI", () => {
 describe("provider My AI in chat", () => {
   it("lists your AIs as models; one that cannot chat is not selectable; picking one sends ai_id", async () => {
     act(() => useUi.setState({ selectedChatId: "c1" }));
-    const calls = stub(CHAT, [AI({}), AI({ id: "a2", name: "Tiny", method: "scratch", unusable_reason: "AI_NOT_TRAINED" })]);
+    const calls = stub(CHAT, [
+      AI({}),
+      AI({ id: "a2", name: "Tiny", method: "scratch", unusable_reason: "AI_NOT_TRAINED" }),
+      AI({ id: "a3", name: "Eco", quick_test: { good: 2, total: 5, repeating: 1, lao: 2, at: "" } }),
+    ]);
     renderWith(<ChatSettingsPanel />);
     const provider = await screen.findByRole("combobox", { name: "Provider" });
     fireEvent.change(provider, { target: { value: "myai" } });
     const model = screen.getByRole("combobox", { name: "Model" });
     expect(await within(model).findByRole("option", { name: "Lao helper · v1" })).toBeEnabled();
     expect(within(model).getByRole("option", { name: /Tiny \(not trained yet/ })).toBeDisabled();
+    expect(within(model).getByRole("option", { name: "Eco · v1 · ⚠ low quality" })).toBeEnabled(); // usable, with a warning
     fireEvent.change(model, { target: { value: "a1" } });
     await waitFor(() => expect(calls.find((c) => c.method === "PATCH")?.body).toEqual({ ai_id: "a1" }));
   });

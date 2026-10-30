@@ -9139,6 +9139,16 @@
     "element": "label",
     "maxLength": 40
   },
+  "quality.low": {
+    "where": "Chat model picker: an AI whose quick test found problems",
+    "element": "option suffix",
+    "maxLength": 20
+  },
+  "quality.warn": {
+    "where": "Chat settings: the chosen AI tested badly",
+    "element": "warning",
+    "maxLength": 261
+  },
   "quantize.copy": {
     "where": "My AI › training run: a smaller copy that exists",
     "element": "label",

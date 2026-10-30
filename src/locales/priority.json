@@ -1827,6 +1827,8 @@
   "python.sendToChat": "P2",
   "python.timeout": "P2",
   "python.title": "P2",
+  "quality.low": "P2",
+  "quality.warn": "P2",
   "quantize.copy": "P2",
   "quantize.hint": "P2",
   "quantize.make": "P2",

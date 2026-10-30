@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent, useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
-import { useMyAIs } from "@/api/myai";
+import { quickTestPoor, useMyAIs } from "@/api/myai";
 import { useSystem } from "@/api/system";
 import { errorMessage, errorText } from "@/api/client";
 import type { ChatDetail, ProviderName } from "@/api/types";
@@ -232,11 +232,22 @@ function AIPicker({ chat, onPicked }: { chat: ChatDetail; onPicked: () => void }
         <option value="">{t("myai.pick")}</option>
         {items.map((a) => (
           <option key={a.id} value={a.id} disabled={!!a.unusable_reason && a.id !== chat.ai_id}>
-            {a.unusable_reason ? `${a.name} (${t(`myai.unusable.${a.unusable_reason}`)})` : `${a.name} · v${a.version}`}
+            {a.unusable_reason
+              ? `${a.name} (${t(`myai.unusable.${a.unusable_reason}`)})`
+              : `${a.name} · v${a.version}${quickTestPoor(a.quick_test) ? ` · ⚠ ${t("quality.low")}` : ""}`}
           </option>
         ))}
       </Select>
       {ais.isSuccess && items.length === 0 && <span className="wrap-anywhere">{t("myai.noneYet")}</span>}
+      {(() => {
+        // the chosen AI answered badly in its quick test: say so before it is relied on
+        const chosen = items.find((a) => a.id === chat.ai_id);
+        return chosen && quickTestPoor(chosen.quick_test) ? (
+          <span role="status" className="text-warn wrap-anywhere">
+            {t("quality.warn", { good: chosen.quick_test!.good, total: chosen.quick_test!.total })}
+          </span>
+        ) : null;
+      })()}
       {chat.ai_id && (
         <span className="wrap-anywhere">
           {t("myai.lockedHint", { model: chat.model ?? "" })}{" "}

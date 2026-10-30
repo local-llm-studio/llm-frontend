@@ -39,6 +39,8 @@ export interface MyAI extends AIDraft {
   trained: boolean;
   /** Why a chat cannot use it now (an error code), or null. */
   unusable_reason: string | null;
+  /** the quick test of the version chats use, when it was tested */
+  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
   versions?: {
     id: string;
     version: number;
@@ -610,6 +612,10 @@ export interface TrainRun {
   /** the last quick test: answers without a problem, answers that looped, answers in Lao */
   quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
 }
+
+/** A quick test that found problems: answers wrong, looping or mostly not in Lao. */
+export const quickTestPoor = (q: { good: number; total: number; lao: number } | null | undefined) =>
+  !!q && (q.good < q.total || q.lao * 2 < q.total);
 
 /** Five questions to a trained run's model right after training, each answer checked. */
 export interface QuickTest {
