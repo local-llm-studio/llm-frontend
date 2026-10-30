@@ -105,6 +105,8 @@ export interface ChatSummary {
   tags: string[];
   created_at: string;
   updated_at: string;
+  /** In the list: the newest message's time (the chat's own when it has none); the list's order */
+  last_message_at?: string;
 }
 
 export interface ChatDetail extends ChatSummary {

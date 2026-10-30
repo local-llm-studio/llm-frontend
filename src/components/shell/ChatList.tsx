@@ -48,7 +48,7 @@ export function ChatList() {
   const pinned = loose.filter((c) => c.pinned);
   const grouped = GROUPS.map((g) => ({
     group: g,
-    items: loose.filter((c) => !c.pinned && dateGroup(c.updated_at) === g),
+    items: loose.filter((c) => !c.pinned && dateGroup(c.last_message_at ?? c.updated_at) === g),
   }));
 
   const row = (c: ChatSummary) => {
@@ -64,7 +64,7 @@ export function ChatList() {
           onClick={() => selectChat(c.id)}
           aria-current={selected ? "true" : undefined}
           // the last change is in the tooltip; the row keeps to one line
-          title={formatListDate(c.updated_at, i18n.language)}
+          title={formatListDate(c.last_message_at ?? c.updated_at, i18n.language)}
           className="block w-full rounded-md py-1.5 pr-9 pl-2.5 text-left"
         >
           <span className={cn("block truncate", selected && "font-semibold")}>{title}</span>
