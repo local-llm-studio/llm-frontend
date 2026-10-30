@@ -3457,5 +3457,15 @@
     "running": "Working on row {{made}} of {{count}}…",
     "replaces": "Translation: replaces line {{line}} of {{file}}",
     "rephrased": "Another way to ask (new row)"
+  },
+  "compareBases": {
+    "label": "Also train on another base model, to compare (optional)",
+    "none": "No, only this one",
+    "hint": "After this run, the same data and settings train {{other}}. Each gets its quick test; then open both in the Training board. It takes about twice as long and uses the graphics card the whole time.",
+    "start": "Train both, one after the other",
+    "queued": "Next in line, the same data on: {{models}}",
+    "pill": "Compared",
+    "pillHint": "Trained with another base model on the same data and settings, to compare.",
+    "openBoard": "Compare them in the board"
   }
 }

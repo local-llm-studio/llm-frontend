@@ -14,6 +14,7 @@ import {
   deleteRunPreview,
   useDataset,
   useDeleteRun,
+  useBaseModels,
   useCheckpoints,
   useSamples,
   useExportAgain,
@@ -24,6 +25,7 @@ import {
   useRemoveDatasetFile,
   useRunNewData,
   useRuns,
+  useStartCompare,
   useStartTraining,
   useStopTraining,
   useTraining,
@@ -141,6 +143,8 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
   const start = useStartTraining(ai.id);
   const runs = useRuns(ai.id, status?.job?.status);
   const stop = useStopTraining();
+  const compare = useStartCompare(ai.id);
+  const [compareWith, setCompareWith] = useState("");
   const openData = useUi((s) => s.openData);
   const [doctor, setDoctor] = useState<Awaited<ReturnType<typeof trainingDoctor>> | null>(null);
   const [doctorError, setDoctorError] = useState<string | null>(null);
@@ -284,15 +288,20 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               <span className="wrap-anywhere">{t("myai.risks.accept")}</span>
             </label>
           )}
+          <CompareWith base={form.base_model} value={compareWith} onChange={setCompareWith} disabled={!!form.from_run || (form.method ?? "sft") !== "sft"} />
           <Button
             variant="primary"
             className="justify-self-start"
-            disabled={start.isPending || !status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
-            onClick={() => start.mutate({ ...form, confirm_risks: risks.length > 0 && accepted })}
+            disabled={start.isPending || compare.isPending || !status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
+            onClick={() => {
+              const body = { ...form, confirm_risks: risks.length > 0 && accepted };
+              if (compareWith && !form.from_run && (form.method ?? "sft") === "sft") compare.mutate({ train: body, others: [compareWith] });
+              else start.mutate(body);
+            }}
           >
-            {risks.length > 0 ? t("myai.risks.startAnyway") : t("myai.job.start")}
+            {compareWith ? t("compareBases.start") : risks.length > 0 ? t("myai.risks.startAnyway") : t("myai.job.start")}
           </Button>
-          {start.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error)}</p>}
+          {(start.error ?? compare.error) && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error ?? compare.error)}</p>}
         </div>
       )}
 
@@ -352,6 +361,9 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           )}
           {ours.error && <p className="text-rec wrap-anywhere">{errorText(t, ours.error.code, ours.error.params)}</p>}
           {ours.early_stopped && <p className="text-ok wrap-anywhere">{t("earlyStop.stoppedHint")}</p>}
+          {(ours.queued?.length ?? 0) > 0 && (
+            <p className="text-mute wrap-anywhere">{t("compareBases.queued", { models: ours.queued!.join(", ") })}</p>
+          )}
           {ours.auto_stop && (
             <p role="alert" className="text-warn wrap-anywhere">
               {t(`autoStop.why.${ours.auto_stop.reason}`, { value: ours.auto_stop.value ?? "", step: ours.auto_stop.step ?? "" })}
@@ -401,15 +413,6 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   useEffect(() => {
     if (job?.status === "finished") void refetch();
   }, [job?.status, refetch]);
-  // a run of this AI just finished and was registered: test it once at once (the GPU is free)
-  const tested = useRef<string | null>(null);
-  const { mutate: quickTest } = quick;
-  useEffect(() => {
-    if (job?.status !== "finished" || !job.registered || job.ai_id !== ai.id || tested.current === job.run) return;
-    tested.current = job.run;
-    setOpen((o) => new Set(o).add(job.run));
-    quickTest(job.run);
-  }, [job?.status, job?.registered, job?.ai_id, job?.run, ai.id, quickTest]);
 
   const trained = (ai.versions ?? []).filter((v) => v.deploy_provider && v.deploy_model);
   const compareVersions = () => {
@@ -463,6 +466,11 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                 {r.base_model && <span className="max-w-56 truncate text-mute" title={r.base_model}>{r.base_model.split("/").pop()}</span>}
                 {r.method === "dpo" && !expanded && <Pill>{t("train15.dpoPill")}</Pill>}
                 {r.from_run && <Pill className="whitespace-normal wrap-anywhere">{t("myai.fromRun.pill", { run: r.from_run })}</Pill>}
+                {r.compare_group && (
+                  <Pill title={t("compareBases.pillHint")}>
+                    {t("compareBases.pill")}
+                  </Pill>
+                )}
                 {r.metrics.eval_loss != null && <span className="text-mute">eval loss {formatNumber(r.metrics.eval_loss, i18n.language, 3)}</span>}
                 {r.memorized && (
                   <Pill tone="warn" title={t("myai.risks.memorizedHint")}>
@@ -579,6 +587,14 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                     <Button size="sm" onClick={() => openBoard([`${ai.id}/${r.run}`])}>
                       {t("board.open")}
                     </Button>
+                    {r.compare_group && (
+                      <Button
+                        size="sm"
+                        onClick={() => openBoard((runs.data ?? []).filter((x) => x.compare_group === r.compare_group).map((x) => `${ai.id}/${x.run}`))}
+                      >
+                        {t("compareBases.openBoard")}
+                      </Button>
+                    )}
                     <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
                   </div>
                   {quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
@@ -749,6 +765,28 @@ function QuickTestResult({ result }: { result: QuickTest }) {
         ))}
       </ol>
     </section>
+  );
+}
+
+/** Train the same data on another base model right after this one (one run after the other),
+ * to see which base suits the AI; each run gets its quick test. */
+function CompareWith({ base, value, onChange, disabled }: { base: string; value: string; onChange: (v: string) => void; disabled: boolean }) {
+  const { t } = useTranslation();
+  const models = (useBaseModels().data ?? []).filter((m) => m.repo !== base);
+  if (disabled || !models.length) return null;
+  return (
+    <label className="grid gap-1">
+      <span>{t("compareBases.label")}</span>
+      <Select className="max-w-full justify-self-start" value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">{t("compareBases.none")}</option>
+        {models.map((m) => (
+          <option key={m.repo} value={m.repo}>
+            {m.repo}
+          </option>
+        ))}
+      </Select>
+      {value && <span className="text-mute wrap-anywhere">{t("compareBases.hint", { other: value })}</span>}
+    </label>
   );
 }
 

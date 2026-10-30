@@ -451,6 +451,8 @@ export interface TrainJob {
   /** the validation loss stopped improving and the run ended early */
   early_stopped?: boolean;
   /** stopped by its watchdog (a broken loss, a gradient spike, a hot or full graphics card) */
+  /** base models still to train after this run (a comparison of base models) */
+  queued?: string[];
   /** asked to end at its next checkpoint */
   stop_at_checkpoint?: boolean;
   auto_stop?: AutoStop | null;
@@ -554,6 +556,16 @@ export function useExportAgain(id: string) {
   });
 }
 
+/** The same data and settings on the form's base model and other ones, one run after another. */
+export function useStartCompare(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { train: TrainBody; others: string[] }) =>
+      api<TrainJob>(`/api/myai/${id}/train/compare`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
 export function useStopTraining() {
   const qc = useQueryClient();
   return useMutation({
@@ -610,6 +622,8 @@ export interface TrainRun {
   /** Lao spellings put in one form when the data was prepared, and how many spots */
   lao_normalized?: { on: boolean; changes: number } | null;
   /** the last quick test: answers without a problem, answers that looped, answers in Lao */
+  /** runs started together on several base models share this */
+  compare_group?: string | null;
   quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
 }
 

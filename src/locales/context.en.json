@@ -2664,6 +2664,46 @@
     "element": "button",
     "maxLength": 20
   },
+  "compareBases.hint": {
+    "where": "Training form: what comparing base models does",
+    "element": "hint",
+    "maxLength": 312
+  },
+  "compareBases.label": {
+    "where": "Training form: train the same data on a second base model after this one",
+    "element": "label",
+    "maxLength": 88
+  },
+  "compareBases.none": {
+    "where": "Training form: no comparison",
+    "element": "option",
+    "maxLength": 28
+  },
+  "compareBases.openBoard": {
+    "where": "Training run details: open every run of the comparison in the training board",
+    "element": "button",
+    "maxLength": 40
+  },
+  "compareBases.pill": {
+    "where": "Training runs list: a run of a base-model comparison",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "compareBases.pillHint": {
+    "where": "Training runs list: tooltip of the compared pill",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "compareBases.queued": {
+    "where": "Training progress: base models still to train",
+    "element": "status",
+    "maxLength": 68
+  },
+  "compareBases.start": {
+    "where": "Training form: start the comparison",
+    "element": "button",
+    "maxLength": 50
+  },
   "compare.chooseModel": {
     "where": "Compare page (one prompt, several models side by side)",
     "element": "button",
