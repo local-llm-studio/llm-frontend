@@ -14,8 +14,17 @@ describe("wake phrase", () => {
   it("matches the phrase at the start, also when Hey comes out in Thai or Lao", () => {
     for (const said of ["Hey", "hey!", "Hey, what's up", "เฮ้", "เฮ้ ช่วยหน่อย", "ເຮ້", "ເຮ້ ສະບາຍດີ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
     for (const said of ["hello", "they said", "okay hey", ""]) expect(wakeMatch(said, "Hey"), said).toBe(false);
-    // the speech model often writes a short "hey" as "Hi"
-    for (const said of ["Hi.", "ไฮ", "ໄຮ"]) expect(wakeMatch(said, "Hey"), said).toBe(true);
+    // "hi" (how the speech model may write a short "hey") counts only when set to loose: as a
+    // greeting it is heard in any talk and woke the app by mistake
+    for (const said of ["Hi.", "ไฮ", "ໄຮ"]) {
+      expect(wakeMatch(said, "Hey", "loose"), said).toBe(true);
+      expect(wakeMatch(said, "Hey"), said).toBe(false);
+    }
+    // a Latin first word is a whole word: "history" or "heyday" is not "hi" or "hey"
+    for (const said of ["history of Laos", "high five", "heyday"]) expect(wakeMatch(said, "Hey", "loose"), said).toBe(false);
+    // strict: the phrase on its own, not a long sentence that starts with it
+    expect(wakeMatch("Hey!", "Hey", "strict")).toBe(true);
+    expect(wakeMatch("hey you know what happened yesterday at the market", "Hey", "strict")).toBe(false);
     expect(wakeMatch("Hey Studio, open", "Hey Studio")).toBe(true);
     expect(wakeMatch("เฮ้ studio", "Hey Studio")).toBe(true);
     expect(wakeMatch("hey there", "Hey Studio")).toBe(false);

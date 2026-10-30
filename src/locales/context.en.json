@@ -14324,6 +14324,46 @@
     "element": "button",
     "maxLength": 34
   },
+  "wake.ignored": {
+    "where": "Wake log: this did not wake the app",
+    "element": "label",
+    "maxLength": 20
+  },
+  "wake.levels.loose": {
+    "where": "Wake sensitivity option",
+    "element": "option",
+    "maxLength": 74
+  },
+  "wake.levels.normal": {
+    "where": "Wake sensitivity option",
+    "element": "option",
+    "maxLength": 69
+  },
+  "wake.levels.strict": {
+    "where": "Wake sensitivity option",
+    "element": "option",
+    "maxLength": 63
+  },
+  "wake.log": {
+    "where": "Settings > Voice: folded log of what the wake listener heard",
+    "element": "summary",
+    "maxLength": 93
+  },
+  "wake.logEmpty": {
+    "where": "Wake log: empty",
+    "element": "message",
+    "maxLength": 29
+  },
+  "wake.sensitivity": {
+    "where": "Settings > Voice: wake phrase sensitivity",
+    "element": "label",
+    "maxLength": 32
+  },
+  "wake.woke": {
+    "where": "Wake log: this woke the app",
+    "element": "label",
+    "maxLength": 20
+  },
   "web.research": {
     "where": "Chat composer: toggle button (telescope icon) that makes the next question a deep web research with a report",
     "element": "button",

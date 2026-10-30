@@ -3423,5 +3423,17 @@
   "quality": {
     "low": "low quality",
     "warn": "This AI's quick test: {{good}} of {{total}} answers without a problem, or most not in Lao. It may answer wrongly or repeat itself; train it with more data (My AI)."
+  },
+  "wake": {
+    "sensitivity": "How readily it wakes",
+    "levels": {
+      "strict": "Strict: only the phrase said on its own",
+      "normal": "Normal: a sentence starting with the phrase",
+      "loose": "Loose: also \"hi\" (wakes by mistake more often)"
+    },
+    "log": "What it heard lately ({{woke}} woke the app, of {{count}})",
+    "logEmpty": "Nothing heard yet.",
+    "woke": "woke",
+    "ignored": "ignored"
   }
 }

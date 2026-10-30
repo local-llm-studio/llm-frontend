@@ -89,6 +89,7 @@ export interface SettingsValues {
   "voice.wake_phrase": string;
   /** the language the wake phrase is said in ("auto": Lao, Thai or English) */
   "voice.wake_language"?: "auto" | "lo" | "th" | "en";
+  "voice.wake_sensitivity"?: "loose" | "normal" | "strict";
   /** the dedicated chat of the wake phrase ("" until first used) */
   "voice.wake_chat": string;
   "voices.take_min_s": 1 | 2 | 3;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ExtraInstall } from "@/components/settings/ExtraInstall";
 import { type SettingsValues, useSettings, useUpdateSettings } from "@/api/settings";
@@ -7,7 +7,8 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { ModelDownload } from "@/components/voice/ModelDownload";
 import { SpeakerChoice } from "@/components/settings/SpeakerChoice";
-import { formatNumber } from "@/lib/format";
+import { type WakeEvent, readWakeLog } from "@/components/voice/WakeListener";
+import { formatDateTime, formatNumber } from "@/lib/format";
 
 const SIZES = ["small", "medium", "large-v3", "lao-buzzasr"] as const;
 
@@ -150,10 +151,55 @@ export function VoiceCard() {
           </Select>
         </label>
         <span className="text-mute wrap-anywhere">{t("voice.wakeLanguageHint")}</span>
+        <label className="flex flex-wrap items-center gap-1.5">
+          {t("wake.sensitivity")}
+          <Select
+            value={values["voice.wake_sensitivity"] ?? "normal"}
+            onChange={(e) => save({ "voice.wake_sensitivity": e.target.value as NonNullable<SettingsValues["voice.wake_sensitivity"]> })}
+          >
+            {(["strict", "normal", "loose"] as const).map((s) => (
+              <option key={s} value={s}>
+                {t(`wake.levels.${s}`)}
+              </option>
+            ))}
+          </Select>
+        </label>
+        <WakeLog />
         <span className="text-mute wrap-anywhere">
           {values["voice.mic_mode"] === "always" ? t("voice.wakeHandsFree") : t("voice.wakeHint")}
         </span>
       </div>
     </Card>
+  );
+}
+
+/** What the wake listener heard lately and whether it woke the app (kept in this browser only):
+ * to see when it woke by mistake and choose a stricter setting. */
+function WakeLog() {
+  const { t, i18n } = useTranslation();
+  const [events, setEvents] = useState<WakeEvent[]>(readWakeLog);
+  useEffect(() => {
+    const again = () => setEvents(readWakeLog());
+    window.addEventListener("wakelog", again);
+    return () => window.removeEventListener("wakelog", again);
+  }, []);
+  const woke = events.filter((e) => e.woke).length;
+  return (
+    <details>
+      <summary className="cursor-pointer text-mute">{t("wake.log", { woke, count: events.length })}</summary>
+      {events.length === 0 ? (
+        <p className="my-1 text-mute">{t("wake.logEmpty")}</p>
+      ) : (
+        <ul className="my-1 grid max-h-48 gap-0.5 overflow-auto text-[12px]">
+          {events.map((e) => (
+            <li key={e.at} className="flex gap-2">
+              <span className="shrink-0 text-mute tabular-nums">{formatDateTime(new Date(e.at).toISOString(), i18n.language)}</span>
+              <span className={e.woke ? "font-semibold text-warn" : "text-mute"}>{e.woke ? t("wake.woke") : t("wake.ignored")}</span>
+              <span className="min-w-0 wrap-anywhere">“{e.text}”</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
   );
 }
