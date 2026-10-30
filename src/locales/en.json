@@ -3176,7 +3176,8 @@
       "eval": "Evaluation",
       "lr": "Learning rate",
       "batch": "Batch",
-      "data": "Data (rows · code)"
+      "data": "Data (rows · code)",
+      "quick": "Quick test"
     },
     "evalValue": "{{good}}/{{answers}} good · checks {{auto}}%",
     "evalHint": "Newest evaluation set run with this model: {{good}} good, {{ok}} fair, {{bad}} bad of {{answers}} answers.",
@@ -3185,11 +3186,31 @@
       "loss": "Loss",
       "training": "Training",
       "system": "System",
-      "log": "Log"
+      "log": "Log",
+      "answers": "Answers"
     },
     "train": "train",
     "val": "validation",
-    "batchHint": "Examples per update: batch size × gradient accumulation."
+    "batchHint": "Examples per update: batch size × gradient accumulation.",
+    "memorized": "memorized?",
+    "best": "best",
+    "bestHint": "The lowest validation loss of the chosen runs. Read its answers too: a lower loss is not always better answers.",
+    "differs": "Settings in colour are not the same in every chosen run: that is what changed between them. Click a column title to sort.",
+    "only": "Show",
+    "onlies": {
+      "all": "All runs",
+      "finished": "Finished",
+      "failed": "Failed or stopped",
+      "compared": "Base models compared",
+      "memorized": "Memorized?"
+    },
+    "quickAnswers": "Quick test answers",
+    "sampleAnswers": "Answers at the newest checkpoint",
+    "sampleOf": "{{name}} (step {{step}})",
+    "bestCheckpoint": "The checkpoint this run's model came from (step {{step}})",
+    "zoomOut": "See it all again (or double-click)",
+    "logHint": "Logarithmic value axis: small values near zero become readable. Drag across the chart to zoom into a stretch.",
+    "png": "Save as a picture (PNG)"
   },
   "earlyStop": {
     "label": "Stop when the validation loss stops improving",

@@ -1704,6 +1704,26 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "board.best": {
+    "where": "Training board table: the run with the lowest validation loss",
+    "element": "pill",
+    "maxLength": 20
+  },
+  "board.bestCheckpoint": {
+    "where": "Training board chart: ring on the best checkpoint",
+    "element": "tooltip",
+    "maxLength": 92
+  },
+  "board.bestHint": {
+    "where": "Training board table: tooltip of the best pill",
+    "element": "tooltip",
+    "maxLength": 178
+  },
+  "board.differs": {
+    "where": "Training board table: note under the table",
+    "element": "note",
+    "maxLength": 240
+  },
   "board.empty": {
     "where": "Training board: no runs",
     "element": "status",
@@ -1729,6 +1749,11 @@
     "element": "label",
     "maxLength": 71
   },
+  "board.groups.answers": {
+    "where": "Training board: folding group of the runs' answers side by side",
+    "element": "heading",
+    "maxLength": 20
+  },
   "board.groups.log": {
     "where": "Training board: folding group with each chosen run's log",
     "element": "heading",
@@ -1752,6 +1777,16 @@
   "board.live": {
     "where": "Training board: a chosen run is being trained (updates live)",
     "element": "status",
+    "maxLength": 20
+  },
+  "board.logHint": {
+    "where": "Training board chart: tooltip of the log button",
+    "element": "tooltip",
+    "maxLength": 175
+  },
+  "board.memorized": {
+    "where": "Training board table: a run whose training loss is near zero",
+    "element": "pill",
     "maxLength": 20
   },
   "board.metrics.both": {
@@ -1829,6 +1864,36 @@
     "element": "button",
     "maxLength": 20
   },
+  "board.onlies.all": {
+    "where": "Training board run filter option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.onlies.compared": {
+    "where": "Training board run filter option",
+    "element": "option",
+    "maxLength": 32
+  },
+  "board.onlies.failed": {
+    "where": "Training board run filter option",
+    "element": "option",
+    "maxLength": 28
+  },
+  "board.onlies.finished": {
+    "where": "Training board run filter option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.onlies.memorized": {
+    "where": "Training board run filter option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "board.only": {
+    "where": "Training board: filter of the run list",
+    "element": "select",
+    "maxLength": 20
+  },
   "board.open": {
     "where": "My AI › training run: open this run on the training board",
     "element": "button",
@@ -1839,10 +1904,30 @@
     "element": "status",
     "maxLength": 90
   },
+  "board.png": {
+    "where": "Training board chart: save the chart as an image",
+    "element": "button",
+    "maxLength": 40
+  },
+  "board.quickAnswers": {
+    "where": "Training board answers: table of quick test answers",
+    "element": "table",
+    "maxLength": 29
+  },
   "board.runs": {
     "where": "Training board: list of runs to choose",
     "element": "heading",
     "maxLength": 20
+  },
+  "board.sampleAnswers": {
+    "where": "Training board answers: table of checkpoint answers",
+    "element": "table",
+    "maxLength": 52
+  },
+  "board.sampleOf": {
+    "where": "Training board answers: a run's newest checkpoint column",
+    "element": "column",
+    "maxLength": 40
   },
   "board.search": {
     "where": "Training board: search box",
@@ -1909,6 +1994,11 @@
     "element": "column",
     "maxLength": 20
   },
+  "board.table.quick": {
+    "where": "Training board table column: answers without a problem in the run's quick test",
+    "element": "column",
+    "maxLength": 20
+  },
   "board.table.run": {
     "where": "Training board table column",
     "element": "column",
@@ -1943,6 +2033,11 @@
     "where": "Training board: legend of a run's validation line",
     "element": "label",
     "maxLength": 20
+  },
+  "board.zoomOut": {
+    "where": "Training board chart: reset the zoom",
+    "element": "button",
+    "maxLength": 55
   },
   "canvas.ask": {
     "where": "Canvas side panel: button that sends the change request (and the field's name)",

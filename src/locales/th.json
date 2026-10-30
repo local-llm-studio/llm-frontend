@@ -3146,7 +3146,8 @@
       "eval": "ผลประเมิน",
       "lr": "Learning rate",
       "batch": "Batch",
-      "data": "ข้อมูล (แถว · รหัส)"
+      "data": "ข้อมูล (แถว · รหัส)",
+      "quick": "ทดสอบด่วน"
     },
     "evalValue": "ดี {{good}}/{{answers}} · ตรวจผ่าน {{auto}}%",
     "evalHint": "การประเมินล่าสุดของโมเดลนี้: ดี {{good}} พอใช้ {{ok}} ไม่ดี {{bad}} จาก {{answers}} คำตอบ",
@@ -3155,11 +3156,31 @@
       "loss": "Loss (ความผิดพลาด)",
       "training": "การเทรน",
       "system": "ระบบ",
-      "log": "Log"
+      "log": "Log",
+      "answers": "คำตอบ"
     },
     "train": "เทรน",
     "val": "ตรวจ",
-    "batchHint": "จำนวนตัวอย่างต่อการอัปเดต: batch size × gradient accumulation"
+    "batchHint": "จำนวนตัวอย่างต่อการอัปเดต: batch size × gradient accumulation",
+    "memorized": "จำข้อมูล?",
+    "best": "ดีที่สุด",
+    "bestHint": "validation loss ต่ำสุดในรอบที่เลือก อ่านคำตอบด้วย: loss ต่ำกว่าไม่ได้แปลว่าตอบดีกว่าเสมอ",
+    "differs": "การตั้งค่าที่เป็นสี ไม่เหมือนกันในทุกรอบที่เลือก: นั่นคือสิ่งที่เปลี่ยน กดหัวคอลัมน์เพื่อเรียง",
+    "only": "แสดง",
+    "onlies": {
+      "all": "ทุกรอบ",
+      "finished": "สำเร็จ",
+      "failed": "ล้มเหลวหรือหยุด",
+      "compared": "เทียบโมเดลต้นแบบ",
+      "memorized": "จำข้อมูล?"
+    },
+    "quickAnswers": "คำตอบทดสอบด่วน",
+    "sampleAnswers": "คำตอบที่ checkpoint ล่าสุด",
+    "sampleOf": "{{name}} (step {{step}})",
+    "bestCheckpoint": "checkpoint ที่โมเดลของรอบนี้มาจาก (step {{step}})",
+    "zoomOut": "ดูทั้งหมดอีกครั้ง (หรือดับเบิลคลิก)",
+    "logHint": "แกนค่าแบบ log: ค่าเล็กๆ ใกล้ 0 อ่านได้ง่ายขึ้น ลากผ่านกราฟเพื่อซูมเข้าช่วงนั้น",
+    "png": "บันทึกเป็นรูป (PNG)"
   },
   "earlyStop": {
     "label": "หยุดเมื่อ validation loss ไม่ดีขึ้นอีก",

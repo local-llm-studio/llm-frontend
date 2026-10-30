@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { LossPoint } from "@/api/myai";
 import { LiveCharts } from "@/components/board/LiveCharts";
@@ -83,6 +83,11 @@ function stub() {
       const json = (d: unknown) => new Response(JSON.stringify(d));
       if (url === "/api/board/runs") return json(RUNS);
       if (url.endsWith("/history")) return json({ history: H, live: url.includes("a2/"), log: ["llama_quantize: WARNING: 130 of 340 tensors", "done"] });
+      if (url.endsWith("/answers"))
+        return json({
+          quick: [{ question: "ສະບາຍດີ", answer: url.includes("run-002") ? "ສະບາຍດີ ທ່ານ" : "สวัสดี", language: "lo", problems: url.includes("run-002") ? [] : ["wrong_language"] }],
+          samples: null,
+        });
       return json({});
     }),
   );
@@ -141,6 +146,35 @@ describe("training board page", () => {
     expect(group).toHaveTextContent("Eco · run-002");
     expect(group).toHaveTextContent("(1 warning or error)");
     expect(group).toHaveTextContent("llama_quantize: WARNING");
+  });
+
+  it("compares runs: answers side by side, settings that differ, the best run, sorting and a filter", async () => {
+    act(() => useUi.setState({ boardRuns: ["a1/run-002", "a1/run-001"] }));
+    localStorage.removeItem("boardFolded");
+    stub();
+    renderBoard();
+    const answers = await screen.findByRole("table", { name: "Quick test answers" });
+    expect(answers).toHaveTextContent("ສະບາຍດີ ທ່ານ");
+    expect(answers).toHaveTextContent("Answered in another language");
+    expect(screen.getByText(/Settings in colour are not the same/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Epochs" })).toHaveClass("text-acc"); // 2 against none
+    fireEvent.click(screen.getByRole("button", { name: "Eval loss" }));
+    expect(screen.getByRole("columnheader", { name: /Eval loss/ })).toHaveAttribute("aria-sort", "ascending");
+    // the filter: only the run that failed
+    fireEvent.change(screen.getByRole("combobox", { name: "Show" }), { target: { value: "failed" } });
+    expect(screen.getByRole("checkbox", { name: /Lao helper · run-001/ })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /Eco · run-002/ })).not.toBeInTheDocument();
+  });
+
+  it("charts can switch to a log scale and be saved as a picture", async () => {
+    act(() => useUi.setState({ boardRuns: null }));
+    stub();
+    renderBoard();
+    const chart = await screen.findByRole("figure", { name: "Training loss" });
+    const log = within(chart).getByRole("button", { name: "log" });
+    fireEvent.click(log);
+    expect(log).toHaveAttribute("aria-pressed", "true");
+    expect(within(chart).getByRole("button", { name: "Save as a picture (PNG)" })).toBeEnabled();
   });
 
   it("opens with the runs that Open in board chose", async () => {

@@ -3146,7 +3146,8 @@
       "eval": "ຜົນປະເມີນ",
       "lr": "Learning rate",
       "batch": "Batch",
-      "data": "ຂໍ້ມູນ (ແຖວ · ລະຫັດ)"
+      "data": "ຂໍ້ມູນ (ແຖວ · ລະຫັດ)",
+      "quick": "ທົດສອບດ່ວນ"
     },
     "evalValue": "ດີ {{good}}/{{answers}} · ກວດຜ່ານ {{auto}}%",
     "evalHint": "ການປະເມີນລ່າສຸດຂອງໂມເດວນີ້: ດີ {{good}}, ພໍໃຊ້ {{ok}}, ບໍ່ດີ {{bad}} ຈາກ {{answers}} ຄຳຕອບ.",
@@ -3155,11 +3156,31 @@
       "loss": "Loss (ຄວາມຜິດພາດ)",
       "training": "ການຝຶກ",
       "system": "ລະບົບ",
-      "log": "Log"
+      "log": "Log",
+      "answers": "ຄຳຕອບ"
     },
     "train": "ຝຶກ",
     "val": "ກວດ",
-    "batchHint": "ຈຳນວນຕົວຢ່າງຕໍ່ການອັບເດດ: batch size × gradient accumulation."
+    "batchHint": "ຈຳນວນຕົວຢ່າງຕໍ່ການອັບເດດ: batch size × gradient accumulation.",
+    "memorized": "ຈື່ຂໍ້ມູນ?",
+    "best": "ດີທີ່ສຸດ",
+    "bestHint": "validation loss ຕ່ຳສຸດໃນຮອບທີ່ເລືອກ. ອ່ານຄຳຕອບນຳ: loss ຕ່ຳກວ່າບໍ່ໄດ້ໝາຍຄວາມວ່າຕອບດີກວ່າສະເໝີ.",
+    "differs": "ການຕັ້ງຄ່າທີ່ເປັນສີ ແມ່ນບໍ່ຄືກັນໃນທຸກຮອບທີ່ເລືອກ: ນັ້ນຄືສິ່ງທີ່ປ່ຽນ. ກົດຫົວຖັນເພື່ອຮຽງ.",
+    "only": "ສະແດງ",
+    "onlies": {
+      "all": "ທຸກຮອບ",
+      "finished": "ສຳເລັດ",
+      "failed": "ລົ້ມເຫຼວ ຫຼື ຢຸດ",
+      "compared": "ທຽບໂມເດວຕົ້ນແບບ",
+      "memorized": "ຈື່ຂໍ້ມູນ?"
+    },
+    "quickAnswers": "ຄຳຕອບທົດສອບດ່ວນ",
+    "sampleAnswers": "ຄຳຕອບທີ່ checkpoint ລ່າສຸດ",
+    "sampleOf": "{{name}} (step {{step}})",
+    "bestCheckpoint": "checkpoint ທີ່ໂມເດວຂອງຮອບນີ້ມາຈາກ (step {{step}})",
+    "zoomOut": "ເບິ່ງທັງໝົດອີກຄັ້ງ (ຫຼື ກົດສອງເທື່ອ)",
+    "logHint": "ແກນຄ່າແບບ log: ຄ່ານ້ອຍໆໃກ້ 0 ອ່ານໄດ້ງ່າຍຂຶ້ນ. ລາກຜ່ານກຣາຟເພື່ອຊູມເຂົ້າຊ່ວງນັ້ນ.",
+    "png": "ບັນທຶກເປັນຮູບ (PNG)"
   },
   "earlyStop": {
     "label": "ຢຸດເມື່ອ validation loss ບໍ່ດີຂຶ້ນອີກ",

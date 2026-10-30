@@ -29,6 +29,21 @@ export function useRunHistory(key: string, enabled: boolean) {
   return useQuery({ queryKey: ["board-history", key], queryFn: () => api<RunHistory>(`/api/board/runs/${key}/history`), enabled });
 }
 
+/** What a run answered: its quick test, and its newest checkpoint's answers when it was asked. */
+export interface RunAnswers {
+  quick: { question: string; answer: string; language: string | null; problems: string[] }[] | null;
+  samples: { step: number; answers: { prompt: string; answer: string }[] } | null;
+}
+
+export function useRunAnswers(keys: string[]) {
+  return useQueries({
+    queries: keys.map((key) => ({
+      queryKey: ["board-answers", key],
+      queryFn: () => api<RunAnswers>(`/api/board/runs/${key}/answers`),
+    })),
+  });
+}
+
 /** The chart points of each chosen run; the one being trained is read again every few seconds. */
 export function useRunHistories(keys: string[]) {
   return useQueries({

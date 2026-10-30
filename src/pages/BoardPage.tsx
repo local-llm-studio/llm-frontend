@@ -4,15 +4,15 @@
 import { ChevronDown, ChevronRight, Download } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type BoardRun, runKey, useBoardRuns, useRunHistories } from "@/api/board";
+import { type BoardRun, type RunAnswers, runKey, useBoardRuns, useRunAnswers, useRunHistories } from "@/api/board";
 import type { LossPoint } from "@/api/myai";
 import { type ChartSeries, MultiChart } from "@/components/board/MultiChart";
+import { RunTable } from "@/components/board/RunTable";
 import { JobLog } from "@/components/myai/JobLog";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { BOARD_GROUPS, type BoardAxis, type BoardChart, historyCsv, metricFormat, runColor, series } from "@/lib/board";
-import { formatDuration } from "@/lib/trainingLive";
 import { formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 
@@ -43,6 +43,7 @@ export function BoardPage() {
   const [picked, setPicked] = useState<string[] | null>(null);
   const [query, setQuery] = useState("");
   const [ai, setAi] = useState("");
+  const [only, setOnly] = useState<"" | "finished" | "failed" | "compared" | "memorized">("");
   const [smoothing, setSmoothing] = useState(0.6);
   const [axis, setAxis] = useState<BoardAxis>("step");
 
@@ -52,9 +53,16 @@ export function BoardPage() {
   const byKey = new Map(all.map((r) => [runKey(r), r]));
   const selected = chosen.filter((k) => byKey.has(k));
   const histories = useRunHistories(selected);
+  const answers = useRunAnswers(selected);
   const ais = [...new Map(all.map((r) => [r.ai_id, r.ai_name])).entries()];
+  const kept = (r: BoardRun) =>
+    only === "" ||
+    (only === "finished" && r.status === "finished") ||
+    (only === "failed" && (r.status === "failed" || r.status === "stopped" || r.status === "empty")) ||
+    (only === "compared" && !!r.compare_group) ||
+    (only === "memorized" && !!r.memorized);
   const visible = all.filter(
-    (r) => (!ai || r.ai_id === ai) && (!query || `${r.ai_name} ${r.run} ${r.base_model ?? ""}`.toLowerCase().includes(query.toLowerCase())),
+    (r) => (!ai || r.ai_id === ai) && kept(r) && (!query || `${r.ai_name} ${r.run} ${r.base_model ?? ""}`.toLowerCase().includes(query.toLowerCase())),
   );
   const toggle = (k: string) => setPicked(selected.includes(k) ? selected.filter((x) => x !== k) : [...selected, k]);
   const color = (k: string) => runColor(chosen.indexOf(k));
@@ -89,6 +97,16 @@ export function BoardPage() {
     }
   };
 
+  // the checkpoint each run's model came from (lowest validation loss), on the step axis only
+  const bestMarks =
+    axis === "step"
+      ? loaded.flatMap((l) =>
+          l.run.best?.eval_loss != null
+            ? [{ x: l.run.best.step, y: l.run.best.eval_loss, color: color(l.key), label: t("board.bestCheckpoint", { step: l.run.best.step }) }]
+            : [],
+        )
+      : undefined;
+
   const exportCsv = () => download("training-board.csv", historyCsv(loaded.map((l) => ({ name: name(l.run), history: l.history }))), "text/csv");
   const exportJson = () =>
     download("training-board.json", JSON.stringify(loaded.map((l) => ({ ...l.run, history: l.history })), null, 2), "application/json");
@@ -115,6 +133,13 @@ export function BoardPage() {
             {ais.map(([id, n]) => (
               <option key={id} value={id}>
                 {n}
+              </option>
+            ))}
+          </Select>
+          <Select aria-label={t("board.only")} value={only} onChange={(e) => setOnly(e.target.value as typeof only)}>
+            {(["", "finished", "failed", "compared", "memorized"] as const).map((f) => (
+              <option key={f} value={f}>
+                {t(`board.onlies.${f || "all"}`)}
               </option>
             ))}
           </Select>
@@ -189,6 +214,7 @@ export function BoardPage() {
                             smoothing={smoothing}
                             xLabel={xLabel}
                             format={metricFormat(c.chart === "both" ? "loss" : c.chart, i18n.language)}
+                            marks={c.chart === "eval_loss" || c.chart === "both" ? bestMarks : undefined}
                           />
                         ))}
                       </div>
@@ -215,6 +241,11 @@ export function BoardPage() {
                       ))}
                 </section>
               )}
+              <AnswersGroup
+                runs={loaded.map((l, i) => ({ key: l.key, name: name(l.run), color: color(l.key), answers: answers[i]?.data ?? null }))}
+                open={!folded.includes("answers")}
+                onFold={() => fold("answers")}
+              />
               <RunTable rows={loaded.map((l) => ({ ...l, color: color(l.key) }))} />
             </>
           )}
@@ -224,64 +255,93 @@ export function BoardPage() {
   );
 }
 
-/** The chosen runs side by side: settings, final numbers, time and graphics memory. */
-function RunTable({ rows }: { rows: { key: string; run: BoardRun; color: string; live: boolean }[] }) {
-  const { t, i18n } = useTranslation();
-  const num = (v: unknown, digits = 3) => (typeof v === "number" ? formatNumber(v, i18n.language, digits) : "–");
+/** What the chosen runs answered, side by side: their quick tests (each answer with its
+ * problems) and, when they were asked at every checkpoint, their newest checkpoint's answers. */
+function AnswersGroup({
+  runs,
+  open,
+  onFold,
+}: {
+  runs: { key: string; name: string; color: string; answers: RunAnswers | null }[];
+  open: boolean;
+  onFold: () => void;
+}) {
+  const { t } = useTranslation();
+  const tested = runs.filter((r) => r.answers?.quick?.length);
+  const sampled = runs.filter((r) => r.answers?.samples?.answers.length);
+  if (!tested.length && !sampled.length) return null;
+  const questions = [...new Set(tested.flatMap((r) => r.answers!.quick!.map((a) => a.question)))];
+  const prompts = [...new Set(sampled.flatMap((r) => r.answers!.samples!.answers.map((a) => a.prompt)))];
+  const head = (list: typeof runs, label: (r: (typeof runs)[number]) => string) => (
+    <thead className="text-mute">
+      <tr>
+        <th className="px-2 py-1 font-normal">{t("samples.question")}</th>
+        {list.map((r) => (
+          <th key={r.key} className="px-2 py-1 font-normal">
+            <span className="flex items-center gap-1.5">
+              <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
+              {label(r)}
+            </span>
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-panel">
-      <table className="w-full min-w-[1100px] text-left text-[12.5px]">
-        <thead className="text-mute">
-          <tr>
-            {["run", "status", "base", "method", "epochs", "length", "lora", "lr", "batch", "data", "trainLoss", "evalLoss", "eval", "time", "vram"].map((c) => (
-              <th key={c} className="px-2.5 py-1.5 font-normal">
-                {t(`board.table.${c}`)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ key, run: r, color, live }) => (
-            <tr key={key} className="border-t border-line align-top">
-              <td className="px-2.5 py-1.5">
-                <span className="flex items-center gap-1.5">
-                  <span aria-hidden className="inline-block size-2.5 shrink-0 rounded-full" style={{ background: color }} />
-                  <span className="wrap-anywhere">
-                    <span className="font-semibold">{r.ai_name}</span> · {r.run}
-                  </span>
-                </span>
-              </td>
-              <td className="px-2.5 py-1.5">{live ? t("board.live") : t(`myai.runStatus.${r.status}`)}</td>
-              <td className="px-2.5 py-1.5 wrap-anywhere">{r.base_model ?? "–"}</td>
-              <td className="px-2.5 py-1.5">{(r.method ?? "sft").toUpperCase()}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{num(r.config?.epochs, 2)}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{num(r.config?.max_seq_length, 0)}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{num(r.config?.lora_r, 0)}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{typeof r.config?.learning_rate === "number" ? r.config.learning_rate.toExponential(1) : "–"}</td>
-              <td className="px-2.5 py-1.5 tabular-nums" title={t("board.batchHint")}>
-                {typeof r.config?.batch_size === "number" && typeof r.config?.grad_accum === "number" ? r.config.batch_size * r.config.grad_accum : "–"}
-              </td>
-              <td className="px-2.5 py-1.5 tabular-nums" title={r.snapshot?.["train.jsonl"]?.sha256 ?? ""}>
-                {/* the rows trained on, and the start of their file's SHA-256: the same data has the same code */}
-                {r.snapshot?.["train.jsonl"] ? `${r.snapshot["train.jsonl"].rows} · ${r.snapshot["train.jsonl"].sha256.slice(0, 8)}` : "–"}
-              </td>
-              <td className="px-2.5 py-1.5 tabular-nums">{num(r.metrics.train_loss)}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{num(r.metrics.eval_loss)}</td>
-              <td className="px-2.5 py-1.5" title={r.eval ? t("board.evalHint", { good: r.eval.good, ok: r.eval.ok, bad: r.eval.bad, answers: r.eval.answers }) : t("board.evalNone")}>
-                {r.eval
-                  ? t("board.evalValue", {
-                      good: r.eval.good,
-                      answers: r.eval.answers,
-                      auto: r.eval.auto != null ? formatNumber(r.eval.auto * 100, i18n.language, 0) : "–",
-                    })
-                  : "–"}
-              </td>
-              <td className="px-2.5 py-1.5 tabular-nums">{r.measured?.seconds != null ? formatDuration(r.measured.seconds) : "–"}</td>
-              <td className="px-2.5 py-1.5 tabular-nums">{r.measured?.vram_peak_bytes != null ? `${num(r.measured.vram_peak_bytes / 1024 ** 3, 2)} GB` : "–"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <section className="grid gap-2" aria-label={t("board.groups.answers")}>
+      <button type="button" aria-expanded={open} onClick={onFold} className="flex items-center gap-1.5 justify-self-start border-b border-line pb-1 text-[13px] font-semibold">
+        {open ? <ChevronDown aria-hidden className="size-4" /> : <ChevronRight aria-hidden className="size-4" />}
+        {t("board.groups.answers")}
+        <span className="rounded bg-acc-soft px-1.5 text-[11px] font-normal tabular-nums">{new Set([...tested, ...sampled].map((r) => r.key)).size}</span>
+      </button>
+      {open && tested.length > 0 && (
+        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+          <table className="w-full min-w-[600px] text-left text-[12px]" aria-label={t("board.quickAnswers")}>
+            {head(tested, (r) => r.name)}
+            <tbody>
+              {questions.map((q) => (
+                <tr key={q} className="border-t border-line align-top">
+                  <td className="px-2 py-1 font-semibold wrap-anywhere">{q}</td>
+                  {tested.map((r) => {
+                    const a = r.answers!.quick!.find((x) => x.question === q);
+                    return (
+                      <td key={r.key} className="px-2 py-1 wrap-anywhere">
+                        <span className="line-clamp-4">{a?.answer || "–"}</span>
+                        <span className="mt-0.5 flex flex-wrap gap-1">
+                          {(a?.problems ?? []).map((p) => (
+                            <Pill key={p} tone="warn">
+                              {t(`quickTest.problem.${p}`)}
+                            </Pill>
+                          ))}
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {open && sampled.length > 0 && (
+        <div className="overflow-x-auto rounded-lg border border-line bg-panel">
+          <table className="w-full min-w-[600px] text-left text-[12px]" aria-label={t("board.sampleAnswers")}>
+            {head(sampled, (r) => t("board.sampleOf", { name: r.name, step: r.answers!.samples!.step }))}
+            <tbody>
+              {prompts.map((p) => (
+                <tr key={p} className="border-t border-line align-top">
+                  <td className="px-2 py-1 font-semibold wrap-anywhere">{p}</td>
+                  {sampled.map((r) => (
+                    <td key={r.key} className="px-2 py-1 wrap-anywhere">
+                      <span className="line-clamp-4">{r.answers!.samples!.answers.find((x) => x.prompt === p)?.answer || "–"}</span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
