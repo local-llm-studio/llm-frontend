@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useMyAIs } from "@/api/myai";
 import { AddData } from "@/components/myai/AddData";
+import { DataBackups } from "@/components/myai/DataBackups";
 import { DataHealth } from "@/components/myai/DataHealth";
 import { DatasetBrowser } from "@/components/myai/DatasetViewer";
 import { GenerateData } from "@/components/myai/GenerateData";
@@ -39,6 +40,7 @@ export function DataPage() {
             // keyed: another AI starts with its own files, search and page
             <>
               <DataHealth key={`health-${ai.id}`} ai={ai} />
+              <DataBackups key={`backups-${ai.id}`} ai={ai} />
               <AddData key={`add-${ai.id}`} ai={ai} />
               <GenerateData key={`gen-${ai.id}`} ai={ai} />
               <DatasetBrowser key={ai.id} ai={ai} />

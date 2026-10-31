@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { api, errorMessage } from "@/api/client";
 import { type MyAI, useBaseModels } from "@/api/myai";
 import { trainBaseOf } from "@/components/myai/BaseModelPicker";
+import { useRestoreBackup } from "@/components/myai/DataBackups";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -85,9 +86,11 @@ function RemoveRepeats({ ai, count }: { ai: MyAI; count: number }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
   const dedupe = useMutation({
-    mutationFn: () => api<{ removed: number }>(`/api/myai/${ai.id}/dataset/dedupe`, { method: "POST" }),
+    mutationFn: () => api<{ removed: number; backup: string | null }>(`/api/myai/${ai.id}/dataset/dedupe`, { method: "POST" }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["myai", ai.id] }),
   });
+  const undo = useRestoreBackup(ai.id);
+  const backup = dedupe.data?.backup;
   return (
     <div className="flex flex-wrap items-center gap-2">
       {count > 0 && (
@@ -95,11 +98,22 @@ function RemoveRepeats({ ai, count }: { ai: MyAI; count: number }) {
           {t("dedupe.button", { count })}
         </Button>
       )}
-      {dedupe.data && (
+      {dedupe.data && !undo.isSuccess && (
         <span role="status" className="text-ok">
           {t("dedupe.done", { count: dedupe.data.removed })}
         </span>
       )}
+      {backup && !undo.isSuccess && (
+        <Button size="sm" disabled={undo.isPending} title={t("dedupe.undoHint")} onClick={() => undo.mutate(backup)}>
+          {t("dedupe.undo")}
+        </Button>
+      )}
+      {undo.isSuccess && (
+        <span role="status" className="text-ok">
+          {t("dedupe.undone")}
+        </span>
+      )}
+      {undo.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, undo.error)}</span>}
       {dedupe.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, dedupe.error)}</span>}
     </div>
   );

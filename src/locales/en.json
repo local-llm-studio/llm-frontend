@@ -2073,7 +2073,7 @@
     "BACKUP_INVALID": "This is not a usable backup file. {{reasonText}}",
     "BACKUP_DAMAGED": "The database in this backup is damaged, so it was not restored.",
     "BACKUP_TOO_NEW": "This backup was made by a newer version ({{app_version}}). Update the app first.",
-    "BACKUP_NOT_FOUND": "Backup not found.",
+    "BACKUP_NOT_FOUND": "This copy of the data no longer exists.",
     "RESTORE_BUSY": "Wait until replies and indexing have finished, then restore.",
     "MEMORY_LOOKS_SECRET": "This looks like a secret, so it was not saved.",
     "MEMORY_NOT_FOUND": "Memory not found.",
@@ -3576,7 +3576,10 @@
     "button_other": "Remove {{count}} exact repeats",
     "hint": "Removes conversations whose question and answer are the same as an earlier one (spacing and case aside). The first one is kept. Questions that are only similar are not touched.",
     "done_one": "Removed {{count}} repeat",
-    "done_other": "Removed {{count}} repeats"
+    "done_other": "Removed {{count}} repeats",
+    "undo": "Undo",
+    "undoHint": "Puts back the data as it was before the repeats were removed.",
+    "undone": "The repeats are back."
   },
   "runAdvice": {
     "title": "Next run: what to try",
@@ -3645,5 +3648,20 @@
     "text": "Most 👍 in your chats: {{model}} ({{share}}% of {{rated}} rated)",
     "use": "Use it",
     "hint": "From your 👍 / 👎 ratings in all chats (Stats), among the installed models of this provider with at least 5 ratings. Ratings depend on what was asked: a guide, not a test."
+  },
+  "backups": {
+    "title": "Copies before big changes",
+    "intro": "Before a change to many rows at once, the data is copied here (the newest 5 are kept). Restore puts a copy back; the data as it is then is copied first, so that can be undone too.",
+    "reason": {
+      "dedupe": "Before removing repeats",
+      "accept_all": "Before accepting all drafts",
+      "from_review": "Before adding from Review answers",
+      "remove_file": "Before removing a file",
+      "restore": "Before a restore"
+    },
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "restore": "Restore",
+    "restored": "Restored."
   }
 }

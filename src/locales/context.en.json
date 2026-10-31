@@ -1339,6 +1339,56 @@
     "element": "button",
     "maxLength": 20
   },
+  "backups.intro": {
+    "where": "Data page: intro of the copies",
+    "element": "text",
+    "maxLength": 287
+  },
+  "backups.reason.accept_all": {
+    "where": "Data copies: why the copy was taken",
+    "element": "label",
+    "maxLength": 44
+  },
+  "backups.reason.dedupe": {
+    "where": "Data copies: why the copy was taken",
+    "element": "label",
+    "maxLength": 40
+  },
+  "backups.reason.from_review": {
+    "where": "Data copies: why the copy was taken",
+    "element": "label",
+    "maxLength": 53
+  },
+  "backups.reason.remove_file": {
+    "where": "Data copies: why the copy was taken",
+    "element": "label",
+    "maxLength": 36
+  },
+  "backups.reason.restore": {
+    "where": "Data copies: why the copy was taken",
+    "element": "label",
+    "maxLength": 26
+  },
+  "backups.restore": {
+    "where": "Data copies: put this copy back",
+    "element": "button",
+    "maxLength": 20
+  },
+  "backups.restored": {
+    "where": "Data copies: after a restore",
+    "element": "status",
+    "maxLength": 20
+  },
+  "backups.rows": {
+    "where": "Data copies: rows in the copy",
+    "element": "label",
+    "maxLength": 23
+  },
+  "backups.title": {
+    "where": "Data page: copies of the data taken before changes to many rows",
+    "element": "heading",
+    "maxLength": 40
+  },
   "backup.title": {
     "where": "Settings > Backup card (backup, schedule, restore)",
     "element": "heading",
@@ -3234,6 +3284,21 @@
     "element": "tooltip",
     "maxLength": 282
   },
+  "dedupe.undo": {
+    "where": "Data health: undo removing repeats",
+    "element": "button",
+    "maxLength": 20
+  },
+  "dedupe.undoHint": {
+    "where": "Data health: tooltip of undo",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "dedupe.undone": {
+    "where": "Data health: after undo",
+    "element": "status",
+    "maxLength": 34
+  },
   "desktop.closeToTray": {
     "where": "Settings > Desktop app card (only in the installed app)",
     "element": "button",
@@ -3520,7 +3585,7 @@
     "maxLength": 240
   },
   "errors.BACKUP_NOT_FOUND": {
-    "where": "Error banners and messages",
+    "where": "Error: restoring a copy that was removed",
     "element": "error",
     "maxLength": 240
   },
