@@ -3514,5 +3514,10 @@
     "button": "ນັບ",
     "running": "ກຳລັງນັບ…",
     "result": "{{over}} ຈາກ {{rows}} ແຖວ ຍາວກວ່າ {{length}} tokens (ກາງ {{p50}}, 95% ຕ່ຳກວ່າ {{p95}}, ຍາວສຸດ {{max}})."
+  },
+  "exportData": {
+    "label": "ດາວໂຫຼດຂໍ້ມູນທັງໝົດ (ເກັບໄວ້ ຫຼື ແກ້ໃນ Excel ແລ້ວນຳເຂົ້າຄືນ):",
+    "csv": "CSV (Excel)",
+    "jsonl": "JSONL"
   }
 }

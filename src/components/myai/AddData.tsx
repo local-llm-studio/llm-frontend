@@ -21,6 +21,16 @@ export function AddData({ ai }: { ai: MyAI }) {
       <p className="text-mute wrap-anywhere">{t("addData.intro")}</p>
       <ManualEntry ai={ai} />
       <ImportFile ai={ai} />
+      <p className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-mute">{t("exportData.label")}</span>
+        {/* every source file in one file, to keep or edit (in Excel) and import again */}
+        <a className="text-acc underline" href={`/api/myai/${ai.id}/dataset/export?format=csv`} download>
+          {t("exportData.csv")}
+        </a>
+        <a className="text-acc underline" href={`/api/myai/${ai.id}/dataset/export?format=jsonl`} download>
+          {t("exportData.jsonl")}
+        </a>
+      </p>
     </Card>
   );
 }

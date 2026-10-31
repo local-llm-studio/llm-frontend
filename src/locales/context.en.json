@@ -5574,6 +5574,21 @@
     "element": "tooltip",
     "maxLength": 260
   },
+  "exportData.csv": {
+    "where": "Export link",
+    "element": "link",
+    "maxLength": 20
+  },
+  "exportData.jsonl": {
+    "where": "Export link",
+    "element": "link",
+    "maxLength": 20
+  },
+  "exportData.label": {
+    "where": "Add your own data: export every source file",
+    "element": "label",
+    "maxLength": 108
+  },
   "fileButton.none": {
     "where": "Next to a choose-file button: nothing chosen yet",
     "element": "label",

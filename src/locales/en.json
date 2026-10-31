@@ -3553,5 +3553,10 @@
     "button": "Count",
     "running": "Counting…",
     "result": "{{over}} of {{rows}} rows are longer than {{length}} tokens (median {{p50}}, 95% under {{p95}}, longest {{max}})."
+  },
+  "exportData": {
+    "label": "Download all the data (to keep, or edit in Excel and import again):",
+    "csv": "CSV (Excel)",
+    "jsonl": "JSONL"
   }
 }
