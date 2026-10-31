@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
@@ -58,6 +58,18 @@ const openMore = (i = 0) => fireEvent.pointerDown(screen.getAllByRole("button", 
 describe("asking about a part of an answer", () => {
   it("quotes the selected text, each line", () => {
     expect(quoteText("  ລາຄາ 100 ກີບ\nຕໍ່ໜ່ວຍ ")).toBe("> ລາຄາ 100 ກີບ\n> ຕໍ່ໜ່ວຍ");
+  });
+});
+
+describe("translating one message", () => {
+  it("shows the translation under the answer, from the ⋯ menu", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ to: "lo", text: "ລາຄາ 100 ກີບ" }))));
+    renderItem({ content: "ราคา 100 กีบ" });
+    openMore();
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Translate into Lao" }));
+    const box = await screen.findByRole("region", { name: "In Lao (translated on this PC)" });
+    expect(await within(box).findByText("ລາຄາ 100 ກີບ")).toBeInTheDocument();
+    vi.unstubAllGlobals();
   });
 });
 

@@ -3566,5 +3566,10 @@
   },
   "quote": {
     "ask": "Ask about this"
+  },
+  "translateOne": {
+    "to": "Translate into {{lang}}",
+    "title": "In {{lang}} (translated on this PC)",
+    "running": "Translating…"
   }
 }

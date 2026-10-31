@@ -1,7 +1,7 @@
-import { Check, DatabaseZap, Download, Ellipsis, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorMessage, errorText } from "@/api/client";
+import { api, errorMessage, errorText } from "@/api/client";
 import type { Sources } from "@/api/knowledge";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
@@ -239,6 +239,15 @@ export function MessageItem(props: Props) {
   const { message: m, providerUrl, busy, thinking, onStop, onRegenerate, onSwitchVersion, onChooseModel, onReadAloud } = props;
   const { t, i18n } = useTranslation();
   const [correcting, setCorrecting] = useState(false);
+  // this message in another language, by the translator on this PC (shown under it, not saved)
+  const [translated, setTranslated] = useState<{ to: string; text: string | null; error: unknown } | null>(null);
+  const translate = (to: "lo" | "th" | "en") => {
+    setTranslated({ to, text: null, error: null });
+    api<{ text: string }>(`/api/messages/${m.id}/translate`, { method: "POST", body: JSON.stringify({ to }) }).then(
+      (r) => setTranslated({ to, text: r.text, error: null }),
+      (error) => setTranslated({ to, text: null, error }),
+    );
+  };
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
@@ -306,6 +315,23 @@ export function MessageItem(props: Props) {
         <CiteContext.Provider value={cites}>
           <div ref={body}>{isStreaming ? <Markdown text={liveText} /> : <Markdown text={shown} />}</div>
         </CiteContext.Provider>
+      )}
+      {translated && (
+        <div className="grid gap-1 rounded-md border border-line bg-bg p-2" role="region" aria-label={t("translateOne.title", { lang: t(`quickTest.lang.${translated.to}`) })}>
+          <span className="flex items-center gap-2 text-xs text-mute">
+            {t("translateOne.title", { lang: t(`quickTest.lang.${translated.to}`) })}
+            <button type="button" className="ms-auto hover:text-ink" aria-label={t("common.close")} onClick={() => setTranslated(null)}>
+              ✕
+            </button>
+          </span>
+          {translated.error ? (
+            <span className="text-rec wrap-anywhere">{errorMessage(t, translated.error)}</span>
+          ) : translated.text === null ? (
+            <span className="text-mute">{t("translateOne.running")}</span>
+          ) : (
+            <Markdown text={translated.text} />
+          )}
+        </div>
       )}
       {!isStreaming && m.pivot?.original && (
         <PivotToggle lang={m.pivot.lang} shown={showPivot} onToggle={() => setShowPivot((v) => !v)} />
@@ -429,6 +455,13 @@ export function MessageItem(props: Props) {
                       {t("message.branch")}
                     </DropdownMenuItem>
                   )}
+                  {reviewable &&
+                    (["lo", "th", "en"] as const).map((to) => (
+                      <DropdownMenuItem key={to} className="flex items-center gap-2" onSelect={() => translate(to)}>
+                        <Languages aria-hidden className="size-4 text-mute" />
+                        {t("translateOne.to", { lang: t(`quickTest.lang.${to}`) })}
+                      </DropdownMenuItem>
+                    ))}
                   {reviewable && onCorrect && !correcting && (
                     <DropdownMenuItem className="flex items-center gap-2" onSelect={() => setCorrecting(true)}>
                       <Pencil aria-hidden className="size-4 text-mute" />

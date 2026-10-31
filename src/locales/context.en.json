@@ -12669,6 +12669,21 @@
     "element": "summary",
     "maxLength": 60
   },
+  "translateOne.running": {
+    "where": "Message: translation running",
+    "element": "status",
+    "maxLength": 20
+  },
+  "translateOne.title": {
+    "where": "Message: the translation shown under it",
+    "element": "heading",
+    "maxLength": 56
+  },
+  "translateOne.to": {
+    "where": "Message ⋯ menu: translate this message",
+    "element": "menu item",
+    "maxLength": 40
+  },
   "updates.available": {
     "where": "Settings > Updates card (off by default; check, download, verify, open installer)",
     "element": "label",
