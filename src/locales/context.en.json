@@ -54,11 +54,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "activity.title": {
-    "where": "Agent activity page (log of every tool call)",
-    "element": "heading",
-    "maxLength": 40
-  },
   "activity.to": {
     "where": "Agent activity page (log of every tool call)",
     "element": "button",
@@ -1009,11 +1004,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "attach.addHint": {
-    "where": "Chat page: attach files and images to a message (composer chips, thumbnails on messages)",
-    "element": "tooltip",
-    "maxLength": 160
-  },
   "attach.editPasted": {
     "where": "Composer: pencil button on a pasted text card",
     "element": "button",
@@ -1738,16 +1728,6 @@
     "where": "Training board: enlarge a chart",
     "element": "button",
     "maxLength": 24
-  },
-  "board.evalHint": {
-    "where": "Training board: tooltip of the evaluation cell",
-    "element": "tooltip",
-    "maxLength": 170
-  },
-  "board.evalNone": {
-    "where": "Training board: tooltip when a run has no evaluation",
-    "element": "tooltip",
-    "maxLength": 240
   },
   "board.evalValue": {
     "where": "Training board: a run's evaluation in one cell (manual good ratings, automatic checks passed)",
@@ -2478,11 +2458,6 @@
     "where": "Chat: screen-reader name of the group of suggested next questions under the last answer",
     "element": "label",
     "maxLength": 31
-  },
-  "chatList.count": {
-    "where": "Chat list (left column)",
-    "element": "button",
-    "maxLength": 24
   },
   "chatList.empty": {
     "where": "Chat list (left column)",
@@ -4229,11 +4204,6 @@
     "element": "error",
     "maxLength": 240
   },
-  "errors.NOTHING_TO_SUMMARIZE": {
-    "where": "Error banners and messages",
-    "element": "error",
-    "maxLength": 240
-  },
   "errors.NOTION_BAD_ID": {
     "where": "Error: the model gave something that is not a Notion page id",
     "element": "error",
@@ -4865,11 +4835,6 @@
     "maxLength": 240
   },
   "errors.STREAM_FAILED": {
-    "where": "Error banners and messages",
-    "element": "error",
-    "maxLength": 240
-  },
-  "errors.SUMMARY_FAILED": {
     "where": "Error banners and messages",
     "element": "error",
     "maxLength": 240
@@ -5929,11 +5894,6 @@
     "element": "tooltip",
     "maxLength": 120
   },
-  "header.chats": {
-    "where": "Header menu button on narrow windows and phones: opens the chat list over the page",
-    "element": "button",
-    "maxLength": 20
-  },
   "header.menu": {
     "where": "Header button on narrow windows and phones: opens the page icons and the chat list",
     "element": "button",
@@ -6679,11 +6639,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "message.branchHint": {
-    "where": "Chat page, message and its buttons",
-    "element": "tooltip",
-    "maxLength": 120
-  },
   "message.chooseModel": {
     "where": "Chat page, message and its buttons",
     "element": "button",
@@ -6874,11 +6829,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "models.download": {
-    "where": "Models page (download, delete, unload models)",
-    "element": "button",
-    "maxLength": 26
-  },
   "models.downloadButton": {
     "where": "Models page (download, delete, unload models)",
     "element": "button",
@@ -7049,40 +6999,10 @@
     "element": "message",
     "maxLength": 340
   },
-  "myai.chart.metricHint.grad_norm": {
-    "where": "Hint under the chart when it shows the gradient norm",
-    "element": "hint",
-    "maxLength": 240
-  },
-  "myai.chart.metricHint.learning_rate": {
-    "where": "Hint under the chart when it shows the learning rate",
-    "element": "hint",
-    "maxLength": 240
-  },
-  "myai.chart.metrics.grad_norm": {
-    "where": "Training chart picker option: size of each update",
-    "element": "option",
-    "maxLength": 21
-  },
-  "myai.chart.metrics.learning_rate": {
-    "where": "Training chart picker option: the trainer's learning rate per step",
-    "element": "option",
-    "maxLength": 21
-  },
-  "myai.chart.metrics.loss": {
-    "where": "Training chart picker option: training and validation loss",
-    "element": "option",
-    "maxLength": 20
-  },
   "myai.chart.noEval": {
     "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
     "element": "message",
     "maxLength": 240
-  },
-  "myai.chart.show": {
-    "where": "Training chart: picker for which number the chart draws",
-    "element": "select",
-    "maxLength": 20
   },
   "myai.chart.step": {
     "where": "Create & Train mode: My AI page, Train panel, live loss chart of the training job",
@@ -7368,11 +7288,6 @@
     "where": "My AI page: tooltip of export settings",
     "element": "tooltip",
     "maxLength": 269
-  },
-  "myai.exportsTitle": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "heading",
-    "maxLength": 48
   },
   "myai.folder": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
@@ -7769,11 +7684,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "myai.noExports": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "label",
-    "maxLength": 76
-  },
   "myai.noInstalled": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "label",
@@ -8153,11 +8063,6 @@
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
     "element": "label",
     "maxLength": 55
-  },
-  "myai.trainNotes": {
-    "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
-    "element": "message",
-    "maxLength": 282
   },
   "myai.trainSteps.export": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",
@@ -9048,11 +8953,6 @@
     "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
     "element": "message",
     "maxLength": 240
-  },
-  "pivot.notInstalled": {
-    "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
-    "element": "label",
-    "maxLength": 69
   },
   "pivot.notInstalledShort": {
     "where": "Chat panel, Lao through another language: the translation extra is missing (an Install button follows)",
@@ -10529,11 +10429,6 @@
     "element": "tooltip",
     "maxLength": 167
   },
-  "settings.chats": {
-    "where": "Settings page",
-    "element": "button",
-    "maxLength": 20
-  },
   "settings.data": {
     "where": "Settings page",
     "element": "button",
@@ -11333,11 +11228,6 @@
     "where": "Status bar (bottom)",
     "element": "label",
     "maxLength": 40
-  },
-  "status.backendOk": {
-    "where": "Status bar (bottom)",
-    "element": "button",
-    "maxLength": 29
   },
   "status.checking": {
     "where": "Status bar (bottom)",

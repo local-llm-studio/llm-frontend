@@ -40,7 +40,6 @@ export interface SettingsValues {
   "chat.use_memory": boolean;
   /** The model picks a fitting skill for each message */
   "skills.auto": boolean;
-  "chat.auto_summarize": boolean;
   "rag.embed_provider": "ollama" | "lmstudio";
   "rag.embed_model": string;
   "rag.top_k": 2 | 4 | 6 | 8;

@@ -1,7 +1,7 @@
-import { FileText, Paperclip, Pencil, X } from "lucide-react";
+import { FileText, Pencil, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ATTACH_ACCEPT, type AttachmentInfo, attachmentUrl, deleteAttachment, uploadAttachment } from "@/api/attachments";
+import { type AttachmentInfo, attachmentUrl, deleteAttachment, uploadAttachment } from "@/api/attachments";
 import { errorMessage } from "@/api/client";
 import { PictureViewer } from "@/components/chat/Pictures";
 import { Button } from "@/components/ui/button";
@@ -106,36 +106,6 @@ export function useComposerFiles() {
     hasImages: ready.some((a) => a.kind === "image"),
     uploading: files.some((f) => f.state === "uploading"),
   };
-}
-
-export function AttachButton({ onFiles, disabled }: { onFiles: (files: FileList) => void; disabled?: boolean }) {
-  const { t } = useTranslation();
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <Button
-        className="h-9 w-9 p-0"
-        aria-label={t("attach.add")}
-        title={t("attach.addHint")}
-        disabled={disabled}
-        onClick={() => input.current?.click()}
-      >
-        <Paperclip className="size-4" aria-hidden />
-      </Button>
-      <input
-        ref={input}
-        type="file"
-        multiple
-        accept={ATTACH_ACCEPT}
-        className="hidden"
-        aria-label={t("attach.add")}
-        onChange={(e) => {
-          if (e.target.files?.length) onFiles(e.target.files);
-          e.target.value = "";
-        }}
-      />
-    </>
-  );
 }
 
 export function PendingChips({

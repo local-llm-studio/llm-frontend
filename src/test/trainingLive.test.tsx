@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { LossPoint } from "@/api/myai";
 import { LossChart } from "@/components/myai/LossChart";
@@ -34,7 +34,7 @@ describe("training while it runs", () => {
     expect(overfitting(h.slice(0, 4))).toBeNull();
   });
 
-  it("the chart switches to the learning rate and marks checkpoints", () => {
+  it("the loss chart marks checkpoints and draws the losses only (other numbers are their own charts)", () => {
     const history: LossPoint[] = [
       { step: 1, loss: 3.9, learning_rate: 6.7e-5, grad_norm: 2.1 },
       { step: 2, loss: 3.1, learning_rate: 1.3e-4, grad_norm: 1.8 },
@@ -42,8 +42,7 @@ describe("training while it runs", () => {
     render(<LossChart history={history} maxSteps={60} checkpoints={[25, 50]} bestStep={50} />);
     expect(screen.getByText("Checkpoint saved")).toBeInTheDocument();
     expect(screen.getAllByText("Best checkpoint (step 50)")).toHaveLength(2); // legend and the mark's tooltip
-    fireEvent.change(screen.getByRole("combobox", { name: "Show" }), { target: { value: "learning_rate" } });
-    expect(screen.getByText(/rises during warm-up/)).toBeInTheDocument();
-    expect(screen.getAllByText("1.30e-4").length).toBeGreaterThan(0); // the table, in the trainer's own units
+    expect(screen.queryByRole("combobox", { name: "Show" })).not.toBeInTheDocument();
+    expect(screen.queryByText("1.30e-4")).not.toBeInTheDocument();
   });
 });

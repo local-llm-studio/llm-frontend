@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { AttachButton, MessageAttachments, PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
+import { MessageAttachments, PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
 import i18n from "@/i18n";
 
 const LONG = "line\n".repeat(50);
@@ -9,7 +9,7 @@ function Composer() {
   const files = useComposerFiles();
   return (
     <div>
-      <AttachButton onFiles={files.add} />
+      <input type="file" multiple aria-label="Attach files" onChange={(e) => e.target.files?.length && files.add(e.target.files)} />
       <PendingChips files={files.files} onRemove={files.remove} onEdit={files.editPasted} />
       <button type="button" onClick={() => files.addPasted(LONG)}>paste</button>
       <output data-testid="ids">{files.ids.join(",")}</output>

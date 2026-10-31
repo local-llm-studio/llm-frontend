@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LossPoint } from "@/api/myai";
-import { Select } from "@/components/ui/input";
 import { evalPoints } from "@/lib/board";
 import { formatNumber } from "@/lib/format";
-
-/** What the chart draws: the losses, or one of the trainer's other numbers. */
-type Metric = "loss" | "learning_rate" | "grad_norm";
-const METRICS: Metric[] = ["loss", "learning_rate", "grad_norm"];
 
 const HEIGHT = 180;
 const PAD = { top: 8, right: 12, bottom: 22, left: 44 };
@@ -57,17 +52,16 @@ export function LossChart({
   const { t, i18n } = useTranslation();
   const [ref, measured] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
-  const [metric, setMetric] = useState<Metric>("loss");
-  const key = metric === "loss" ? "loss" : metric;
-  const train = history.filter((p) => p[key] != null).map((p) => ({ ...p, loss: p[key] as number }));
-  const evals = metric === "loss" ? evalPoints(history) : [];
-  const fmt = (v: number) => (metric === "learning_rate" ? v.toExponential(2) : formatNumber(v, i18n.language, 3));
-  const has = (m: Metric) => m === "loss" || history.some((p) => p[m] != null);
+  // the losses only: the learning rate, gradient norm and the PC's numbers are the small charts
+  // beside it (LiveCharts)
+  const train = history.filter((p) => p.loss != null).map((p) => ({ ...p, loss: p.loss as number }));
+  const evals = evalPoints(history);
+  const fmt = (v: number) => formatNumber(v, i18n.language, 3);
 
-  if (metric === "loss" && train.length === 0 && evals.length === 0) {
+  if (train.length === 0 && evals.length === 0) {
     return <p className="text-mute wrap-anywhere">{t("myai.chart.empty")}</p>;
   }
-  const seriesName = metric === "loss" ? t("myai.chart.train") : t(`myai.chart.metrics.${metric}`);
+  const seriesName = t("myai.chart.train");
 
   const width = Math.max(measured, 240);
   const lastStep = history.reduce((m, p) => Math.max(m, p.step), 0);
@@ -104,13 +98,6 @@ export function LossChart({
   return (
     <figure className="grid gap-1.5" aria-label={t("myai.chart.title")}>
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Select aria-label={t("myai.chart.show")} value={metric} onChange={(e) => (setMetric(e.target.value as Metric), setHover(null))}>
-          {METRICS.filter(has).map((m) => (
-            <option key={m} value={m}>
-              {t(`myai.chart.metrics.${m}`)}
-            </option>
-          ))}
-        </Select>
         {train.length > 0 && (
           <span className="flex items-center gap-1.5">
             <span aria-hidden className="inline-block h-0.5 w-4 rounded bg-series-1" />
@@ -150,7 +137,7 @@ export function LossChart({
             <g key={v}>
               <line x1={PAD.left} x2={width - PAD.right} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeWidth={1} />
               <text x={PAD.left - 6} y={y(v)} dy="0.32em" textAnchor="end" fontSize={11} fill="var(--mute)">
-                {metric === "learning_rate" ? (v === 0 ? "0" : v.toExponential(0)) : formatNumber(v, i18n.language, v < 1 && v > 0 ? 2 : 1)}
+                {formatNumber(v, i18n.language, v < 1 && v > 0 ? 2 : 1)}
               </text>
             </g>
           ))}
@@ -213,7 +200,7 @@ export function LossChart({
         )}
       </div>
       <p className="text-mute wrap-anywhere">
-        {metric !== "loss" ? t(`myai.chart.metricHint.${metric}`) : evals.length > 0 ? t("myai.chart.hint") : t("myai.chart.noEval")}
+        {evals.length > 0 ? t("myai.chart.hint") : t("myai.chart.noEval")}
       </p>
       <details>
         <summary className="cursor-pointer text-mute">{t("myai.chart.table")}</summary>

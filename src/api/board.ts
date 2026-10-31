@@ -24,11 +24,6 @@ export interface RunHistory {
   log?: string[];
 }
 
-/** One run's points and log, to look back at how it trained (fetched once opened). */
-export function useRunHistory(key: string, enabled: boolean) {
-  return useQuery({ queryKey: ["board-history", key], queryFn: () => api<RunHistory>(`/api/board/runs/${key}/history`), enabled });
-}
-
 /** What a run answered: its quick test, and its newest checkpoint's answers when it was asked. */
 export interface RunAnswers {
   quick: { question: string; answer: string; language: string | null; problems: string[] }[] | null;

@@ -3,7 +3,7 @@
 // message box keeps the chosen row (pickerKey below); this only draws the list.
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { SavedPrompt } from "@/api/prompts";
+import { matchPrompts, type SavedPrompt } from "@/api/prompts";
 import type { Skill } from "@/api/skills";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ export function pickerItems(skills: Skill[], prompts: SavedPrompt[], query: stri
   const fromSkills: PickerItem[] = skills
     .filter((s) => s.name.startsWith(q) || fits(`${s.name} ${s.description}`))
     .map((s) => ({ id: `skill:${s.id}`, title: `/${s.name}`, text: s.description, skill: true }));
-  return [...fromSkills, ...prompts.filter((p) => fits(`${p.title} ${p.text}`))];
+  return [...fromSkills, ...matchPrompts(prompts, query)];
 }
 
 /** "/name " with a skill's name: the picker is done, the rest is the message. */

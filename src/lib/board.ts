@@ -16,7 +16,6 @@ export type BoardMetric =
   | "gpu_temp"
   | "ram_used"
   | "disk_free";
-export const BOARD_METRICS: BoardMetric[] = ["loss", "eval_loss", "gap", "learning_rate", "grad_norm", "speed", "tokens_per_sec", "vram_used", "gpu_util", "gpu_temp", "ram_used", "disk_free"];
 
 /** The board's charts in folding groups, like W&B's sections: "both" is training and validation
  * loss on one chart (the validation line dashed). */

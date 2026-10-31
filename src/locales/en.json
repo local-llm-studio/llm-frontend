@@ -73,8 +73,6 @@
     "export": "Export",
     "search": "Search all chats",
     "empty": "No chats yet. Start one with New chat.",
-    "count_one": "{{count}} chat",
-    "count_other": "{{count}} chats",
     "groups": {
       "pinned": "Pinned",
       "today": "Today",
@@ -173,7 +171,6 @@
     "saveAndSend": "Save and send",
     "copyMarkdown": "Copy as Markdown",
     "branch": "Branch",
-    "branchHint": "Start a new chat from this point; this chat stays as it is.",
     "thoughtFor": "Thought for {{value}} s",
     "thoughts": "Thinking",
     "thinkingNote": "The model's thinking before its answer. It is not sent back to the model and is left out of search, sharing and training data.",
@@ -262,7 +259,6 @@
   },
   "status": {
     "label": "Status",
-    "backendOk": "App server running",
     "backendDown": "App server not reachable",
     "checking": "Checking…",
     "loaded": "Loaded: {{model}}",
@@ -314,7 +310,6 @@
     "saveToFiles": "Save chats to files",
     "saveToFilesHint": "Keep a .json and .md copy in chat_logs/",
     "saved": "Saved",
-    "chats": "Chats",
     "autoTitle": "Name new chats",
     "autoTitleHint": "After the first reply, the model gives the chat a short title. A name you set yourself is never changed.",
     "sections": "Settings sections",
@@ -579,7 +574,6 @@
   },
   "models": {
     "title": "Models",
-    "download": "Download a model",
     "name": "Model name",
     "namePlaceholder": "e.g. {{example}}",
     "downloadButton": "Download",
@@ -844,7 +838,6 @@
     "browserReady": "The browser is installed."
   },
   "activity": {
-    "title": "Agent activity",
     "intro": "Every action the model asked for, who decided and what happened. Kept until you clear it.",
     "export": "Export",
     "clear": "Clear log",
@@ -973,7 +966,6 @@
   },
   "attach": {
     "add": "Attach files",
-    "addHint": "Attach images or files (PDF, Word, text, code). You can also drop them here. Nothing leaves this PC.",
     "pending": "Files to send",
     "uploading": "Adding…",
     "textChars": "{{count}} characters of text",
@@ -1056,7 +1048,6 @@
     "off": "Off (the model reads Lao directly)",
     "via": "Through {{lang}}",
     "warning": "Lao questions are translated for the model and its answers back to Lao. Mistakes in each step add up: compare with direct answers on the Evaluate page.",
-    "notInstalled": "Translation is not installed. Install with:",
     "needsModel": "Needs the MADLAD-400 translation model ({{size}} GB, license {{license}}), downloaded once from Hugging Face.",
     "download": "Download the translation model…",
     "downloadYes": "Yes, download it",
@@ -1207,7 +1198,6 @@
       "studio": "Build, test and compare your own AIs"
     },
     "switchMode": "Mode: {{mode}} (Alt+1, Alt+2)",
-    "chats": "Chats",
     "menu": "Menu"
   },
   "overview": {
@@ -1315,9 +1305,6 @@
       "export": "Export to GGUF into this folder: LM Studio lists it (under my-ai). Add --ollama to also create it in Ollama."
     },
     "copyCommand": "Copy command",
-    "trainNotes": "Read the base model's license before it is downloaded. Have a Lao reader check Lao data. Compare the trained model with the base model in Evaluate models before you rely on it.",
-    "exportsTitle": "Trained versions in its folder",
-    "noExports": "None yet. After the export step, press Refresh.",
     "measured": "{{minutes}} min, peak VRAM {{vram}} GB",
     "registered": "Registered",
     "register": "Register",
@@ -1484,16 +1471,6 @@
       "hint": "Lower is better. If the validation loss rises while the training loss keeps falling, the model may be memorising the training data (overfitting). Check the answers in Lab too; loss alone does not measure quality.",
       "noEval": "Validation loss appears only when the data has a validation split, at each evaluation.",
       "table": "Show as a table",
-      "show": "Show",
-      "metrics": {
-        "loss": "Loss",
-        "learning_rate": "Learning rate",
-        "grad_norm": "Gradient norm"
-      },
-      "metricHint": {
-        "learning_rate": "How big each learning step is: it rises during warm-up, then falls towards the end of the run.",
-        "grad_norm": "How strongly each step changes the model. Steady or slowly falling is normal; sudden tall spikes mean the run is unstable (try a lower learning rate)."
-      },
       "checkpoint": "Checkpoint saved",
       "checkpointAt": "Checkpoint saved at step {{step}}",
       "best": "Best checkpoint (step {{step}})"
@@ -1988,8 +1965,6 @@
     "PULL_FAILED": "{{provider}} could not download {{model}}. {{detail}}",
     "INVALID_MODEL_NAME": "Enter a model name without spaces (at most 300 characters).",
     "CANNOT_BRANCH": "Wait for the reply to finish before branching.",
-    "NOTHING_TO_SUMMARIZE": "There is nothing new to summarize yet: the newest 6 messages are always sent in full.",
-    "SUMMARY_FAILED": "{{provider}} did not return a summary. Try again or choose another model.",
     "IMPORT_NOT_A_CHAT": "No chat messages were found in this file. Only Markdown and HTML files exported or shared from this app can be imported.",
     "RAG_EXTRA_MISSING": "Knowledge is not installed. Run: {{command}}",
     "EMBED_MODEL_NOT_SET": "Choose an embedding model on the Knowledge page.",
@@ -3194,8 +3169,6 @@
       "quick": "Quick test"
     },
     "evalValue": "{{good}}/{{answers}} good · checks {{auto}}%",
-    "evalHint": "Newest evaluation set run with this model: {{good}} good, {{ok}} fair, {{bad}} bad of {{answers}} answers.",
-    "evalNone": "Not evaluated yet: run the AI's evaluation set with this model (Evaluate).",
     "groups": {
       "loss": "Loss",
       "training": "Training",
