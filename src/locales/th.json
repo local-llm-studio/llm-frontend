@@ -177,7 +177,7 @@
     "regenerate": "ตอบใหม่",
     "firstToken": "token แรก {{value}} วิ",
     "firstTokenHint": "เวลาก่อนที่โมเดลจะส่งอะไรมา: โหลดโมเดลและอ่าน prompt ถ้า prompt ยาว (ข้อความก่อนหน้าเยอะ เอกสาร เครื่องมือ Agent) จะใช้เวลานานขึ้น",
-    "promptTokens": "{{value}} prompt tokens",
+    "promptTokens": "{{value}} token ขาเข้า",
     "promptTokensHint": "ทุกอย่างที่โมเดลอ่านสำหรับคำตอบนี้ ตามที่ผู้ให้บริการนับ: system prompt ข้อความก่อนหน้า เอกสาร และคำอธิบายเครื่องมือ",
     "thinkingFor": "กำลังคิด… {{value}} วินาที",
     "continue": "ตอบต่อจากนี้",

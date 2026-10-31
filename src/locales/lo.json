@@ -177,7 +177,7 @@
     "regenerate": "ຕອບໃໝ່",
     "firstToken": "token ທຳອິດ {{value}} ວິ",
     "firstTokenHint": "ເວລາກ່ອນໂມເດວສົ່ງຫຍັງມາ: ໂຫຼດໂມເດວ ແລະ ອ່ານ prompt. Prompt ຍາວ (ຂໍ້ຄວາມກ່ອນໜ້າຫຼາຍ, ເອກະສານ, ເຄື່ອງມື Agent) ຈະໃຊ້ເວລາດົນຂຶ້ນ.",
-    "promptTokens": "{{value}} prompt tokens",
+    "promptTokens": "{{value}} token ຂາເຂົ້າ",
     "promptTokensHint": "ທຸກຢ່າງທີ່ໂມເດວອ່ານສຳລັບຄຳຕອບນີ້ ຕາມທີ່ຜູ້ໃຫ້ບໍລິການນັບ: system prompt, ຂໍ້ຄວາມກ່ອນໜ້າ, ເອກະສານ ແລະ ຄຳອະທິບາຍເຄື່ອງມື.",
     "thinkingFor": "ກຳລັງຄິດ… {{value}} ວິນາທີ",
     "continue": "ຕອບຕໍ່ຈາກນີ້",
