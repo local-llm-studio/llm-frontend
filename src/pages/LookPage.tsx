@@ -235,6 +235,37 @@ export function LookPage() {
             </Button>
           </div>
         )}
+        {/* under the picture: ways to ask (a click puts the question in the box) and how it works */}
+        <div className="grid gap-3 min-[900px]:grid-cols-2">
+          <div className="grid content-start gap-2 rounded-xl border border-line bg-panel p-3.5 shadow-card">
+            <span className="text-[13px] font-semibold">{t("look.examples.title")}</span>
+            <div className="flex flex-wrap gap-2">
+              {(["what", "read", "translate", "error"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="rounded-full border border-line bg-panel-2 px-3 py-1.5 text-[12.5px] hover:border-acc hover:bg-acc-soft"
+                  onClick={() => setText(t(`look.examples.${k}`))}
+                >
+                  {t(`look.examples.${k}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="grid content-start gap-2 rounded-xl border border-line bg-panel p-3.5 shadow-card">
+            <span className="text-[13px] font-semibold">{t("look.how.title")}</span>
+            <ol className="grid gap-1.5">
+              {(["open", "ask", "frame"] as const).map((k, i) => (
+                <li key={k} className="flex items-start gap-2 text-[12.5px]">
+                  <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-acc-soft text-[11px] font-semibold text-acc">
+                    {i + 1}
+                  </span>
+                  <span className="text-mute wrap-anywhere">{t(`look.how.${k}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
       {/* the conversation about it */}

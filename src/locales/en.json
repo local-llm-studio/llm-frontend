@@ -2767,7 +2767,20 @@
     "talkListening": "Listening… speak about what you show.",
     "talkHearing": "Writing down what you said…",
     "talkAnswering": "Looking and answering…",
-    "talkSpeaking": "Speaking… talk to interrupt."
+    "talkSpeaking": "Speaking… talk to interrupt.",
+    "examples": {
+      "title": "Try asking",
+      "what": "What is this?",
+      "read": "Read the text in the picture",
+      "translate": "Translate what is on the screen",
+      "error": "Explain this error and how to fix it"
+    },
+    "how": {
+      "title": "How it works",
+      "open": "Turn on the camera or share a screen (or a window).",
+      "ask": "Ask by typing, with the mic, or turn on Talk live to keep talking.",
+      "frame": "Each question sends the picture of that moment to the chat model on this PC, nowhere else."
+    }
   },
   "phone": {
     "title": "Phone over Wi-Fi",

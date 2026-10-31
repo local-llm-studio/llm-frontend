@@ -6584,10 +6584,55 @@
     "element": "error",
     "maxLength": 240
   },
+  "look.examples.error": {
+    "where": "Look page: example question chip",
+    "element": "button",
+    "maxLength": 58
+  },
+  "look.examples.read": {
+    "where": "Look page: example question chip",
+    "element": "button",
+    "maxLength": 45
+  },
+  "look.examples.title": {
+    "where": "Look page: example questions under the picture",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "look.examples.translate": {
+    "where": "Look page: example question chip",
+    "element": "button",
+    "maxLength": 50
+  },
+  "look.examples.what": {
+    "where": "Look page: example question chip",
+    "element": "button",
+    "maxLength": 21
+  },
   "look.failed": {
     "where": "Look page error: starting the camera or screen failed for another reason",
     "element": "error",
     "maxLength": 74
+  },
+  "look.how.ask": {
+    "where": "Look page: how it works, step 2",
+    "element": "text",
+    "maxLength": 106
+  },
+  "look.how.frame": {
+    "where": "Look page: how it works, step 3",
+    "element": "text",
+    "maxLength": 240
+  },
+  "look.how.open": {
+    "where": "Look page: how it works, step 1",
+    "element": "text",
+    "maxLength": 82
+  },
+  "look.how.title": {
+    "where": "Look page: three steps under the picture",
+    "element": "heading",
+    "maxLength": 40
   },
   "look.intro": {
     "where": "Look page: explanation under the heading",

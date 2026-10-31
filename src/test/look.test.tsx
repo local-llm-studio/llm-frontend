@@ -60,6 +60,15 @@ describe("Look page (camera and screen)", () => {
       </QueryClientProvider>,
     );
 
+  it("offers example questions under the picture that fill the question box", async () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+    await screen.findByText("Camera on");
+    fireEvent.click(screen.getByRole("button", { name: "Read the text in the picture" }));
+    expect(screen.getByRole("textbox", { name: "Ask about what is on screen" })).toHaveValue("Read the text in the picture");
+    expect(screen.getByText("How it works")).toBeInTheDocument();
+  });
+
   it("starts only on a click, shows that it is on, and stops", async () => {
     show();
     expect(screen.getByText(/The camera and the screen are off/)).toBeInTheDocument();
