@@ -126,8 +126,13 @@ describe("assistant message", () => {
   it("shows provider, model, duration and tokens/sec", () => {
     renderItem({ content: "Hello" });
     expect(screen.getByText("Hello")).toBeInTheDocument();
-    expect(screen.getByText("Ollama")).toBeInTheDocument();
     expect(screen.getByText("3.2 s")).toBeInTheDocument();
+    // the other numbers wait behind the info button (its tooltip lists them)
+    const info = screen.getByRole("button", { name: "Details" });
+    expect(info).toHaveAttribute("title", "Ollama · 41 tok/s");
+    expect(screen.queryByText("41 tok/s")).not.toBeInTheDocument();
+    fireEvent.click(info);
+    expect(screen.getByText("Ollama")).toBeInTheDocument();
     expect(screen.getByText("41 tok/s")).toBeInTheDocument();
   });
 
@@ -216,6 +221,7 @@ describe("assistant message", () => {
 
   it("shows the wait before the first token and the prompt size, with what they mean", () => {
     renderItem({ content: "Answer", first_token_ms: 16200, prompt_tokens: 1816 });
+    fireEvent.click(screen.getByRole("button", { name: "Details" }));
     expect(screen.getByText("first token 16.2 s")).toHaveAttribute("title", expect.stringContaining("loading the model"));
     expect(screen.getByText("1,816 prompt tokens")).toBeInTheDocument();
   });
@@ -227,6 +233,7 @@ describe("assistant message", () => {
       load_ms: 4200,
       prompt_parts: { parts: { system: 100, conversation: 300, web: 600, style: 0 }, trimmed: true, context: 8192 },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Details" }));
     expect(screen.getByText("model load 4.2 s")).toBeInTheDocument();
     expect(screen.getByText("Shortened to fit")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "1,000 prompt tokens" }));
@@ -446,6 +453,12 @@ describe("sources", () => {
     expect(document.activeElement?.id).toBe("src-a1-1");
   });
 
+  it("shows nothing when no part of the documents was used", () => {
+    const { container } = renderItem({ content: "x", sources: { items: [], error: "EMBED_MODEL_NOT_SET", web_error: null } as never });
+    expect(container.querySelector("details")).toBeNull();
+    expect(screen.queryByText("No document parts were used")).toBeNull();
+  });
+
   it("says when the web search failed", () => {
     renderItem({ content: "x", sources: { items: [], error: null, web_error: "WEB_SEARCH_FAILED" } });
     expect(screen.getByText(/The web search did not work/)).toBeInTheDocument();
@@ -460,11 +473,6 @@ describe("sources", () => {
     expect(screen.getByText(/whole file/)).toBeInTheDocument();
   });
 
-  it("explains why no parts were found", () => {
-    renderItem({ content: "x", sources: { items: [], error: "EMBED_MODEL_NOT_SET" } });
-    expect(screen.getByText("No document parts were used")).toBeInTheDocument();
-    expect(screen.getByText("Choose an embedding model on the Knowledge page.")).toBeInTheDocument();
-  });
 });
 
 describe("branch", () => {

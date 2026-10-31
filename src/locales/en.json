@@ -209,7 +209,8 @@
     "load": "model load {{value}} s",
     "loadHint": "The model was not in memory and had to be loaded first. Keep it loaded longer in Settings › Providers.",
     "repeating": "Stopped: repeating itself",
-    "repeatingHint": "The model wrote the same text again and again, so the app stopped it and kept one copy. This usually means the model needs more (and more varied) training data; a limit on answer length also helps."
+    "repeatingHint": "The model wrote the same text again and again, so the app stopped it and kept one copy. This usually means the model needs more (and more varied) training data; a limit on answer length also helps.",
+    "stats": "Details"
   },
   "panel": {
     "label": "Chat settings",

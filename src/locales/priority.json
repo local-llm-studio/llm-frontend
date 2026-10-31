@@ -1400,6 +1400,7 @@
   "message.repeatingHint": "P1",
   "message.saveAndSend": "P1",
   "message.seconds": "P1",
+  "message.stats": "P1",
   "message.stop": "P1",
   "message.stopped": "P1",
   "message.streaming": "P1",

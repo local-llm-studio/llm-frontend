@@ -7004,6 +7004,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "message.stats": {
+    "where": "Under an answer: show provider, speed and token counts",
+    "element": "button",
+    "maxLength": 20
+  },
   "message.stop": {
     "where": "Chat page, message and its buttons",
     "element": "button",

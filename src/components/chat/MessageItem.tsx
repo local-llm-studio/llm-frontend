@@ -1,4 +1,4 @@
-import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, Shuffle, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, Info, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, Shuffle, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage, errorText } from "@/api/client";
@@ -291,6 +291,7 @@ export function MessageItem(props: Props) {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showPivot, setShowPivot] = useState(false);
   const [showParts, setShowParts] = useState(false);
+  const [showStats, setShowStats] = useState(false); // speed, tokens, provider: shown on demand
   // a picture answer: made by the picture model (no chat provider), with the picture attached
   const picture = !m.provider && m.status !== "error" && !!m.attachments?.some((x) => x.kind === "image");
   const body = useRef<HTMLDivElement>(null); // the drawn answer, for Download
@@ -520,23 +521,42 @@ export function MessageItem(props: Props) {
                     {formatMessageTime(m.created_at, i18n.language)}
                   </time>
                 )}
-                {m.provider && <span>{t(`providers.${m.provider}`)}</span>}
                 {m.duration_ms != null && (
                   <span>{t("message.seconds", { value: formatNumber(m.duration_ms / 1000, i18n.language) })}</span>
                 )}
-                {m.tokens_per_sec != null && (
+                {/* the other numbers only on demand: the row stays short (its tooltip has them all) */}
+                <button
+                  type="button"
+                  className="inline-flex items-center hover:text-ink"
+                  aria-expanded={showStats}
+                  aria-label={t("message.stats")}
+                  title={[
+                    m.provider ? t(`providers.${m.provider}`) : null,
+                    m.tokens_per_sec != null ? t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) }) : null,
+                    m.first_token_ms != null ? t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) }) : null,
+                    m.prompt_tokens != null ? t("message.promptTokens", { value: formatNumber(m.prompt_tokens, i18n.language, 0) }) : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  onClick={() => setShowStats((v) => !v)}
+                >
+                  <Info aria-hidden className="size-3.5" />
+                </button>
+                {showStats && m.provider && <span>{t(`providers.${m.provider}`)}</span>}
+                {showStats && m.tokens_per_sec != null && (
                   <span>{t("message.tokensPerSec", { value: formatNumber(m.tokens_per_sec, i18n.language) })}</span>
                 )}
                 {/* where the wait went: loading the model and reading a long prompt show up here */}
-                {m.first_token_ms != null && (
+                {showStats && m.first_token_ms != null && (
                   <span title={t("message.firstTokenHint")}>
                     {t("message.firstToken", { value: formatNumber(m.first_token_ms / 1000, i18n.language) })}
                   </span>
                 )}
-                {m.load_ms != null && m.load_ms >= 500 && (
+                {showStats && m.load_ms != null && m.load_ms >= 500 && (
                   <span title={t("message.loadHint")}>{t("message.load", { value: formatNumber(m.load_ms / 1000, i18n.language) })}</span>
                 )}
-                {m.prompt_tokens != null &&
+                {showStats &&
+                  m.prompt_tokens != null &&
                   (m.prompt_parts ? (
                     // a click shows what the prompt was made of
                     <button
@@ -598,7 +618,8 @@ function openSource(messageId: string, n: number) {
 
 function SourcesList({ sources, messageId }: { sources: Sources; messageId: string }) {
   const { t } = useTranslation();
-  if (!sources.items.length && !sources.error && !sources.web_error) return null;
+  // nothing used from documents or the web: nothing to show (a failed web search still says so)
+  if (!sources.items.length && !sources.web_error) return null;
   return (
     <details className="mt-2 text-[12.5px]">
       <summary className="cursor-pointer text-mute">
