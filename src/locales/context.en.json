@@ -8414,6 +8414,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "nav.pinned": {
+    "where": "Left rail: page listing pinned messages of all chats (tooltip)",
+    "element": "tooltip",
+    "maxLength": 24
+  },
   "nav.review": {
     "where": "Left icon rail",
     "element": "button",
@@ -8483,6 +8488,11 @@
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
     "element": "label",
     "maxLength": 14
+  },
+  "nav.short.pinned": {
+    "where": "Left rail: short label under the pin icon",
+    "element": "label",
+    "maxLength": 20
   },
   "nav.short.review": {
     "where": "Left icon rail: short label under the icon (about 70 px wide, up to 2 lines)",
@@ -8883,6 +8893,46 @@
     "where": "Pinned strip: scroll to the pinned message",
     "element": "tooltip",
     "maxLength": 29
+  },
+  "pinned.answer": {
+    "where": "Pinned page: the pinned message is an answer",
+    "element": "label",
+    "maxLength": 20
+  },
+  "pinned.empty": {
+    "where": "Pinned page: no pinned messages",
+    "element": "text",
+    "maxLength": 93
+  },
+  "pinned.intro": {
+    "where": "Pinned page: intro",
+    "element": "text",
+    "maxLength": 240
+  },
+  "pinned.noMatch": {
+    "where": "Pinned page: search found nothing",
+    "element": "text",
+    "maxLength": 58
+  },
+  "pinned.open": {
+    "where": "Pinned page: open the chat at this message",
+    "element": "button",
+    "maxLength": 20
+  },
+  "pinned.question": {
+    "where": "Pinned page: the pinned message is a question",
+    "element": "label",
+    "maxLength": 20
+  },
+  "pinned.search": {
+    "where": "Pinned page: search box",
+    "element": "placeholder",
+    "maxLength": 21
+  },
+  "pinned.title": {
+    "where": "Pinned page: heading",
+    "element": "heading",
+    "maxLength": 40
   },
   "pin.pin": {
     "where": "Message actions: pin this message to the strip at the top of the chat",

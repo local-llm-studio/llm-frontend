@@ -1,4 +1,4 @@
-import { BarChart3, ChartLine, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, SlidersHorizontal } from "lucide-react";
+import { BarChart3, ChartLine, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, Pin, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -19,6 +19,8 @@ const GROUPS: Record<Mode, Item[][]> = {
       { page: "video", icon: Clapperboard, label: "video" },
     ],
     [
+      // pinned messages of every chat
+      { page: "pinned", icon: Pin, label: "pinned" },
       { page: "memory", icon: Brain, label: "memory" },
       { page: "knowledge", icon: BookOpen, label: "knowledge" },
       { page: "review", icon: ClipboardCheck, label: "review" },

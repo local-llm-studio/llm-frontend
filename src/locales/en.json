@@ -53,7 +53,8 @@
       "customize": "Customize",
       "look": "Look",
       "video": "Video",
-      "board": "Board"
+      "board": "Board",
+      "pinned": "Pinned"
     },
     "myai": "My AI",
     "data": "Training data",
@@ -62,7 +63,8 @@
     "customize": "Customize",
     "look": "Look: show the camera or a screen and ask about it",
     "video": "Video: make a short video from text or a picture",
-    "board": "Training board"
+    "board": "Training board",
+    "pinned": "Pinned messages"
   },
   "chatList": {
     "label": "Chats",
@@ -3613,5 +3615,15 @@
     "title": "{{count}} versions of this answer",
     "show": "Show this one",
     "shown": "Shown in the chat"
+  },
+  "pinned": {
+    "title": "Pinned messages",
+    "intro": "Messages pinned in any chat, newest first. Open one to see it in its chat.",
+    "search": "Search pinned",
+    "empty": "Nothing pinned yet. Use the pin under a message in a chat.",
+    "noMatch": "No pinned message holds these words.",
+    "question": "Question",
+    "answer": "Answer",
+    "open": "Open in chat"
   }
 }

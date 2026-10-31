@@ -19,6 +19,7 @@ import { ComparePage } from "@/pages/ComparePage";
 import { EvalPage } from "@/pages/EvalPage";
 import { KnowledgePage } from "@/pages/KnowledgePage";
 import { MemoryPage } from "@/pages/MemoryPage";
+import { PinnedPage } from "@/pages/PinnedPage";
 import { ModelsPage } from "@/pages/ModelsPage";
 import { MyAIPage } from "@/pages/MyAIPage";
 import { OverviewPage } from "@/pages/OverviewPage";
@@ -170,6 +171,7 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "stats") return <StatsPage />;
   if (page === "board") return <BoardPage />;
   if (page === "memory") return <MemoryPage />;
+  if (page === "pinned") return <PinnedPage />;
   if (page === "evals") return <EvalPage />;
   if (page === "overview") return <OverviewPage />;
   if (page === "myai") return <MyAIPage />;

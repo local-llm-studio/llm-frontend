@@ -44,7 +44,10 @@ export function usePinMessage() {
   return useMutation({
     mutationFn: ({ id, pinned }: { id: string; pinned: boolean }) =>
       api<Message>(`/api/messages/${id}/pin`, { method: "PUT", body: JSON.stringify({ pinned }) }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["chat"] }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["chat"] });
+      void qc.invalidateQueries({ queryKey: ["pinned"] });
+    },
   });
 }
 
