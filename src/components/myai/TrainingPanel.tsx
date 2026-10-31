@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, FileText, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
@@ -151,16 +151,31 @@ function DataSection({ ai }: { ai: MyAI }) {
   const files = usePage(data.data?.files);
   return (
     <section className={section} aria-label={t("myai.data.title")}>
-      <span className={sectionTitle}>{t("myai.data.title")}</span>
-      <p className="text-mute wrap-anywhere">{t("myai.data.hint")}</p>
+      {/* the amount on top, with what adds or shows data on the right */}
+      <div className="flex flex-wrap items-start gap-3 border-b border-line pb-3">
+        <div className="grid min-w-0 flex-1 gap-0.5">
+          <span className="text-[14px] font-semibold">{t("myai.data.title")}</span>
+          <span className="text-mute wrap-anywhere">{t("myai.data.hint")}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" disabled={review.isPending} onClick={() => review.mutate(["corrections", "thumbs_up"])}>
+            {t("myai.data.fromReview")}
+          </Button>
+          {(data.data?.records ?? 0) + Object.values(data.data?.card?.counts ?? {}).reduce((a, b) => a + b, 0) > 0 && (
+            <DatasetViewerButton ai={ai} />
+          )}
+        </div>
+      </div>
       {data.data && (
         <>
-          <span>{t("myai.data.total", { count: data.data.records })}</span>
-          <ul className="grid gap-1">
+          <span className="text-[15px] font-semibold">{t("myai.data.total", { count: data.data.records })}</span>
+          {/* one row per source file: its size, how many times it is trained on, remove */}
+          <ul className="grid gap-1.5">
             {files.items.map((f) => (
-              <li key={f.name} className="flex flex-wrap items-center gap-2">
-                <code className="wrap-anywhere">{f.name}</code>
-                <span className="text-mute">
+              <li key={f.name} className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel-2 px-3 py-2">
+                <FileText aria-hidden className="size-4 shrink-0 text-mute" />
+                <code className="min-w-0 flex-1 font-mono text-[12.5px] wrap-anywhere">{f.name}</code>
+                <span className="text-xs text-mute tabular-nums">
                   {t("myai.data.records", { count: f.records })} · {formatNumber(f.bytes / 1024, i18n.language, 0)} KB
                 </span>
                 <Select
@@ -176,33 +191,31 @@ function DataSection({ ai }: { ai: MyAI }) {
                     </option>
                   ))}
                 </Select>
-                <Button size="sm" variant="ghost" aria-label={t("myai.data.remove", { name: f.name })} onClick={() => remove.mutate(f.name)}>
-                  ✕
+                <Button size="sm" variant="ghost" className="px-1.5 text-mute hover:text-rec" aria-label={t("myai.data.remove", { name: f.name })} onClick={() => remove.mutate(f.name)}>
+                  <X aria-hidden className="size-4" />
                 </Button>
               </li>
             ))}
           </ul>
           <Pager {...files.pager} />
-          {data.data.card?.counts && <SplitBar counts={data.data.card.counts} />}
-          {data.data.locked && (
-            <span className="flex flex-wrap items-center gap-2">
-              <span className="wrap-anywhere">{t("lockSplit.locked", { val: data.data.locked.val, test: data.data.locked.test })}</span>
-              <Button size="sm" variant="ghost" disabled={unlock.isPending} onClick={() => unlock.mutate(undefined)}>
-                {t("lockSplit.unlock")}
-              </Button>
-            </span>
+          {/* how the last training split it, and whether the check questions are locked */}
+          {(data.data.card?.counts || data.data.locked) && (
+            <div className="grid gap-2 rounded-lg border border-line px-3 py-2.5">
+              {data.data.card?.counts && <SplitBar counts={data.data.card.counts} />}
+              {data.data.locked && (
+                <span className="flex flex-wrap items-center gap-2">
+                  <Pill tone="ok">🔒</Pill>
+                  <span className="min-w-0 flex-1 wrap-anywhere">{t("lockSplit.locked", { val: data.data.locked.val, test: data.data.locked.test })}</span>
+                  <Button size="sm" disabled={unlock.isPending} onClick={() => unlock.mutate(undefined)}>
+                    {t("lockSplit.unlock")}
+                  </Button>
+                </span>
+              )}
+            </div>
           )}
         </>
       )}
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" disabled={review.isPending} onClick={() => review.mutate(["corrections", "thumbs_up"])}>
-          {t("myai.data.fromReview")}
-        </Button>
-        {(data.data?.records ?? 0) + Object.values(data.data?.card?.counts ?? {}).reduce((a, b) => a + b, 0) > 0 && (
-          <DatasetViewerButton ai={ai} />
-        )}
-      </div>
-      <p className="text-mute wrap-anywhere">{t("myai.data.compareHint")}</p>
+      <p className="text-xs text-mute wrap-anywhere">{t("myai.data.compareHint")}</p>
       {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
     </section>
   );
