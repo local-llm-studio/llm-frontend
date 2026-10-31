@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import { type TargetProvider, useTargetModels, useTargetProviders } from "@/api/llama";
 import { errorMessage, errorText } from "@/api/client";
 import { useUi } from "@/stores/ui";
@@ -239,24 +240,81 @@ function SetForm({
   );
 }
 
-function ModelChecklist({ provider, picked, onToggle }: { provider: TargetProvider; picked: Target[]; onToggle: (t: Target) => void }) {
+/** One provider's models as a box of rows (the whole row ticks), filtered by the search. */
+function ModelChecklist({ provider, picked, query, onToggle }: { provider: TargetProvider; picked: Target[]; query: string; onToggle: (t: Target) => void }) {
   const { t } = useTranslation();
   const models = useTargetModels(provider);
+  const all = Array.isArray(models.data) ? models.data : [];
+  const shown = all.filter((m) => !query || m.name.toLowerCase().includes(query));
+  const chosen = picked.filter((p) => p.provider === provider).length;
   return (
-    <fieldset className="grid gap-1">
-      <legend className="font-semibold">{t(`providers.${provider}`)}</legend>
-      {models.isError && <span className="text-mute">{errorMessage(t, models.error)}</span>}
-      {(models.data ?? []).map((m) => (
-        <label key={m.name} className="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={picked.some((p) => p.provider === provider && p.model === m.name)}
-            onChange={() => onToggle({ provider, model: m.name })}
-          />
-          <span className="wrap-anywhere">{m.name}</span>
-        </label>
-      ))}
+    <fieldset className="grid min-w-0 content-start gap-1 rounded-xl border border-line bg-panel-2 p-2.5">
+      <legend className="sr-only">{t(`providers.${provider}`)}</legend>
+      <div aria-hidden className="flex items-center gap-2 px-1 pb-1">
+        <span className="font-semibold">{t(`providers.${provider}`)}</span>
+        <span className="text-xs text-mute">
+          {chosen > 0 ? `${chosen} / ${all.length}` : all.length || ""}
+        </span>
+      </div>
+      {models.isError && <span className="px-1 text-xs text-mute wrap-anywhere">{errorMessage(t, models.error)}</span>}
+      {models.isSuccess && shown.length === 0 && <span className="px-1 text-xs text-mute">{t("evalPicker.none")}</span>}
+      <div className="grid max-h-60 gap-0.5 overflow-y-auto">
+        {shown.map((m) => {
+          const on = picked.some((x) => x.provider === provider && x.model === m.name);
+          return (
+            <label key={m.name} className={cn("flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 hover:bg-acc-soft", on && "bg-acc-soft")}>
+              <input type="checkbox" checked={on} onChange={() => onToggle({ provider, model: m.name })} />
+              <span className="min-w-0 truncate font-mono text-[12.5px]" title={m.name}>
+                {m.name}
+              </span>
+            </label>
+          );
+        })}
+      </div>
     </fieldset>
+  );
+}
+
+/** The models to run: a search, the chosen ones as chips (✕ takes one out), then each provider's box. */
+function ModelPicker({ providers, picked, onToggle, onClear }: { providers: TargetProvider[]; picked: Target[]; onToggle: (t: Target) => void; onClear: () => void }) {
+  const { t } = useTranslation();
+  const [query, setQuery] = useState("");
+  return (
+    <div className="grid gap-2.5">
+      <div className="flex flex-wrap items-center gap-2">
+        <Input
+          type="search"
+          className="max-w-72"
+          aria-label={t("evalPicker.search")}
+          placeholder={t("evalPicker.search")}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <span className="text-mute">{t("evalPicker.chosen", { count: picked.length })}</span>
+        {picked.length > 0 && (
+          <Button size="sm" variant="ghost" onClick={onClear}>
+            {t("evalPicker.clear")}
+          </Button>
+        )}
+      </div>
+      {picked.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {picked.map((x) => (
+            <span key={`${x.provider}/${x.model}`} className="flex items-center gap-1 rounded-full border border-acc bg-acc-soft py-0.5 ps-2.5 pe-1 text-xs">
+              <span className="max-w-56 truncate font-mono">{x.model}</span>
+              <button type="button" className="rounded-full px-1 hover:text-rec" aria-label={t("evalPicker.remove", { model: x.model })} onClick={() => onToggle(x)}>
+                ✕
+              </button>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="grid gap-3 min-[900px]:grid-cols-3">
+        {providers.map((p) => (
+          <ModelChecklist key={p} provider={p} picked={picked} query={query.trim().toLowerCase()} onToggle={onToggle} />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -274,11 +332,7 @@ function RunPanel({ setId, onStarted }: { setId: string; onStarted: (id: string)
   return (
     <Card className="grid gap-3 text-[12.5px]">
       <CardTitle>{t("evals.run")}</CardTitle>
-      <div className="flex flex-wrap gap-6">
-        {providers.map((p) => (
-          <ModelChecklist key={p} provider={p} picked={picked} onToggle={toggle} />
-        ))}
-      </div>
+      <ModelPicker providers={providers} picked={picked} onToggle={toggle} onClear={() => setPicked([])} />
       <p className="text-mute">{t("evals.oneAtATime")}</p>
       <label className="grid max-w-md gap-1">
         {t("evals.judge")}

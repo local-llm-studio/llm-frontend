@@ -3749,5 +3749,13 @@
     "lao": "Answers in Lao",
     "repeats": "Repeated or almost",
     "short": "Too short answers"
+  },
+  "evalPicker": {
+    "search": "Search models",
+    "chosen_one": "{{count}} model chosen",
+    "chosen_other": "{{count}} models chosen",
+    "clear": "Clear",
+    "remove": "Remove {{model}}",
+    "none": "No model matches"
   }
 }

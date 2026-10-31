@@ -5429,6 +5429,31 @@
     "element": "error",
     "maxLength": 240
   },
+  "evalPicker.chosen": {
+    "where": "Evaluate › Run: how many models are ticked",
+    "element": "label",
+    "maxLength": 40
+  },
+  "evalPicker.clear": {
+    "where": "Evaluate › Run: untick every model",
+    "element": "button",
+    "maxLength": 20
+  },
+  "evalPicker.none": {
+    "where": "Evaluate › Run: a provider's box when the search finds nothing",
+    "element": "text",
+    "maxLength": 26
+  },
+  "evalPicker.remove": {
+    "where": "Evaluate › Run: the ✕ on a chosen model's chip",
+    "element": "button",
+    "maxLength": 26
+  },
+  "evalPicker.search": {
+    "where": "Evaluate › Run: filter the model lists",
+    "element": "input",
+    "maxLength": 21
+  },
   "evals16.lock": {
     "where": "Evaluate page header: locks the chosen evaluation set (one way)",
     "element": "button",

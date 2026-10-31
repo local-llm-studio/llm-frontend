@@ -59,7 +59,15 @@ describe("Evaluate page", () => {
         <EvalPage />
       </QueryClientProvider>,
     );
+    // the search filters the lists; a ticked model shows as a chip that can take it out again
+    fireEvent.change(await screen.findByRole("searchbox", { name: "Search models" }), { target: { value: "zzz" } });
+    await waitFor(() => expect(screen.queryByRole("checkbox", { name: "gemma" })).not.toBeInTheDocument());
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search models" }), { target: { value: "GEM" } });
     fireEvent.click(await screen.findByRole("checkbox", { name: "gemma" }));
+    expect(screen.getByText("1 model chosen")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Remove gemma" }));
+    expect(screen.getByRole("checkbox", { name: "gemma" })).not.toBeChecked();
+    fireEvent.click(screen.getByRole("checkbox", { name: "gemma" }));
     expect(screen.getByText(/use its 1–5 score only as a hint/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start with 1 models" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/evals/runs" && c.method === "POST")).toBe(true));
