@@ -2074,6 +2074,11 @@
     "element": "label",
     "maxLength": 20
   },
+  "canvas.list": {
+    "where": "Chat header: list of the canvases made in this chat",
+    "element": "button",
+    "maxLength": 50
+  },
   "canvas.open": {
     "where": "Under an answer: icon button that opens the answer in the canvas editor",
     "element": "button",
@@ -2098,6 +2103,11 @@
     "where": "Canvas side panel: shown while the text has unsaved edits",
     "element": "status",
     "maxLength": 21
+  },
+  "canvas.untitled": {
+    "where": "Chat canvases list: a canvas without a title",
+    "element": "label",
+    "maxLength": 40
   },
   "canvas.version": {
     "where": "Canvas side panel: version menu (screen-reader name)",
@@ -7348,6 +7358,16 @@
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "button",
     "maxLength": 20
+  },
+  "myai.exportAll": {
+    "where": "My AI page: download the settings of every AI as a JSON file",
+    "element": "button",
+    "maxLength": 24
+  },
+  "myai.exportAllHint": {
+    "where": "My AI page: tooltip of export settings",
+    "element": "tooltip",
+    "maxLength": 269
   },
   "myai.exportsTitle": {
     "where": "My AI page: Create AI wizard (purpose, model, name). purposes.*.prompt are editable starter system prompts",

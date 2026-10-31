@@ -1545,7 +1545,9 @@
     "maxTokens": "Longest answer (tokens)",
     "maxTokensHint": "Empty: {{tokens}}. A small trained model may not end its answer by itself; this stops it. Raise it for long answers (a Lao letter is often 1–2 tokens).",
     "trainingOf": "Training: {{name}}",
-    "backToList": "All AIs"
+    "backToList": "All AIs",
+    "exportAll": "Export settings",
+    "exportAllHint": "The settings of every AI (base model, teacher, system prompt…) as one JSON file, without data, model files or folder paths. Import reads it back, here or on another PC."
   },
   "trainSetup": {
     "title": "Get ready to train",
@@ -2513,7 +2515,10 @@
     "editor": "Canvas text",
     "ask": "Ask AI to change",
     "askPlaceholder": "e.g. make it shorter, add a table, fix the bug…",
-    "writing": "Writing a new version…"
+    "writing": "Writing a new version…",
+    "list_one": "{{count}} canvas in this chat",
+    "list_other": "{{count}} canvases in this chat",
+    "untitled": "Untitled"
   },
   "schedules": {
     "title": "Scheduled prompts",

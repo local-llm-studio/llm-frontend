@@ -6,10 +6,11 @@ import { History, PanelsTopLeft, X } from "lucide-react";
 import { useContext, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { type CanvasDoc, useCanvas, useCanvasActions, useCanvasPanel, useOpenInCanvas } from "@/api/canvas";
+import { type CanvasDoc, useCanvas, useCanvasActions, useCanvasPanel, useChatCanvases, useOpenInCanvas } from "@/api/canvas";
 import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/button";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { formatDateTime } from "@/lib/format";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { saveBlob } from "@/lib/exportAnswer";
 import { lineDiff } from "@/lib/lineDiff";
@@ -140,6 +141,31 @@ function Editor({ canvas, index }: { canvas: CanvasDoc; index: number }) {
       {error && <p role="alert" className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
       {preview && <PreviewPanel html={previewDocument(canvas.language, draft)} onClose={() => setPreview(false)} />}
     </div>
+  );
+}
+
+/** The canvases made in this chat (header): open one again in the side panel. None: no button. */
+export function ChatCanvases({ chatId }: { chatId: string }) {
+  const { t, i18n } = useTranslation();
+  const list = useChatCanvases(chatId).data;
+  const open = useCanvasPanel((s) => s.open);
+  if (!Array.isArray(list) || list.length === 0) return null;
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <IconButton label={t("canvas.list", { count: list.length })}>
+          <PanelsTopLeft aria-hidden />
+        </IconButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="max-h-80 min-w-64 overflow-y-auto">
+        {list.map((c) => (
+          <DropdownMenuItem key={c.id} className="flex items-center gap-2" onSelect={() => open(c.id)}>
+            <span className="min-w-0 flex-1 truncate">{c.title || t("canvas.untitled")}</span>
+            <span className="text-xs text-mute">{formatDateTime(c.updated_at, i18n.language)}</span>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

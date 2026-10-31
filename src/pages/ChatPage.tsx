@@ -28,6 +28,7 @@ import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
 import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { FindInChat } from "@/components/chat/FindInChat";
+import { ChatCanvases } from "@/components/chat/CanvasPanel";
 import { PinnedMessages } from "@/components/chat/PinnedMessages";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
@@ -351,6 +352,7 @@ export function ChatPage() {
         <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
+        <ChatCanvases chatId={chatId} />
         <IconButton label={t("find.label")} shortcut="Ctrl+F" pressed={finding} onClick={() => setFinding(!finding)}>
           <Search aria-hidden />
         </IconButton>

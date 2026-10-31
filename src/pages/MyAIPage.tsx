@@ -2,7 +2,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorMessage } from "@/api/client";
+import { api, errorMessage } from "@/api/client";
+import { saveFile } from "@/api/io";
 import {
   type AIDraft,
   deletePreview,
@@ -80,6 +81,19 @@ export function MyAIPage() {
         )}
         <Button className={trainingAI ? "hidden" : undefined} disabled={uploading !== null} onClick={() => fileInput.current?.click()}>
           {uploading !== null ? t("myai.packageUploading", { percent: Math.round(uploading * 100) }) : t("myai.import")}
+        </Button>
+        <Button
+          className={trainingAI ? "hidden" : undefined}
+          title={t("myai.exportAllHint")}
+          onClick={() =>
+            // the settings of every AI (no data, files or paths): Import reads it back
+            void api<unknown>("/api/myai/export").then(
+              (data) => saveFile({ filename: "my-ai-settings.json", mime: "application/json", content: JSON.stringify(data, null, 2) }),
+              (e) => setNotice(errorMessage(t, e)),
+            )
+          }
+        >
+          {t("myai.exportAll")}
         </Button>
         <input
           ref={fileInput}

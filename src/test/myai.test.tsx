@@ -555,6 +555,18 @@ describe("an AI's training page", () => {
 });
 
 describe("moving an AI to another PC", () => {
+  it("exports the settings of every AI as one file", async () => {
+    const calls = stub(CHAT, [AI({ trained: true, status: "ready" })]);
+    const saved: Blob[] = [];
+    vi.stubGlobal("URL", { ...URL, createObjectURL: (b: Blob) => (saved.push(b), "blob:x"), revokeObjectURL: () => {} });
+    const { MyAIPage } = await import("@/pages/MyAIPage");
+    renderWith(<MyAIPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Export settings" }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    expect(calls.some((c) => c.url === "/api/myai/export")).toBe(true);
+    expect(saved[0].type).toBe("application/json;charset=utf-8");
+  });
+
   it("downloads the AI as one .zip, with the training runs when asked", async () => {
     stub(CHAT, [AI({ trained: true, status: "ready" })]);
     const { MyAIPage } = await import("@/pages/MyAIPage");

@@ -25,13 +25,25 @@ export const useCanvasPanel = create<{ openId: string | null; open: (id: string)
   close: () => set({ openId: null }),
 }));
 
+/** The canvases made in a chat, last changed first. */
+export function useChatCanvases(chatId: string | null) {
+  return useQuery({
+    queryKey: ["canvases", chatId],
+    queryFn: () => api<CanvasDoc[]>(`/api/chats/${chatId}/canvases`),
+    enabled: !!chatId,
+  });
+}
+
 export function useCanvas(id: string | null) {
   return useQuery({ queryKey: ["canvas", id], queryFn: () => api<CanvasDoc>(`/api/canvases/${id}`), enabled: !!id });
 }
 
 export function useCanvasActions() {
   const qc = useQueryClient();
-  const put = (c: CanvasDoc) => qc.setQueryData(["canvas", c.id], c);
+  const put = (c: CanvasDoc) => {
+    qc.setQueryData(["canvas", c.id], c);
+    void qc.invalidateQueries({ queryKey: ["canvases"] });
+  };
   return {
     create: useMutation({
       mutationFn: (body: { chat_id: string | null; title: string; language: string; text: string }) =>
