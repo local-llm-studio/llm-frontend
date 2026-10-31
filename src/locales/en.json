@@ -3563,5 +3563,8 @@
     "add": "Add this question and answer to {{name}}'s training data",
     "addCorrected": "Add this question with your corrected answer to {{name}}'s training data",
     "saved": "Added to {{name}}'s training data"
+  },
+  "quote": {
+    "ask": "Ask about this"
   }
 }

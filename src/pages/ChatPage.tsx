@@ -48,6 +48,17 @@ export function visibleMessages(saved: Message[], user: Message | null, assistan
 
 const COMPOSER_MAX_PX = 160;
 
+const QUOTE_MAX = 2000; // characters of a selection quoted into the box
+
+/** Selected text as a Markdown quote ("> " before each line), to ask about it. */
+export function quoteText(text: string): string {
+  return text
+    .trim()
+    .split("\n")
+    .map((line) => `> ${line}`)
+    .join("\n");
+}
+
 export function ChatPage() {
   const { t } = useTranslation();
   const narrow = useNarrow();
@@ -108,6 +119,22 @@ export function ChatPage() {
   const [dragging, setDragging] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
+  // text selected in an answer: a button by it asks about that part (it is quoted in the box)
+  const [picked, setPicked] = useState<{ text: string; x: number; y: number } | null>(null);
+  const pickSelection = () => {
+    const sel = window.getSelection();
+    const text = sel?.toString().trim() ?? "";
+    if (!sel || !text || sel.rangeCount === 0 || !scroller.current?.contains(sel.anchorNode)) return setPicked(null);
+    const range = sel.getRangeAt(0);
+    const box = typeof range.getBoundingClientRect === "function" ? range.getBoundingClientRect() : { left: 0, width: 0, top: 0 };
+    setPicked({ text: text.slice(0, QUOTE_MAX), x: box.left + box.width / 2, y: box.top });
+  };
+  const askAbout = (text: string) => {
+    setDraft((d) => `${quoteText(text)}\n\n${d}`);
+    setPicked(null);
+    window.getSelection()?.removeAllRanges();
+    requestAnimationFrame(() => composer.current?.focus());
+  };
 
   // Fit the message box to its text (one line when empty), up to a few lines, then scroll.
   useLayoutEffect(() => {
@@ -317,8 +344,22 @@ export function ChatPage() {
         onScroll={(e) => {
           const el = e.currentTarget;
           setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 48);
+          setPicked(null);
         }}
+        onMouseUp={pickSelection}
+        onKeyUp={(e) => e.shiftKey && pickSelection()}
       >
+        {picked && (
+          <button
+            type="button"
+            className="fixed z-40 -translate-x-1/2 -translate-y-full rounded-md border border-line bg-panel px-2 py-1 text-xs shadow-md hover:bg-acc-soft"
+            style={{ left: picked.x, top: picked.y - 6 }}
+            onMouseDown={(e) => e.preventDefault()} // keep the selection while clicking
+            onClick={() => askAbout(picked.text)}
+          >
+            {t("quote.ask")}
+          </button>
+        )}
         {chat.isError && <ErrorBanner>{errorMessage(t, chat.error)}</ErrorBanner>}
         {branch.isError && <ErrorBanner>{errorMessage(t, branch.error)}</ErrorBanner>}
         {data && messages.length === 0 && (

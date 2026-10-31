@@ -4,7 +4,7 @@ import type { Message } from "@/api/types";
 import { MessageItem } from "@/components/chat/MessageItem";
 import i18n from "@/i18n";
 import { formatMessageTime } from "@/lib/format";
-import { visibleMessages } from "@/pages/ChatPage";
+import { quoteText, visibleMessages } from "@/pages/ChatPage";
 
 const base: Message = {
   id: "a1",
@@ -54,6 +54,12 @@ beforeAll(async () => {
 
 // less used actions and the answer's numbers are in the ⋯ menu (radix opens it on pointerdown)
 const openMore = (i = 0) => fireEvent.pointerDown(screen.getAllByRole("button", { name: "More" })[i], { button: 0, ctrlKey: false });
+
+describe("asking about a part of an answer", () => {
+  it("quotes the selected text, each line", () => {
+    expect(quoteText("  ລາຄາ 100 ກີບ\nຕໍ່ໜ່ວຍ ")).toBe("> ລາຄາ 100 ກີບ\n> ຕໍ່ໜ່ວຍ");
+  });
+});
 
 describe("adding an answer to the AI's data", () => {
   it("in a chat with a My AI, puts the answer into its training data once", async () => {

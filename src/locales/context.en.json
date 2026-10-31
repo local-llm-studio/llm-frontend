@@ -9574,6 +9574,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "quote.ask": {
+    "where": "Chat: button by text selected in an answer; it quotes the text in the message box",
+    "element": "button",
+    "maxLength": 23
+  },
   "restart.busy": {
     "where": "Other",
     "element": "label",
