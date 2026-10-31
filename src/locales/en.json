@@ -3521,5 +3521,21 @@
     },
     "hint": "{{count}} runs one after another on the same data, each with its quick test; then compare them in the Training board. Uses the graphics card the whole time.",
     "start": "Train {{count}} runs, one after the other"
+  },
+  "health": {
+    "title": "Health of the data",
+    "rows": "{{rows}} conversations in {{files}} files.",
+    "truncated": "(only the first ones were looked at)",
+    "languages": "Language of the answers",
+    "lengths": "Answer length (characters)",
+    "repeats": "Questions asked twice: {{repeated}} · almost the same: {{near}}",
+    "short_one": "{{count}} answer under 5 characters",
+    "short_other": "{{count}} answers under 5 characters",
+    "tips": {
+      "few_rows": "Only {{rows}} conversations: aim for {{min}} or more before expecting the model to learn the language (a rule of thumb).",
+      "few_lao": "Only {{lao}} of {{rows}} answers are in Lao: translate the others (Rework the data you have) so it learns to answer in Lao.",
+      "repeats": "{{count}} questions repeat or nearly repeat others: keep one of each, or vary them (rephrase) so it learns the meaning.",
+      "short": "{{count}} answers are very short: a full sentence teaches the model more."
+    }
   }
 }

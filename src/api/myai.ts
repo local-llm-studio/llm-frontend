@@ -231,6 +231,7 @@ function useDatasetMutation<T>(id: string, fn: (arg: T) => Promise<DatasetSummar
     onSuccess: (d) => {
       qc.setQueryData([...KEY, id, "dataset"], d);
       void qc.invalidateQueries({ queryKey: [...KEY, id, "view"] });
+      void qc.invalidateQueries({ queryKey: [...KEY, id, "health"] });
     },
   });
 }
@@ -396,6 +397,7 @@ export function useImportFile(id: string) {
       if (!r.summary) return;
       qc.setQueryData([...KEY, id, "dataset"], r.summary);
       void qc.invalidateQueries({ queryKey: [...KEY, id, "view"] });
+      void qc.invalidateQueries({ queryKey: [...KEY, id, "health"] });
     },
   });
 }

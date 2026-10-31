@@ -5849,6 +5849,61 @@
     "element": "label",
     "maxLength": 55
   },
+  "health.languages": {
+    "where": "Data health: answer language bar",
+    "element": "label",
+    "maxLength": 40
+  },
+  "health.lengths": {
+    "where": "Data health: answer length buckets",
+    "element": "label",
+    "maxLength": 42
+  },
+  "health.repeats": {
+    "where": "Data health: repeats",
+    "element": "status",
+    "maxLength": 101
+  },
+  "health.rows": {
+    "where": "Data health: amount",
+    "element": "status",
+    "maxLength": 68
+  },
+  "health.short": {
+    "where": "Data health: short answers",
+    "element": "status",
+    "maxLength": 58
+  },
+  "health.tips.few_lao": {
+    "where": "Data health tip",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "health.tips.few_rows": {
+    "where": "Data health tip",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "health.tips.repeats": {
+    "where": "Data health tip",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "health.tips.short": {
+    "where": "Data health tip",
+    "element": "list item",
+    "maxLength": 240
+  },
+  "health.title": {
+    "where": "Training data page: the data as a whole",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "health.truncated": {
+    "where": "Data health: too many rows to look at all",
+    "element": "note",
+    "maxLength": 58
+  },
   "images.answerInstead": {
     "where": "Above the message box: send the same message to the chat model instead of drawing",
     "element": "button",
