@@ -4819,16 +4819,6 @@
     "element": "error",
     "maxLength": 240
   },
-  "errors.RESTART_BUSY": {
-    "where": "Error banners and messages",
-    "element": "error",
-    "maxLength": 240
-  },
-  "errors.RESTART_UNAVAILABLE": {
-    "where": "Error banners and messages",
-    "element": "error",
-    "maxLength": 240
-  },
   "errors.RESTORE_BUSY": {
     "where": "Error banners and messages",
     "element": "error",
@@ -9788,46 +9778,6 @@
     "where": "Chat: button by text selected in an answer; it quotes the text in the message box",
     "element": "button",
     "maxLength": 23
-  },
-  "restart.busy": {
-    "where": "Other",
-    "element": "label",
-    "maxLength": 90
-  },
-  "restart.button": {
-    "where": "Other",
-    "element": "button",
-    "maxLength": 24
-  },
-  "restart.confirm": {
-    "where": "Other",
-    "element": "label",
-    "maxLength": 72
-  },
-  "restart.failed": {
-    "where": "Other",
-    "element": "message",
-    "maxLength": 240
-  },
-  "restart.hint": {
-    "where": "Other",
-    "element": "tooltip",
-    "maxLength": 197
-  },
-  "restart.title": {
-    "where": "Other",
-    "element": "heading",
-    "maxLength": 40
-  },
-  "restart.waiting": {
-    "where": "Other",
-    "element": "label",
-    "maxLength": 103
-  },
-  "restart.yes": {
-    "where": "Other",
-    "element": "button",
-    "maxLength": 20
   },
   "review.add": {
     "where": "Review answers page / rating and correction under a chat answer",

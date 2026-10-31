@@ -13,7 +13,6 @@ import { MyAIEngineCard } from "@/components/settings/MyAIEngineCard";
 import { OcrCard } from "@/components/settings/OcrCard";
 import { PhoneCard } from "@/components/settings/PhoneCard";
 import { PythonCard } from "@/components/settings/PythonCard";
-import { RestartCard } from "@/components/settings/RestartCard";
 import { UpdatesCard } from "@/components/settings/UpdatesCard";
 import { VoiceCard } from "@/components/settings/VoiceCard";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
@@ -302,7 +301,6 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
       return (
         <>
           <UpdatesCard />
-          <RestartCard />
           <Card className="text-[12.5px]">
             <CardTitle>{t("settings.about")}</CardTitle>
             <p>{t("settings.aboutText", { version: version ?? "?" })}</p>

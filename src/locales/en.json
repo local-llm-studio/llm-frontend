@@ -1585,16 +1585,6 @@
       "3": "Close and open this app again (it finds git when it starts), then press Set up."
     }
   },
-  "restart": {
-    "title": "Restart the backend",
-    "hint": "Needed after the app's code is updated or an extra (voice, documents, translation) is installed. Not needed after training.",
-    "busy": "Training or a setup step is running; wait until it ends.",
-    "button": "Restart backend",
-    "confirm": "Replies being written now will stop. Restart?",
-    "yes": "Yes, restart",
-    "waiting": "Restarting… the page reloads by itself when the backend is back.",
-    "failed": "The backend did not come back within a minute. Start it with start.bat."
-  },
   "trainBase": {
     "other": "Other (type a Hugging Face repository)",
     "otherRepo": "Hugging Face repository",
@@ -2129,8 +2119,6 @@
     "LLAMA_CPP_MISSING": "llama.cpp for the GGUF step was not found ({{path}}).",
     "EXPORT_FAILED": "The GGUF export failed. See the log.",
     "NO_CHECKPOINT": "This run has no checkpoint to resume from.",
-    "RESTART_BUSY": "Training or a setup step is running; restart after it ends.",
-    "RESTART_UNAVAILABLE": "This backend was not started in a way that can restart itself. Close it and run start.bat.",
     "PYTHON_FOR_TRAINING_MISSING": "No Python 3.10-3.12 found to make the training environment. Install Python 3.11 from python.org.",
     "MYAI_FILE_IN_USE": "{{path}} is in use (loaded in LM Studio?). Eject it in LM Studio, then try again.",
     "MYAI_DUPLICATE_RUN": "{{run}} is the same model file as {{same_as}}: nothing new to register.",

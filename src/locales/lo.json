@@ -1575,16 +1575,6 @@
       "3": "ປິດ ແລະ ເປີດແອັບນີ້ໃໝ່ (ມັນຈະເຫັນ git ຕອນເລີ່ມ) ແລ້ວກົດ ຕັ້ງຄ່າ."
     }
   },
-  "restart": {
-    "title": "ຣີສະຕາດ backend",
-    "hint": "ຕ້ອງເຮັດຫຼັງອັບເດດໂຄ້ດຂອງແອັບ ຫຼື ຕິດຕັ້ງສ່ວນເສີມ (ສຽງ, ເອກະສານ, ການແປ). ຫຼັງຝຶກບໍ່ຕ້ອງເຮັດ.",
-    "busy": "ມີການຝຶກ ຫຼື ການຕິດຕັ້ງກຳລັງແລ່ນຢູ່; ລໍໃຫ້ສຳເລັດກ່ອນ.",
-    "button": "ຣີສະຕາດ backend",
-    "confirm": "ຄຳຕອບທີ່ກຳລັງຂຽນຢູ່ຈະຢຸດ. ຣີສະຕາດບໍ?",
-    "yes": "ແມ່ນ, ຣີສະຕາດ",
-    "waiting": "ກຳລັງຣີສະຕາດ… ໜ້າເວັບຈະໂຫຼດໃໝ່ເອງເມື່ອ backend ກັບມາ.",
-    "failed": "backend ບໍ່ກັບມາພາຍໃນ 1 ນາທີ. ໃຫ້ເປີດດ້ວຍ start.bat."
-  },
   "trainBase": {
     "other": "ອື່ນໆ (ພິມຊື່ repo ເທິງ Hugging Face)",
     "otherRepo": "repo ເທິງ Hugging Face",
@@ -2119,8 +2109,6 @@
     "LLAMA_CPP_MISSING": "ບໍ່ພົບ llama.cpp ສຳລັບຂັ້ນສ້າງ GGUF ({{path}}).",
     "EXPORT_FAILED": "ການສົ່ງອອກ GGUF ລົ້ມເຫຼວ. ເບິ່ງ log.",
     "NO_CHECKPOINT": "ຮອບນີ້ບໍ່ມີ checkpoint ໃຫ້ຝຶກຕໍ່.",
-    "RESTART_BUSY": "ມີການຝຶກ ຫຼື ການຕິດຕັ້ງກຳລັງແລ່ນຢູ່; ຣີສະຕາດຫຼັງສຳເລັດ.",
-    "RESTART_UNAVAILABLE": "backend ນີ້ເປີດດ້ວຍວິທີທີ່ຣີສະຕາດຕົວເອງບໍ່ໄດ້. ໃຫ້ປິດແລ້ວແລ່ນ start.bat.",
     "PYTHON_FOR_TRAINING_MISSING": "ບໍ່ພົບ Python 3.10-3.12 ສຳລັບສ້າງ environment ຝຶກ. ຕິດຕັ້ງ Python 3.11 ຈາກ python.org.",
     "MYAI_FILE_IN_USE": "{{path}} ກຳລັງຖືກໃຊ້ຢູ່ (ໂຫຼດຢູ່ໃນ LM Studio?). ໃຫ້ Eject ໃນ LM Studio ແລ້ວລອງໃໝ່.",
     "MYAI_DUPLICATE_RUN": "{{run}} ແມ່ນໄຟລ໌ໂມເດວດຽວກັນກັບ {{same_as}}: ບໍ່ມີຫຍັງໃໝ່ໃຫ້ລົງທະບຽນ.",

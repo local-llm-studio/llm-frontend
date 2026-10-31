@@ -51,7 +51,6 @@ import { SmallerCopy } from "@/components/myai/SmallerCopy";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
 import { SplitBar } from "@/components/myai/SplitBar";
 import { TrainingRisks } from "@/components/myai/TrainingRisks";
-import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -745,7 +744,6 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
         </Button>
         {!ai.eval_set_id && <span className="text-mute wrap-anywhere">{t("myai.runs.needEvalSet")}</span>}
         <ResetQuickQuestions aiId={ai.id} />
-        <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
     </section>

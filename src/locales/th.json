@@ -1575,16 +1575,6 @@
       "3": "ปิดแล้วเปิดแอปนี้ใหม่ (แอปจะเจอ git ตอนเริ่ม) แล้วกด ตั้งค่า"
     }
   },
-  "restart": {
-    "title": "รีสตาร์ต backend",
-    "hint": "ต้องทำหลังอัปเดตโค้ดของแอป หรือติดตั้งส่วนเสริม (เสียง เอกสาร การแปล) หลังเทรนไม่ต้องทำ",
-    "busy": "มีการเทรนหรือการติดตั้งกำลังรันอยู่ รอให้เสร็จก่อน",
-    "button": "รีสตาร์ต backend",
-    "confirm": "คำตอบที่กำลังเขียนอยู่จะหยุด รีสตาร์ตไหม",
-    "yes": "ใช่ รีสตาร์ต",
-    "waiting": "กำลังรีสตาร์ต… หน้าเว็บจะโหลดใหม่เองเมื่อ backend กลับมา",
-    "failed": "backend ไม่กลับมาภายใน 1 นาที ให้เปิดด้วย start.bat"
-  },
   "trainBase": {
     "other": "อื่น ๆ (พิมพ์ชื่อ repo บน Hugging Face)",
     "otherRepo": "repo บน Hugging Face",
@@ -2119,8 +2109,6 @@
     "LLAMA_CPP_MISSING": "ไม่พบ llama.cpp สำหรับขั้นสร้าง GGUF ({{path}})",
     "EXPORT_FAILED": "การส่งออก GGUF ล้มเหลว ดู log",
     "NO_CHECKPOINT": "รอบนี้ไม่มี checkpoint ให้เทรนต่อ",
-    "RESTART_BUSY": "มีการเทรนหรือการติดตั้งกำลังรันอยู่ รีสตาร์ตหลังเสร็จ",
-    "RESTART_UNAVAILABLE": "backend นี้เปิดด้วยวิธีที่รีสตาร์ตตัวเองไม่ได้ ให้ปิดแล้วรัน start.bat",
     "PYTHON_FOR_TRAINING_MISSING": "ไม่พบ Python 3.10-3.12 สำหรับสร้าง environment เทรน ติดตั้ง Python 3.11 จาก python.org",
     "MYAI_FILE_IN_USE": "{{path}} กำลังถูกใช้อยู่ (โหลดอยู่ใน LM Studio?) ให้ Eject ใน LM Studio แล้วลองใหม่",
     "MYAI_DUPLICATE_RUN": "{{run}} เป็นไฟล์โมเดลเดียวกับ {{same_as}} ไม่มีอะไรใหม่ให้ลงทะเบียน",
