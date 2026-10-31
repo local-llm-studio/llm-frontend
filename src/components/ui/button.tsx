@@ -4,18 +4,19 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 rounded-md border text-sm whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-45",
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border text-sm whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-45",
   {
     variants: {
       variant: {
-        default: "border-line bg-panel hover:border-acc",
-        primary: "border-acc bg-acc font-semibold text-acc-ink hover:opacity-90",
+        // secondary actions: quiet; the one main action of a place is `primary`
+        default: "border-line bg-panel hover:border-acc hover:bg-acc-soft",
+        primary: "border-acc bg-acc font-semibold text-acc-ink shadow-card hover:opacity-90",
         ghost: "border-transparent bg-transparent hover:bg-acc-soft",
         danger: "border-transparent bg-transparent text-rec hover:bg-acc-soft",
       },
       size: {
-        default: "px-2.5 py-1",
-        sm: "px-2 py-0.5 text-xs",
+        default: "px-3 py-1.5",
+        sm: "px-2.5 py-1 text-xs",
         icon: "size-11 p-0",
       },
     },

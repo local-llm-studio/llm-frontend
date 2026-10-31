@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 
-const field = "w-full rounded-md border border-line bg-panel px-2 py-1.5 text-ink placeholder:text-mute";
+const field = "w-full rounded-lg border border-line bg-panel-2 px-2.5 py-1.5 text-ink placeholder:text-mute focus-visible:border-acc";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(field, className)} {...props} />;

@@ -2,11 +2,11 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 export function Card({ className, ...props }: React.ComponentProps<"section">) {
-  return <section className={cn("rounded-lg border border-line bg-panel p-3.5", className)} {...props} />;
+  return <section className={cn("rounded-xl border border-line bg-panel p-4 shadow-card", className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 className={cn("mb-1.5 text-[13px] font-semibold text-mute", className)} {...props} />;
+  return <h3 className={cn("mb-2 text-[14px] font-semibold text-ink", className)} {...props} />;
 }
 
 export function Pill({

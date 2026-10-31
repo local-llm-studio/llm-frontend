@@ -19,7 +19,7 @@ export function DialogContent({
       <D.Overlay className="fixed inset-0 z-40 bg-[rgba(10,16,22,.55)]" />
       <D.Content
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[min(440px,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[10px] border border-line bg-panel text-ink",
+          "fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[min(440px,94vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-line bg-panel text-ink shadow-pop",
           className,
         )}
         {...props}

@@ -12,7 +12,7 @@ export function DropdownMenuContent({ className, ...props }: React.ComponentProp
       <M.Content
         align="end"
         sideOffset={4}
-        className={cn("z-50 grid min-w-[150px] rounded-lg border border-line bg-panel p-1 text-ink shadow-lg", className)}
+        className={cn("z-50 grid min-w-[150px] rounded-xl border border-line bg-panel p-1 text-ink shadow-pop", className)}
         {...props}
       />
     </M.Portal>
@@ -82,7 +82,7 @@ export function DropdownMenuSubContent({ className, ...props }: React.ComponentP
     <M.Portal>
       <M.SubContent
         sideOffset={4}
-        className={cn("z-50 grid min-w-[180px] rounded-lg border border-line bg-panel p-1 text-ink shadow-lg", className)}
+        className={cn("z-50 grid min-w-[180px] rounded-xl border border-line bg-panel p-1 text-ink shadow-pop", className)}
         {...props}
       />
     </M.Portal>

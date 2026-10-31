@@ -12,19 +12,23 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Colour tokens (light, then dark); first taken from the original ui-mockup.html. */
+/* Colour tokens (light, then dark). Redesign A (2026-10-31): calmer surfaces, one raised
+   surface (--panel-2) for fields and hover, softer lines; the accent stays readable on both. */
 :root {
-  --bg: #eef1f4;
+  --bg: #f3f5f8;
   --panel: #ffffff;
+  --panel-2: #f5f7fa;
   --rail: #16222e;
   --rail-ink: #9fb2c4;
-  --ink: #16222e;
-  --mute: #5d6e7e;
-  --line: #d5dce3;
-  --acc: #2b50c8;
-  --acc-soft: #e3e9fb;
+  --ink: #17212c;
+  --mute: #5a6878;
+  --line: #e0e5eb;
+  --acc: #2f55d4;
+  --acc-soft: #e8edfc;
   --acc-ink: #ffffff;
-  --me: #e9eef6;
+  --me: #e8eefb;
+  --elev-card: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --elev-pop: 0 1px 2px rgba(16, 24, 40, 0.06), 0 10px 28px rgba(16, 24, 40, 0.12);
   --ok: #1d7a4f;
   --warn: #a86400;
   --rec: #c8412b;
@@ -48,17 +52,20 @@
 }
 
 .dark {
-  --bg: #0f161d;
-  --panel: #16202a;
-  --rail: #0a1016;
+  --bg: #0d1218;
+  --panel: #151c24;
+  --panel-2: #1b232d;
+  --rail: #0a0e13;
   --rail-ink: #7d90a2;
-  --ink: #e3ebf2;
-  --mute: #8da0b2;
-  --line: #27343f;
+  --ink: #e4ebf2;
+  --mute: #8d9cad;
+  --line: #252f3a;
   --acc: #8ea2ff;
-  --acc-soft: #222e55;
-  --acc-ink: #0f161d;
-  --me: #1d2b38;
+  --acc-soft: #1f2a4d;
+  --acc-ink: #0d1218;
+  --me: #1f2c3d;
+  --elev-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elev-pop: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.4);
   --ok: #5fcf9a;
   --warn: #e7b152;
   --rec: #ff8a70;
@@ -82,6 +89,9 @@
 
   --color-bg: var(--bg);
   --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
   --color-rail: var(--rail);
   --color-rail-ink: var(--rail-ink);
   --color-ink: var(--ink);
@@ -132,7 +142,8 @@
   body {
     @apply bg-bg text-ink font-sans antialiased;
     font-size: 14px;
-    line-height: 1.55;
+    /* Lao and Thai stack marks above and below the line: a little more room than Latin needs */
+    line-height: 1.65;
     margin: 0;
   }
   :focus-visible {
