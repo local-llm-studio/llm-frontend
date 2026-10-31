@@ -6964,6 +6964,21 @@
     "element": "button",
     "maxLength": 20
   },
+  "mostLiked.hint": {
+    "where": "Chat settings panel: tooltip of the most liked model",
+    "element": "tooltip",
+    "maxLength": 271
+  },
+  "mostLiked.text": {
+    "where": "Chat settings panel: the installed model rated good most often",
+    "element": "text",
+    "maxLength": 101
+  },
+  "mostLiked.use": {
+    "where": "Chat settings panel: switch this chat to the most liked model",
+    "element": "button",
+    "maxLength": 20
+  },
   "myai.agentHint": {
     "where": "Create & Train mode: My AI page (your own models), its Create AI wizard, and the chat panel AI picker",
     "element": "tooltip",

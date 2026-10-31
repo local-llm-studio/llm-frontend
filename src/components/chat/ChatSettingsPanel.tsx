@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { MostLiked } from "@/components/chat/MostLiked";
 import { useAgent, useChatAgentState } from "@/api/agent";
 import { useChat, useModels, useProviders, useUpdateChat } from "@/api/chats";
 import { quickTestPoor, useMyAIs } from "@/api/myai";
@@ -105,6 +106,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
           </Button>
         </div>
         {tooBigForGpu && <span className="text-warn wrap-anywhere">{t("catalog.tooBigForGpu")}</span>}
+        <MostLiked provider={chat.provider ?? "ollama"} model={chat.model} installed={names} onUse={(model) => update.mutate({ model })} />
         {models.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, models.error)}</span>}
         {models.isSuccess && names.length === 0 && (
           <span className="wrap-anywhere">
