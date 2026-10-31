@@ -3639,5 +3639,16 @@
     "failed": "The training of {{name}} set for {{when}} could not start: {{error}}",
     "cancel": "Cancel",
     "dismiss": "OK"
+  },
+  "quickChange": {
+    "pill": "vs {{run}}: {{good}} good, {{lao}} Lao",
+    "grade": "grade {{grade}}",
+    "hint": "The same quick-test questions as {{run}}: answers without a problem and answers in Lao, more (+) or fewer (−) than that run.",
+    "trainedOn_one": "{{count}} test question trained on",
+    "trainedOn_other": "{{count}} test questions trained on",
+    "trainedOnHint": "These kept questions were in this run's training data, so they no longer test questions it has not seen. Lock the split (Data) to keep them out.",
+    "reset": "New quick-test questions",
+    "resetHint": "Every run's quick test asks the same questions, chosen at the first quick test, so runs can be compared. This chooses new ones at the next quick test (e.g. after the data changed a lot).",
+    "resetDone": "New questions at the next quick test"
   }
 }

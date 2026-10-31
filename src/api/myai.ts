@@ -687,7 +687,18 @@ export interface TrainRun {
   compare_group?: string | null;
   /** the last quick test: answers without a problem, answers that looped, answers in Lao, and the
    * teacher's average score (1–5) when it was graded */
-  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string; grade?: number | null } | null;
+  quick_test?: {
+    good: number;
+    total: number;
+    repeating: number;
+    lao: number;
+    at: string;
+    grade?: number | null;
+    /** kept questions now in the training split (they no longer test unseen questions) */
+    trained_on?: number | null;
+    /** against the run before it that was asked the same questions */
+    change?: { vs: string; good: number; lao: number; grade?: number };
+  } | null;
   /** what to try in the next run, read from this finished run (losses, data, quick test) */
   advice?: RunTip[];
 }

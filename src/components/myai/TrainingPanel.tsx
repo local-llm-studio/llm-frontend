@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
-import { errorMessage, errorText } from "@/api/client";
+import { api, errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
   type RunTip,
@@ -581,6 +581,12 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                     {r.quick_test.grade != null && ` · ${t("grade.short", { score: r.quick_test.grade })}`}
                   </Pill>
                 )}
+                {r.quick_test?.change && <QuickChange change={r.quick_test.change} />}
+                {!!r.quick_test?.trained_on && (
+                  <Pill tone="warn" title={t("quickChange.trainedOnHint")}>
+                    {t("quickChange.trainedOn", { count: r.quick_test.trained_on })}
+                  </Pill>
+                )}
                 {r.note && !expanded && <span className="min-w-0 max-w-64 truncate text-mute italic" title={r.note}>{r.note}</span>}
                 <span className="flex-1" />
                 {(r.status === "interrupted" || r.status === "stopped") && r.checkpoints > 0 && (
@@ -736,6 +742,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
           {t("myai.runs.compareVersions")}
         </Button>
         {!ai.eval_set_id && <span className="text-mute wrap-anywhere">{t("myai.runs.needEvalSet")}</span>}
+        <ResetQuickQuestions aiId={ai.id} />
         <RestartControl compact />
       </div>
       {startEval.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, startEval.error)}</p>}
@@ -745,8 +752,38 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
 
 const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
 
-/** The same questions answered at each checkpoint, side by side: how the answers changed while
- * it trained (what loss cannot show). Only for runs started with "ask at every checkpoint". */
+/** New quick-test questions at the next quick test (runs are then compared on the new ones). */
+function ResetQuickQuestions({ aiId }: { aiId: string }) {
+  const { t } = useTranslation();
+  const [done, setDone] = useState(false);
+  return (
+    <>
+      <Button size="sm" title={t("quickChange.resetHint")} onClick={() => void api(`/api/myai/${aiId}/quick-questions`, { method: "DELETE" }).then(() => setDone(true))}>
+        {t("quickChange.reset")}
+      </Button>
+      {done && (
+        <span role="status" className="text-ok">
+          {t("quickChange.resetDone")}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** The quick test against the run before it that was asked the same questions: up, down or the same. */
+function QuickChange({ change }: { change: NonNullable<NonNullable<TrainRun["quick_test"]>["change"]> }) {
+  const { t } = useTranslation();
+  const sign = (v: number) => (v > 0 ? `+${v}` : `${v}`);
+  const score = change.good + change.lao + (change.grade ?? 0);
+  const tone = score > 0 ? "ok" : score < 0 ? "warn" : "default";
+  return (
+    <Pill tone={tone} title={t("quickChange.hint", { run: change.vs })}>
+      {score > 0 ? "▲" : score < 0 ? "▼" : "="} {t("quickChange.pill", { run: change.vs, good: sign(change.good), lao: sign(change.lao) })}
+      {change.grade != null && ` · ${t("quickChange.grade", { grade: sign(change.grade) })}`}
+    </Pill>
+  );
+}
+
 /** What to try in the next run, read from a finished run (rules of thumb, see run_advice.py). */
 function RunAdvice({ tips }: { tips?: RunTip[] }) {
   const { t } = useTranslation();
@@ -811,6 +848,8 @@ function ScheduledRun() {
   );
 }
 
+/** The same questions answered at each checkpoint, side by side: how the answers changed while
+ * it trained (what loss cannot show). Only for runs started with "ask at every checkpoint". */
 function SampleAnswers({ aiId, run }: { aiId: string; run: string }) {
   const { t } = useTranslation();
   const rows = (useSamples(aiId, run, true).data ?? []).slice(-SAMPLE_STEPS);

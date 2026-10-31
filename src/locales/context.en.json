@@ -9624,6 +9624,46 @@
     "element": "option",
     "maxLength": 69
   },
+  "quickChange.grade": {
+    "where": "Runs list: change of the teacher's grade vs the previous run",
+    "element": "pill",
+    "maxLength": 24
+  },
+  "quickChange.hint": {
+    "where": "Runs list: tooltip of the quick test change",
+    "element": "tooltip",
+    "maxLength": 199
+  },
+  "quickChange.pill": {
+    "where": "Runs list: quick test compared with the previous run asked the same questions",
+    "element": "pill",
+    "maxLength": 61
+  },
+  "quickChange.reset": {
+    "where": "Runs section: choose new fixed quick-test questions",
+    "element": "button",
+    "maxLength": 40
+  },
+  "quickChange.resetDone": {
+    "where": "Runs section: after resetting the quick-test questions",
+    "element": "status",
+    "maxLength": 58
+  },
+  "quickChange.resetHint": {
+    "where": "Runs section: tooltip of new quick-test questions",
+    "element": "tooltip",
+    "maxLength": 298
+  },
+  "quickChange.trainedOn": {
+    "where": "Runs list: kept quick-test questions now in the training split",
+    "element": "pill",
+    "maxLength": 56
+  },
+  "quickChange.trainedOnHint": {
+    "where": "Runs list: tooltip of the trained-on warning",
+    "element": "tooltip",
+    "maxLength": 231
+  },
   "quickTest.allGood": {
     "where": "Quick test result: nothing wrong was found",
     "element": "status",
