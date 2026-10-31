@@ -3587,5 +3587,12 @@
   },
   "answerWith": {
     "menu": "Answer again with…"
+  },
+  "dedupe": {
+    "button_one": "Remove {{count}} exact repeat",
+    "button_other": "Remove {{count}} exact repeats",
+    "hint": "Removes conversations whose question and answer are the same as an earlier one (spacing and case aside). The first one is kept. Questions that are only similar are not touched.",
+    "done_one": "Removed {{count}} repeat",
+    "done_other": "Removed {{count}} repeats"
   }
 }

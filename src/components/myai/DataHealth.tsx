@@ -1,7 +1,7 @@
 // The AI's training data as a whole, before training: how much there is, the language of the
 // answers, how long they are, questions asked twice or almost the same, answers too short to teach
 // anything, and what to do about it. Counted from the source files as they are now.
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage } from "@/api/client";
@@ -19,6 +19,7 @@ interface Health {
   lengths: Record<string, number>;
   files: Record<string, number>;
   repeated: number;
+  duplicates?: number; // the whole conversation the same as one before it
   near: { checked: boolean; count: number; examples: { a: string; b: string }[] };
   short: { count: number; examples: string[] };
   tips: { code: "few_rows" | "few_lao" | "repeats" | "short"; [k: string]: string | number }[];
@@ -79,6 +80,31 @@ function TokenCount({ ai }: { ai: MyAI }) {
   );
 }
 
+/** Remove the conversations that are exactly the same as one before them (the first is kept). */
+function RemoveRepeats({ ai, count }: { ai: MyAI; count: number }) {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const dedupe = useMutation({
+    mutationFn: () => api<{ removed: number }>(`/api/myai/${ai.id}/dataset/dedupe`, { method: "POST" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["myai", ai.id] }),
+  });
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {count > 0 && (
+        <Button size="sm" disabled={dedupe.isPending} title={t("dedupe.hint")} onClick={() => dedupe.mutate()}>
+          {t("dedupe.button", { count })}
+        </Button>
+      )}
+      {dedupe.data && (
+        <span role="status" className="text-ok">
+          {t("dedupe.done", { count: dedupe.data.removed })}
+        </span>
+      )}
+      {dedupe.isError && <span className="text-rec wrap-anywhere">{errorMessage(t, dedupe.error)}</span>}
+    </div>
+  );
+}
+
 const LANG_COLORS: Record<string, string> = { lo: "var(--ok)", th: "var(--warn)", en: "var(--acc)", other: "var(--mute)" };
 
 export function DataHealth({ ai }: { ai: MyAI }) {
@@ -135,6 +161,7 @@ export function DataHealth({ ai }: { ai: MyAI }) {
           ))}
         </ul>
       )}
+      <RemoveRepeats ai={ai} count={h.duplicates ?? 0} />
       {h.tips.length > 0 && (
         <ul className="grid list-disc gap-0.5 ps-5">
           {h.tips.map((tip) => (

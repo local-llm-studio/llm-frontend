@@ -3214,6 +3214,21 @@
     "element": "label",
     "maxLength": 98
   },
+  "dedupe.button": {
+    "where": "Data health card: remove conversations identical to an earlier one",
+    "element": "button",
+    "maxLength": 48
+  },
+  "dedupe.done": {
+    "where": "Data health card: result after removing repeats",
+    "element": "status",
+    "maxLength": 40
+  },
+  "dedupe.hint": {
+    "where": "Data health card: tooltip of the remove-repeats button",
+    "element": "tooltip",
+    "maxLength": 282
+  },
   "desktop.closeToTray": {
     "where": "Settings > Desktop app card (only in the installed app)",
     "element": "button",
