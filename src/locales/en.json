@@ -2309,7 +2309,9 @@
     "TRAINING_NO_VALIDATION": "Training needs a validation part: add data until there are at least 3 conversations (there are {{records}}).",
     "REWORK_NO_ROWS": "Nothing to do in {{file}}: no row needs it (for a translation, every answer is in Lao already).",
     "QUICK_TEST_MISSING": "{{run}} has no quick test yet: run it first.",
-    "QUICK_TEST_NO_REFERENCE": "The quick test of {{run}} has no question from the data (only general ones), so there is nothing to grade against. Run the quick test again after training with a validation part."
+    "QUICK_TEST_NO_REFERENCE": "The quick test of {{run}} has no question from the data (only general ones), so there is nothing to grade against. Run the quick test again after training with a validation part.",
+    "TOKENIZER_MISSING": "The tokenizer of {{base}} is not on this PC yet: download that base model first (train once, or the base model list).",
+    "TOKENS_FAILED": "Counting tokens failed ({{detail}})."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3542,5 +3544,14 @@
     "label": "How many times {{name}} is trained on",
     "times": "×{{n}}",
     "hint": "×2 or ×3: this file's rows are trained on that many times (e.g. answers you typed or checked yourself). Validation and test are not repeated."
+  },
+  "tokens": {
+    "label": "Count real tokens with",
+    "hint": "Uses the base model's own tokenizer (already downloaded; nothing is fetched) to find the rows longer than the training length: their end is cut off when training.",
+    "base": "Base model",
+    "length": "Training length (tokens)",
+    "button": "Count",
+    "running": "Counting…",
+    "result": "{{over}} of {{rows}} rows are longer than {{length}} tokens (median {{p50}}, 95% under {{p95}}, longest {{max}})."
   }
 }

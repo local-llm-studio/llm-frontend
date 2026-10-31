@@ -1,11 +1,15 @@
 // The AI's training data as a whole, before training: how much there is, the language of the
 // answers, how long they are, questions asked twice or almost the same, answers too short to teach
 // anything, and what to do about it. Counted from the source files as they are now.
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api } from "@/api/client";
-import type { MyAI } from "@/api/myai";
+import { api, errorMessage } from "@/api/client";
+import { type MyAI, useBaseModels } from "@/api/myai";
+import { trainBaseOf } from "@/components/myai/BaseModelPicker";
+import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
+import { Input, Select } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
 
 interface Health {
@@ -18,6 +22,61 @@ interface Health {
   near: { checked: boolean; count: number; examples: { a: string; b: string }[] };
   short: { count: number; examples: string[] };
   tips: { code: "few_rows" | "few_lao" | "repeats" | "short"; [k: string]: string | number }[];
+}
+
+interface Tokens {
+  base: string;
+  max_length: number;
+  rows: number;
+  over: number;
+  p50: number;
+  p95: number;
+  max: number;
+  examples: { file: string; tokens: number; question: string }[];
+}
+
+/** Real token lengths with the base model's own tokenizer (from the download cache, in the
+ * training environment): the rows training would cut off at this length. */
+function TokenCount({ ai }: { ai: MyAI }) {
+  const { t } = useTranslation();
+  const bases = (useBaseModels().data ?? []).filter((m) => m.downloaded_bytes);
+  const [base, setBase] = useState(trainBaseOf(ai));
+  const [length, setLength] = useState(512);
+  const count = useMutation({
+    mutationFn: () => api<Tokens>(`/api/myai/${ai.id}/dataset/tokens`, { method: "POST", body: JSON.stringify({ base_model: base, max_seq_length: length }) }),
+  });
+  const r = count.data;
+  return (
+    <div className="grid gap-1 border-t border-line pt-2">
+      <div className="flex flex-wrap items-center gap-2" title={t("tokens.hint")}>
+        <span>{t("tokens.label")}</span>
+        <Select className="max-w-64" aria-label={t("tokens.base")} value={base} onChange={(e) => setBase(e.target.value)}>
+          {[...new Set([base, ...bases.map((m) => m.repo)])].filter(Boolean).map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
+        </Select>
+        <Input type="number" className="w-24" min={64} max={32768} aria-label={t("tokens.length")} value={length} onChange={(e) => setLength(Number(e.target.value))} />
+        <Button size="sm" disabled={!base || count.isPending} onClick={() => count.mutate()}>
+          {count.isPending ? t("tokens.running") : t("tokens.button")}
+        </Button>
+      </div>
+      {count.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, count.error)}</p>}
+      {r && (
+        <div role="status" className="grid gap-0.5">
+          <span className={r.over ? "text-warn wrap-anywhere" : "text-ok wrap-anywhere"}>
+            {t("tokens.result", { over: r.over, rows: r.rows, length: r.max_length, p50: r.p50, p95: r.p95, max: r.max })}
+          </span>
+          {r.examples.map((e, i) => (
+            <span key={i} className="text-xs text-mute wrap-anywhere">
+              {e.file}: {e.tokens} · “{e.question}”
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 const LANG_COLORS: Record<string, string> = { lo: "var(--ok)", th: "var(--warn)", en: "var(--acc)", other: "var(--mute)" };
@@ -85,6 +144,7 @@ export function DataHealth({ ai }: { ai: MyAI }) {
           ))}
         </ul>
       )}
+      <TokenCount ai={ai} />
     </Card>
   );
 }

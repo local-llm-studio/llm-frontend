@@ -4849,6 +4849,16 @@
     "element": "message",
     "maxLength": 240
   },
+  "errors.TOKENIZER_MISSING": {
+    "where": "Error: the base model is not downloaded",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.TOKENS_FAILED": {
+    "where": "Error: token count failed",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.TOOL_CALLING_UNSUPPORTED": {
     "where": "Error banners and messages",
     "element": "error",
@@ -11523,6 +11533,41 @@
     "where": "Tooltip of the Think button when always on",
     "element": "tooltip",
     "maxLength": 87
+  },
+  "tokens.base": {
+    "where": "Token count: whose tokenizer",
+    "element": "select",
+    "maxLength": 20
+  },
+  "tokens.button": {
+    "where": "Token count: start",
+    "element": "button",
+    "maxLength": 20
+  },
+  "tokens.hint": {
+    "where": "Data health: tooltip of the token count",
+    "element": "tooltip",
+    "maxLength": 260
+  },
+  "tokens.label": {
+    "where": "Data health: count token lengths with a base model's tokenizer",
+    "element": "label",
+    "maxLength": 80
+  },
+  "tokens.length": {
+    "where": "Token count: the length to compare with",
+    "element": "input",
+    "maxLength": 40
+  },
+  "tokens.result": {
+    "where": "Token count: result",
+    "element": "status",
+    "maxLength": 240
+  },
+  "tokens.running": {
+    "where": "Token count: running",
+    "element": "button",
+    "maxLength": 20
   },
   "train15.best": {
     "where": "Run list: the checkpoint with the lowest validation loss, which the model came from",
