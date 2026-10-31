@@ -124,6 +124,31 @@ describe("training", () => {
   });
 });
 
+describe("drafts from a document", () => {
+  it("writes from a chosen document instead of a topic", async () => {
+    const calls = stub({
+      "/api/providers/lmstudio/models": [{ name: "qwen3-14b", size_bytes: null, context_length: null }],
+      "/api/knowledge/documents": [
+        { id: "doc1", name: "labour-law.pdf", status: "ready", chunk_count: 12, error: null, size_bytes: 1, mime: null, embed_model: null },
+        { id: "doc2", name: "still-indexing.pdf", status: "indexing", chunk_count: 0, error: null, size_bytes: 1, mime: null, embed_model: null },
+      ],
+      "/api/myai/a1/drafts/from-document": { drafts: [], job: { state: "running", made: 0, count: 20, dropped: 0, teacher: "lmstudio:qwen3-14b", mode: "document" } },
+      "/api/myai/a1/drafts": { drafts: [], job: null },
+    });
+    wrap(<GenerateData ai={ai} />);
+    await screen.findByRole("option", { name: "qwen3-14b" });
+    fireEvent.change(screen.getByRole("combobox", { name: "Teacher model" }), { target: { value: "qwen3-14b" } });
+    const doc = await screen.findByRole("combobox", { name: "From a document:" });
+    await screen.findByRole("option", { name: "labour-law.pdf" });
+    expect(screen.queryByRole("option", { name: "still-indexing.pdf" })).not.toBeInTheDocument();
+    fireEvent.change(doc, { target: { value: "doc1" } });
+    expect(screen.queryByRole("textbox", { name: "Topic" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Write from the document" }));
+    await waitFor(() => expect(calls.some((c) => c.url.endsWith("/drafts/from-document"))).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url.endsWith("/drafts/from-document"))!.body!)).toEqual({ provider: "lmstudio", model: "qwen3-14b", document_id: "doc1", count: 20, language: "lo" });
+  });
+});
+
 describe("reworking the data with the teacher", () => {
   it("translates a file's answers into Lao as drafts that say which row they replace", async () => {
     const draft = { id: "d2", question: "AI ແມ່ນຫຍັງ", answer: "ປັນຍາປະດິດ",

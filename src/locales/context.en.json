@@ -3944,6 +3944,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.GENERATE_NO_TEXT": {
+    "where": "Error: the chosen document has no text",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.GENERATE_NO_TOPIC": {
     "where": "Error: no topic and no data to copy the style from",
     "element": "error",
@@ -5743,6 +5748,26 @@
     "where": "Generate card: number of drafts (1-100)",
     "element": "label",
     "maxLength": 20
+  },
+  "genDoc.hint": {
+    "where": "Teacher data card: tooltip of from a document",
+    "element": "tooltip",
+    "maxLength": 330
+  },
+  "genDoc.label": {
+    "where": "Teacher data card: write pairs from a document of the Documents page",
+    "element": "label",
+    "maxLength": 80
+  },
+  "genDoc.none": {
+    "where": "Teacher data card: no document chosen",
+    "element": "option",
+    "maxLength": 29
+  },
+  "genDoc.start": {
+    "where": "Teacher data card: start writing pairs from the chosen document",
+    "element": "button",
+    "maxLength": 40
   },
   "gen.drafts": {
     "where": "Generate card: accessible name of the drafts list",

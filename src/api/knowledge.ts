@@ -68,7 +68,7 @@ export function useDocuments(enabled = true, projectId?: string) {
     queryKey: ["knowledge", "documents", projectId ?? null],
     queryFn: () => api<KnowledgeDoc[]>(projectId ? `/api/knowledge/documents?project=${encodeURIComponent(projectId)}` : "/api/knowledge/documents"),
     enabled,
-    refetchInterval: (q) => (q.state.data?.some((d) => d.status === "indexing") ? 1000 : false),
+    refetchInterval: (q) => (Array.isArray(q.state.data) && q.state.data.some((d) => d.status === "indexing") ? 1000 : false),
   });
 }
 

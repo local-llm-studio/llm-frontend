@@ -2315,7 +2315,8 @@
     "QUICK_TEST_MISSING": "{{run}} has no quick test yet: run it first.",
     "QUICK_TEST_NO_REFERENCE": "The quick test of {{run}} has no question from the data (only general ones), so there is nothing to grade against. Run the quick test again after training with a validation part.",
     "TOKENIZER_MISSING": "The tokenizer of {{base}} is not on this PC yet: download that base model first (train once, or the base model list).",
-    "TOKENS_FAILED": "Counting tokens failed ({{detail}})."
+    "TOKENS_FAILED": "Counting tokens failed ({{detail}}).",
+    "GENERATE_NO_TEXT": "The document \"{{name}}\" has no text to write questions from."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3653,5 +3654,11 @@
     "reset": "New quick-test questions",
     "resetHint": "Every run's quick test asks the same questions, chosen at the first quick test, so runs can be compared. This chooses new ones at the next quick test (e.g. after the data changed a lot).",
     "resetDone": "New questions at the next quick test"
+  },
+  "genDoc": {
+    "label": "From a document:",
+    "none": "No, from the topic",
+    "hint": "The teacher reads the document (Documents page) passage by passage and writes questions a user could ask about it, answered only from what it says. Check each draft against the document before accepting it.",
+    "start": "Write from the document"
   }
 }

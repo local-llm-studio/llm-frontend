@@ -814,6 +814,8 @@ export interface Draft {
     /** a draft made from a row: a translation (it replaces the row) or another way to ask */
     mode?: "generate" | "translate" | "rephrase";
     replaces?: { file: string; line: number };
+    /** written from this document (Documents page) */
+    source_document?: string;
   };
 }
 
@@ -827,8 +829,9 @@ export interface DraftJob {
   made: number;
   dropped: number;
   error: string | null;
-  /** generate (from a topic; count = drafts) or translate / rephrase (rows of a file; count = rows) */
-  mode?: "generate" | "translate" | "rephrase";
+  /** generate (from a topic; count = drafts), document (from a document; topic = its name) or
+   * translate / rephrase (rows of a file; count = rows) */
+  mode?: "generate" | "document" | "translate" | "rephrase";
 }
 
 export function useDrafts(id: string) {
@@ -882,6 +885,11 @@ export function useDraftActions(id: string) {
     generate: useMutation({
       mutationFn: (body: { provider: string; model: string; topic: string; count: number; language: string }) =>
         api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/generate`, { method: "POST", body: JSON.stringify(body) }),
+      onSuccess: set,
+    }),
+    fromDocument: useMutation({
+      mutationFn: (body: { provider: string; model: string; document_id: string; count: number; language: string }) =>
+        api<{ drafts: Draft[]; job: DraftJob | null }>(`/api/myai/${id}/drafts/from-document`, { method: "POST", body: JSON.stringify(body) }),
       onSuccess: set,
     }),
     rework: useMutation({

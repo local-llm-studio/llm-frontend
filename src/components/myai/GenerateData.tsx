@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
+import { useDocuments } from "@/api/knowledge";
 import { type Draft, type MyAI, useDatasetFiles, useDraftActions, useDrafts } from "@/api/myai";
 import type { ProviderName } from "@/api/types";
 import { CancelDownload } from "@/components/ui/CancelDownload";
@@ -59,6 +60,10 @@ export function GenerateData({ ai }: { ai: MyAI }) {
   const [topic, setTopic] = useState("");
   const [count, setCount] = useState(first.count);
   const [language, setLanguage] = useState(first.language);
+  // a document of the Documents page: pairs written from its text instead of a topic
+  const [documentId, setDocumentId] = useState("");
+  const listedDocs = useDocuments().data;
+  const documents = (Array.isArray(listedDocs) ? listedDocs : []).filter((d) => d.status === "ready" && d.chunk_count > 0);
   const listed = useModels(provider).data;
   const models = Array.isArray(listed) ? listed : []; // (a provider that is not running answers with an error)
   const job = data?.job;
@@ -101,17 +106,31 @@ export function GenerateData({ ai }: { ai: MyAI }) {
           <Input type="number" min={1} max={100} value={count} onChange={(e) => setCount(Math.max(1, Math.min(100, Number(e.target.value))))} />
         </label>
       </div>
-      <Textarea rows={2} value={topic} maxLength={500} onChange={(e) => setTopic(e.target.value)} placeholder={t("gen.topicPlaceholder")} aria-label={t("gen.topic")} />
+      <label className="flex flex-wrap items-center gap-2" title={t("genDoc.hint")}>
+        {t("genDoc.label")}
+        <Select className="max-w-80" value={documentId} onChange={(e) => setDocumentId(e.target.value)}>
+          <option value="">{t("genDoc.none")}</option>
+          {documents.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name}
+            </option>
+          ))}
+        </Select>
+      </label>
+      {!documentId && (
+        <Textarea rows={2} value={topic} maxLength={500} onChange={(e) => setTopic(e.target.value)} placeholder={t("gen.topicPlaceholder")} aria-label={t("gen.topic")} />
+      )}
       <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="primary"
-          disabled={!model || running || actions.generate.isPending}
+          disabled={!model || running || actions.generate.isPending || actions.fromDocument.isPending}
           onClick={() => {
             saveChoices(ai.id, { provider, model, language, count });
-            actions.generate.mutate({ provider, model, topic: topic.trim(), count, language });
+            if (documentId) actions.fromDocument.mutate({ provider, model, document_id: documentId, count, language });
+            else actions.generate.mutate({ provider, model, topic: topic.trim(), count, language });
           }}
         >
-          {topic.trim() ? t("gen.start") : t("gen.startLike")}
+          {documentId ? t("genDoc.start") : topic.trim() ? t("gen.start") : t("gen.startLike")}
         </Button>
         {running && (
           <>
@@ -132,6 +151,7 @@ export function GenerateData({ ai }: { ai: MyAI }) {
         </p>
       )}
       {actions.generate.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.generate.error)}</p>}
+      {actions.fromDocument.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, actions.fromDocument.error)}</p>}
       <Rework ai={ai} provider={provider} model={model} running={running} />
 
       {drafts.length > 0 && (
