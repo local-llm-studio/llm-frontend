@@ -42,8 +42,9 @@ export function useRateMessage() {
 export function usePinMessage() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, pinned }: { id: string; pinned: boolean }) =>
-      api<Message>(`/api/messages/${id}/pin`, { method: "PUT", body: JSON.stringify({ pinned }) }),
+    // note: why it was pinned; left out, the note stays as it is
+    mutationFn: ({ id, pinned, note }: { id: string; pinned: boolean; note?: string }) =>
+      api<Message>(`/api/messages/${id}/pin`, { method: "PUT", body: JSON.stringify({ pinned, note }) }),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["chat"] });
       void qc.invalidateQueries({ queryKey: ["pinned"] });

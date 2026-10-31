@@ -20,7 +20,7 @@ export function PinnedMessages({ messages, onUnpin }: { messages: Message[]; onU
             <button
               type="button"
               className="truncate px-2 py-0.5 text-left hover:text-acc"
-              title={t("pin.go")}
+              title={m.pin_note ? `${m.pin_note} · ${t("pin.go")}` : t("pin.go")}
               onClick={() => document.getElementById(`msg-${m.id}`)?.scrollIntoView?.({ block: "start", behavior: "smooth" })}
             >
               {text.length > PREVIEW ? `${text.slice(0, PREVIEW)}…` : text}

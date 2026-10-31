@@ -8939,6 +8939,16 @@
     "element": "text",
     "maxLength": 58
   },
+  "pinned.note": {
+    "where": "Pinned page: note on a pinned message",
+    "element": "input label",
+    "maxLength": 20
+  },
+  "pinned.notePlaceholder": {
+    "where": "Pinned page: placeholder of the note",
+    "element": "placeholder",
+    "maxLength": 80
+  },
   "pinned.open": {
     "where": "Pinned page: open the chat at this message",
     "element": "button",

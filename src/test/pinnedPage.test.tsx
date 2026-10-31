@@ -40,5 +40,10 @@ describe("pinned messages of every chat", () => {
     await waitFor(() => expect(useUi.getState().selectedChatId).toBe("c1"));
     expect(useUi.getState().focusMessageId).toBe("m1");
     expect(calls).toContainEqual({ url: "/api/messages/m1/activate", method: "POST" });
+    // a note on why it is pinned, saved when the box is left
+    const note = within(screen.getByLabelText("Prices")).getByRole("textbox", { name: "Note" });
+    fireEvent.change(note, { target: { value: "price list" } });
+    fireEvent.blur(note);
+    await waitFor(() => expect(calls).toContainEqual({ url: "/api/messages/m1/pin", method: "PUT" }));
   });
 });

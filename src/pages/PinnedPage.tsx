@@ -18,17 +18,38 @@ interface Pinned {
   chat_title: string | null;
 }
 
+/** Why it was pinned: saved when the box is left or Enter is pressed. */
+function PinNote({ note, onSave }: { note: string; onSave: (note: string) => void }) {
+  const { t } = useTranslation();
+  const [text, setText] = useState(note);
+  const save = () => text.trim() !== note && onSave(text.trim());
+  return (
+    <Input
+      className="h-8"
+      aria-label={t("pinned.note")}
+      placeholder={t("pinned.notePlaceholder")}
+      maxLength={500}
+      value={text}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={save}
+      onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), save())}
+    />
+  );
+}
+
 /** Pinned messages of every chat, newest first: a notebook of what was worth keeping. */
 export function PinnedPage() {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const pinned = useQuery({ queryKey: ["pinned"], queryFn: () => api<Pinned[]>("/api/pinned") });
-  const unpin = usePinMessage();
+  const pin = usePinMessage();
   const selectChat = useUi((s) => s.selectChat);
   const [query, setQuery] = useState("");
   const q = query.trim().toLocaleLowerCase();
   const shown = (pinned.data ?? []).filter(
-    (p) => !q || p.message.content.toLocaleLowerCase().includes(q) || (p.chat_title ?? "").toLocaleLowerCase().includes(q),
+    (p) =>
+      !q ||
+      [p.message.content, p.chat_title ?? "", p.message.pin_note ?? ""].some((text) => text.toLocaleLowerCase().includes(q)),
   );
   const page = usePage(shown, q);
   // a pinned message may be on a branch the chat does not show: show that branch, then go to it
@@ -60,10 +81,15 @@ export function PinnedPage() {
                 <Button size="sm" onClick={() => void open(p)}>
                   {t("pinned.open")}
                 </Button>
-                <Button size="sm" disabled={unpin.isPending} onClick={() => unpin.mutate({ id: p.message.id, pinned: false })}>
+                <Button size="sm" disabled={pin.isPending} onClick={() => pin.mutate({ id: p.message.id, pinned: false })}>
                   {t("pin.unpin")}
                 </Button>
               </div>
+              <PinNote
+                key={p.message.pin_note ?? ""}
+                note={p.message.pin_note ?? ""}
+                onSave={(note) => pin.mutate({ id: p.message.id, pinned: true, note })}
+              />
               <div className="max-h-64 overflow-auto">
                 <Markdown text={p.message.content} />
               </div>

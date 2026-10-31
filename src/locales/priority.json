@@ -1787,6 +1787,8 @@
   "pinned.empty": "P2",
   "pinned.intro": "P2",
   "pinned.noMatch": "P2",
+  "pinned.note": "P2",
+  "pinned.notePlaceholder": "P2",
   "pinned.open": "P2",
   "pinned.question": "P2",
   "pinned.search": "P2",

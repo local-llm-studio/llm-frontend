@@ -3630,7 +3630,9 @@
     "noMatch": "No pinned message holds these words.",
     "question": "Question",
     "answer": "Answer",
-    "open": "Open in chat"
+    "open": "Open in chat",
+    "note": "Note",
+    "notePlaceholder": "Why it is pinned (optional)"
   },
   "trainLater": {
     "label": "Or start later:",
