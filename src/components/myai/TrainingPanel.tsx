@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
@@ -17,6 +18,7 @@ import {
   useCheckpoints,
   useSamples,
   useExportAgain,
+  useGradeQuickTest,
   useQuickTest,
   useExports,
   useImportReview,
@@ -414,6 +416,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
   const start = useStartTraining(ai.id);
   const exportAgain = useExportAgain(ai.id);
   const quick = useQuickTest(ai.id);
+  const grade = useGradeQuickTest(ai.id);
   const startEval = useStartRun();
   const openEval = useUi((s) => s.openEval);
   const openBoard = useUi((s) => s.openBoard);
@@ -500,6 +503,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                 {r.quick_test && (
                   <Pill tone={r.quick_test.good === r.quick_test.total && r.quick_test.lao * 2 >= r.quick_test.total ? "ok" : "warn"} title={t("quickTest.pillHint", { lao: r.quick_test.lao, repeating: r.quick_test.repeating })}>
                     {t("quickTest.pill", { good: r.quick_test.good, total: r.quick_test.total })}
+                    {r.quick_test.grade != null && ` · ${t("grade.short", { score: r.quick_test.grade })}`}
                   </Pill>
                 )}
                 {r.note && !expanded && <span className="min-w-0 max-w-64 truncate text-mute italic" title={r.note}>{r.note}</span>}
@@ -615,7 +619,15 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                     )}
                     <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
                   </div>
-                  {quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
+                  {r.quick_test && (
+                    <GradeButton
+                      ai={ai}
+                      busy={grade.isPending}
+                      onGrade={(provider, model) => grade.mutate({ run: r.run, provider, model })}
+                    />
+                  )}
+                  {grade.isError && grade.variables?.run === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, grade.error)}</p>}
+                  {grade.data?.run === r.run ? <QuickTestResult result={grade.data} /> : quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
                   {quick.isError && quick.variables === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, quick.error)}</p>}
                   {r.checkpoints > 0 && (
                     <CheckpointList
@@ -738,6 +750,36 @@ function CheckpointList({ aiId, run, busy, onStart }: { aiId: string; run: Train
   );
 }
 
+/** A bigger model (the teacher: the AI's own, or one picked here) scores the quick test answers
+ * against the data's answers: whether the run answers correctly, not only in the right language. */
+function GradeButton({ ai, busy, onGrade }: { ai: MyAI; busy: boolean; onGrade: (provider: string, model: string) => void }) {
+  const { t } = useTranslation();
+  const [provider, setProvider] = useState<"lmstudio" | "ollama">(ai.teacher_provider === "ollama" ? "ollama" : "lmstudio");
+  const [model, setModel] = useState(ai.teacher_provider === "lmstudio" || ai.teacher_provider === "ollama" ? (ai.teacher_model ?? "") : "");
+  const listed = useModels(provider).data;
+  const models = Array.isArray(listed) ? listed : [];
+  return (
+    <div className="flex flex-wrap items-center gap-2" title={t("grade.hint")}>
+      <span>{t("grade.label")}</span>
+      <Select value={provider} aria-label={t("grade.provider")} onChange={(e) => (setProvider(e.target.value as "lmstudio" | "ollama"), setModel(""))}>
+        <option value="lmstudio">LM Studio</option>
+        <option value="ollama">Ollama</option>
+      </Select>
+      <Select className="max-w-56" value={model} aria-label={t("grade.model")} onChange={(e) => setModel(e.target.value)}>
+        <option value="">{t("gen.pickModel")}</option>
+        {models.map((m) => (
+          <option key={m.name} value={m.name}>
+            {m.name}
+          </option>
+        ))}
+      </Select>
+      <Button size="sm" disabled={!model || busy} onClick={() => onGrade(provider, model)}>
+        {busy ? t("grade.running") : t("grade.button")}
+      </Button>
+    </div>
+  );
+}
+
 /** The answers of a quick test, each with what was wrong with it. */
 function QuickTestResult({ result }: { result: QuickTest }) {
   const { t } = useTranslation();
@@ -759,6 +801,11 @@ function QuickTestResult({ result }: { result: QuickTest }) {
                 </Pill>
               ))}
               {a.language && <Pill>{t(`quickTest.lang.${a.language}`)}</Pill>}
+              {a.grade != null && (
+                <Pill tone={a.grade >= 4 ? "ok" : "warn"} title={a.reference ? t("grade.reference", { text: a.reference.slice(0, 300) }) : undefined}>
+                  {t("grade.score", { score: a.grade })}
+                </Pill>
+              )}
             </span>
           </li>
         ))}

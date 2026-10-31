@@ -2307,7 +2307,9 @@
     "UPDATE_TRAINING_RUNNING": "A model is training. Installing the update closes the app and stops the training: install it after the run ends (or stop the run first).",
     "DATASET_ROW_CHANGED": "Line {{line}} changed in the file since it was shown. Search again and try once more.",
     "TRAINING_NO_VALIDATION": "Training needs a validation part: add data until there are at least 3 conversations (there are {{records}}).",
-    "REWORK_NO_ROWS": "Nothing to do in {{file}}: no row needs it (for a translation, every answer is in Lao already)."
+    "REWORK_NO_ROWS": "Nothing to do in {{file}}: no row needs it (for a translation, every answer is in Lao already).",
+    "QUICK_TEST_MISSING": "{{run}} has no quick test yet: run it first.",
+    "QUICK_TEST_NO_REFERENCE": "The quick test of {{run}} has no question from the data (only general ones), so there is nothing to grade against. Run the quick test again after training with a validation part."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3490,5 +3492,16 @@
     "hint": "The first run with this on picks the validation and test questions; later runs keep them and train on everything else. Runs are then measured on the same questions, so they can be compared fairly.",
     "locked": "Locked: {{val}} validation and {{test}} test questions are kept between runs.",
     "unlock": "Unlock"
+  },
+  "grade": {
+    "label": "Grade the answers with a teacher:",
+    "hint": "A bigger chat model scores each quick test answer 1–5 against the data's own answer (held-out questions only): whether it answers correctly, not only in Lao.",
+    "provider": "Teacher's app",
+    "model": "Teacher model",
+    "button": "Grade",
+    "running": "Grading…",
+    "score": "Correct {{score}}/5",
+    "short": "correct {{score}}/5",
+    "reference": "The data's answer: {{text}}"
   }
 }

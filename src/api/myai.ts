@@ -40,7 +40,7 @@ export interface MyAI extends AIDraft {
   /** Why a chat cannot use it now (an error code), or null. */
   unusable_reason: string | null;
   /** the quick test of the version chats use, when it was tested */
-  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
+  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string; grade?: number | null } | null;
   versions?: {
     id: string;
     version: number;
@@ -628,10 +628,11 @@ export interface TrainRun {
   near_duplicates?: { checked: boolean; count: number; examples: { test: string; train: string }[] } | null;
   /** Lao spellings put in one form when the data was prepared, and how many spots */
   lao_normalized?: { on: boolean; changes: number } | null;
-  /** the last quick test: answers without a problem, answers that looped, answers in Lao */
   /** runs started together on several base models share this */
   compare_group?: string | null;
-  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string } | null;
+  /** the last quick test: answers without a problem, answers that looped, answers in Lao, and the
+   * teacher's average score (1–5) when it was graded */
+  quick_test?: { good: number; total: number; repeating: number; lao: number; at: string; grade?: number | null } | null;
 }
 
 /** A quick test that found problems: answers wrong, looping or mostly not in Lao. */
@@ -642,10 +643,33 @@ export const quickTestPoor = (q: { good: number; total: number; lao: number } | 
 export interface QuickTest {
   run: string;
   target: { provider: string; model: string };
-  answers: { question: string; answer: string; seconds: number; language: string | null; problems: ("error" | "empty" | "repeating" | "wrong_language" | "mixed")[]; error: string | null }[];
+  answers: {
+    question: string;
+    answer: string;
+    seconds: number;
+    language: string | null;
+    problems: ("error" | "empty" | "repeating" | "wrong_language" | "mixed")[];
+    error: string | null;
+    /** the data's own answer (held-out questions), and the teacher's score of this answer, 1–5 */
+    reference?: string;
+    grade?: number;
+  }[];
+  /** the teacher's average score (1–5) of the answers that have a reference */
+  grade?: number | null;
+  graded_by?: string;
   good: number;
   repeating: number;
   lao: number;
+}
+
+/** A bigger model (the teacher) scores a run's quick test answers against the data's answers. */
+export function useGradeQuickTest(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ run, provider, model }: { run: string; provider: string; model: string }) =>
+      api<QuickTest>(`/api/myai/${id}/runs/${encodeURIComponent(run)}/grade`, { method: "POST", body: JSON.stringify({ provider, model }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: [...KEY, id, "runs"] }),
+  });
 }
 
 export function useQuickTest(id: string) {

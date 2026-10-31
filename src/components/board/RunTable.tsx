@@ -120,6 +120,7 @@ export function RunTable({ rows }: { rows: RunRow[] }) {
         return r.quick_test ? (
           <span className={quickTestPoor(r.quick_test) ? "text-warn" : "text-ok"}>
             {r.quick_test.good}/{r.quick_test.total}
+            {r.quick_test.grade != null && ` · ${t("grade.short", { score: r.quick_test.grade })}`}
           </span>
         ) : (
           "–"

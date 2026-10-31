@@ -4354,6 +4354,16 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.QUICK_TEST_MISSING": {
+    "where": "Error: grading without a quick test",
+    "element": "error",
+    "maxLength": 240
+  },
+  "errors.QUICK_TEST_NO_REFERENCE": {
+    "where": "Error: nothing to grade against",
+    "element": "error",
+    "maxLength": 285
+  },
   "errors.RAG_EXTRA_MISSING": {
     "where": "Error banners and messages",
     "element": "error",
@@ -5738,6 +5748,51 @@
     "where": "Generate drafts: topic box placeholder",
     "element": "placeholder",
     "maxLength": 124
+  },
+  "grade.button": {
+    "where": "Grade: start",
+    "element": "button",
+    "maxLength": 20
+  },
+  "grade.hint": {
+    "where": "Grade: tooltip",
+    "element": "tooltip",
+    "maxLength": 252
+  },
+  "grade.label": {
+    "where": "Training run details: score the quick test answers with a bigger model",
+    "element": "label",
+    "maxLength": 80
+  },
+  "grade.model": {
+    "where": "Grade: the model that scores",
+    "element": "select",
+    "maxLength": 21
+  },
+  "grade.provider": {
+    "where": "Grade: LM Studio or Ollama",
+    "element": "select",
+    "maxLength": 21
+  },
+  "grade.reference": {
+    "where": "Quick test answer: tooltip with the reference answer",
+    "element": "tooltip",
+    "maxLength": 44
+  },
+  "grade.running": {
+    "where": "Grade: running",
+    "element": "button",
+    "maxLength": 20
+  },
+  "grade.score": {
+    "where": "Quick test answer: the teacher's score",
+    "element": "pill",
+    "maxLength": 31
+  },
+  "grade.short": {
+    "where": "Quick test pill and board: the average teacher score",
+    "element": "label",
+    "maxLength": 31
   },
   "header.agent": {
     "where": "Top bar: mode switcher (Chat / Create & Train), Agent badge, theme, Settings",
