@@ -8814,6 +8814,26 @@
     "element": "button",
     "maxLength": 29
   },
+  "panel.sections.agent": {
+    "where": "Chat settings panel: folding section with Agent mode and Auto mode",
+    "element": "section title",
+    "maxLength": 20
+  },
+  "panel.sections.answers": {
+    "where": "Chat settings panel: folding section with the use of corrected answers",
+    "element": "section title",
+    "maxLength": 28
+  },
+  "panel.sections.language": {
+    "where": "Chat settings panel: folding section with the pivot translation",
+    "element": "section title",
+    "maxLength": 45
+  },
+  "panel.sections.model": {
+    "where": "Chat settings panel: folding section with temperature, max tokens, context",
+    "element": "section title",
+    "maxLength": 23
+  },
   "panel.selectModel": {
     "where": "Chat settings panel (right column)",
     "element": "button",

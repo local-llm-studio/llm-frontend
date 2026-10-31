@@ -230,7 +230,13 @@
     "unsaved": "Not saved yet (Ctrl+Enter or click outside)",
     "systemHint": "Used for new messages in this chat; new chats start with it.",
     "show": "Show chat settings",
-    "hide": "Hide chat settings"
+    "hide": "Hide chat settings",
+    "sections": {
+      "model": "Model settings",
+      "language": "Lao through another language",
+      "agent": "Agent mode",
+      "answers": "Corrected answers"
+    }
   },
   "dialogs": {
     "renameTitle": "Rename chat",

@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MostLiked } from "@/components/chat/MostLiked";
@@ -119,19 +120,29 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
       {/* While an AI is set, its settings come from My AI (edit them there: a new version). */}
       <fieldset disabled={locked} className="contents">
         <SystemPromptField chatId={chat.id} value={chat.system_prompt} />
-        <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
       </fieldset>
 
-      <ContextMeter messages={chat.messages} limit={contextLimit} />
+      {/* the rest folds into sections (redesign A): what is used most stays open */}
+      <PanelSection title={t("panel.sections.model")}>
+        <fieldset disabled={locked} className="contents">
+          <ParamFields chat={chat} contextPerRequest={!!provider?.capabilities.context_per_request} modelContext={modelContext} />
+        </fieldset>
+        <ContextMeter messages={chat.messages} limit={contextLimit} />
+      </PanelSection>
 
       {/* my documents, web search and memory are switched in the message box's + menu */}
-      <fieldset disabled={locked} className="contents">
-      <PivotSetting chat={chat} />
-      </fieldset>
+      <PanelSection title={t("panel.sections.language")} open={!!chat.pivot_lang}>
+        <fieldset disabled={locked} className="contents">
+          <PivotSetting chat={chat} />
+        </fieldset>
+      </PanelSection>
 
-      <AgentSwitch chat={chat} locked={locked} />
-      {chat.agent_mode && <AutoSwitch chat={chat} />}
+      <PanelSection title={t("panel.sections.agent")} open={chat.agent_mode}>
+        <AgentSwitch chat={chat} locked={locked} />
+        {chat.agent_mode && <AutoSwitch chat={chat} />}
+      </PanelSection>
 
+      <PanelSection title={t("panel.sections.answers")} open={chat.use_corrections}>
       <label className="flex items-start gap-2 text-[12.5px]">
         <input
           type="checkbox"
@@ -144,6 +155,7 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
           <span className="block text-mute">{t("review.useInChatHint")}</span>
         </span>
       </label>
+      </PanelSection>
 
       {update.isError && (
         <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
@@ -151,6 +163,19 @@ function PanelFields({ chat }: { chat: ChatDetail }) {
         </p>
       )}
     </>
+  );
+}
+
+/** A folding group of the panel: closed unless `open` (it is in use), a click opens it. */
+function PanelSection({ title, open = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details open={open} className="group grid border-t border-line pt-2.5">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink">
+        {title}
+        <ChevronDown aria-hidden className="size-4 text-mute transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="mt-2.5 grid gap-3">{children}</div>
+    </details>
   );
 }
 
