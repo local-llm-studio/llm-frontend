@@ -8,6 +8,7 @@ import { ChatDialogs } from "@/components/dialogs/ChatDialogs";
 import { SetupWizard } from "@/components/dialogs/SetupWizard";
 import { VoiceBubble } from "@/components/voice/VoiceBubble";
 import { WakeListener } from "@/components/voice/WakeListener";
+import { TrainingNotifier } from "@/components/myai/TrainingNotifier";
 import { ChatList } from "@/components/shell/ChatList";
 import { Header } from "@/components/shell/Header";
 import { useHistoryNav, useModeShortcuts, useRememberMode } from "@/components/shell/modeHooks";
@@ -158,6 +159,7 @@ export function App() {
       <ApprovalDialog />
       <SetupWizard />
       <WakeListener />
+      <TrainingNotifier />
       <VoiceBubble />
     </div>
   );

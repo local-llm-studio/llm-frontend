@@ -12719,6 +12719,31 @@
     "element": "status",
     "maxLength": 103
   },
+  "trainNotify.failed": {
+    "where": "Windows notification: the scheduled run failed (or could not start)",
+    "element": "notification",
+    "maxLength": 240
+  },
+  "trainNotify.finished": {
+    "where": "Windows notification: the scheduled run finished",
+    "element": "notification",
+    "maxLength": 61
+  },
+  "trainNotify.missed": {
+    "where": "Windows notification: the scheduled run was missed",
+    "element": "notification",
+    "maxLength": 240
+  },
+  "trainNotify.stopped": {
+    "where": "Windows notification: the scheduled run stopped",
+    "element": "notification",
+    "maxLength": 82
+  },
+  "trainNotify.title": {
+    "where": "Windows notification: title",
+    "element": "notification",
+    "maxLength": 40
+  },
   "trainSetup.confirmEnv": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",

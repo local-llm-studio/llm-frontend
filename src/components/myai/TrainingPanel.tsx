@@ -46,6 +46,7 @@ import { DatasetViewerButton } from "@/components/myai/DatasetViewer";
 import { LiveCharts } from "@/components/board/LiveCharts";
 import { JobLog } from "@/components/myai/JobLog";
 import { LossChart } from "@/components/myai/LossChart";
+import { askToNotify } from "@/components/myai/TrainingNotifier";
 import { SmallerCopy } from "@/components/myai/SmallerCopy";
 import { formatDuration, overfitting, timeLeft } from "@/lib/trainingLive";
 import { SplitBar } from "@/components/myai/SplitBar";
@@ -859,7 +860,7 @@ function ScheduleTraining({ ai, body, disabled }: { ai: MyAI; body: TrainBody; d
           size="sm"
           disabled={disabled || !at || schedule.isPending}
           // the input is in this PC's local time; the app server keeps UTC
-          onClick={() => schedule.mutate({ train: body, at: new Date(at).toISOString() })}
+          onClick={() => (askToNotify(), schedule.mutate({ train: body, at: new Date(at).toISOString() }))}
         >
           {t("trainLater.button")}
         </Button>
