@@ -2227,6 +2227,8 @@
   "stats.perDay": "P2",
   "stats.perModel": "P2",
   "stats.promptTokens": "P2",
+  "stats.rated": "P2",
+  "stats.ratedHint": "P2",
   "stats.replies": "P2",
   "stats.title": "P2",
   "stats.tokensPerSec": "P2",

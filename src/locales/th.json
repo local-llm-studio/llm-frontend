@@ -867,7 +867,9 @@
     "tokensPerSec": "tok/s เฉลี่ย",
     "duration": "เวลาเฉลี่ย",
     "errors": "ข้อผิดพลาด",
-    "dayLine": "{{replies}} คำตอบ · {{tokens}} token"
+    "dayLine": "{{replies}} คำตอบ · {{tokens}} token",
+    "rated": "การให้คะแนน",
+    "ratedHint": "คำตอบที่ให้ 👍 ดี และ 👎 แย่ ในแชต และสัดส่วนที่ดีจากที่ให้คะแนน ล้างสถิติจะไม่ลบคะแนน"
   },
   "backup": {
     "title": "สำรองข้อมูล",

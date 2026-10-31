@@ -878,7 +878,9 @@
     "tokensPerSec": "Avg tok/s",
     "duration": "Avg time",
     "errors": "Errors",
-    "dayLine": "{{replies}} replies · {{tokens}} tokens"
+    "dayLine": "{{replies}} replies · {{tokens}} tokens",
+    "rated": "Rated",
+    "ratedHint": "Answers rated 👍 good and 👎 bad in chats, and the share rated good of those rated. Clear stats keeps the ratings."
   },
   "backup": {
     "title": "Backup",

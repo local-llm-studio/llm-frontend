@@ -23,6 +23,12 @@ export function StatsPage() {
   const maxDay = Math.max(1, ...(data?.days.map((d) => d.replies) ?? []));
   const page = usePage(data?.days, range);
 
+  // 👍 / 👎 and the share rated good, of the answers that were rated
+  const rated = (r: StatsRow) => {
+    const good = r.good ?? 0;
+    const bad = r.bad ?? 0;
+    return good + bad ? `👍 ${n(good, 0)} · 👎 ${n(bad, 0)} (${Math.round((good / (good + bad)) * 100)}%)` : "—";
+  };
   const cells = (r: StatsRow) => (
     <>
       <td className="px-2 py-1 text-right">{n(r.replies, 0)}</td>
@@ -31,6 +37,9 @@ export function StatsPage() {
       <td className="px-2 py-1 text-right">{n(r.avg_tokens_per_sec)}</td>
       <td className="px-2 py-1 text-right">{seconds(r.avg_duration_ms)}</td>
       <td className="px-2 py-1 text-right">{n(r.errors, 0)}</td>
+      <td className="px-2 py-1 text-right" title={t("stats.ratedHint")}>
+        {rated(r)}
+      </td>
     </>
   );
   const head = (
@@ -41,6 +50,9 @@ export function StatsPage() {
       <th className="px-2 py-1 text-right">{t("stats.tokensPerSec")}</th>
       <th className="px-2 py-1 text-right">{t("stats.duration")}</th>
       <th className="px-2 py-1 text-right">{t("stats.errors")}</th>
+      <th className="px-2 py-1 text-right" title={t("stats.ratedHint")}>
+        {t("stats.rated")}
+      </th>
     </>
   );
 

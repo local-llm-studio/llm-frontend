@@ -867,7 +867,9 @@
     "tokensPerSec": "tok/s ສະເລ່ຍ",
     "duration": "ເວລາສະເລ່ຍ",
     "errors": "ຂໍ້ຜິດພາດ",
-    "dayLine": "{{replies}} ຄຳຕອບ · {{tokens}} token"
+    "dayLine": "{{replies}} ຄຳຕອບ · {{tokens}} token",
+    "rated": "ການໃຫ້ຄະແນນ",
+    "ratedHint": "ຄຳຕອບທີ່ໃຫ້ 👍 ດີ ແລະ 👎 ບໍ່ດີ ໃນແຊັດ, ແລະ ສ່ວນທີ່ດີ ຈາກອັນທີ່ໃຫ້ຄະແນນ. ລ້າງສະຖິຕິ ຈະບໍ່ລຶບຄະແນນ."
   },
   "backup": {
     "title": "ສຳຮອງຂໍ້ມູນ",

@@ -7,7 +7,7 @@ import { StatsPage } from "@/pages/StatsPage";
 
 const row = { prompt_tokens: 40, completion_tokens: 60, avg_tokens_per_sec: 30, avg_duration_ms: 2000, errors: 0 };
 const stats: Stats = {
-  models: [{ provider: "ollama", model: "a:1b", replies: 2, ...row }],
+  models: [{ provider: "ollama", model: "a:1b", replies: 2, ...row, good: 3, bad: 1 }],
   days: [
     { day: "2026-10-01", replies: 2, ...row },
     { day: "2026-10-02", replies: 1, ...row, completion_tokens: 6 },
@@ -44,6 +44,7 @@ describe("Stats page", () => {
     const model = (await screen.findByText("a:1b")).closest("tr")!;
     expect(within(model).getByText("Ollama", { exact: false })).toBeInTheDocument();
     expect(within(model).getByText("2 s")).toBeInTheDocument();
+    expect(within(model).getByText("👍 3 · 👎 1 (75%)")).toBeInTheDocument();
     expect(screen.getByText("1 replies · 6 tokens")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("From"), { target: { value: "2026-10-02" } });
     await waitFor(() => expect(calls.some((c) => c.url === "/api/stats?date_from=2026-10-02")).toBe(true));

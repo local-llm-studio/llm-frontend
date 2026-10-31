@@ -11139,6 +11139,16 @@
     "element": "button",
     "maxLength": 21
   },
+  "stats.rated": {
+    "where": "Stats tables: column of answers rated good / bad",
+    "element": "column header",
+    "maxLength": 20
+  },
+  "stats.ratedHint": {
+    "where": "Stats tables: tooltip of the rated column",
+    "element": "tooltip",
+    "maxLength": 180
+  },
   "stats.replies": {
     "where": "Usage stats page (per model and per day)",
     "element": "button",

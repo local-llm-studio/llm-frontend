@@ -10,6 +10,9 @@ export interface StatsRow {
   avg_tokens_per_sec: number | null;
   avg_duration_ms: number | null;
   errors: number;
+  /** answers rated 👍 / 👎 in chats (an older app server leaves them out) */
+  good?: number;
+  bad?: number;
 }
 
 export interface Stats {
