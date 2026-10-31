@@ -3712,5 +3712,11 @@
       "missed": "did not start",
       "failed": "could not start"
     }
+  },
+  "trainForm": {
+    "model": "Base model and method",
+    "settings": "Settings",
+    "more": "More options",
+    "start": "Check and start"
   }
 }

@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useModels } from "@/api/chats";
@@ -298,7 +299,8 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
       <ScheduledRun />
 
       {!busy && (
-        <div className="grid gap-2">
+        <div className="grid gap-4">
+          <FormGroup n={1} title={t("trainForm.model")}>
           <BaseModelPicker value={form.base_model} onChange={(base_model) => setForm({ ...form, base_model, from_run: null })} />
           <span className="text-mute wrap-anywhere">{t("trainBase.fromAi")}</span>
           <StartFrom
@@ -309,28 +311,38 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             onChange={(from_run) => setForm({ ...form, from_run, from_step: null })}
           />
           <MethodPicker ai={ai} form={form} onChange={setForm} />
-          <div className="flex flex-wrap gap-3">
-            <label className="grid w-28 gap-1">
+          </FormGroup>
+
+          <FormGroup n={2} title={t("trainForm.settings")}>
+          <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
+          <div className="grid grid-cols-2 gap-3 min-[700px]:grid-cols-4">
+            <label className="grid gap-1">
               {t("myai.job.steps")}
               <Input type="number" min={-1} value={form.max_steps} onChange={num("max_steps")} />
             </label>
-            <label className="grid w-28 gap-1">
+            <label className="grid gap-1">
               {t("myai.job.epochs")}
               <Input type="number" min={0.1} step={0.5} value={form.epochs} onChange={num("epochs")} />
             </label>
-            <label className="grid w-32 gap-1">
+            <label className="grid gap-1">
               {t("myai.job.seqLength")}
               <Input type="number" min={128} step={128} value={form.max_seq_length} onChange={num("max_seq_length")} />
             </label>
-            <label className="grid w-24 gap-1">
+            <label className="grid gap-1">
               {t("myai.job.loraR")}
               <Input type="number" min={4} max={128} value={form.lora_r} onChange={num("lora_r")} />
             </label>
           </div>
           <span className="text-mute wrap-anywhere">{t("myai.job.stepsHint")}</span>
           <SettingsHelp />
-          <SuggestedSettings check={plan.data} form={form} onChange={setForm} />
           <QuantPicker form={form} onChange={setForm} />
+          {/* used less often: folded */}
+          <details className="group rounded-lg border border-line px-3 py-2">
+            <summary className="flex cursor-pointer list-none items-center justify-between font-semibold">
+              {t("trainForm.more")}
+              <ChevronDown aria-hidden className="size-4 text-mute transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mt-3 grid gap-3">
           <GeneralMixPicker ai={ai} form={form} onChange={setForm} />
           {(form.method ?? "sft") === "sft" && (
             <label className="flex items-start gap-2">
@@ -365,19 +377,6 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             <input type="checkbox" checked={form.unload_models} onChange={(e) => setForm({ ...form, unload_models: e.target.checked })} />
             {t("myai.job.unload")}
           </label>
-          <p className="text-mute wrap-anywhere">{t("myai.job.licenseReminder")}</p>
-          {plan.data && (
-            <TrainingRisks
-              check={plan.data}
-              onFix={(change) => (change === "addData" ? openData(ai.id) : setForm({ ...form, ...change }))}
-            />
-          )}
-          {risks.length > 0 && (
-            <label className="flex items-start gap-1.5">
-              <input type="checkbox" className="mt-0.5" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
-              <span className="wrap-anywhere">{t("myai.risks.accept")}</span>
-            </label>
-          )}
           <CompareWith base={form.base_model} value={compareWith} onChange={setCompareWith} disabled={!!form.from_run || (form.method ?? "sft") !== "sft"} />
           {!compareWith && !form.from_run && (form.method ?? "sft") === "sft" && (
             <div className="grid gap-1">
@@ -403,6 +402,24 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               </div>
               {sweeping && <span className="text-mute wrap-anywhere">{t("sweep.hint", { count: values.length + 1 })}</span>}
             </div>
+          )}
+            </div>
+          </details>
+          </FormGroup>
+
+          <FormGroup n={3} title={t("trainForm.start")}>
+          <p className="text-mute wrap-anywhere">{t("myai.job.licenseReminder")}</p>
+          {plan.data && (
+            <TrainingRisks
+              check={plan.data}
+              onFix={(change) => (change === "addData" ? openData(ai.id) : setForm({ ...form, ...change }))}
+            />
+          )}
+          {risks.length > 0 && (
+            <label className="flex items-start gap-1.5">
+              <input type="checkbox" className="mt-0.5" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
+              <span className="wrap-anywhere">{t("myai.risks.accept")}</span>
+            </label>
           )}
           <Button
             variant="primary"
@@ -433,6 +450,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               disabled={!status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
             />
           )}
+          </FormGroup>
         </div>
       )}
 
@@ -789,6 +807,21 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
 }
 
 const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
+
+/** One numbered group of the training form, on a raised surface. */
+function FormGroup({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-3 rounded-xl border border-line bg-panel-2 p-4">
+      <h4 className="flex items-center gap-2 text-[13.5px] font-semibold">
+        <span aria-hidden className="grid size-6 place-items-center rounded-full bg-acc text-xs text-acc-ink">
+          {n}
+        </span>
+        {title}
+      </h4>
+      {children}
+    </div>
+  );
+}
 
 /** The AI at a glance, above the tabs: its data, its newest finished run, that run's quick test
  * (against the run before it) and the run scheduled for later. A tile opens its tab. */

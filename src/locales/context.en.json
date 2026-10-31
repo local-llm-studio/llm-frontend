@@ -12459,6 +12459,26 @@
     "element": "label",
     "maxLength": 82
   },
+  "trainForm.model": {
+    "where": "Training form: group 1 title",
+    "element": "heading",
+    "maxLength": 34
+  },
+  "trainForm.more": {
+    "where": "Training form: folded less-used options (stop by itself, lock split, samples, general mix, compare, sweep…)",
+    "element": "summary",
+    "maxLength": 20
+  },
+  "trainForm.settings": {
+    "where": "Training form: group 2 title",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "trainForm.start": {
+    "where": "Training form: group 3 title (risks, start, schedule)",
+    "element": "heading",
+    "maxLength": 24
+  },
   "trainGuide.before.data": {
     "where": "Training checklist item",
     "element": "list item",
