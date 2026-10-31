@@ -33,6 +33,9 @@ import {
   useStartCompare,
   useStartSweep,
   useStartTraining,
+  useScheduleTraining,
+  useTrainSchedule,
+  useCancelSchedule,
   useStopTraining,
   useTraining,
   useTrainCheck,
@@ -51,7 +54,7 @@ import { RestartControl } from "@/components/settings/RestartCard";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
-import { formatGB, formatNumber } from "@/lib/format";
+import { formatDateTime, formatGB, formatNumber } from "@/lib/format";
 import { useUi } from "@/stores/ui";
 import {
   CompareRuns,
@@ -254,6 +257,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
         ))}
         {doctorError && <span className="text-rec wrap-anywhere">{doctorError}</span>}
       </div>
+      <ScheduledRun />
 
       {!busy && (
         <div className="grid gap-2">
@@ -383,6 +387,13 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
           </Button>
           {(start.error ?? compare.error ?? sweep.error) && (
             <p className="text-rec wrap-anywhere">{errorMessage(t, start.error ?? compare.error ?? sweep.error)}</p>
+          )}
+          {!compareWith && !sweeping && (
+            <ScheduleTraining
+              ai={ai}
+              body={{ ...form, confirm_risks: risks.length > 0 && accepted }}
+              disabled={!status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
+            />
           )}
         </div>
       )}
@@ -751,6 +762,51 @@ function RunAdvice({ tips }: { tips?: RunTip[] }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Start this run later, at a chosen time (e.g. at night): only while the app runs. */
+function ScheduleTraining({ ai, body, disabled }: { ai: MyAI; body: TrainBody; disabled: boolean }) {
+  const { t } = useTranslation();
+  const [at, setAt] = useState("");
+  const schedule = useScheduleTraining(ai.id);
+  return (
+    <div className="grid gap-1">
+      <div className="flex flex-wrap items-center gap-2" title={t("trainLater.hint")}>
+        <span>{t("trainLater.label")}</span>
+        <Input type="datetime-local" className="w-56" aria-label={t("trainLater.time")} value={at} onChange={(e) => setAt(e.target.value)} />
+        <Button
+          size="sm"
+          disabled={disabled || !at || schedule.isPending}
+          // the input is in this PC's local time; the app server keeps UTC
+          onClick={() => schedule.mutate({ train: body, at: new Date(at).toISOString() })}
+        >
+          {t("trainLater.button")}
+        </Button>
+      </div>
+      {schedule.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, schedule.error)}</p>}
+    </div>
+  );
+}
+
+/** The run set to start later (any AI), or how it went: cancel it, or dismiss the result. */
+function ScheduledRun() {
+  const { t, i18n } = useTranslation();
+  const s = useTrainSchedule().data?.schedule;
+  const cancel = useCancelSchedule();
+  if (!s) return null;
+  const when = formatDateTime(s.at, i18n.language);
+  return (
+    <div className={s.status === "waiting" || s.status === "started" ? "flex flex-wrap items-center gap-2" : "flex flex-wrap items-center gap-2 text-warn"} role="status">
+      <span className="wrap-anywhere">
+        {s.status === "failed" && s.error
+          ? t("trainLater.failed", { name: s.ai_name, when, error: errorText(t, s.error.code, s.error.params) })
+          : t(`trainLater.${s.status}`, { name: s.ai_name, when, run: s.run ?? "" })}
+      </span>
+      <Button size="sm" disabled={cancel.isPending} onClick={() => cancel.mutate()}>
+        {s.status === "waiting" ? t("trainLater.cancel") : t("trainLater.dismiss")}
+      </Button>
     </div>
   );
 }

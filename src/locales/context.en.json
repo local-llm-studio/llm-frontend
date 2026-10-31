@@ -12589,6 +12589,56 @@
     "element": "summary",
     "maxLength": 40
   },
+  "trainLater.button": {
+    "where": "Training form: schedule the run",
+    "element": "button",
+    "maxLength": 29
+  },
+  "trainLater.cancel": {
+    "where": "Training page: cancel the scheduled run",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainLater.dismiss": {
+    "where": "Training page: dismiss the scheduled run's result",
+    "element": "button",
+    "maxLength": 20
+  },
+  "trainLater.failed": {
+    "where": "Training page: the scheduled run failed to start",
+    "element": "status",
+    "maxLength": 109
+  },
+  "trainLater.hint": {
+    "where": "Training form: tooltip of start later",
+    "element": "tooltip",
+    "maxLength": 383
+  },
+  "trainLater.label": {
+    "where": "Training form: schedule this run for a later time",
+    "element": "label",
+    "maxLength": 80
+  },
+  "trainLater.missed": {
+    "where": "Training page: the scheduled run was missed",
+    "element": "status",
+    "maxLength": 240
+  },
+  "trainLater.started": {
+    "where": "Training page: the scheduled run started",
+    "element": "status",
+    "maxLength": 104
+  },
+  "trainLater.time": {
+    "where": "Training form: date and time the scheduled run starts",
+    "element": "input label",
+    "maxLength": 20
+  },
+  "trainLater.waiting": {
+    "where": "Training page: a run is scheduled",
+    "element": "status",
+    "maxLength": 103
+  },
   "trainSetup.confirmEnv": {
     "where": "Create & Train > Overview: Get ready to train (first-time setup checklist)",
     "element": "message",

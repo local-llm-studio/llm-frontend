@@ -3627,5 +3627,17 @@
     "question": "Question",
     "answer": "Answer",
     "open": "Open in chat"
+  },
+  "trainLater": {
+    "label": "Or start later:",
+    "time": "Start time",
+    "button": "Start at this time",
+    "hint": "The run starts at this time (e.g. at night) with these settings, only while the app is open. If the app was closed then, or another run is still training an hour later, it does not start. One scheduled run at a time; a new one replaces it.",
+    "waiting": "Training of {{name}} will start at {{when}} (keep the app open).",
+    "started": "The scheduled training of {{name}} started at {{when}} ({{run}}).",
+    "missed": "The training of {{name}} set for {{when}} did not start: the app was closed then, or another run was still training.",
+    "failed": "The training of {{name}} set for {{when}} could not start: {{error}}",
+    "cancel": "Cancel",
+    "dismiss": "OK"
   }
 }

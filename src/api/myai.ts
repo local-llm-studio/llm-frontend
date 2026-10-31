@@ -593,6 +593,41 @@ export function useStartSweep(id: string) {
   });
 }
 
+/** A run set to start later (one at a time); after its time: started, missed or failed. */
+export interface TrainSchedule {
+  ai_id: string;
+  ai_name: string;
+  at: string;
+  status: "waiting" | "started" | "missed" | "failed";
+  run?: string;
+  error?: { code: string; params: Record<string, unknown> };
+}
+
+export function useTrainSchedule() {
+  return useQuery({
+    queryKey: ["training", "schedule"],
+    queryFn: () => api<{ schedule: TrainSchedule | null }>("/api/training/schedule"),
+    refetchInterval: 30_000,
+  });
+}
+
+export function useScheduleTraining(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { train: TrainBody; at: string }) =>
+      api<{ schedule: TrainSchedule }>(`/api/myai/${id}/train/schedule`, { method: "PUT", body: JSON.stringify(body) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training", "schedule"] }),
+  });
+}
+
+export function useCancelSchedule() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<{ schedule: null }>("/api/training/schedule", { method: "DELETE" }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training", "schedule"] }),
+  });
+}
+
 export function useStopTraining() {
   const qc = useQueryClient();
   return useMutation({

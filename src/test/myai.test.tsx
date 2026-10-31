@@ -172,6 +172,9 @@ describe("Train panel", () => {
         if (url.endsWith("/run-001/checkpoints")) return json([{ step: 25, bytes: 2 ** 27, eval_loss: 1.25, best: true, adapter: true }]);
         if (url.endsWith("/run-001/new-data")) return json({ known: true, total: 12, new: 0, seen: 12 });
         if (url.endsWith("/new-data")) return json({ known: false, total: 12 });
+        if (url === "/api/training/schedule")
+          return json({ schedule: init?.method === "DELETE" ? null : { ai_id: "a1", ai_name: "Eco", at: "2026-11-01T15:00:00Z", status: "waiting" } });
+        if (url.endsWith("/train/schedule")) return json({ schedule: { status: "waiting" } });
         if (url.endsWith("/train/sweep")) return json({ status: "running", queued: ["epochs=2"] });
         if (url.endsWith("/train/compare")) return json({ status: "running", queued: ["unsloth/Qwen3-4B"] });
         if (url.endsWith("/train")) return json({ status: "running" });
@@ -301,6 +304,20 @@ describe("Train panel", () => {
     expect(await screen.findByText(/From the checkpoint at step 25 of run-001/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ from_run: "run-001", from_step: 25 }));
+  });
+
+  it("schedules a run for later and shows it, with Cancel", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    expect(await screen.findByText(/Training of Eco will start at/)).toBeInTheDocument();
+    fireEvent.change(await screen.findByLabelText("Start time"), { target: { value: "2026-11-01T22:00" } });
+    fireEvent.click(screen.getByRole("button", { name: "Start at this time" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train/schedule")?.method).toBe("PUT"));
+    const sent = calls.find((c) => c.url === "/api/myai/a1/train/schedule")?.body as { at: string; train: { base_model: string } };
+    expect(sent.at).toBe(new Date("2026-11-01T22:00").toISOString()); // local time, sent as UTC
+    expect(sent.train.base_model).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/training/schedule" && c.method === "DELETE")).toBe(true));
   });
 
   it("tries one setting at other values, one run after another", async () => {
