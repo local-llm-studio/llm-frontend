@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { api, errorMessage } from "@/api/client";
 import type { Message } from "@/api/types";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { formatNumber } from "@/lib/format";
 import { IconButton } from "./IconButton";
 import { Markdown } from "./Markdown";
@@ -30,7 +30,15 @@ export function CompareVersions({ m, busy, onSwitch }: { m: Message; busy: boole
       </IconButton>
       {open && (
         <Dialog open onOpenChange={setOpen}>
-          <DialogContent title={t("compareVersions.title", { count: m.version.count })} className="w-[min(1200px,96vw)]">
+          <DialogContent
+            title={t("compareVersions.title", { count: m.version.count })}
+            className="w-[min(1200px,96vw)]"
+            footer={
+              <DialogClose asChild>
+                <Button>{t("common.close")}</Button>
+              </DialogClose>
+            }
+          >
             {!!error && <p className="px-[18px] py-3 text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
             <div className="flex gap-3 overflow-x-auto px-[18px] py-3">
               {list.map((v, i) => (

@@ -332,6 +332,7 @@ describe("assistant message", () => {
     expect(await within(dialog).findByText("first answer")).toBeInTheDocument();
     expect(within(dialog).getByText("qwen3-4b")).toBeInTheDocument();
     expect(within(dialog).getByText("Shown in the chat")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Close" })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Show this one" }));
     expect(p.onSwitchVersion).toHaveBeenCalledWith("x");
     vi.unstubAllGlobals();
