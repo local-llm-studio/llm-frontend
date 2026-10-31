@@ -7,3 +7,6 @@ coverage/
 # Local env files
 .env
 .env.*
+# notes for the coding assistant and plan files stay on this PC
+CLAUDE.md
+PHASE*.md
