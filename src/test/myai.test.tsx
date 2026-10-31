@@ -590,7 +590,9 @@ describe("moving an AI to another PC", () => {
     stub(CHAT, [AI({ trained: true, status: "ready" })]);
     const { MyAIPage } = await import("@/pages/MyAIPage");
     renderWith(<MyAIPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "Download as .zip" }));
+    // less used actions are in the card's menu
+    fireEvent.pointerDown(await screen.findByRole("button", { name: /^More for / }), { button: 0, ctrlKey: false });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Download as .zip" }));
     const save = screen.getByRole("link", { name: "Save .zip" });
     expect(save).toHaveAttribute("href", "/api/myai/a1/package?training=false");
     fireEvent.click(screen.getByRole("checkbox", { name: /Include the training runs/ }));

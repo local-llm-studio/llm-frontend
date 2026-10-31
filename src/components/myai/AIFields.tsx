@@ -38,8 +38,8 @@ function ModelPicker({
   const options = model && !names.some((n) => n.value === model) ? [{ value: model, text: model }, ...names] : names;
 
   return (
-    <fieldset className="grid gap-1.5 rounded-md border border-line p-2.5">
-      <legend className="px-1 font-semibold">{title}</legend>
+    <fieldset className="grid gap-2 rounded-xl border border-line bg-panel-2 p-3.5">
+      <legend className="rounded-md bg-panel px-2 font-semibold">{title}</legend>
       <div className="flex flex-wrap gap-3">
         <label className={label}>
           {t("panel.provider")}
@@ -77,8 +77,8 @@ export function ModelFields({ draft, setDraft, selfId }: Props) {
       {draft.method === "scratch" ? (
         <p className="rounded-md border border-warn p-2.5 wrap-anywhere">{t("myai.scratchWarning")}</p>
       ) : (
-        <fieldset className="grid gap-1.5 rounded-md border border-line p-2.5">
-          <legend className="px-1 font-semibold">{t(draft.method === "distill" ? "myai.student" : "myai.base")}</legend>
+        <fieldset className="grid gap-2 rounded-xl border border-line bg-panel-2 p-3.5">
+          <legend className="rounded-md bg-panel px-2 font-semibold">{t(draft.method === "distill" ? "myai.student" : "myai.base")}</legend>
           {draft.base_provider !== "huggingface" && draft.base_model && (
             <span className="text-warn wrap-anywhere">{t("trainBase.oldBase", { model: draft.base_model })}</span>
           )}

@@ -1554,7 +1554,8 @@
     "trainingOf": "Training: {{name}}",
     "backToList": "All AIs",
     "exportAll": "Export settings",
-    "exportAllHint": "The settings of every AI (base model, teacher, system prompt…) as one JSON file, without data, model files or folder paths. Import reads it back, here or on another PC."
+    "exportAllHint": "The settings of every AI (base model, teacher, system prompt…) as one JSON file, without data, model files or folder paths. Import reads it back, here or on another PC.",
+    "moreActions": "More for {{name}}"
   },
   "trainSetup": {
     "title": "Get ready to train",

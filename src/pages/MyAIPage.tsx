@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Ellipsis } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage } from "@/api/client";
@@ -25,6 +25,7 @@ import { CreateAIWizard } from "@/components/myai/CreateAIWizard";
 import { TrainingPanel } from "@/components/myai/TrainingPanel";
 import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
 import { useUi } from "@/stores/ui";
@@ -215,48 +216,61 @@ function AIRow({ ai, training = false, onTrain }: { ai: MyAI; training?: boolean
 
   return (
     <li className="grid gap-6">
-      <Card className="grid gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[13px] font-semibold wrap-anywhere">{ai.name}</span>
-          <Pill>{t(`myai.methods.${ai.method}.title`)}</Pill>
-          <Pill tone={ai.status === "ready" ? "ok" : "default"}>{t(`myai.status.${ai.status}`)}</Pill>
-          <Pill>{t("myai.versionN", { n: ai.version })}</Pill>
-          {ai.trained ? <Pill tone="ok">{t("myai.trained")}</Pill> : <Pill>{t("myai.notTrained")}</Pill>}
-          {ai.agent_mode && <Pill tone="warn">{t("agent.useInChat")}</Pill>}
-          <span className="flex-1" />
-          <Button
-            size="sm"
-            variant="primary"
-            disabled={!!ai.unusable_reason || chat.isPending}
-            onClick={() => chat.mutate(ai.id, { onSuccess: (c) => selectChat(c.id) })}
-          >
-            {t("myai.openInChat")}
-          </Button>
-          {onTrain && (
-            <Button size="sm" onClick={onTrain}>
-              {t("myai.train")}
+      <Card className="grid gap-4">
+        <div className="flex flex-wrap items-start gap-3">
+          {/* the AI's initial, its name, and what it is in pills under it */}
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-acc-soft text-lg font-semibold text-acc">
+            {ai.name.trim().charAt(0).toUpperCase() || "?"}
+          </span>
+          <div className="grid min-w-0 flex-1 gap-1.5">
+            <span className="text-base font-semibold wrap-anywhere">{ai.name}</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Pill>{t(`myai.methods.${ai.method}.title`)}</Pill>
+              <Pill tone={ai.status === "ready" ? "ok" : "default"}>{t(`myai.status.${ai.status}`)}</Pill>
+              <Pill>{t("myai.versionN", { n: ai.version })}</Pill>
+              {ai.trained ? <Pill tone="ok">{t("myai.trained")}</Pill> : <Pill>{t("myai.notTrained")}</Pill>}
+              {ai.agent_mode && <Pill tone="warn">{t("agent.useInChat")}</Pill>}
+            </div>
+          </div>
+          {/* the three used most; the rest in the menu */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              disabled={!!ai.unusable_reason || chat.isPending}
+              onClick={() => chat.mutate(ai.id, { onSuccess: (c) => selectChat(c.id) })}
+            >
+              {t("myai.openInChat")}
             </Button>
-          )}
-          <Button size="sm" aria-expanded={editing} className={editing ? OPEN : undefined} onClick={() => setEditing(!editing)}>
-            {t("myai.edit")}
-          </Button>
-          <Button size="sm" aria-expanded={packing} className={packing ? OPEN : undefined} onClick={() => setPacking(!packing)}>
-            {t("myai.packageDownload")}
-          </Button>
-          <Button size="sm" disabled={duplicate.isPending} onClick={() => duplicate.mutate(ai.id)}>
-            {t("myai.duplicate")}
-          </Button>
-          {!archived && (
-            <Button size="sm" onClick={() => status.mutate({ id: ai.id, status: ai.status === "ready" ? "draft" : "ready" })}>
-              {t(ai.status === "ready" ? "myai.markDraft" : "myai.markReady")}
+            {onTrain && <Button onClick={onTrain}>{t("myai.train")}</Button>}
+            <Button aria-expanded={editing} className={editing ? OPEN : undefined} onClick={() => setEditing(!editing)}>
+              {t("myai.edit")}
             </Button>
-          )}
-          <Button size="sm" onClick={() => status.mutate({ id: ai.id, status: archived ? "draft" : "archived" })}>
-            {t(archived ? "myai.unarchive" : "myai.archive")}
-          </Button>
-          <Button size="sm" variant="danger" onClick={() => setDeleting(true)}>
-            {t("myai.delete")}
-          </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="px-2" aria-label={t("myai.moreActions", { name: ai.name })} title={t("myai.moreActions", { name: ai.name })}>
+                  <Ellipsis aria-hidden className="size-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-52">
+                <DropdownMenuItem onSelect={() => setPacking(true)}>{t("myai.packageDownload")}</DropdownMenuItem>
+                <DropdownMenuItem disabled={duplicate.isPending} onSelect={() => duplicate.mutate(ai.id)}>
+                  {t("myai.duplicate")}
+                </DropdownMenuItem>
+                {!archived && (
+                  <DropdownMenuItem onSelect={() => status.mutate({ id: ai.id, status: ai.status === "ready" ? "draft" : "ready" })}>
+                    {t(ai.status === "ready" ? "myai.markDraft" : "myai.markReady")}
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onSelect={() => status.mutate({ id: ai.id, status: archived ? "draft" : "archived" })}>
+                  {t(archived ? "myai.unarchive" : "myai.archive")}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="text-rec" onSelect={() => setDeleting(true)}>
+                  {t("myai.delete")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
         {packing && (
           <div className="flex flex-wrap items-center gap-3 rounded-md border border-line p-2">
@@ -275,24 +289,29 @@ function AIRow({ ai, training = false, onTrain }: { ai: MyAI; training?: boolean
             <span className="basis-full text-mute wrap-anywhere">{t("myai.packageSaveHint")}</span>
           </div>
         )}
-        <dl className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[160px_1fr]">
+        {/* what it is built from, as small boxes side by side */}
+        <dl className="grid gap-2 min-[900px]:grid-cols-3">
           {base && (
-            <>
-              <dt className="text-mute">{t(ai.method === "distill" ? "myai.student" : "myai.base")}</dt>
+            <div className="grid min-w-0 content-start gap-0.5 rounded-lg bg-panel-2 px-3 py-2">
+              <dt className="text-xs text-mute">{t(ai.method === "distill" ? "myai.student" : "myai.base")}</dt>
               <dd className="wrap-anywhere">{base}</dd>
-            </>
+            </div>
           )}
           {ai.method === "distill" && (
-            <>
-              <dt className="text-mute">{t("myai.teacher")}</dt>
+            <div className="grid min-w-0 content-start gap-0.5 rounded-lg bg-panel-2 px-3 py-2">
+              <dt className="text-xs text-mute">{t("myai.teacher")}</dt>
               <dd className="wrap-anywhere">{ai.teacher_model ? `${t(`providers.${ai.teacher_provider}`)} · ${ai.teacher_model}` : t("myai.teacherMissing")}</dd>
-            </>
+            </div>
           )}
-          <dt className="text-mute">{t("myai.folder")}</dt>
-          <dd className="flex flex-wrap items-center gap-1.5">
-            <code className="rounded bg-code px-1.5 text-code-ink wrap-anywhere">{ai.folder}</code>
-            <CopyButton text={ai.folder} label={t("myai.copyPath")} className="px-2 py-0.5 text-xs" />
-          </dd>
+          <div className="grid min-w-0 content-start gap-0.5 rounded-lg bg-panel-2 px-3 py-2">
+            <dt className="text-xs text-mute">{t("myai.folder")}</dt>
+            <dd className="flex min-w-0 items-center gap-1.5">
+              <code className="min-w-0 truncate font-mono text-[12px]" title={ai.folder}>
+                {ai.folder}
+              </code>
+              <CopyButton text={ai.folder} label={t("myai.copyPath")} className="shrink-0 px-2 py-0.5 text-xs" />
+            </dd>
+          </div>
         </dl>
         {ai.unusable_reason && <p className="text-mute wrap-anywhere">{t(`myai.unusable.${ai.unusable_reason}`)}</p>}
         {error && <p className="text-rec wrap-anywhere">{errorMessage(t, error)}</p>}
@@ -311,7 +330,8 @@ function AIEditor({ ai, onDone }: { ai: MyAI; onDone: () => void }) {
   const save = useSaveAI();
   const [draft, setDraft] = useState<AIDraft>(ai);
   return (
-    <div className="grid gap-3 border-t border-line pt-3" role="region" aria-label={t("myai.editTitle")}>
+    <div className="grid gap-4 border-t border-line pt-4" role="region" aria-label={t("myai.editTitle")}>
+      <h4 className="text-[14px] font-semibold">{t("myai.editTitle")}</h4>
       <label className="grid gap-1">
         {t("myai.name")}
         <Input value={draft.name} maxLength={80} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
@@ -324,11 +344,12 @@ function AIEditor({ ai, onDone }: { ai: MyAI; onDone: () => void }) {
           {errorMessage(t, save.error)}
         </p>
       )}
-      <div className="flex gap-2">
+      {/* the actions in a bar at the foot of the form */}
+      <div className="flex justify-end gap-2 rounded-lg bg-panel-2 px-3 py-2">
+        <Button onClick={onDone}>{t("common.cancel")}</Button>
         <Button variant="primary" disabled={!draft.name.trim() || save.isPending} onClick={() => save.mutate({ id: ai.id, draft }, { onSuccess: onDone })}>
           {t("common.save")}
         </Button>
-        <Button onClick={onDone}>{t("common.cancel")}</Button>
       </div>
     </div>
   );
