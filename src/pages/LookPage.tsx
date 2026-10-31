@@ -179,53 +179,69 @@ export function LookPage() {
     ? visibleMessages(chat.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
 
+  // the two ways to start: big in the empty frame, small in the bar under a running picture
+  const sources = (big: boolean) => (
+    <>
+      <Button size={big ? undefined : "sm"} variant={source === "camera" || big ? "primary" : "default"} className={big ? "px-4 py-2" : undefined} onClick={() => void start("camera")}>
+        <Camera aria-hidden className="size-4" />
+        {t("look.camera")}
+      </Button>
+      <Button size={big ? undefined : "sm"} variant={source === "screen" ? "primary" : "default"} className={big ? "px-4 py-2" : undefined} onClick={() => void start("screen")}>
+        <Monitor aria-hidden className="size-4" />
+        {t("look.screen")}
+      </Button>
+    </>
+  );
   return (
-    <div className="grid min-h-0 w-full gap-3 overflow-y-auto p-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(320px,1fr)]">
-      <section className="grid content-start gap-2">
-        <h1 className="flex items-center gap-2 text-lg font-semibold">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
+        <h1 className="flex items-center gap-2 text-base font-semibold">
           <Eye aria-hidden className="size-5" />
           {t("look.title")}
         </h1>
-        <p className="text-[12.5px] text-mute wrap-anywhere">{t("look.intro")}</p>
-        <div className="flex flex-wrap gap-2">
-          <Button variant={source === "camera" ? "primary" : "default"} onClick={() => void start("camera")}>
-            <Camera aria-hidden className="size-4" />
-            {t("look.camera")}
-          </Button>
-          <Button variant={source === "screen" ? "primary" : "default"} onClick={() => void start("screen")}>
-            <Monitor aria-hidden className="size-4" />
-            {t("look.screen")}
-          </Button>
-          {source && (
-            <Button variant={talking ? "primary" : "default"} aria-pressed={talking} title={t("look.talkHint")} onClick={toggleTalk}>
-              <AudioLines aria-hidden className="size-4" />
-              {talking ? t("look.talkStop") : t("look.talk")}
-            </Button>
-          )}
-          {source && (
-            <Button variant="danger" onClick={stop}>
-              <Square aria-hidden className="size-4" />
-              {t("look.stop")}
-            </Button>
-          )}
-        </div>
-        <div className="relative overflow-hidden rounded-xl border border-line bg-black/80">
+        <p className="min-w-0 flex-1 text-[12.5px] text-mute wrap-anywhere">{t("look.intro")}</p>
+      </header>
+      <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(340px,1fr)] lg:overflow-hidden">
+      {/* what the model sees */}
+      <section className="grid min-h-0 content-start gap-3">
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-black shadow-card">
           <video ref={video} muted playsInline className={cn("aspect-video w-full object-contain", !source && "invisible")} />
           {source ? (
-            <span role="status" className="absolute top-2 left-2 flex items-center gap-1.5 rounded-full bg-rec px-2 py-0.5 text-xs font-semibold text-white">
+            <span role="status" className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-rec px-2.5 py-0.5 text-xs font-semibold text-white">
               <span aria-hidden className="size-2 rounded-full bg-white motion-safe:animate-pulse" />
               {t(source === "camera" ? "look.cameraOn" : "look.screenOn")}
             </span>
           ) : (
-            <p className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-white/70">{t("look.off")}</p>
+            <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
+              <span aria-hidden className="grid size-16 place-items-center rounded-full bg-white/10 text-white/80">
+                <Eye className="size-8" />
+              </span>
+              <p className="max-w-md text-sm text-white/75 wrap-anywhere">{t("look.off")}</p>
+              <div className="flex flex-wrap justify-center gap-2">{sources(true)}</div>
+            </div>
           )}
         </div>
+        {source && (
+          <div className="flex flex-wrap items-center gap-2">
+            {sources(false)}
+            <span className="flex-1" />
+            <Button size="sm" variant={talking ? "primary" : "default"} aria-pressed={talking} title={t("look.talkHint")} onClick={toggleTalk}>
+              <AudioLines aria-hidden className="size-4" />
+              {talking ? t("look.talkStop") : t("look.talk")}
+            </Button>
+            <Button size="sm" variant="danger" onClick={stop}>
+              <Square aria-hidden className="size-4" />
+              {t("look.stop")}
+            </Button>
+          </div>
+        )}
       </section>
 
-      <section className="grid min-h-0 content-start gap-2">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
-          <label className="flex items-center gap-1.5">
-            {t("look.model")}
+      {/* the conversation about it */}
+      <section className="flex min-h-[420px] flex-col rounded-2xl border border-line bg-panel shadow-card lg:min-h-0">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5 text-[12.5px]">
+          <label className="flex min-w-0 flex-1 items-center gap-1.5">
+            <span className="text-mute">{t("look.model")}</span>
             <Select
               className="px-1.5 py-0.5"
               value={chat?.provider ?? "lmstudio"}
@@ -234,7 +250,7 @@ export function LookPage() {
               <option value="lmstudio">LM Studio</option>
               <option value="ollama">Ollama</option>
             </Select>
-            <Select className="max-w-56 px-1.5 py-0.5" value={chat?.model ?? ""} onChange={(e) => void setModel({ model: e.target.value })}>
+            <Select className="min-w-0 max-w-56 px-1.5 py-0.5" value={chat?.model ?? ""} onChange={(e) => void setModel({ model: e.target.value })}>
               <option value="">{t("look.pickModel")}</option>
               {(models ?? []).map((m) => (
                 <option key={m.name} value={m.name}>
@@ -249,6 +265,7 @@ export function LookPage() {
             </Button>
           )}
         </div>
+        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-3">
         {talking && (
           <p role="status" className="text-[12.5px] text-acc wrap-anywhere">
             {streamingHere ? t("look.talkAnswering") : voice.speaking ? t("look.talkSpeaking") : voice.mic === "transcribing" ? t("look.talkHearing") : t("look.talkListening")}
@@ -266,6 +283,9 @@ export function LookPage() {
             </li>
           ))}
         </ol>
+        {messages.length === 0 && <p className="m-auto max-w-xs text-center text-[12.5px] text-mute wrap-anywhere">{t(source ? "look.askPlaceholder" : "look.startFirst")}</p>}
+        </div>
+        <div className="grid gap-2 border-t border-line p-3">
         <form
           // one rounded bar like the chat's message box: text, mic and send inside it
           className={cn(
@@ -313,7 +333,9 @@ export function LookPage() {
           <Lock aria-hidden className="mt-0.5 size-3 shrink-0" />
           {t("look.privacy")}
         </p>
+        </div>
       </section>
-    </div>
+      </div>
+    </section>
   );
 }
