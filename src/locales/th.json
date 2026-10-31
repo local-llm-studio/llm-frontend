@@ -767,7 +767,9 @@
       "screenshot": "สิ่งที่เบราว์เซอร์ของ Agent แสดง",
       "item": "รายการ",
       "text": "ข้อความที่จะพิมพ์",
-      "submit": "กด Enter หลังพิมพ์"
+      "submit": "กด Enter หลังพิมพ์",
+      "block": "บล็อก",
+      "kind": "ประเภท"
     },
     "tools": {
       "list_dir": "ดูรายการในโฟลเดอร์",
@@ -796,7 +798,10 @@
       "notion_read_page": "อ่านหน้า Notion",
       "notion_create_page": "สร้างหน้า Notion",
       "notion_append": "เพิ่มลงหน้า Notion",
-      "run_python": "รัน Python"
+      "run_python": "รัน Python",
+      "notion_update_block": "แก้ไขข้อความใน Notion",
+      "notion_rename_page": "เปลี่ยนชื่อหน้า Notion",
+      "notion_update_properties": "แก้ข้อมูลแถวใน Notion database"
     },
     "settingsTitle": "โหมด Agent",
     "settingsIntro": "ให้โมเดลทำงานบนเครื่องนี้ได้ โมเดลทำได้แค่เสนอ แอปจะตรวจทุกการทำงานและถามคุณก่อนทำสิ่งสำคัญ",

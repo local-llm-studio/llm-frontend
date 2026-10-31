@@ -419,6 +419,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "agent.preview.block": {
+    "where": "Approval dialog: the Notion block to edit",
+    "element": "label",
+    "maxLength": 20
+  },
   "agent.preview.code": {
     "where": "Agent approval / tool-call card: row label, the Python code to run",
     "element": "label",
@@ -482,6 +487,11 @@
   "agent.preview.items": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",
     "element": "button",
+    "maxLength": 20
+  },
+  "agent.preview.kind": {
+    "where": "Approval dialog: the type of the Notion block (paragraph, heading…)",
+    "element": "label",
     "maxLength": 20
   },
   "agent.preview.names": {
@@ -874,10 +884,25 @@
     "element": "button",
     "maxLength": 29
   },
+  "agent.tools.notion_rename_page": {
+    "where": "Agent tool name: change a Notion page's title",
+    "element": "label",
+    "maxLength": 32
+  },
   "agent.tools.notion_search": {
     "where": "Agent mode: tool name on cards, the approval dialog and Settings",
     "element": "button",
     "maxLength": 21
+  },
+  "agent.tools.notion_update_block": {
+    "where": "Agent tool name: change the text of one block of a Notion page",
+    "element": "label",
+    "maxLength": 31
+  },
+  "agent.tools.notion_update_properties": {
+    "where": "Agent tool name: set properties of a Notion database row",
+    "element": "label",
+    "maxLength": 45
   },
   "agent.tools.open_app": {
     "where": "Agent mode: chat panel switch, confirmation dialog, tool cards under answers, Settings > Agent mode",

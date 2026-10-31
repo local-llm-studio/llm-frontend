@@ -776,7 +776,9 @@
       "screenshot": "What the agent's browser shows",
       "item": "Item",
       "text": "Text to type",
-      "submit": "Press Enter after typing"
+      "submit": "Press Enter after typing",
+      "block": "Block",
+      "kind": "Kind"
     },
     "tools": {
       "list_dir": "List a folder",
@@ -805,7 +807,10 @@
       "notion_read_page": "Read a Notion page",
       "notion_create_page": "Create a Notion page",
       "notion_append": "Add to a Notion page",
-      "run_python": "Run Python"
+      "run_python": "Run Python",
+      "notion_update_block": "Edit a Notion block",
+      "notion_rename_page": "Rename a Notion page",
+      "notion_update_properties": "Update a Notion database row"
     },
     "settingsTitle": "Agent mode",
     "settingsIntro": "Lets the model act on this PC. The model only proposes; the app checks every action and asks you before anything important.",

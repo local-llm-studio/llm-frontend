@@ -767,7 +767,9 @@
       "screenshot": "ສິ່ງທີ່ບຣາວເຊີຂອງ Agent ສະແດງ",
       "item": "ລາຍການ",
       "text": "ຂໍ້ຄວາມທີ່ຈະພິມ",
-      "submit": "ກົດ Enter ຫຼັງພິມ"
+      "submit": "ກົດ Enter ຫຼັງພິມ",
+      "block": "ບລັອກ",
+      "kind": "ປະເພດ"
     },
     "tools": {
       "list_dir": "ເບິ່ງລາຍການໃນໂຟນເດີ",
@@ -796,7 +798,10 @@
       "notion_read_page": "ອ່ານໜ້າ Notion",
       "notion_create_page": "ສ້າງໜ້າ Notion",
       "notion_append": "ເພີ່ມໃສ່ໜ້າ Notion",
-      "run_python": "ແລ່ນ Python"
+      "run_python": "ແລ່ນ Python",
+      "notion_update_block": "ແກ້ໄຂຂໍ້ຄວາມໃນ Notion",
+      "notion_rename_page": "ປ່ຽນຊື່ໜ້າ Notion",
+      "notion_update_properties": "ແກ້ຂໍ້ມູນແຖວໃນ Notion database"
     },
     "settingsTitle": "ໂໝດ Agent",
     "settingsIntro": "ໃຫ້ໂມເດວເຮັດວຽກໃນເຄື່ອງນີ້ໄດ້ ໂມເດວເຮັດໄດ້ພຽງສະເໜີ ແອັບຈະກວດທຸກການເຮັດວຽກ ແລະ ຖາມທ່ານກ່ອນເຮັດສິ່ງສຳຄັນ",
