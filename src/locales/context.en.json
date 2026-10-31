@@ -10314,6 +10314,11 @@
     "element": "text",
     "maxLength": 240
   },
+  "runBlocks.quick": {
+    "where": "Opened run: card with the quick test and the teacher's grade",
+    "element": "heading",
+    "maxLength": 32
+  },
   "runsList.again": {
     "where": "Training runs list: fill the training form with a cut-off run's settings",
     "element": "button",

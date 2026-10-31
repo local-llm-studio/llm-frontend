@@ -593,7 +593,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
           // no step trained and no job on it: the app closed (or the job ended) before training began
           const cutOff = r.status === "empty" && !training;
           return (
-            <li key={r.run} className="grid gap-1.5 rounded-md border border-line px-2 py-1.5">
+            <li key={r.run} className={cn("grid gap-2 rounded-xl border border-line px-3 py-2", expanded && "shadow-card")}>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -692,8 +692,9 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
               </div>
               {(expanded || newestFinished) && <RunAdvice run={r} onPreset={onPreset} onData={() => openData(ai.id)} />}
               {expanded && (
-                <div className="grid gap-1.5 border-t border-line pt-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="grid gap-3 border-t border-line pt-3">
+                  {/* what the run measured, and what can be done with it */}
+                  <div className="flex flex-wrap items-center gap-2 rounded-lg bg-panel-2 px-3 py-2">
                     {r.measured?.seconds != null && (
                       <span className="text-mute">
                         {t("myai.measured", {
@@ -758,28 +759,39 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                     )}
                     <DeleteRun aiId={ai.id} run={r.run} disabled={busy && job?.ai_id === ai.id && job?.run === r.run} />
                   </div>
-                  {r.quick_test && (
-                    <GradeButton
-                      ai={ai}
-                      busy={grade.isPending}
-                      onGrade={(provider, model) => grade.mutate({ run: r.run, provider, model })}
-                    />
-                  )}
-                  {grade.isError && grade.variables?.run === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, grade.error)}</p>}
-                  {grade.data?.run === r.run ? <QuickTestResult result={grade.data} /> : quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
-                  {quick.isError && quick.variables === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, quick.error)}</p>}
-                  {r.checkpoints > 0 && (
-                    <CheckpointList
-                      aiId={ai.id}
-                      run={r}
-                      busy={busy}
-                      onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
-                    />
-                  )}
-                  <SampleAnswers aiId={ai.id} run={r.run} />
-                  <RunDetails aiId={ai.id} run={r} />
-                  <ForgettingCheck ai={ai} run={r} />
-                  <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
+                  {/* each part in a card of its own; a part with nothing to show leaves no empty card */}
+                  <RunBlock title={r.quick_test || quick.data?.run === r.run || grade.data?.run === r.run ? t("runBlocks.quick") : undefined}>
+                    {r.quick_test && (
+                      <GradeButton
+                        ai={ai}
+                        busy={grade.isPending}
+                        onGrade={(provider, model) => grade.mutate({ run: r.run, provider, model })}
+                      />
+                    )}
+                    {grade.isError && grade.variables?.run === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, grade.error)}</p>}
+                    {grade.data?.run === r.run ? <QuickTestResult result={grade.data} /> : quick.data?.run === r.run && <QuickTestResult result={quick.data} />}
+                    {quick.isError && quick.variables === r.run && <p className="text-rec wrap-anywhere">{errorMessage(t, quick.error)}</p>}
+                  </RunBlock>
+                  <RunBlock>
+                    {r.checkpoints > 0 && (
+                      <CheckpointList
+                        aiId={ai.id}
+                        run={r}
+                        busy={busy}
+                        onStart={(step) => onPreset({ ...sameSettings(r), method: "sft", from_run: r.run, from_step: step, max_steps: -1, epochs: 1 })}
+                      />
+                    )}
+                    <SampleAnswers aiId={ai.id} run={r.run} />
+                  </RunBlock>
+                  <RunBlock>
+                    <RunDetails aiId={ai.id} run={r} />
+                  </RunBlock>
+                  <RunBlock>
+                    <ForgettingCheck ai={ai} run={r} />
+                  </RunBlock>
+                  <RunBlock>
+                    <SmallerCopy aiId={ai.id} run={r.run} exports={exports.data ?? []} disabled={busy} />
+                  </RunBlock>
                 </div>
               )}
             </li>
@@ -807,6 +819,17 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
 }
 
 const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
+
+/** One part of an opened run (tests, checkpoints, notes, forgetting, smaller copy) in a card;
+ * hidden when what it holds draws nothing. */
+function RunBlock({ title, children }: { title?: string; children: React.ReactNode }) {
+  return (
+    <div className="grid gap-2 rounded-lg border border-line p-3 empty:hidden">
+      {title && <h5 className="text-[13px] font-semibold">{title}</h5>}
+      {children}
+    </div>
+  );
+}
 
 /** One numbered group of the training form, on a raised surface. */
 function FormGroup({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
