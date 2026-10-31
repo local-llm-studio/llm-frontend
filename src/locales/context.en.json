@@ -1139,6 +1139,16 @@
     "element": "warning",
     "maxLength": 279
   },
+  "avatar.change": {
+    "where": "Button on the square picture of an AI or a voice (My AI, Voices); opens a list of emojis",
+    "element": "button label",
+    "maxLength": 48
+  },
+  "avatar.letter": {
+    "where": "Last item of the emoji list for an AI's or a voice's picture: shows the name's first letter again",
+    "element": "menu item",
+    "maxLength": 32
+  },
   "backup.aiAside": {
     "where": "After a restore: an existing folder was moved aside, not overwritten",
     "element": "label",

@@ -15,6 +15,7 @@ import { CopyButton } from "@/components/chat/CopyButton";
 import { FileButton } from "@/components/ui/FileButton";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
+import { AvatarPicker } from "@/components/ui/Avatar";
 import { CreateVoiceForm } from "@/components/voicestudio/CreateVoiceForm";
 import { VoiceRecorder } from "@/components/voicestudio/VoiceRecorder";
 import { formatDateTime, formatGB, formatNumber } from "@/lib/format";
@@ -114,7 +115,7 @@ function VoiceCard({ voice, onOpen }: { voice: Voice; onOpen: () => void }) {
   return (
     <Card className="grid gap-3">
       <div className="flex flex-wrap items-start gap-3">
-        <Initial name={voice.name} />
+        <VoiceAvatar voice={voice} />
         <div className="grid min-w-0 flex-1 gap-0.5">
           <CardTitle className="mb-0 text-base wrap-anywhere">{voice.name}</CardTitle>
           <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
@@ -144,13 +145,10 @@ function VoiceCard({ voice, onOpen }: { voice: Voice; onOpen: () => void }) {
   );
 }
 
-/** A voice's first letter in a soft square, like an AI's card. */
-function Initial({ name }: { name: string }) {
-  return (
-    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-acc-soft text-lg font-semibold text-acc">
-      {name.trim().charAt(0).toUpperCase() || "?"}
-    </span>
-  );
+/** A voice's emoji (or first letter) in a soft square, like an AI's card; a click changes it. */
+function VoiceAvatar({ voice }: { voice: Voice }) {
+  const update = useUpdateVoice();
+  return <AvatarPicker name={voice.name} icon={voice.icon} onPick={(icon) => update.mutate({ id: voice.id, icon })} />;
 }
 
 function DeleteVoice({ voice, onDone }: { voice: Voice; onDone: () => void }) {
@@ -216,7 +214,7 @@ function VoiceDetail({ voice }: { voice: Voice }) {
   return (
     <>
       <Card className="flex flex-wrap items-start gap-3">
-        <Initial name={voice.name} />
+        <VoiceAvatar voice={voice} />
         <div className="grid min-w-0 flex-1 gap-1.5">
           <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
           <Summary voice={voice} />

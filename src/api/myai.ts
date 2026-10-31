@@ -12,6 +12,7 @@ export type TeacherProvider = "ollama" | "lmstudio" | "myai";
 
 export interface AIDraft {
   name: string;
+  icon: string; // an emoji; "" = the name's first letter
   method: AIMethod;
   base_provider: BaseProvider | null;
   base_model: string | null;
@@ -57,6 +58,7 @@ export interface MyAI extends AIDraft {
 
 export const BLANK_AI: AIDraft = {
   name: "",
+  icon: "",
   method: "finetune",
   base_provider: "huggingface",
   base_model: "unsloth/Qwen2.5-0.5B-Instruct", // the measured default (BaseModelPicker.DEFAULT_BASE)

@@ -9,7 +9,7 @@ import i18n from "@/i18n";
 import { useUi } from "@/stores/ui";
 
 const AI = (over: Partial<MyAI>): MyAI => ({
-  id: "a1", slug: "lao-a1", name: "Lao helper", method: "finetune", base_provider: "ollama", base_model: "qwen3:4b",
+  id: "a1", slug: "lao-a1", name: "Lao helper", icon: "", method: "finetune", base_provider: "ollama", base_model: "qwen3:4b",
   teacher_provider: null, teacher_model: null, system_prompt: "Answer in Lao.", params: {}, use_knowledge: false,
   use_memory: true, agent_mode: false, pivot_lang: "", license_note: "", status: "draft", folder: "E:/Models/my-ai/lao-a1",
   version: 1, trained: false, unusable_reason: null, created_at: "", updated_at: "", eval_set_id: null, ...over,

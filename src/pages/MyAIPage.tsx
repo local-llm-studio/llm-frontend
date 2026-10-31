@@ -25,6 +25,7 @@ import { CreateAIWizard } from "@/components/myai/CreateAIWizard";
 import { TrainingPanel } from "@/components/myai/TrainingPanel";
 import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
+import { Avatar, AvatarPicker } from "@/components/ui/Avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
@@ -218,10 +219,8 @@ function AIRow({ ai, training = false, onTrain }: { ai: MyAI; training?: boolean
     <li className="grid gap-6">
       <Card className="grid gap-4">
         <div className="flex flex-wrap items-start gap-3">
-          {/* the AI's initial, its name, and what it is in pills under it */}
-          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-acc-soft text-lg font-semibold text-acc">
-            {ai.name.trim().charAt(0).toUpperCase() || "?"}
-          </span>
+          {/* the AI's emoji (or initial), its name, and what it is in pills under it */}
+          <Avatar name={ai.name} icon={ai.icon} />
           <div className="grid min-w-0 flex-1 gap-1.5">
             <span className="text-base font-semibold wrap-anywhere">{ai.name}</span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -332,10 +331,13 @@ function AIEditor({ ai, onDone }: { ai: MyAI; onDone: () => void }) {
   return (
     <div className="grid gap-4 border-t border-line pt-4" role="region" aria-label={t("myai.editTitle")}>
       <h4 className="text-[14px] font-semibold">{t("myai.editTitle")}</h4>
-      <label className="grid gap-1">
-        {t("myai.name")}
-        <Input value={draft.name} maxLength={80} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
-      </label>
+      <div className="flex items-end gap-3">
+        <AvatarPicker name={draft.name} icon={draft.icon} onPick={(icon) => setDraft({ ...draft, icon })} />
+        <label className="grid flex-1 gap-1">
+          {t("myai.name")}
+          <Input value={draft.name} maxLength={80} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+        </label>
+      </div>
       <ModelFields draft={draft} setDraft={setDraft} selfId={ai.id} />
       <BehaviorFields draft={draft} setDraft={setDraft} />
       <p className="text-mute wrap-anywhere">{t("myai.newVersionHint")}</p>

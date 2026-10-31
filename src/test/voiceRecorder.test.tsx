@@ -37,7 +37,7 @@ vi.mock("@/lib/wavRecorder", async (orig) => {
 const { VoiceRecorder } = await import("@/components/voicestudio/VoiceRecorder");
 
 const VOICE: Voice = {
-  id: "abcdef123456", name: "Mine", speaker_name: "Tom", languages: ["lo", "th"],
+  id: "abcdef123456", name: "Mine", icon: "", speaker_name: "Tom", languages: ["lo", "th"],
   consent: { kind: "own", speaker_name: "Tom", confirmed_at: "2026-10-10T01:00:00+00:00" }, consent_ok: true,
   status: "recording", folder: "E:/v/abcdef123456", takes: { unreviewed: 1, accepted: 0, rejected: 0 }, accepted_ms: 0,
   sessions: 1, created_at: "", updated_at: "",

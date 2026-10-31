@@ -5,6 +5,7 @@ import { type AIDraft, type AIMethod, BLANK_AI, type MyAI, useChatWithAI, useSav
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { AvatarPicker } from "@/components/ui/Avatar";
 import { useUi } from "@/stores/ui";
 import { BehaviorFields, ModelFields } from "./AIFields";
 
@@ -53,10 +54,13 @@ export function CreateAIWizard({ onDone }: { onDone: () => void }) {
       <CardTitle>{t("myai.wizardTitle", { step, total: 3 })}</CardTitle>
       {step === 1 && (
         <div className="grid gap-2.5">
-          <label className="grid gap-1">
-            {t("myai.name")}
-            <Input autoFocus value={draft.name} maxLength={80} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
-          </label>
+          <div className="flex items-end gap-3">
+            <AvatarPicker name={draft.name} icon={draft.icon} onPick={(icon) => setDraft({ ...draft, icon })} />
+            <label className="grid flex-1 gap-1">
+              {t("myai.name")}
+              <Input autoFocus value={draft.name} maxLength={80} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+            </label>
+          </div>
           <fieldset className="grid gap-2">
             <legend className="mb-1 font-semibold">{t("myai.howMade")}</legend>
             {METHODS.map((m) => (

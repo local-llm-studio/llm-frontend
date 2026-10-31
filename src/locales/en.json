@@ -3791,5 +3791,9 @@
     "limits": "Limits",
     "tools": "Extra tools",
     "safety": "Always protected"
+  },
+  "avatar": {
+    "change": "Change the picture of {{name}}",
+    "letter": "Use the first letter"
   }
 }

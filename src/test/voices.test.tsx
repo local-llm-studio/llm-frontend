@@ -6,7 +6,7 @@ import i18n from "@/i18n";
 import { VoicesPage } from "@/pages/VoicesPage";
 
 const VOICE: Voice = {
-  id: "abcdef123456", name: "My Lao voice", speaker_name: "Tom", languages: ["lo"],
+  id: "abcdef123456", name: "My Lao voice", icon: "", speaker_name: "Tom", languages: ["lo"],
   consent: { kind: "own", speaker_name: "Tom", confirmed_at: "2026-10-10T01:00:00+00:00" }, consent_ok: true,
   status: "draft", folder: "E:/LLM/LocalLLMStudio/voices/abcdef123456", takes: { unreviewed: 0, accepted: 0, rejected: 0 },
   accepted_ms: 0, sessions: 0, created_at: "", updated_at: "",
@@ -48,6 +48,17 @@ beforeAll(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Voices", () => {
+  it("a voice's picture can be an emoji, picked from its square", async () => {
+    const calls = stub([VOICE]);
+    renderPage();
+    const square = await screen.findByRole("button", { name: "Change the picture of My Lao voice" });
+    fireEvent.pointerDown(square, { button: 0, ctrlKey: false });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "🦊" }));
+    await waitFor(() =>
+      expect(calls).toContainEqual({ url: `/api/voices/${VOICE.id}`, method: "PATCH", body: { icon: "🦊" } }),
+    );
+  });
+
   it("a new own voice needs the speaker's name and the confirmation", async () => {
     const calls = stub([]);
     renderPage();

@@ -16,6 +16,7 @@ export interface ConsentDraft {
 export interface Voice {
   id: string;
   name: string;
+  icon: string; // an emoji; "" = the name's first letter
   speaker_name: string;
   languages: VoiceLang[];
   consent: { kind?: "own" | "other"; speaker_name?: string; date?: string; note?: string; files?: string[]; confirmed_at?: string };
@@ -46,7 +47,7 @@ export const useCreateVoice = () =>
   );
 
 export const useUpdateVoice = () =>
-  useVoiceMutation(({ id, ...body }: { id: string; name?: string; languages?: VoiceLang[]; status?: "draft" | "archived" }) =>
+  useVoiceMutation(({ id, ...body }: { id: string; name?: string; icon?: string; languages?: VoiceLang[]; status?: "draft" | "archived" }) =>
     api<Voice>(`/api/voices/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
   );
 

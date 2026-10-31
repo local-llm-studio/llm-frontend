@@ -227,6 +227,8 @@
   "autoStop.why.grad_spike": "P2",
   "autoStop.why.nan_loss": "P2",
   "autoStop.why.vram_full": "P2",
+  "avatar.change": "P2",
+  "avatar.letter": "P2",
   "backup.aiAside": "P2",
   "backup.aisIn": "P2",
   "backup.aiWent": "P2",
