@@ -62,7 +62,8 @@ interface StreamState {
   ) => Promise<void>;
   /** The dialog answered (or the call ended some other way): stop showing it. */
   dismissPending: (callId: string) => void;
-  regenerate: (chatId: string, messageId: string) => Promise<void>;
+  /** A new version of the answer; `target` answers with another model (the chat keeps its own). */
+  regenerate: (chatId: string, messageId: string, target?: { provider: string; model: string }) => Promise<void>;
   /** Go on with a stopped answer: new text is added to the same message. */
   continueReply: (chatId: string, messageId: string) => Promise<void>;
   edit: (chatId: string, messageId: string, content: string) => Promise<void>;
@@ -244,7 +245,7 @@ export const useStream = create<StreamState>((set, get) => {
         ...(research ? { research: true } : {}),
       }),
     dismissPending: (callId) => set({ pending: get().pending.filter((p) => p.id !== callId) }),
-    regenerate: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/regenerate`),
+    regenerate: (chatId, messageId, target) => run(chatId, `/api/messages/${messageId}/regenerate`, target),
     continueReply: (chatId, messageId) => run(chatId, `/api/messages/${messageId}/continue`),
     edit: (chatId, messageId, content) => run(chatId, `/api/messages/${messageId}/edit`, { content }),
     stop: async () => {

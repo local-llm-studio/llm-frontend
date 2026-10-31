@@ -3584,5 +3584,8 @@
     "unpin": "Unpin",
     "title": "Pinned",
     "go": "Go to this message"
+  },
+  "answerWith": {
+    "menu": "Answer again with…"
   }
 }

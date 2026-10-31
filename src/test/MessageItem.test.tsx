@@ -73,6 +73,33 @@ describe("translating one message", () => {
   });
 });
 
+describe("pinning and answering with another model", () => {
+  it("pins and unpins an answer", () => {
+    const onPin = vi.fn();
+    const { rerender } = render(<MessageItem message={{ ...base, content: "Paris" }} busy={false} onStop={vi.fn()} onRegenerate={vi.fn()} onEdit={vi.fn()} onSwitchVersion={vi.fn()} onChooseModel={vi.fn()} onPin={onPin} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pin to the top of the chat" }));
+    expect(onPin).toHaveBeenCalledWith("a1", true);
+    rerender(<MessageItem message={{ ...base, content: "Paris", pinned: true }} busy={false} onStop={vi.fn()} onRegenerate={vi.fn()} onEdit={vi.fn()} onSwitchVersion={vi.fn()} onChooseModel={vi.fn()} onPin={onPin} />);
+    fireEvent.click(screen.getByRole("button", { name: "Unpin" }));
+    expect(onPin).toHaveBeenLastCalledWith("a1", false);
+  });
+
+  it("lists the other installed models and answers again with the one picked", async () => {
+    const answer = vi.fn();
+    const models = [
+      { provider: "ollama", model: "llama3.2:1b" }, // this answer's own model: not listed
+      { provider: "lmstudio", model: "qwen3-4b" },
+    ];
+    render(<MessageItem message={{ ...base, content: "Paris" }} busy={false} onStop={vi.fn()} onRegenerate={vi.fn()} onEdit={vi.fn()} onSwitchVersion={vi.fn()} onChooseModel={vi.fn()} onAnswerWith={{ models, answer }} />);
+    openMore();
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Answer again with…" }));
+    const items = await screen.findAllByRole("menuitem", { name: /qwen3-4b|llama3\.2/ });
+    expect(items.map((x) => x.textContent)).toEqual(["qwen3-4bLM Studio"]);
+    fireEvent.click(items[0]);
+    expect(answer).toHaveBeenCalledWith("a1", "lmstudio", "qwen3-4b");
+  });
+});
+
 describe("adding an answer to the AI's data", () => {
   it("in a chat with a My AI, puts the answer into its training data once", async () => {
     const add = vi.fn(() => Promise.resolve());

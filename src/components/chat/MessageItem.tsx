@@ -1,4 +1,4 @@
-import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, Shuffle, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage, errorText } from "@/api/client";
@@ -66,6 +66,31 @@ interface Props {
   onAddToAI?: { name: string; add: (messageId: string) => Promise<unknown> };
   /** Pin this message to the strip at the top of the chat, or unpin it. */
   onPin?: (messageId: string, pinned: boolean) => void;
+  /** Answer again with another installed model: a new version of this answer. */
+  onAnswerWith?: { models: { provider: string; model: string }[]; answer: (messageId: string, provider: string, model: string) => void };
+}
+
+/** ⋯ › Answer again with: the installed models other than this answer's. */
+function AnswerWith({ m, busy, target }: { m: Message; busy: boolean; target: NonNullable<Props["onAnswerWith"]> }) {
+  const { t } = useTranslation();
+  const others = target.models.filter((x) => !(x.provider === m.provider && x.model === m.model));
+  if (!others.length) return null;
+  return (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger disabled={busy}>
+        <Shuffle aria-hidden className="size-4 text-mute" />
+        {t("answerWith.menu")}
+      </DropdownMenuSubTrigger>
+      <DropdownMenuSubContent className="max-h-80 overflow-y-auto">
+        {others.map((x) => (
+          <DropdownMenuItem key={`${x.provider}/${x.model}`} className="flex items-center gap-2" onSelect={() => target.answer(m.id, x.provider, x.model)}>
+            <span className="font-mono wrap-anywhere">{x.model}</span>
+            <span className="ms-auto text-xs text-mute">{t(`providers.${x.provider}`)}</span>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuSubContent>
+    </DropdownMenuSub>
+  );
 }
 
 function PinButton({ m, onPin }: { m: Message; onPin: NonNullable<Props["onPin"]> }) {
@@ -463,6 +488,9 @@ export function MessageItem(props: Props) {
                     </DropdownMenuSub>
                   )}
                   {m.content && <CanvasButton variant="item" text={shown} language="md" title={baseName(shown)} />}
+                  {props.onAnswerWith && !!m.provider && (m.status === "complete" || m.status === "stopped") && (
+                    <AnswerWith m={m} busy={busy} target={props.onAnswerWith} />
+                  )}
                   {m.status !== "error" && props.onBranch && (
                     <DropdownMenuItem className="flex items-center gap-2" disabled={busy} onSelect={() => props.onBranch?.(m.id)}>
                       <GitBranch aria-hidden className="size-4 text-mute" />

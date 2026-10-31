@@ -3,7 +3,7 @@ import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
+import { useActivateMessage, useBranch, useChat, useCreateChat, useModels, useProviders } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { usePinMessage, useRateMessage, useSaveCorrection } from "@/api/review";
@@ -85,6 +85,14 @@ export function ChatPage() {
   const addRecord = useAddRecord();
   const branch = useBranch();
   const providers = useProviders();
+  // installed models of the reachable providers, for "Answer again with"
+  const reachable = (name: "ollama" | "lmstudio") => (providers.data?.some((p) => p.name === name && p.reachable) ? name : null);
+  const ollamaModels = useModels(reachable("ollama")).data;
+  const lmstudioModels = useModels(reachable("lmstudio")).data;
+  const otherModels = [
+    ...(ollamaModels ?? []).map((x) => ({ provider: "ollama", model: x.name })),
+    ...(lmstudioModels ?? []).map((x) => ({ provider: "lmstudio", model: x.name })),
+  ];
   const stream = useStream();
   const [draft, setDraft] = useState("");
   const [research, setResearch] = useState(false); // the next question is a deep research
@@ -434,6 +442,7 @@ export function ChatPage() {
             onReadAloud={(text) => void useVoice.getState().speak(text)}
             onRate={(id, rating) => rate.mutate({ id, rating })}
             onPin={(id, pinned) => pin.mutate({ id, pinned })}
+            onAnswerWith={{ models: otherModels, answer: (id, provider, model) => void stream.regenerate(chatId, id, { provider, model }) }}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
             onAddToAI={

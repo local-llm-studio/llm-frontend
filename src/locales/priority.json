@@ -198,6 +198,7 @@
   "agent.useInChatHint": "P1",
   "agent.voiceWarning": "P1",
   "agent.willDo": "P1",
+  "answerWith.menu": "P2",
   "app.name": "P1",
   "attach.add": "P1",
   "attach.addHint": "P1",
