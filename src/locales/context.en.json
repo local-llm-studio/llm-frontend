@@ -12674,6 +12674,71 @@
     "element": "summary",
     "maxLength": 40
   },
+  "trainKpis.data": {
+    "where": "Summary tile: number of conversations",
+    "element": "label",
+    "maxLength": 21
+  },
+  "trainKpis.files": {
+    "where": "Summary tile: number of data files",
+    "element": "label",
+    "maxLength": 29
+  },
+  "trainKpis.label": {
+    "where": "Training page: the four summary tiles",
+    "element": "label",
+    "maxLength": 80
+  },
+  "trainKpis.lastRun": {
+    "where": "Summary tile: the newest finished run",
+    "element": "label",
+    "maxLength": 31
+  },
+  "trainKpis.quick": {
+    "where": "Summary tile: quick test of the latest finished run",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainKpis.scheduled": {
+    "where": "Summary tile: the training run scheduled for later",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainKpis.schedule.failed": {
+    "where": "Summary tile: the scheduled run failed to start",
+    "element": "label",
+    "maxLength": 24
+  },
+  "trainKpis.schedule.missed": {
+    "where": "Summary tile: the scheduled run was missed",
+    "element": "label",
+    "maxLength": 21
+  },
+  "trainKpis.schedule.started": {
+    "where": "Summary tile: the scheduled run started",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainKpis.schedule.waiting": {
+    "where": "Summary tile: the scheduled run waits",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainKpis.step": {
+    "where": "Summary tile: progress of the running job",
+    "element": "label",
+    "maxLength": 40
+  },
+  "trainKpis.training": {
+    "where": "Summary tile: a run is training",
+    "element": "label",
+    "maxLength": 20
+  },
+  "trainKpis.vs": {
+    "where": "Summary tile: change of good answers against the previous run",
+    "element": "label",
+    "maxLength": 31
+  },
   "trainLater.button": {
     "where": "Training form: schedule the run",
     "element": "button",
@@ -13028,6 +13093,26 @@
     "where": "Training panel: folded overview of the usual order of work",
     "element": "summary",
     "maxLength": 60
+  },
+  "trainTabs.data": {
+    "where": "Training page tab: the AI's training data",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "trainTabs.label": {
+    "where": "Training page: the tab list",
+    "element": "tablist label",
+    "maxLength": 80
+  },
+  "trainTabs.runs": {
+    "where": "Training page tab: past runs, quick tests, checkpoints, versions",
+    "element": "tab",
+    "maxLength": 26
+  },
+  "trainTabs.train": {
+    "where": "Training page tab: the training form and the running job",
+    "element": "tab",
+    "maxLength": 20
   },
   "translateOne.running": {
     "where": "Message: translation running",

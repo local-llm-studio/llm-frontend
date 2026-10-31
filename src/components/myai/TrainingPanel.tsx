@@ -4,6 +4,7 @@ import { useModels } from "@/api/chats";
 import { api, errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
+  quickTestPoor,
   type RunTip,
   type LossPoint,
   type QuickTest,
@@ -55,6 +56,7 @@ import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { formatDateTime, formatGB, formatNumber } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 import {
   CompareRuns,
@@ -76,27 +78,63 @@ const sectionTitle = "border-b border-line pb-1.5 text-[14px] font-semibold";
 
 /** Train an AI in the app: its data, a training job with live progress, its runs and versions.
  * The work is done by the scripts in llm-backend/training, run by the backend. */
+type TrainTab = "data" | "train" | "runs";
+const TRAIN_TABS: TrainTab[] = ["data", "train", "runs"];
+
 export function TrainingPanel({ ai }: { ai: MyAI }) {
   const { t } = useTranslation();
   // a run's "DPO from this run" fills the form (a new key starts it with those values)
   const [preset, setPreset] = useState<{ n: number; body: Partial<TrainBody> } | null>(null);
   const form = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState<TrainTab>("train");
+  // Every tab stays mounted (a running job's progress and the form keep their state); the others
+  // are only hidden.
+  const panel = (id: TrainTab) => ({
+    id: `train-tab-${id}`,
+    role: "tabpanel",
+    "aria-labelledby": `train-tab-btn-${id}`,
+    className: cn("grid gap-6", tab !== id && "hidden"),
+  });
   return (
-    <div className="grid gap-6" role="region" aria-label={t("myai.trainTitle")}>
-      <TrainSteps />
-      <DataSection ai={ai} />
-      {/* keyed: a new base model in the AI's settings resets the form */}
-      <div ref={form} className="grid">
-        <TrainSection key={`${trainBaseOf(ai)}-${preset?.n ?? 0}`} ai={ai} preset={preset?.body} />
+    <div className="grid gap-4" role="region" aria-label={t("myai.trainTitle")}>
+      <TrainKpis ai={ai} onTab={setTab} />
+      <div role="tablist" aria-label={t("trainTabs.label")} className="flex gap-1 border-b border-line">
+        {TRAIN_TABS.map((id) => (
+          <button
+            key={id}
+            id={`train-tab-btn-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            aria-controls={`train-tab-${id}`}
+            className={cn("-mb-px border-b-2 px-3.5 py-2 text-[13.5px]", tab === id ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink")}
+            onClick={() => setTab(id)}
+          >
+            {t(`trainTabs.${id}`)}
+          </button>
+        ))}
       </div>
-      <RunsSection
-        ai={ai}
-        onPreset={(body) => {
-          setPreset({ n: (preset?.n ?? 0) + 1, body });
-          form.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
-        }}
-      />
-      <ManualSteps ai={ai} />
+      <div {...panel("data")}>
+        <DataSection ai={ai} />
+      </div>
+      <div {...panel("train")}>
+        <TrainSteps />
+        {/* keyed: a new base model in the AI's settings resets the form */}
+        <div ref={form} className="grid">
+          <TrainSection key={`${trainBaseOf(ai)}-${preset?.n ?? 0}`} ai={ai} preset={preset?.body} />
+        </div>
+        <ManualSteps ai={ai} />
+      </div>
+      <div {...panel("runs")}>
+        <RunsSection
+          ai={ai}
+          onPreset={(body) => {
+            setPreset({ n: (preset?.n ?? 0) + 1, body });
+            setTab("train"); // the filled form is on the Train tab
+            requestAnimationFrame(() => form.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }));
+          }}
+        />
+      </div>
     </div>
   );
 }
@@ -751,6 +789,55 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
 }
 
 const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
+
+/** The AI at a glance, above the tabs: its data, its newest finished run, that run's quick test
+ * (against the run before it) and the run scheduled for later. A tile opens its tab. */
+function TrainKpis({ ai, onTab }: { ai: MyAI; onTab: (tab: TrainTab) => void }) {
+  const { t, i18n } = useTranslation();
+  const status = useTraining().data;
+  const data = useDataset(ai.id).data;
+  const runs = useRuns(ai.id, status?.job?.status).data;
+  const schedule = useTrainSchedule().data?.schedule;
+  const last = Array.isArray(runs) ? runs.find((r) => r.status === "finished") : undefined;
+  const quick = last?.quick_test;
+  const job = status?.job && status.job.ai_id === ai.id && ["running", "stopping"].includes(status.job.status) ? status.job : null;
+  const tile = "grid content-start gap-0.5 rounded-xl border border-line bg-panel px-3.5 py-3 text-left shadow-card hover:border-acc";
+  const big = "text-[20px] leading-tight font-semibold tabular-nums";
+  return (
+    <div className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4" aria-label={t("trainKpis.label")}>
+      <button type="button" className={tile} onClick={() => onTab("data")}>
+        <span className="text-xs text-mute">{t("trainKpis.data")}</span>
+        <span className={big}>{formatNumber(data?.records ?? 0, i18n.language, 0)}</span>
+        <span className="text-xs text-mute">{t("trainKpis.files", { count: data?.files.length ?? 0 })}</span>
+      </button>
+      <button type="button" className={tile} onClick={() => onTab(job ? "train" : "runs")}>
+        <span className="text-xs text-mute">{t(job ? "trainKpis.training" : "trainKpis.lastRun")}</span>
+        <span className={big}>{job?.run ?? last?.run ?? "—"}</span>
+        <span className="text-xs text-mute">
+          {job
+            ? t("trainKpis.step", { step: job.step ?? 0, max: job.max_steps ?? "?" })
+            : last?.metrics.eval_loss != null
+              ? `eval loss ${formatNumber(last.metrics.eval_loss, i18n.language, 3)}`
+              : ""}
+        </span>
+      </button>
+      <button type="button" className={tile} onClick={() => onTab("runs")}>
+        <span className="text-xs text-mute">{t("trainKpis.quick")}</span>
+        <span className={cn(big, quick && (quickTestPoor(quick) ? "text-warn" : "text-ok"))}>{quick ? `${quick.good}/${quick.total}` : "—"}</span>
+        <span className="text-xs text-mute">
+          {quick?.change ? `${quick.change.good >= 0 ? "▲" : "▼"} ${t("trainKpis.vs", { run: quick.change.vs, good: quick.change.good > 0 ? `+${quick.change.good}` : quick.change.good })}` : ""}
+        </span>
+      </button>
+      <button type="button" className={tile} onClick={() => onTab("train")}>
+        <span className="text-xs text-mute">{t("trainKpis.scheduled")}</span>
+        <span className={cn(big, "text-[16px]")}>
+          {schedule?.ai_id === ai.id && schedule.status === "waiting" ? formatDateTime(schedule.at, i18n.language) : "—"}
+        </span>
+        <span className="text-xs text-mute">{schedule?.ai_id === ai.id ? t(`trainKpis.schedule.${schedule.status}`) : ""}</span>
+      </button>
+    </div>
+  );
+}
 
 /** New quick-test questions at the next quick test (runs are then compared on the new ones). */
 function ResetQuickQuestions({ aiId }: { aiId: string }) {

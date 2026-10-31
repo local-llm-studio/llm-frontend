@@ -345,6 +345,25 @@ describe("Train panel", () => {
     expect(within(advice).getByRole("button", { name: "Open the data" })).toBeInTheDocument();
   });
 
+  it("shows the AI at a glance and its sections as tabs; a tip's settings open the Train tab", async () => {
+    stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const tiles = await screen.findByLabelText("This AI at a glance");
+    await waitFor(() => expect(within(tiles).getByText("12")).toBeInTheDocument()); // conversations
+    expect(within(tiles).getByText("run-001")).toBeInTheDocument(); // the newest finished run
+    const tab = (name: string) => screen.getByRole("tab", { name });
+    expect(tab("Train")).toHaveAttribute("aria-selected", "true");
+    expect(document.getElementById("train-tab-runs")).toHaveClass("hidden");
+    fireEvent.click(within(tiles).getByText("Latest finished run"));
+    expect(tab("Runs and results")).toHaveAttribute("aria-selected", "true");
+    expect(document.getElementById("train-tab-runs")).not.toHaveClass("hidden");
+    expect(document.getElementById("train-tab-train")).toHaveClass("hidden");
+    // every section stays mounted: the form is still there while another tab is shown
+    expect(within(document.getElementById("train-tab-train")!).getAllByText("Epochs").length).toBeGreaterThan(0);
+    fireEvent.click(tab("Data"));
+    expect(document.getElementById("train-tab-data")).not.toHaveClass("hidden");
+  });
+
   it("tries one setting at other values, one run after another", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);

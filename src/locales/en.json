@@ -3679,5 +3679,29 @@
     "failed": "{{name}}: the scheduled training failed. Open the training page to see why.",
     "stopped": "{{name}}: the scheduled training stopped ({{run}}).",
     "missed": "{{name}}: the scheduled training did not start (the app was closed, or another run was training)."
+  },
+  "trainTabs": {
+    "label": "Training sections",
+    "data": "Data",
+    "train": "Train",
+    "runs": "Runs and results"
+  },
+  "trainKpis": {
+    "label": "This AI at a glance",
+    "data": "Training data",
+    "files_one": "in {{count}} file",
+    "files_other": "in {{count}} files",
+    "lastRun": "Latest finished run",
+    "training": "Training now",
+    "step": "step {{step}} of {{max}}",
+    "quick": "Quick test",
+    "vs": "{{good}} vs {{run}}",
+    "scheduled": "Scheduled",
+    "schedule": {
+      "waiting": "waiting",
+      "started": "started",
+      "missed": "did not start",
+      "failed": "could not start"
+    }
   }
 }
