@@ -173,9 +173,33 @@ export function GetReady() {
     <Card className="grid gap-3">
       <CardTitle>{t("trainSetup.title")}</CardTitle>
       <p className="text-mute wrap-anywhere">{t("trainSetup.intro")}</p>
-      <ol className="grid gap-2.5">
+      {/* how far this PC is: steps known to be done, of all */}
+      {(() => {
+        const done = steps.filter((x) => x.ok === true).length;
+        return (
+          <div className="grid gap-1" role="status">
+            <span className={done === steps.length ? "font-semibold text-ok" : "font-semibold"}>
+              {done === steps.length ? t("trainSetup.allDone") : t("trainSetup.progress", { done, total: steps.length })}
+            </span>
+            <span aria-hidden className="h-2 overflow-hidden rounded-full bg-panel-2">
+              <span className="block h-full rounded-full bg-ok transition-all" style={{ width: `${(done / steps.length) * 100}%` }} />
+            </span>
+          </div>
+        );
+      })()}
+      <ol className="grid gap-2">
         {steps.map((step, i) => (
-          <li key={step.key} className="grid gap-1.5 rounded-md border border-line p-2.5">
+          <li key={step.key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 rounded-lg border border-line bg-panel-2 p-3">
+            <span
+              aria-hidden
+              className={
+                step.ok
+                  ? "row-span-2 grid size-7 place-items-center rounded-full bg-ok text-xs font-semibold text-white"
+                  : "row-span-2 grid size-7 place-items-center rounded-full border border-line bg-panel text-xs font-semibold"
+              }
+            >
+              {step.ok ? "✓" : i + 1}
+            </span>
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">
                 {i + 1}. {t(`trainSetup.steps.${step.key}`)}

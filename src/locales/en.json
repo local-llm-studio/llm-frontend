@@ -1614,7 +1614,9 @@
       "1": "Open git-scm.com/download/win and download Git for Windows (64-bit).",
       "2": "Run it and press Next on every screen (the usual choices are fine), then Install.",
       "3": "Close and open this app again (it finds git when it starts), then press Set up."
-    }
+    },
+    "progress": "{{done}} of {{total}} steps done on this PC",
+    "allDone": "This PC is ready to train"
   },
   "trainBase": {
     "other": "Other (type a Hugging Face repository)",
