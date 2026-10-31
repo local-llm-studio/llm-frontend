@@ -10644,6 +10644,41 @@
     "element": "description",
     "maxLength": 140
   },
+  "settingsGroups.limits": {
+    "where": "Settings › Agent: group heading (steps, tasks)",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "settingsGroups.listen": {
+    "where": "Settings › Voice: group heading",
+    "element": "heading",
+    "maxLength": 42
+  },
+  "settingsGroups.reach": {
+    "where": "Settings › Agent: group heading (folders, apps)",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "settingsGroups.safety": {
+    "where": "Settings › Agent: group heading (protected folders)",
+    "element": "heading",
+    "maxLength": 26
+  },
+  "settingsGroups.tiers": {
+    "where": "Settings › Agent: group heading (T0–T3 permissions)",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "settingsGroups.tools": {
+    "where": "Settings › Agent: group heading (commands, browser, Spotify)",
+    "element": "heading",
+    "maxLength": 20
+  },
+  "settingsGroups.wake": {
+    "where": "Settings › Voice: group heading",
+    "element": "heading",
+    "maxLength": 20
+  },
   "settings.interface": {
     "where": "Settings page",
     "element": "button",

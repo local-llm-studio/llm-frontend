@@ -29,7 +29,7 @@ export function DesktopCard() {
   const clashes = RISKY.includes(value.trim());
 
   return (
-    <Card className="grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]">
+    <Card className="settings-form">
       <CardTitle className="col-span-full">{t("desktop.title")}</CardTitle>
       <span>{t("desktop.closeToTray")}</span>
       <label className="flex items-center gap-1.5">

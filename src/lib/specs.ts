@@ -3,14 +3,15 @@ import type { SystemInfo } from "@/api/system";
 import { formatGB, formatNumber } from "./format";
 
 /** One line per component, used by the System card and its "Copy specs" button. */
-export function specLines(t: TFunction, sys: SystemInfo, lang: string): { label: string; value: string }[] {
+export function specLines(t: TFunction, sys: SystemInfo, lang: string): { label: string; value: string; share?: number }[] {
   const na = (reason: string) => `${t("common.notAvailable")} (${t(`system.reasons.${reason}`, { defaultValue: reason })})`;
   const gb = (b: number) => formatGB(b, lang);
   const { cpu, ram, gpu } = sys;
 
-  const lines = [
+  const lines: { label: string; value: string; share?: number }[] = [
     {
       label: t("system.cpu"),
+      share: cpu.status === "ok" ? cpu.usage_percent / 100 : undefined,
       value:
         cpu.status === "ok"
           ? [
@@ -24,10 +25,12 @@ export function specLines(t: TFunction, sys: SystemInfo, lang: string): { label:
     },
     {
       label: t("system.memory"),
+      share: ram.status === "ok" && ram.total_bytes ? ram.used_bytes / ram.total_bytes : undefined,
       value: ram.status === "ok" ? t("system.usedOfGB", { used: gb(ram.used_bytes), total: gb(ram.total_bytes) }) : na(ram.reason),
     },
     {
       label: t("system.graphics"),
+      share: gpu.status === "ok" && gpu.vram_total_bytes ? gpu.vram_used_bytes / gpu.vram_total_bytes : undefined,
       value:
         gpu.status === "ok"
           ? [
@@ -44,6 +47,7 @@ export function specLines(t: TFunction, sys: SystemInfo, lang: string): { label:
   for (const d of sys.disks) {
     lines.push({
       label: t(`system.disk.${d.label}`, { defaultValue: d.label }),
+      share: d.status === "ok" && d.total_bytes ? 1 - d.free_bytes / d.total_bytes : undefined,
       value:
         d.status === "ok"
           ? t("system.diskFree", { drive: d.drive, free: gb(d.free_bytes), total: gb(d.total_bytes) })

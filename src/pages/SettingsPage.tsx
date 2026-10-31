@@ -38,7 +38,7 @@ function Row({ label, htmlFor, children }: { label: string; htmlFor?: string; ch
   );
 }
 
-const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
+const formGrid = "settings-form";
 
 /** One Settings page for every mode, in sections. */
 export function SettingsPage() {
@@ -57,28 +57,37 @@ export function SettingsPage() {
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2">
+      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="text-base font-semibold">{t("settings.title")}</h2>
-        <div role="tablist" aria-label={t("settings.sections")} className="flex flex-wrap gap-1">
-          {TABS.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => useUi.setState({ settingsTab: id, agentView: "settings" })}
-              className={cn("rounded-md px-2.5 py-1 text-[12.5px]", tab === id ? "bg-acc font-semibold text-acc-ink" : "text-mute hover:bg-acc-soft")}
-            >
-              {t(`settings.tabs.${id}`)}
-            </button>
-          ))}
-        </div>
+        <span className="text-mute">· {t(`settings.tabs.${tab}`)}</span>
       </header>
-      {/* One layout for every tab, so the Agent sub-tabs stay in the same place in both views. */}
-      <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-4">
-          {tab === "agent" && <SubTabs />}
-          {tab === "agent" && agentView === "activity" ? <ActivityPage /> : <TabContent tab={tab} v={v} />}
+      {/* the sections: a list on the left of wide windows, a row of tabs above on narrow ones */}
+      <div className="flex min-h-0 flex-1 flex-col min-[900px]:flex-row">
+        <nav className="shrink-0 border-b border-line bg-panel px-3 py-2 min-[900px]:w-52 min-[900px]:border-r min-[900px]:border-b-0 min-[900px]:py-4">
+          <div role="tablist" aria-label={t("settings.sections")} aria-orientation="vertical" className="flex gap-1 overflow-x-auto min-[900px]:flex-col">
+            {TABS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => useUi.setState({ settingsTab: id, agentView: "settings" })}
+                className={cn(
+                  "shrink-0 rounded-lg px-3 py-2 text-left text-[13px] whitespace-nowrap",
+                  tab === id ? "bg-acc-soft font-semibold text-acc" : "text-mute hover:bg-acc-soft hover:text-ink",
+                )}
+              >
+                {t(`settings.tabs.${id}`)}
+              </button>
+            ))}
+          </div>
+        </nav>
+        {/* One layout for every tab, so the Agent sub-tabs stay in the same place in both views. */}
+        <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
+          <div className="mx-auto grid max-w-[1000px] grid-cols-[minmax(0,1fr)] gap-4">
+            {tab === "agent" && <SubTabs />}
+            {tab === "agent" && agentView === "activity" ? <ActivityPage /> : <TabContent tab={tab} v={v} />}
+          </div>
         </div>
       </div>
     </section>
@@ -90,7 +99,7 @@ function SubTabs() {
   const { t } = useTranslation();
   const view = useUi((s) => s.agentView);
   return (
-    <div role="tablist" aria-label={t("settings.tabs.agent")} className="flex gap-1">
+    <div role="tablist" aria-label={t("settings.tabs.agent")} className="flex gap-1 border-b border-line">
       {(["settings", "activity"] as const).map((id) => (
         <button
           key={id}
@@ -98,7 +107,7 @@ function SubTabs() {
           role="tab"
           aria-selected={view === id}
           onClick={() => useUi.setState({ agentView: id })}
-          className={cn("rounded-md border px-2.5 py-1 text-[12.5px]", view === id ? "border-acc text-ink" : "border-line text-mute")}
+          className={cn("-mb-px border-b-2 px-3.5 py-2 text-[13.5px]", view === id ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink")}
         >
           {t(id === "settings" ? "settings.agentSettings" : "nav.activity")}
         </button>
@@ -269,10 +278,12 @@ function TabContent({ tab, v }: { tab: SettingsTab; v: SettingsValues }) {
       return (
         <>
           <SystemCard />
-          <PythonCard />
-          <ImagesCard />
-          <OcrCard />
-          <PhoneCard />
+          <div className="grid gap-4 min-[1100px]:grid-cols-2 [&>*]:content-start">
+            <PythonCard />
+            <ImagesCard />
+            <OcrCard />
+            <PhoneCard />
+          </div>
         </>
       );
     case "agent":

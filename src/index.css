@@ -210,3 +210,41 @@
   padding-left: 0.8em;
   color: var(--mute);
 }
+
+/* Settings cards: label | control rows (redesign). Wide windows: each row gets a line above it and
+   the same padding; one column on phones, as before. `.contents` wrappers' cells count as cells. */
+.settings-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.625rem 0;
+}
+@media (min-width: 640px) {
+  .settings-form {
+    grid-template-columns: 220px minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .settings-form > :not(.contents):not(h3),
+  .settings-form > .contents > * {
+    border-top: 1px solid var(--line);
+    padding: 0.7rem 1rem 0.7rem 0;
+  }
+  .settings-form > h3 {
+    margin-bottom: 0.4rem;
+  }
+}
+
+/* a group heading inside a settings card (e.g. Agent: what it can reach, permissions, limits) */
+.settings-group {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--acc);
+}
+@media (min-width: 640px) {
+  .settings-form > .settings-group {
+    padding-top: 1.1rem;
+  }
+}

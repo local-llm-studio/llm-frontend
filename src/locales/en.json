@@ -3759,5 +3759,14 @@
     "clear": "Clear",
     "remove": "Remove {{model}}",
     "none": "No model matches"
+  },
+  "settingsGroups": {
+    "listen": "Listening (speech to text)",
+    "wake": "Wake word",
+    "reach": "What the agent can reach",
+    "tiers": "When it asks",
+    "limits": "Limits",
+    "tools": "Extra tools",
+    "safety": "Always protected"
   }
 }

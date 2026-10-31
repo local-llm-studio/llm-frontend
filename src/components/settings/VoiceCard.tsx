@@ -31,7 +31,7 @@ function WakePhrase({ value, onSave }: { value: string; onSave: (v: string) => v
   );
 }
 const IDLE = [5, 15, 60, 0] as const;
-const formGrid = "grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]";
+const formGrid = "settings-form";
 
 export function VoiceCard() {
   const { t, i18n } = useTranslation();
@@ -53,6 +53,7 @@ export function VoiceCard() {
         </div>
       )}
 
+      <h4 className="settings-group">{t("settingsGroups.listen")}</h4>
       <label htmlFor="v-size" className="wrap-anywhere">
         {t("voice.size")}
       </label>
@@ -122,6 +123,7 @@ export function VoiceCard() {
         )}
       </span>
 
+      <h4 className="settings-group">{t("settingsGroups.wake")}</h4>
       {/* rule V-1: off by default, and off stays off after a restart */}
       <span className="wrap-anywhere">{t("voice.wake")}</span>
       <div className="grid gap-1.5">

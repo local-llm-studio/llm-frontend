@@ -61,7 +61,7 @@ export function BackupCard() {
   };
 
   return (
-    <Card className="grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]">
+    <Card className="settings-form">
       <CardTitle className="col-span-full">{t("backup.title")}</CardTitle>
       <p className="col-span-full text-[12.5px] text-mute wrap-anywhere">{t("backup.intro")}</p>
 

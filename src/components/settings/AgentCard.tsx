@@ -44,7 +44,7 @@ export function AgentCard() {
   const save = (changes: Partial<AgentSettings>, onSuccess?: () => void) => update.mutate(changes, { onSuccess });
 
   return (
-    <Card className="grid grid-cols-1 items-center gap-x-3.5 gap-y-2.5 sm:grid-cols-[200px_1fr]">
+    <Card className="settings-form">
       <CardTitle className="col-span-full">{t("agent.settingsTitle")}</CardTitle>
       <p className="col-span-full text-[12.5px] text-mute wrap-anywhere">{t("agent.settingsIntro")}</p>
       {data.elevated && (
@@ -66,6 +66,7 @@ export function AgentCard() {
         </label>
       </Row>
 
+      <h4 className="settings-group">{t("settingsGroups.reach")}</h4>
       <Row label={t("agent.roots")} htmlFor="ag-root">
         <div className="grid gap-1.5">
           {s.roots.length === 0 && <span className="text-[12.5px] text-mute">{t("agent.noRoots")}</span>}
@@ -143,6 +144,7 @@ export function AgentCard() {
         </div>
       </Row>
 
+      <h4 className="settings-group">{t("settingsGroups.tiers")}</h4>
       {(["T0", "T1", "T2"] as const).map((tier) => (
         <Row key={tier} label={t(`agent.tier.${tier}`)} htmlFor={`ag-${tier}`}>
           <div className="flex flex-wrap items-center gap-2">
@@ -169,6 +171,7 @@ export function AgentCard() {
         </div>
       </Row>
 
+      <h4 className="settings-group">{t("settingsGroups.limits")}</h4>
       <Row label={t("agent.maxSteps")} htmlFor="ag-steps">
         <div className="flex flex-wrap items-center gap-2">
           <Select id="ag-steps" value={s.max_steps} onChange={(e) => save({ max_steps: Number(e.target.value) })}>
@@ -209,6 +212,7 @@ export function AgentCard() {
         </div>
       </Row>
 
+      <h4 className="settings-group">{t("settingsGroups.tools")}</h4>
       <Row label={t("agent.runCommand")} htmlFor="ag-cmd">
         <label className="flex items-start gap-1.5">
           <input
@@ -294,6 +298,7 @@ export function AgentCard() {
         </Row>
       )}
 
+      <h4 className="settings-group">{t("settingsGroups.safety")}</h4>
       <Row label={t("agent.protected")} htmlFor="ag-protect">
         <div className="grid gap-1.5 text-[12.5px]">
           <details>
