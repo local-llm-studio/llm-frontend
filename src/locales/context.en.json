@@ -10169,6 +10169,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "runAdvice.apply": {
+    "where": "Run advice: fill the training form with the suggested change",
+    "element": "link button",
+    "maxLength": 29
+  },
+  "runAdvice.applyHint": {
+    "where": "Run advice: tooltip of use these settings",
+    "element": "tooltip",
+    "maxLength": 180
+  },
   "runAdvice.eval_rose": {
     "where": "Run advice: validation loss rose after its best step",
     "element": "text",
@@ -10198,6 +10208,11 @@
     "where": "Run advice: quick test answers mostly not in Lao",
     "element": "text",
     "maxLength": 240
+  },
+  "runAdvice.openData": {
+    "where": "Run advice: open the AI's training data page",
+    "element": "link button",
+    "maxLength": 21
   },
   "runAdvice.quick_test": {
     "where": "Run advice: no quick test yet",

@@ -482,6 +482,7 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
 
 function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<TrainBody>) => void }) {
   const { t, i18n } = useTranslation();
+  const openData = useUi((s) => s.openData);
   const job = useTraining().data?.job;
   const runs = useRuns(ai.id, job?.status);
   const exports = useExports(ai.id);
@@ -633,7 +634,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   </Button>
                 )}
               </div>
-              {(expanded || newestFinished) && <RunAdvice tips={r.advice} />}
+              {(expanded || newestFinished) && <RunAdvice run={r} onPreset={onPreset} onData={() => openData(ai.id)} />}
               {expanded && (
                 <div className="grid gap-1.5 border-t border-line pt-1.5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -784,9 +785,50 @@ function QuickChange({ change }: { change: NonNullable<NonNullable<TrainRun["qui
   );
 }
 
-/** What to try in the next run, read from a finished run (rules of thumb, see run_advice.py). */
-function RunAdvice({ tips }: { tips?: RunTip[] }) {
+function AdviceButton({ action, onPreset, onData }: { action: Partial<TrainBody> | "data" | null; onPreset: (body: Partial<TrainBody>) => void; onData: () => void }) {
   const { t } = useTranslation();
+  if (!action) return null;
+  return action === "data" ? (
+    <button type="button" className="text-acc underline-offset-2 hover:underline" onClick={onData}>
+      {t("runAdvice.openData")}
+    </button>
+  ) : (
+    <button type="button" className="text-acc underline-offset-2 hover:underline" title={t("runAdvice.applyHint")} onClick={() => onPreset(action)}>
+      {t("runAdvice.apply")}
+    </button>
+  );
+}
+
+/** The change a tip suggests, as settings for the form (the run's own, changed), or "data" when
+ * more or better data is the fix. Nothing for a tip with no single change to make. */
+function adviceAction(tip: RunTip, run: TrainRun): Partial<TrainBody> | "data" | null {
+  const same = { ...sameSettings(run), from_run: null, method: "sft" as const };
+  const epochs = typeof run.config?.epochs === "number" ? run.config.epochs : 1;
+  const lr = typeof run.config?.learning_rate === "number" ? run.config.learning_rate : 2e-4;
+  const round = (v: number) => Math.round(v * 10) / 10;
+  switch (tip.code) {
+    case "memorized":
+    case "repeating":
+      return { ...same, max_steps: -1, epochs: Math.max(1, round(epochs / 2)), early_stop: true };
+    case "eval_rose":
+      return { ...same, max_steps: tip.params.step, early_stop: true };
+    case "underfit":
+      return { ...same, max_steps: -1, epochs: Math.min(20, round(epochs * 1.5)), learning_rate: Math.min(0.01, lr * 1.5) };
+    case "gap":
+    case "few_data":
+    case "not_lao":
+    case "weak":
+      return "data";
+    default:
+      return null;
+  }
+}
+
+/** What to try in the next run, read from a finished run (rules of thumb, see run_advice.py),
+ * each with the button that does it: fill the form with the changed settings, or open the data. */
+function RunAdvice({ run, onPreset, onData }: { run: TrainRun; onPreset: (body: Partial<TrainBody>) => void; onData: () => void }) {
+  const { t } = useTranslation();
+  const tips = run.advice;
   if (!tips?.length) return null;
   const ok = tips.length === 1 && tips[0].code === "looks_good";
   return (
@@ -795,7 +837,7 @@ function RunAdvice({ tips }: { tips?: RunTip[] }) {
       <ul className="grid list-disc gap-0.5 ps-5">
         {tips.map((tip) => (
           <li key={tip.code} className={ok ? "text-ok wrap-anywhere" : "wrap-anywhere"}>
-            {t(`runAdvice.${tip.code}`, tip.params)}
+            {t(`runAdvice.${tip.code}`, tip.params)} <AdviceButton action={run.config?.base_model ? adviceAction(tip, run) : null} onPreset={onPreset} onData={onData} />
           </li>
         ))}
       </ul>

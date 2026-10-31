@@ -324,6 +324,27 @@ describe("Train panel", () => {
     await waitFor(() => expect(calls.some((c) => c.url === "/api/training/schedule" && c.method === "DELETE")).toBe(true));
   });
 
+  it("advice fills the form with the suggested change, or opens the data", async () => {
+    stubPanel();
+    const base = globalThis.fetch as unknown as (u: string, i?: RequestInit) => Promise<Response>;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.endsWith("/runs"))
+          return new Response(JSON.stringify([{ run: "run-007", status: "finished", base_model: "unsloth/Qwen2.5-0.5B-Instruct", checkpoints: 0,
+            measured: null, metrics: { train_loss: 0.01 }, exported: true, adapter: true, error: null,
+            config: { base_model: "unsloth/Qwen2.5-0.5B-Instruct", epochs: 4, max_steps: -1, lora_r: 16 },
+            advice: [{ code: "memorized", params: { loss: 0.01 } }, { code: "few_data", params: { train: 40, min: 100 } }] }]));
+        return base(url, init);
+      }),
+    );
+    renderWith(<TrainingPanel ai={AI({})} />);
+    const advice = await screen.findByRole("note", { name: "Next run: what to try" });
+    fireEvent.click(within(advice).getByRole("button", { name: "Use these settings" }));
+    await waitFor(() => expect(screen.getByLabelText("Epochs")).toHaveValue(2));
+    expect(within(advice).getByRole("button", { name: "Open the data" })).toBeInTheDocument();
+  });
+
   it("tries one setting at other values, one run after another", async () => {
     const calls = stubPanel();
     renderWith(<TrainingPanel ai={AI({})} />);
