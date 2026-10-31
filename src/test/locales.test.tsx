@@ -1,7 +1,7 @@
 // Renders the app in each UI language and checks that no raw translation key leaks into
 // visible text or accessible attributes.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
 import i18n from "@/i18n";
@@ -148,6 +148,26 @@ describe.each(["en", "lo", "th"])("UI in %s", (lang) => {
     await vi.waitFor(() => expect(i18n.language).toBe(lang));
     if (page === "settings") await screen.findByRole("combobox", { name: i18n.t("settings.language") });
     expect(leakedKeys(container)).toEqual([]);
+  });
+});
+
+describe("the chat list's width", () => {
+  it("is dragged at its edge (here with the keys), kept, and reset by a double-click", async () => {
+    mockFetch("en");
+    await i18n.changeLanguage("en");
+    localStorage.removeItem("chatListWidth");
+    act(() => useUi.setState({ page: "chat" }));
+    const { container } = await renderApp();
+    const edge = await screen.findByRole("separator", { name: /Drag to resize the chat list/ });
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.style.getPropertyValue("--list-w")).toBe("272px");
+    fireEvent.keyDown(edge, { key: "ArrowRight" });
+    expect(root.style.getPropertyValue("--list-w")).toBe("288px");
+    expect(localStorage.getItem("chatListWidth")).toBe("288");
+    for (let i = 0; i < 40; i++) fireEvent.keyDown(edge, { key: "ArrowRight" });
+    expect(root.style.getPropertyValue("--list-w")).toBe("520px"); // the widest it goes
+    fireEvent.doubleClick(edge);
+    expect(root.style.getPropertyValue("--list-w")).toBe("272px");
   });
 });
 

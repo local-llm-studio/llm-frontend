@@ -379,7 +379,7 @@ export function ChatPage() {
 
       <div
         ref={scroller}
-        className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto px-[18px] py-5"
+        className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto px-[18px] py-5 text-[15.5px] leading-[1.7]"
         onScroll={(e) => {
           const el = e.currentTarget;
           setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 48);
@@ -427,7 +427,7 @@ export function ChatPage() {
           <div
             key={m.id}
             id={`msg-${m.id}`}
-            className="mx-auto w-full max-w-[760px] flex flex-col rounded-[10px]"
+            className="mx-auto w-full max-w-[960px] flex flex-col rounded-[10px]"
           >
           <MessageItem
             message={m}
@@ -590,7 +590,7 @@ export function ChatPage() {
       </div>
 
       <div
-        className={`mx-auto w-full max-w-[760px] grid gap-2 px-[18px] pt-1 pb-4 ${dragging ? "rounded-3xl bg-acc-soft" : ""}`}
+        className={`mx-auto w-full max-w-[960px] grid gap-2 px-[18px] pt-1 pb-4 ${dragging ? "rounded-3xl bg-acc-soft" : ""}`}
         onDragOver={(e) => {
           if (!e.dataTransfer.types.includes("Files")) return;
           e.preventDefault();
@@ -653,7 +653,7 @@ export function ChatPage() {
               ref={composer}
               rows={1}
               // no frame of its own: the rounded bar around it is the frame
-              className="h-9 min-w-0 flex-1 self-center border-0 bg-transparent px-1 py-2 leading-5 outline-none"
+              className="h-9 min-w-0 flex-1 self-center border-0 bg-transparent px-1 py-2 text-[15px] leading-5 outline-none"
               aria-label={t("composer.label")}
               // a phone has no Enter / Shift+Enter: the short text fits on one line
               placeholder={t(narrow ? "composer.placeholderShort" : "composer.placeholder")}

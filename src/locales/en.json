@@ -82,7 +82,8 @@
     "more": "Import and export",
     "temporary": "Temporary chat (leaves no trace)",
     "hide": "Hide the chat list",
-    "show": "Show the chat list"
+    "show": "Show the chat list",
+    "resize": "Drag to resize the chat list (double-click: back to the start width)"
   },
   "chatMenu": {
     "label": "Actions for {{title}}",

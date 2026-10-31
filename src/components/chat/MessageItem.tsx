@@ -331,7 +331,7 @@ export function MessageItem(props: Props) {
 
   return (
     <div
-      className="group w-full max-w-[760px]"
+      className="group w-full"
       aria-live={isStreaming ? "polite" : undefined}
       aria-busy={isStreaming || undefined}
     >

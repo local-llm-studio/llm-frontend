@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChatList, useChatPanel, useSettings } from "@/api/settings";
 import { ApprovalDialog } from "@/components/agent/ApprovalDialog";
@@ -44,11 +44,77 @@ import { applyTheme } from "@/theme";
 /** Narrow windows and phones: the chat list slides in over the page, from the header's
  * menu button; choosing a chat, the backdrop or Esc closes it. */
 const COLUMNS: Record<string, string> = {
-  "list-panel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr_284px]",
-  "list-nopanel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_272px_1fr]",
+  // the chat list's width is dragged at its edge (--list-w, see ListResizer)
+  "list-panel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_var(--list-w)_1fr_284px]",
+  "list-nopanel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_var(--list-w)_1fr]",
   "nolist-panel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr_284px]",
   "nolist-nopanel": "grid-cols-[1fr] min-[900px]:grid-cols-[76px_1fr]",
 };
+
+const LIST_WIDTH = { min: 220, max: 520, start: 272 };
+const LIST_WIDTH_KEY = "chatListWidth"; // this browser's choice (a convenience, not a setting)
+
+/** The chat list's width: dragged by the user, kept in this browser. */
+function useListWidth() {
+  const [width, setWidth] = useState(() => {
+    try {
+      const saved = Number(localStorage.getItem(LIST_WIDTH_KEY));
+      return saved >= LIST_WIDTH.min && saved <= LIST_WIDTH.max ? saved : LIST_WIDTH.start;
+    } catch {
+      return LIST_WIDTH.start;
+    }
+  });
+  const set = (next: number) => {
+    const w = Math.round(Math.min(LIST_WIDTH.max, Math.max(LIST_WIDTH.min, next)));
+    setWidth(w);
+    try {
+      localStorage.setItem(LIST_WIDTH_KEY, String(w));
+    } catch {
+      // not kept: back to the start width next time
+    }
+  };
+  return [width, set] as const;
+}
+
+/** The chat list's right edge: drag to resize (or Left/Right keys), double-click for the start width. */
+function ListResizer({ width, onWidth }: { width: number; onWidth: (w: number) => void }) {
+  const { t } = useTranslation();
+  const start = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const x0 = e.clientX;
+    const w0 = width;
+    const move = (ev: PointerEvent) => onWidth(w0 + ev.clientX - x0);
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      document.body.style.cursor = "";
+    };
+    document.body.style.cursor = "col-resize";
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={t("chatList.resize")}
+      aria-valuenow={width}
+      aria-valuemin={LIST_WIDTH.min}
+      aria-valuemax={LIST_WIDTH.max}
+      tabIndex={0}
+      title={t("chatList.resize")}
+      className="absolute top-0 -right-1 z-20 h-full w-2 cursor-col-resize hover:bg-acc/40 focus-visible:bg-acc/40"
+      onPointerDown={start}
+      onDoubleClick={() => onWidth(LIST_WIDTH.start)}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          onWidth(width + (e.key === "ArrowRight" ? 16 : -16));
+        }
+      }}
+    />
+  );
+}
 
 /** Phones and narrow windows: the chat's settings panel slides in from the right. */
 function PanelDrawer() {
@@ -127,8 +193,10 @@ export function App() {
   const [panelOpen] = useChatPanel();
   const [listShown] = useChatList();
   const withList = withListPage && listShown;
+  const [listWidth, setListWidth] = useListWidth();
   return (
     <div
+      style={{ "--list-w": `${listWidth}px` } as React.CSSProperties}
       className={cn(
         // minmax(0,1fr) keeps the content row from growing past the window and hiding the status bar
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
@@ -142,8 +210,9 @@ export function App() {
         <Rail />
       </div>
       {withList && (
-        <div className="hidden min-h-0 min-[900px]:contents">
+        <div className="relative hidden min-h-0 min-[900px]:grid">
           <ChatList />
+          <ListResizer width={listWidth} onWidth={setListWidth} />
         </div>
       )}
       <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>

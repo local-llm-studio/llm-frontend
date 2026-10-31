@@ -2569,6 +2569,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "chatList.resize": {
+    "where": "Chat list: the draggable right edge",
+    "element": "separator",
+    "maxLength": 109
+  },
   "chatList.search": {
     "where": "Chat list (left column)",
     "element": "placeholder",
