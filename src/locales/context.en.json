@@ -7104,6 +7104,11 @@
     "element": "button",
     "maxLength": 26
   },
+  "models.installedSummary": {
+    "where": "Models page: number and total size of installed models",
+    "element": "label",
+    "maxLength": 48
+  },
   "models.loaded": {
     "where": "Models page (download, delete, unload models)",
     "element": "button",
@@ -7139,10 +7144,20 @@
     "element": "label",
     "maxLength": 111
   },
+  "models.notRunning": {
+    "where": "Models page: the model app cannot be reached (tab tooltip)",
+    "element": "tooltip",
+    "maxLength": 20
+  },
   "models.progress": {
     "where": "Models page (download, delete, unload models)",
     "element": "label",
     "maxLength": 40
+  },
+  "models.running": {
+    "where": "Models page: the model app is reachable (tab tooltip)",
+    "element": "tooltip",
+    "maxLength": 20
   },
   "models.size": {
     "where": "Models page (download, delete, unload models)",

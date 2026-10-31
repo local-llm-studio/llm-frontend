@@ -1,3 +1,4 @@
+import { Box } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLoadedModels, useModels, useProviders } from "@/api/chats";
@@ -9,7 +10,8 @@ import { ErrorBanner } from "@/components/chat/ErrorBanner";
 import { CatalogCard } from "@/components/models/CatalogCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
-import { Input, Select } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 import { formatGB } from "@/lib/format";
 import { useQueryClient } from "@tanstack/react-query";
 import { Pager, usePage } from "@/components/ui/Pager";
@@ -30,27 +32,40 @@ export function ModelsPage() {
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <header className="flex items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h2 className="flex-1 text-base font-semibold">{t("models.title")}</h2>
-        <Select aria-label={t("panel.provider")} value={name} onChange={(e) => setName(e.target.value as ProviderName)}>
+        {/* each model app as a tab; the dot says whether it is running */}
+        <div role="tablist" aria-label={t("panel.provider")} className="flex gap-1 rounded-xl border border-line bg-panel-2 p-1">
           {(providers.data ?? []).map((p) => (
-            <option key={p.name} value={p.name}>
+            <button
+              key={p.name}
+              type="button"
+              role="tab"
+              aria-selected={name === p.name}
+              className={cn(
+                "flex items-center gap-2 rounded-lg px-3 py-1 text-[13px]",
+                name === p.name ? "bg-panel font-semibold text-ink shadow-card" : "text-mute hover:text-ink",
+              )}
+              title={t(p.reachable ? "models.running" : "models.notRunning")}
+              onClick={() => setName(p.name)}
+            >
+              <span aria-hidden className={cn("size-2 rounded-full", p.reachable ? "bg-ok" : "bg-rec")} />
               {t(`providers.${p.name}`)}
-            </option>
+            </button>
           ))}
-        </Select>
+        </div>
       </header>
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,1fr)] content-start gap-4">
           {provider && !provider.reachable && (
             <ErrorBanner>{errorText(t, "PROVIDER_UNREACHABLE", { provider: name, url: provider.base_url })}</ErrorBanner>
           )}
-          {/* Downloads only while the provider runs: otherwise every button would fail. */}
+          {/* what is installed first (used most); downloads only while the provider runs */}
+          <InstalledCard provider={name} caps={provider?.capabilities} />
           {provider?.reachable && provider.capabilities.can_pull && (
             <>
               <CatalogCard provider={name} />
               <DownloadCard provider={name} caps={provider.capabilities} />
             </>
           )}
-          <InstalledCard provider={name} caps={provider?.capabilities} />
         </div>
       </div>
     </section>
@@ -176,7 +191,7 @@ function PullRow({ job, free, canCancel }: { job: PullJob; free: number | null; 
 }
 
 function InstalledCard({ provider, caps }: { provider: ProviderName; caps?: Capabilities }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const models = useModels(provider);
   const loaded = useLoadedModels(provider, !!caps?.can_list_loaded);
   const loadedNames = new Set(loaded.data ?? []);
@@ -184,7 +199,17 @@ function InstalledCard({ provider, caps }: { provider: ProviderName; caps?: Capa
 
   return (
     <Card className="grid gap-2">
-      <CardTitle>{t("models.installed")}</CardTitle>
+      <div className="flex flex-wrap items-baseline gap-2">
+        <CardTitle className="mb-0">{t("models.installed")}</CardTitle>
+        {models.data && models.data.length > 0 && (
+          <span className="text-xs text-mute">
+            {t("models.installedSummary", {
+              count: models.data.length,
+              size: formatGB(models.data.reduce((a, m) => a + (m.size_bytes ?? 0), 0), i18n.language),
+            })}
+          </span>
+        )}
+      </div>
       {models.isError && <ErrorBanner>{errorMessage(t, models.error)}</ErrorBanner>}
       {models.isLoading && <p className="text-mute">{t("common.loading")}</p>}
       {models.data && !models.data.length && <p className="text-mute">{t("models.none")}</p>}
@@ -220,13 +245,20 @@ function ModelRow({ provider, m, loaded, caps }: { provider: ProviderName; m: Mo
   const error = del.error ?? unload.error;
 
   return (
-    <tr className="border-t border-line align-middle">
-      <td className="py-2 pr-3 wrap-anywhere">{m.name}</td>
-      <td className="py-2 pr-3 whitespace-nowrap">
+    <tr className="border-t border-line align-middle hover:bg-panel-2">
+      <td className="py-2.5 pr-3">
+        <span className="flex items-center gap-2.5">
+          <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-acc-soft text-acc">
+            <Box className="size-4" />
+          </span>
+          <span className="font-mono text-[13px] wrap-anywhere">{m.name}</span>
+        </span>
+      </td>
+      <td className="py-2.5 pr-3 whitespace-nowrap tabular-nums">
         {m.size_bytes != null ? t("models.gb", { value: formatGB(m.size_bytes, i18n.language) }) : "—"}
       </td>
-      <td className="py-2 pr-3">{loaded ? <Pill tone="ok">{t("models.loaded")}</Pill> : <span className="text-mute">—</span>}</td>
-      <td className="py-2">
+      <td className="py-2.5 pr-3">{loaded ? <Pill tone="ok">{t("models.loaded")}</Pill> : <span className="text-mute">—</span>}</td>
+      <td className="py-2.5">
         <div className="flex flex-wrap justify-end gap-1.5">
           {loaded && caps?.can_unload && (
             <Button size="sm" disabled={unload.isPending} onClick={() => unload.mutate({ provider, model: m.name })}>

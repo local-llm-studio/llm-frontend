@@ -73,7 +73,7 @@ export function CatalogCard({ provider }: { provider: ProviderName }) {
           </Button>
         </div>
       ) : (
-        <ul className="grid gap-2 md:grid-cols-2" aria-label={t("catalog.recommended")}>
+        <ul className="grid gap-3 md:grid-cols-2" aria-label={t("catalog.recommended")}>
           {shown.map((m) => (
             <RecommendedRow key={catalogKey(m)} m={m} vram={vram} free={free} gb={gb} busy={download.isPending} onDownload={() => getEntry(m)} />
           ))}
@@ -126,7 +126,7 @@ function RecommendedRow({
   const tooBigForGpu = vram != null && m.size > vram * 0.9;
   const noSpace = free != null && m.size > free;
   return (
-    <li className="grid gap-1 rounded-md border border-line p-2.5">
+    <li className="grid content-start gap-1.5 rounded-xl border border-line bg-panel-2 p-3.5 transition-colors hover:border-acc">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[13px] font-semibold">{m.name}</span>
         <span className="text-mute">{t("models.gb", { value: gb(m.size) })}</span>
@@ -178,7 +178,7 @@ function SearchResults({
   return (
     <ul className="grid gap-1.5" aria-label={t("catalog.results")}>
       {results.data.map((r) => (
-        <li key={r.repo} className="grid gap-1 rounded-md border border-line p-2">
+        <li key={r.repo} className="grid gap-1 rounded-xl border border-line bg-panel-2 p-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="min-w-0 font-semibold wrap-anywhere">{r.repo}</span>
             {r.kind === "embedding" && <Pill>{t("catalog.tags.embedding")}</Pill>}

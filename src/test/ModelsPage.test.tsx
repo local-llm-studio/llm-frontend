@@ -130,7 +130,7 @@ describe("Models page", () => {
     stubApi();
     renderPage();
     await screen.findByText("a:1b");
-    fireEvent.change(screen.getByRole("combobox", { name: "Provider" }), { target: { value: "lmstudio" } });
+    fireEvent.click(screen.getByRole("tab", { name: /LM Studio/ }));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Delete" })).toBeNull());
   });
 });

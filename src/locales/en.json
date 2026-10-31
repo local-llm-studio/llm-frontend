@@ -628,7 +628,11 @@
     "delete": "Delete",
     "confirmDelete": "Delete for good",
     "downloads": "Downloads",
-    "byName": "Download by exact name…"
+    "byName": "Download by exact name…",
+    "running": "Running",
+    "notRunning": "Not running",
+    "installedSummary_one": "{{count}} model · {{size}} GB",
+    "installedSummary_other": "{{count}} models · {{size}} GB"
   },
   "compare": {
     "title": "Compare models",

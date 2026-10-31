@@ -622,7 +622,10 @@
     "delete": "ລຶບ",
     "confirmDelete": "ຢືນຢັນລຶບ",
     "downloads": "ການດາວໂຫຼດ",
-    "byName": "ດາວໂຫຼດດ້ວຍຊື່ທີ່ລະບຸ…"
+    "byName": "ດາວໂຫຼດດ້ວຍຊື່ທີ່ລະບຸ…",
+    "running": "ເປີດຢູ່",
+    "notRunning": "ບໍ່ໄດ້ເປີດ",
+    "installedSummary_other": "{{count}} ໂມເດວ · {{size}} GB"
   },
   "compare": {
     "title": "ປຽບທຽບໂມເດວ",

@@ -622,7 +622,10 @@
     "delete": "ลบ",
     "confirmDelete": "ยืนยันลบ",
     "downloads": "การดาวน์โหลด",
-    "byName": "ดาวน์โหลดด้วยชื่อที่ระบุ…"
+    "byName": "ดาวน์โหลดด้วยชื่อที่ระบุ…",
+    "running": "เปิดอยู่",
+    "notRunning": "ไม่ได้เปิด",
+    "installedSummary_other": "{{count}} โมเดล · {{size}} GB"
   },
   "compare": {
     "title": "เปรียบเทียบโมเดล",
