@@ -1044,7 +1044,7 @@
     "addItem": "Add prompt",
     "deleteSet": "Delete set",
     "deleteSetYes": "Delete the set and its runs",
-    "run": "Run",
+    "run": "Test models",
     "oneAtATime": "Models run one after another; each is unloaded before the next (to free VRAM).",
     "judge": "LLM judge (optional)",
     "noJudge": "No judge",
