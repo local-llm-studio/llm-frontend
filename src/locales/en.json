@@ -3558,5 +3558,10 @@
     "label": "Download all the data (to keep, or edit in Excel and import again):",
     "csv": "CSV (Excel)",
     "jsonl": "JSONL"
+  },
+  "toAI": {
+    "add": "Add this question and answer to {{name}}'s training data",
+    "addCorrected": "Add this question with your corrected answer to {{name}}'s training data",
+    "saved": "Added to {{name}}'s training data"
   }
 }

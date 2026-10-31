@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, PanelRight, PanelRightClose, Square } from "lucide-react";
+import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -63,6 +64,11 @@ export function ChatPage() {
   const activate = useActivateMessage();
   const rate = useRateMessage();
   const saveCorrection = useSaveCorrection();
+  // a chat with a My AI: its answers can go into that AI's training data
+  const myAIs = useMyAIs().data?.items ?? [];
+  const aiId = chat.data?.ai_id;
+  const chatAI = aiId ? (myAIs.find((a) => a.id === aiId) ?? null) : null;
+  const addRecord = useAddRecord();
   const branch = useBranch();
   const providers = useProviders();
   const stream = useStream();
@@ -368,6 +374,28 @@ export function ChatPage() {
             onRate={(id, rating) => rate.mutate({ id, rating })}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
+            onAddToAI={
+              chatAI
+                ? {
+                    name: chatAI.name,
+                    add: (id) => {
+                      const reply = messages.find((x) => x.id === id);
+                      const question = messages.find((x) => x.id === reply?.parent_id);
+                      if (!reply || !question) return Promise.reject(new Error("no question"));
+                      const answer = reply.correction?.corrected_answer || reply.content;
+                      return addRecord.mutateAsync({
+                        id: chatAI.id,
+                        messages: [
+                          { role: "user", content: question.content },
+                          { role: "assistant", content: answer },
+                        ],
+                        source_kind: "human",
+                        file: "manual.jsonl",
+                      });
+                    },
+                  }
+                : undefined
+            }
           />
           {m.id === messages.at(-1)?.id && !busy && data?.kind === "chat" && (
             <Followups message={m} disabled={busy} onAsk={(q) => send(q)} />

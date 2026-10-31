@@ -1,4 +1,4 @@
-import { Download, Ellipsis, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage, errorText } from "@/api/client";
@@ -61,6 +61,32 @@ interface Props {
   thinkingSince?: number | null;
   /** Go on with this stopped answer; only given when its provider can (capability continue_reply). */
   onContinue?: (messageId: string) => void;
+  /** A chat with a My AI: this question and answer (its correction when there is one) into the
+   * AI's training data; the AI's name is on the button. Resolves when saved. */
+  onAddToAI?: { name: string; add: (messageId: string) => Promise<unknown> };
+}
+
+/** The question and this answer (its correction when there is one) into the chat's My AI data:
+ * a chat that is used becomes training data, one checked answer at a time. */
+function AddToAI({ m, target }: { m: Message; target: NonNullable<Props["onAddToAI"]> }) {
+  const { t } = useTranslation();
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
+  return (
+    <IconButton
+      label={state === "saved" ? t("toAI.saved", { name: target.name }) : t(m.correction ? "toAI.addCorrected" : "toAI.add", { name: target.name })}
+      pressed={state === "saved"}
+      disabled={state === "saving" || state === "saved"}
+      onClick={() => {
+        setState("saving");
+        target.add(m.id).then(
+          () => setState("saved"),
+          () => setState("failed"),
+        );
+      }}
+    >
+      {state === "saved" ? <Check aria-hidden /> : <DatabaseZap aria-hidden className={state === "failed" ? "text-rec" : undefined} />}
+    </IconButton>
+  );
 }
 
 /** 👍 / 👎 and "Correct the answer" under a finished reply. */
@@ -376,6 +402,7 @@ export function MessageItem(props: Props) {
                 </IconButton>
               )}
               {reviewable && <ReviewActions m={m} onRate={props.onRate} />}
+              {reviewable && props.onAddToAI && <AddToAI m={m} target={props.onAddToAI} />}
               {/* less used: in ⋯ (download, canvas, branch, correct) */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

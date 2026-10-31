@@ -11549,6 +11549,21 @@
     "element": "tooltip",
     "maxLength": 87
   },
+  "toAI.add": {
+    "where": "Chat with a My AI: put this answer into the AI's training data",
+    "element": "button",
+    "maxLength": 90
+  },
+  "toAI.addCorrected": {
+    "where": "Chat with a My AI: put the corrected answer into the AI's training data",
+    "element": "button",
+    "maxLength": 240
+  },
+  "toAI.saved": {
+    "where": "Chat with a My AI: the answer was added",
+    "element": "button",
+    "maxLength": 53
+  },
   "tokens.base": {
     "where": "Token count: whose tokenizer",
     "element": "select",

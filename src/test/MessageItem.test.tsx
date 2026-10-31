@@ -55,6 +55,28 @@ beforeAll(async () => {
 // less used actions and the answer's numbers are in the ⋯ menu (radix opens it on pointerdown)
 const openMore = (i = 0) => fireEvent.pointerDown(screen.getAllByRole("button", { name: "More" })[i], { button: 0, ctrlKey: false });
 
+describe("adding an answer to the AI's data", () => {
+  it("in a chat with a My AI, puts the answer into its training data once", async () => {
+    const add = vi.fn(() => Promise.resolve());
+    render(
+      <MessageItem
+        message={{ ...base, content: "ລາຄາ 100 ກີບ" }}
+        busy={false}
+        onStop={vi.fn()}
+        onRegenerate={vi.fn()}
+        onEdit={vi.fn()}
+        onSwitchVersion={vi.fn()}
+        onChooseModel={vi.fn()}
+        onRate={vi.fn()}
+        onAddToAI={{ name: "Eco", add }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Add this question and answer to Eco's training data" }));
+    expect(add).toHaveBeenCalledWith(base.id);
+    expect(await screen.findByRole("button", { name: "Added to Eco's training data" })).toBeDisabled();
+  });
+});
+
 describe("assistant message", () => {
   it("shows provider, model, duration and tokens/sec", () => {
     renderItem({ content: "Hello" });
