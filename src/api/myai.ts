@@ -573,6 +573,18 @@ export function useStartCompare(id: string) {
   });
 }
 
+export type SweepSetting = "epochs" | "learning_rate" | "lora_r";
+
+/** One setting tried at other values on the same data and base model, one run after another. */
+export function useStartSweep(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { train: TrainBody; setting: SweepSetting; values: number[] }) =>
+      api<TrainJob>(`/api/myai/${id}/train/sweep`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["training"] }),
+  });
+}
+
 export function useStopTraining() {
   const qc = useQueryClient();
   return useMutation({

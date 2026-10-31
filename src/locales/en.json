@@ -3503,5 +3503,23 @@
     "score": "Correct {{score}}/5",
     "short": "correct {{score}}/5",
     "reference": "The data's answer: {{text}}"
+  },
+  "sweep": {
+    "label": "Also try one setting at other values (optional)",
+    "setting": "Setting to try",
+    "none": "No, only the form's values",
+    "settings": {
+      "epochs": "Epochs",
+      "learning_rate": "Learning rate",
+      "lora_r": "LoRA rank"
+    },
+    "values": "Other values",
+    "example": {
+      "epochs": "e.g. 2, 3",
+      "learning_rate": "e.g. 0.0001, 0.00005",
+      "lora_r": "e.g. 8, 32"
+    },
+    "hint": "{{count}} runs one after another on the same data, each with its quick test; then compare them in the Training board. Uses the graphics card the whole time.",
+    "start": "Train {{count}} runs, one after the other"
   }
 }

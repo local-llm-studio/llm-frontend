@@ -27,7 +27,9 @@ import {
   useUnlockSplit,
   useRunNewData,
   useRuns,
+  type SweepSetting,
   useStartCompare,
+  useStartSweep,
   useStartTraining,
   useStopTraining,
   useTraining,
@@ -156,6 +158,16 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
   const stop = useStopTraining();
   const compare = useStartCompare(ai.id);
   const [compareWith, setCompareWith] = useState("");
+  const sweep = useStartSweep(ai.id);
+  const [sweepSetting, setSweepSetting] = useState<SweepSetting | "">("");
+  const [sweepValues, setSweepValues] = useState("");
+  // the other values to try: numbers typed with commas, at most three
+  const values = sweepValues
+    .split(/[,\s]+/)
+    .map(Number)
+    .filter((v) => Number.isFinite(v) && v > 0)
+    .slice(0, 3);
+  const sweeping = !!sweepSetting && values.length > 0 && !compareWith;
   const openData = useUi((s) => s.openData);
   const [doctor, setDoctor] = useState<Awaited<ReturnType<typeof trainingDoctor>> | null>(null);
   const [doctorError, setDoctorError] = useState<string | null>(null);
@@ -309,19 +321,53 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
             </label>
           )}
           <CompareWith base={form.base_model} value={compareWith} onChange={setCompareWith} disabled={!!form.from_run || (form.method ?? "sft") !== "sft"} />
+          {!compareWith && !form.from_run && (form.method ?? "sft") === "sft" && (
+            <div className="grid gap-1">
+              <span>{t("sweep.label")}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <Select aria-label={t("sweep.setting")} value={sweepSetting} onChange={(e) => setSweepSetting(e.target.value as SweepSetting | "")}>
+                  <option value="">{t("sweep.none")}</option>
+                  {(["epochs", "learning_rate", "lora_r"] as const).map((k) => (
+                    <option key={k} value={k}>
+                      {t(`sweep.settings.${k}`)}
+                    </option>
+                  ))}
+                </Select>
+                {sweepSetting && (
+                  <Input
+                    className="w-48"
+                    aria-label={t("sweep.values")}
+                    placeholder={t(`sweep.example.${sweepSetting}`)}
+                    value={sweepValues}
+                    onChange={(e) => setSweepValues(e.target.value)}
+                  />
+                )}
+              </div>
+              {sweeping && <span className="text-mute wrap-anywhere">{t("sweep.hint", { count: values.length + 1 })}</span>}
+            </div>
+          )}
           <Button
             variant="primary"
             className="justify-self-start"
-            disabled={start.isPending || compare.isPending || !status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
+            disabled={start.isPending || compare.isPending || sweep.isPending || !status?.python_found || !form.base_model || (risks.length > 0 && !accepted)}
             onClick={() => {
               const body = { ...form, confirm_risks: risks.length > 0 && accepted };
               if (compareWith && !form.from_run && (form.method ?? "sft") === "sft") compare.mutate({ train: body, others: [compareWith] });
+              else if (sweeping && sweepSetting) sweep.mutate({ train: body, setting: sweepSetting, values });
               else start.mutate(body);
             }}
           >
-            {compareWith ? t("compareBases.start") : risks.length > 0 ? t("myai.risks.startAnyway") : t("myai.job.start")}
+            {compareWith
+              ? t("compareBases.start")
+              : sweeping
+                ? t("sweep.start", { count: values.length + 1 })
+                : risks.length > 0
+                  ? t("myai.risks.startAnyway")
+                  : t("myai.job.start")}
           </Button>
-          {(start.error ?? compare.error) && <p className="text-rec wrap-anywhere">{errorMessage(t, start.error ?? compare.error)}</p>}
+          {(start.error ?? compare.error ?? sweep.error) && (
+            <p className="text-rec wrap-anywhere">{errorMessage(t, start.error ?? compare.error ?? sweep.error)}</p>
+          )}
         </div>
       )}
 

@@ -172,6 +172,7 @@ describe("Train panel", () => {
         if (url.endsWith("/run-001/checkpoints")) return json([{ step: 25, bytes: 2 ** 27, eval_loss: 1.25, best: true, adapter: true }]);
         if (url.endsWith("/run-001/new-data")) return json({ known: true, total: 12, new: 0, seen: 12 });
         if (url.endsWith("/new-data")) return json({ known: false, total: 12 });
+        if (url.endsWith("/train/sweep")) return json({ status: "running", queued: ["epochs=2"] });
         if (url.endsWith("/train/compare")) return json({ status: "running", queued: ["unsloth/Qwen3-4B"] });
         if (url.endsWith("/train")) return json({ status: "running" });
         return json(AI({ trained: true }));
@@ -296,6 +297,15 @@ describe("Train panel", () => {
     expect(await screen.findByText(/From the checkpoint at step 25 of run-001/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Start training" }));
     await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train")?.body).toMatchObject({ from_run: "run-001", from_step: 25 }));
+  });
+
+  it("tries one setting at other values, one run after another", async () => {
+    const calls = stubPanel();
+    renderWith(<TrainingPanel ai={AI({})} />);
+    fireEvent.change(await screen.findByRole("combobox", { name: "Setting to try" }), { target: { value: "epochs" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Other values" }), { target: { value: "2, 3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Train 3 runs, one after the other" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/myai/a1/train/sweep")?.body).toMatchObject({ setting: "epochs", values: [2, 3] }));
   });
 
   it("trains the same data on a second base model to compare", async () => {

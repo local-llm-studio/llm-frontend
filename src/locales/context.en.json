@@ -11059,6 +11059,66 @@
     "element": "button",
     "maxLength": 47
   },
+  "sweep.example.epochs": {
+    "where": "Values placeholder",
+    "element": "placeholder",
+    "maxLength": 20
+  },
+  "sweep.example.learning_rate": {
+    "where": "Values placeholder",
+    "element": "placeholder",
+    "maxLength": 32
+  },
+  "sweep.example.lora_r": {
+    "where": "Values placeholder",
+    "element": "placeholder",
+    "maxLength": 20
+  },
+  "sweep.hint": {
+    "where": "Training form: what trying a setting does",
+    "element": "hint",
+    "maxLength": 250
+  },
+  "sweep.label": {
+    "where": "Training form: train the same data again with one setting changed",
+    "element": "label",
+    "maxLength": 80
+  },
+  "sweep.none": {
+    "where": "Training form: no setting tried",
+    "element": "option",
+    "maxLength": 42
+  },
+  "sweep.setting": {
+    "where": "Training form: which setting is varied",
+    "element": "select",
+    "maxLength": 23
+  },
+  "sweep.settings.epochs": {
+    "where": "Setting option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "sweep.settings.learning_rate": {
+    "where": "Setting option",
+    "element": "option",
+    "maxLength": 21
+  },
+  "sweep.settings.lora_r": {
+    "where": "Setting option",
+    "element": "option",
+    "maxLength": 20
+  },
+  "sweep.start": {
+    "where": "Training form: start the runs",
+    "element": "button",
+    "maxLength": 66
+  },
+  "sweep.values": {
+    "where": "Training form: the values to try, separated by commas",
+    "element": "input",
+    "maxLength": 20
+  },
   "system.copySpecs": {
     "where": "Settings > System card",
     "element": "button",
