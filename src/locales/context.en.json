@@ -2464,6 +2464,11 @@
     "element": "column",
     "maxLength": 20
   },
+  "chat.allSettings": {
+    "where": "Chat header model menu: open the full chat settings panel",
+    "element": "menu item",
+    "maxLength": 21
+  },
   "chat.branchedFrom": {
     "where": "Chat page, header and empty state",
     "element": "label",
@@ -2645,9 +2650,14 @@
     "maxLength": 20
   },
   "chat.modelChipHint": {
-    "where": "Chat header: the model chip",
+    "where": "Chat header: the model menu button",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "chat.noModelsListed": {
+    "where": "Chat header model menu: the provider lists no models",
+    "element": "text",
+    "maxLength": 61
   },
   "chat.pickModel": {
     "where": "Chat header: model chip when no model is chosen",

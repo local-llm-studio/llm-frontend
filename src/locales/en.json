@@ -138,7 +138,7 @@
     "followups": "Suggested questions",
     "temporaryNotice": "Temporary chat: it is not saved, not listed or searched, and uses no memories. It is deleted when you open another chat.",
     "greeting": "Hello, how can I help today?",
-    "modelChipHint": "The model of this chat: open the chat settings",
+    "modelChipHint": "The model of this chat: switch it, or open all settings",
     "pickModel": "Choose a model",
     "starters": {
       "email": {
@@ -157,7 +157,9 @@
         "label": "🐍 Help with Python",
         "text": "Write a Python script that "
       }
-    }
+    },
+    "allSettings": "All settings…",
+    "noModelsListed": "No models listed (is the app running?)"
   },
   "composer": {
     "label": "Message",

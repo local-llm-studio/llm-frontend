@@ -28,6 +28,7 @@ import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
 import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { FindInChat } from "@/components/chat/FindInChat";
+import { ModelMenu } from "@/components/chat/ModelMenu";
 import { ChatCanvases } from "@/components/chat/CanvasPanel";
 import { PinnedMessages } from "@/components/chat/PinnedMessages";
 import { useStream } from "@/stores/stream";
@@ -349,15 +350,8 @@ export function ChatPage() {
             </button>
           )}
         </div>
-        {/* the chat's model (or My AI): opens the settings panel at the model choice */}
-        <button
-          type="button"
-          className="max-w-56 truncate rounded-full border border-line bg-panel px-3 py-1 text-[13px] hover:border-acc"
-          title={t("chat.modelChipHint")}
-          onClick={chooseModel}
-        >
-          {chatAI?.name ?? data?.model ?? t("chat.pickModel")} ▾
-        </button>
+        {/* the chat's model (or My AI): a menu to switch at once; All settings opens the panel */}
+        {data && <ModelMenu chat={data} onAllSettings={chooseModel} />}
         <Button variant="ghost" onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
