@@ -8839,6 +8839,26 @@
     "element": "title",
     "maxLength": 20
   },
+  "pin.go": {
+    "where": "Pinned strip: scroll to the pinned message",
+    "element": "tooltip",
+    "maxLength": 29
+  },
+  "pin.pin": {
+    "where": "Message actions: pin this message to the strip at the top of the chat",
+    "element": "button",
+    "maxLength": 42
+  },
+  "pin.title": {
+    "where": "Chat: strip of pinned messages at the top",
+    "element": "label",
+    "maxLength": 40
+  },
+  "pin.unpin": {
+    "where": "Message actions and pinned strip: unpin this message",
+    "element": "button",
+    "maxLength": 20
+  },
   "pivot.download": {
     "where": "Chat panel: Lao pivot translation setting; toggle under translated messages",
     "element": "label",

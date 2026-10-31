@@ -39,6 +39,15 @@ export function useRateMessage() {
   });
 }
 
+export function usePinMessage() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, pinned }: { id: string; pinned: boolean }) =>
+      api<Message>(`/api/messages/${id}/pin`, { method: "PUT", body: JSON.stringify({ pinned }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["chat"] }),
+  });
+}
+
 export function useReviewQueue() {
   return useQuery({ queryKey: ["review", "queue"], queryFn: () => api<ReviewQueueItem[]>("/api/review/queue") });
 }

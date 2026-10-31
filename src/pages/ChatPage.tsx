@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useCreateChat, useProviders } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
-import { useRateMessage, useSaveCorrection } from "@/api/review";
+import { usePinMessage, useRateMessage, useSaveCorrection } from "@/api/review";
 import type { Message } from "@/api/types";
 import { useVision } from "@/api/attachments";
 import { PendingChips, isLongPaste, pastedFiles, useComposerFiles } from "@/components/chat/Attachments";
@@ -28,6 +28,7 @@ import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
 import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
 import { FindInChat } from "@/components/chat/FindInChat";
+import { PinnedMessages } from "@/components/chat/PinnedMessages";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
 import { isDrawRequest } from "@/lib/drawIntent";
@@ -75,6 +76,7 @@ export function ChatPage() {
   const create = useCreateChat();
   const activate = useActivateMessage();
   const rate = useRateMessage();
+  const pin = usePinMessage();
   const saveCorrection = useSaveCorrection();
   // a chat with a My AI: its answers can go into that AI's training data
   const myAIs = useMyAIs().data?.items ?? [];
@@ -354,6 +356,7 @@ export function ChatPage() {
         </IconButton>
       </header>
       {finding && <FindInChat key={chatId ?? ""} messages={messages} onClose={() => setFinding(false)} />}
+      <PinnedMessages messages={messages} onUnpin={(id) => pin.mutate({ id, pinned: false })} />
 
       <div
         ref={scroller}
@@ -430,6 +433,7 @@ export function ChatPage() {
             onChooseModel={chooseModel}
             onReadAloud={(text) => void useVoice.getState().speak(text)}
             onRate={(id, rating) => rate.mutate({ id, rating })}
+            onPin={(id, pinned) => pin.mutate({ id, pinned })}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
             onAddToAI={

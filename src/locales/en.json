@@ -3578,5 +3578,11 @@
     "none": "Not found",
     "previous": "Previous",
     "next": "Next"
+  },
+  "pin": {
+    "pin": "Pin to the top of the chat",
+    "unpin": "Unpin",
+    "title": "Pinned",
+    "go": "Go to this message"
   }
 }

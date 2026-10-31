@@ -1,4 +1,4 @@
-import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage, errorText } from "@/api/client";
@@ -64,6 +64,17 @@ interface Props {
   /** A chat with a My AI: this question and answer (its correction when there is one) into the
    * AI's training data; the AI's name is on the button. Resolves when saved. */
   onAddToAI?: { name: string; add: (messageId: string) => Promise<unknown> };
+  /** Pin this message to the strip at the top of the chat, or unpin it. */
+  onPin?: (messageId: string, pinned: boolean) => void;
+}
+
+function PinButton({ m, onPin }: { m: Message; onPin: NonNullable<Props["onPin"]> }) {
+  const { t } = useTranslation();
+  return (
+    <IconButton label={t(m.pinned ? "pin.unpin" : "pin.pin")} pressed={!!m.pinned} onClick={() => onPin(m.id, !m.pinned)}>
+      {m.pinned ? <PinOff aria-hidden /> : <Pin aria-hidden />}
+    </IconButton>
+  );
 }
 
 /** The question and this answer (its correction when there is one) into the chat's My AI data:
@@ -169,7 +180,8 @@ function UserMessage({
   onEdit,
   onSwitchVersion,
   onBranch,
-}: Pick<Props, "busy" | "onEdit" | "onSwitchVersion" | "onBranch"> & { m: Message }) {
+  onPin,
+}: Pick<Props, "busy" | "onEdit" | "onSwitchVersion" | "onBranch" | "onPin"> & { m: Message }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(m.content);
@@ -219,6 +231,7 @@ function UserMessage({
         <div className={cn("flex items-center gap-0.5", revealOnHover)}>
           <CopyButton text={m.content} iconOnly />
           <BranchButton m={m} busy={busy} onBranch={onBranch} />
+          {onPin && <PinButton m={m} onPin={onPin} />}
           <IconButton
             label={t("message.editAndResend")}
             disabled={busy}
@@ -429,6 +442,7 @@ export function MessageItem(props: Props) {
               )}
               {reviewable && <ReviewActions m={m} onRate={props.onRate} />}
               {reviewable && props.onAddToAI && <AddToAI m={m} target={props.onAddToAI} />}
+              {reviewable && props.onPin && <PinButton m={m} onPin={props.onPin} />}
               {/* less used: in ⋯ (download, canvas, branch, correct) */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

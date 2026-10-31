@@ -46,6 +46,7 @@ export interface Message {
   load_ms?: number | null;
   /** Characters per part of the prompt, whether reference text was cut, the context size */
   prompt_parts?: PromptParts | null;
+  pinned?: boolean; // shown in the strip at the top of the chat
   /** "voice" when the user message came from speech. */
   input_source?: "text" | "voice";
   /** How many corrected answers were given to the model for this reply. */
