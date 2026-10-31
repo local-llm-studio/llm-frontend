@@ -3537,5 +3537,10 @@
       "repeats": "{{count}} questions repeat or nearly repeat others: keep one of each, or vary them (rephrase) so it learns the meaning.",
       "short": "{{count}} answers are very short: a full sentence teaches the model more."
     }
+  },
+  "weights": {
+    "label": "How many times {{name}} is trained on",
+    "times": "×{{n}}",
+    "hint": "×2 or ×3: this file's rows are trained on that many times (e.g. answers you typed or checked yourself). Validation and test are not repeated."
   }
 }

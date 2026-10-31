@@ -2957,5 +2957,8 @@
   "web.searching": "P2",
   "web.searchingFor": "P2",
   "web.useInChat": "P2",
-  "web.useInChatHint": "P2"
+  "web.useInChatHint": "P2",
+  "weights.hint": "P2",
+  "weights.label": "P2",
+  "weights.times": "P2"
 }

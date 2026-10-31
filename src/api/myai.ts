@@ -213,7 +213,8 @@ export function useRegisterExport(id: string) {
 // --- Training data ------------------------------------------------------------------------
 
 export interface DatasetSummary {
-  files: { name: string; records: number; bytes: number }[];
+  /** weight: how many times the file's rows are trained on (1-3) */
+  files: { name: string; records: number; bytes: number; weight?: number }[];
   records: number;
   card: { counts?: Record<string, number>; problems?: Record<string, number> } | null;
   /** the locked split's validation and test questions (null: each run splits the data again) */
@@ -309,6 +310,11 @@ export const useChangeRow = (id: string, file: string) =>
 export const useImportReview = (id: string) =>
   useDatasetMutation(id, (sources: ("corrections" | "thumbs_up")[]) =>
     api<DatasetSummary>(`/api/myai/${id}/dataset/from-review`, { method: "POST", body: JSON.stringify({ sources }) }),
+  );
+
+export const useSetWeight = (id: string) =>
+  useDatasetMutation(id, (body: { file: string; times: number }) =>
+    api<DatasetSummary>(`/api/myai/${id}/dataset/weights`, { method: "PUT", body: JSON.stringify(body) }),
   );
 
 export const useUnlockSplit = (id: string) =>

@@ -14793,5 +14793,20 @@
     "where": "Chat settings panel: explanation under the Search the web switch",
     "element": "description",
     "maxLength": 221
+  },
+  "weights.hint": {
+    "where": "Weight: tooltip",
+    "element": "tooltip",
+    "maxLength": 226
+  },
+  "weights.label": {
+    "where": "Training data section: weight of a source file",
+    "element": "select",
+    "maxLength": 80
+  },
+  "weights.times": {
+    "where": "Weight option",
+    "element": "option",
+    "maxLength": 20
   }
 }

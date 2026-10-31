@@ -24,6 +24,7 @@ import {
   useImportReview,
   useRegisterExport,
   useRemoveDatasetFile,
+  useSetWeight,
   useUnlockSplit,
   useRunNewData,
   useRuns,
@@ -102,6 +103,7 @@ function DataSection({ ai }: { ai: MyAI }) {
   const review = useImportReview(ai.id);
   const remove = useRemoveDatasetFile(ai.id);
   const unlock = useUnlockSplit(ai.id);
+  const weight = useSetWeight(ai.id);
   const error = data.error ?? review.error ?? remove.error;
   const files = usePage(data.data?.files);
   return (
@@ -118,6 +120,19 @@ function DataSection({ ai }: { ai: MyAI }) {
                 <span className="text-mute">
                   {t("myai.data.records", { count: f.records })} · {formatNumber(f.bytes / 1024, i18n.language, 0)} KB
                 </span>
+                <Select
+                  className="py-0.5 text-xs"
+                  aria-label={t("weights.label", { name: f.name })}
+                  title={t("weights.hint")}
+                  value={f.weight ?? 1}
+                  onChange={(e) => weight.mutate({ file: f.name, times: Number(e.target.value) })}
+                >
+                  {[1, 2, 3].map((n) => (
+                    <option key={n} value={n}>
+                      {t("weights.times", { n })}
+                    </option>
+                  ))}
+                </Select>
                 <Button size="sm" variant="ghost" aria-label={t("myai.data.remove", { name: f.name })} onClick={() => remove.mutate(f.name)}>
                   ✕
                 </Button>
