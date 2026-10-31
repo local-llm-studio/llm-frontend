@@ -3484,5 +3484,11 @@
     "pill": "Compared",
     "pillHint": "Trained with another base model on the same data and settings, to compare.",
     "openBoard": "Compare them in the board"
+  },
+  "lockSplit": {
+    "label": "Keep the same test questions as the data grows",
+    "hint": "The first run with this on picks the validation and test questions; later runs keep them and train on everything else. Runs are then measured on the same questions, so they can be compared fairly.",
+    "locked": "Locked: {{val}} validation and {{test}} test questions are kept between runs.",
+    "unlock": "Unlock"
   }
 }

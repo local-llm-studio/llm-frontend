@@ -6134,6 +6134,26 @@
     "element": "option",
     "maxLength": 40
   },
+  "lockSplit.hint": {
+    "where": "Training form: what locking the split does",
+    "element": "hint",
+    "maxLength": 314
+  },
+  "lockSplit.label": {
+    "where": "Training form: lock the validation and test split",
+    "element": "checkbox",
+    "maxLength": 80
+  },
+  "lockSplit.locked": {
+    "where": "Training data section: the split is locked",
+    "element": "status",
+    "maxLength": 240
+  },
+  "lockSplit.unlock": {
+    "where": "Training data section: forget the locked split",
+    "element": "button",
+    "maxLength": 20
+  },
   "look.answers": {
     "where": "Look page: accessible name of the question/answer list",
     "element": "label",

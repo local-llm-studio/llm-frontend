@@ -22,6 +22,7 @@ import {
   useImportReview,
   useRegisterExport,
   useRemoveDatasetFile,
+  useUnlockSplit,
   useRunNewData,
   useRuns,
   useStartCompare,
@@ -96,6 +97,7 @@ function DataSection({ ai }: { ai: MyAI }) {
   const data = useDataset(ai.id);
   const review = useImportReview(ai.id);
   const remove = useRemoveDatasetFile(ai.id);
+  const unlock = useUnlockSplit(ai.id);
   const error = data.error ?? review.error ?? remove.error;
   const files = usePage(data.data?.files);
   return (
@@ -120,6 +122,14 @@ function DataSection({ ai }: { ai: MyAI }) {
           </ul>
           <Pager {...files.pager} />
           {data.data.card?.counts && <SplitBar counts={data.data.card.counts} />}
+          {data.data.locked && (
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="wrap-anywhere">{t("lockSplit.locked", { val: data.data.locked.val, test: data.data.locked.test })}</span>
+              <Button size="sm" variant="ghost" disabled={unlock.isPending} onClick={() => unlock.mutate(undefined)}>
+                {t("lockSplit.unlock")}
+              </Button>
+            </span>
+          )}
         </>
       )}
       <div className="flex flex-wrap gap-2">
@@ -256,6 +266,15 @@ function TrainSection({ ai, preset }: { ai: MyAI; preset?: Partial<TrainBody> })
               <span className="grid gap-0.5">
                 <span>{t("earlyStop.label")}</span>
                 <span className="text-mute wrap-anywhere">{t("earlyStop.hint")}</span>
+              </span>
+            </label>
+          )}
+          {(form.method ?? "sft") === "sft" && (
+            <label className="flex items-start gap-2">
+              <input type="checkbox" className="mt-0.5" checked={form.lock_split ?? false} onChange={(e) => setForm({ ...form, lock_split: e.target.checked })} />
+              <span className="grid gap-0.5">
+                <span>{t("lockSplit.label")}</span>
+                <span className="text-mute wrap-anywhere">{t("lockSplit.hint")}</span>
               </span>
             </label>
           )}

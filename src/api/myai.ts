@@ -216,6 +216,8 @@ export interface DatasetSummary {
   files: { name: string; records: number; bytes: number }[];
   records: number;
   card: { counts?: Record<string, number>; problems?: Record<string, number> } | null;
+  /** the locked split's validation and test questions (null: each run splits the data again) */
+  locked?: { val: number; test: number } | null;
 }
 
 export function useDataset(id: string) {
@@ -307,6 +309,9 @@ export const useImportReview = (id: string) =>
   useDatasetMutation(id, (sources: ("corrections" | "thumbs_up")[]) =>
     api<DatasetSummary>(`/api/myai/${id}/dataset/from-review`, { method: "POST", body: JSON.stringify({ sources }) }),
   );
+
+export const useUnlockSplit = (id: string) =>
+  useDatasetMutation(id, () => api<DatasetSummary>(`/api/myai/${id}/dataset/lock`, { method: "DELETE" }));
 
 export const useRemoveDatasetFile = (id: string) =>
   useDatasetMutation(id, (name: string) =>
@@ -502,6 +507,8 @@ export interface TrainBody {
   early_stop?: boolean;
   /** SFT: ask a few questions at every checkpoint (slower); their answers show how it learns */
   samples?: boolean;
+  /** SFT: keep the same validation and test questions as the data grows (the first run's split) */
+  lock_split?: boolean;
 }
 
 /** A risk of a run, checked before it starts; the thresholds are heuristics (settings). */
