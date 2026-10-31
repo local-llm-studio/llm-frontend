@@ -3736,5 +3736,18 @@
     "rejected": "Rejected",
     "consentOk": "Recorded",
     "consentMissing": "Missing"
+  },
+  "dataTabs": {
+    "label": "Data sections",
+    "overview": "Overview",
+    "add": "Add data",
+    "teacher": "Written by a teacher",
+    "browse": "Browse the data"
+  },
+  "healthTiles": {
+    "rows": "Conversations",
+    "lao": "Answers in Lao",
+    "repeats": "Repeated or almost",
+    "short": "Too short answers"
   }
 }

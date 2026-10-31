@@ -119,6 +119,17 @@ function RemoveRepeats({ ai, count }: { ai: MyAI; count: number }) {
   );
 }
 
+function HealthTile({ label, value, tone }: { label: string; value: string; tone?: "ok" | "warn" }) {
+  return (
+    <div className="grid gap-0.5 rounded-lg bg-panel-2 px-3 py-2">
+      <span className="text-xs text-mute">{label}</span>
+      <span className={tone === "warn" ? "text-lg font-semibold text-warn tabular-nums" : tone === "ok" ? "text-lg font-semibold text-ok tabular-nums" : "text-lg font-semibold tabular-nums"}>
+        {value}
+      </span>
+    </div>
+  );
+}
+
 const LANG_COLORS: Record<string, string> = { lo: "var(--ok)", th: "var(--warn)", en: "var(--acc)", other: "var(--mute)" };
 
 export function DataHealth({ ai }: { ai: MyAI }) {
@@ -136,6 +147,13 @@ export function DataHealth({ ai }: { ai: MyAI }) {
         {t("health.rows", { rows: n(h.rows), files: Object.keys(h.files).length })}
         {h.truncated && <span className="text-mute"> {t("health.truncated")}</span>}
       </p>
+      {/* the numbers that matter, at a glance */}
+      <div className="grid grid-cols-2 gap-2 min-[700px]:grid-cols-4">
+        <HealthTile label={t("healthTiles.rows")} value={n(h.rows)} />
+        <HealthTile label={t("healthTiles.lao")} value={pct(h.languages.lo)} tone={h.languages.lo * 2 < h.rows ? "warn" : "ok"} />
+        <HealthTile label={t("healthTiles.repeats")} value={n(h.repeated + (h.near.checked ? h.near.count : 0))} tone={h.repeated + h.near.count > 0 ? "warn" : "ok"} />
+        <HealthTile label={t("healthTiles.short")} value={n(h.short.count)} tone={h.short.count > 0 ? "warn" : "ok"} />
+      </div>
       <div className="grid gap-1">
         <span className="text-mute">{t("health.languages")}</span>
         <div className="flex h-3 overflow-hidden rounded" role="img" aria-label={t("health.languages")}>

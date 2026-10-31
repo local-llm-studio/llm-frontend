@@ -3339,6 +3339,31 @@
     "element": "label",
     "maxLength": 98
   },
+  "dataTabs.add": {
+    "where": "Data page tab: type or import data",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "dataTabs.browse": {
+    "where": "Data page tab: the data viewer",
+    "element": "tab",
+    "maxLength": 24
+  },
+  "dataTabs.label": {
+    "where": "Data page: the tab list",
+    "element": "tablist label",
+    "maxLength": 80
+  },
+  "dataTabs.overview": {
+    "where": "Data page tab: data health and the copies before big changes",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "dataTabs.teacher": {
+    "where": "Data page tab: drafts written by a bigger model",
+    "element": "tab",
+    "maxLength": 32
+  },
   "dedupe.button": {
     "where": "Data health card: remove conversations identical to an earlier one",
     "element": "button",
@@ -6083,6 +6108,26 @@
     "where": "Data health: short answers",
     "element": "status",
     "maxLength": 58
+  },
+  "healthTiles.lao": {
+    "where": "Data health tile: share of answers in Lao",
+    "element": "label",
+    "maxLength": 23
+  },
+  "healthTiles.repeats": {
+    "where": "Data health tile: repeated and almost-the-same questions",
+    "element": "label",
+    "maxLength": 29
+  },
+  "healthTiles.rows": {
+    "where": "Data health tile: number of conversations",
+    "element": "label",
+    "maxLength": 21
+  },
+  "healthTiles.short": {
+    "where": "Data health tile: answers too short to teach anything",
+    "element": "label",
+    "maxLength": 28
   },
   "health.tips.few_lao": {
     "where": "Data health tip",
