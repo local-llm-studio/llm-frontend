@@ -26,7 +26,8 @@ export function DataHealth({ ai }: { ai: MyAI }) {
   const { t, i18n } = useTranslation();
   const health = useQuery({ queryKey: ["myai", ai.id, "health"], queryFn: () => api<Health>(`/api/myai/${ai.id}/dataset/health`) });
   const h = health.data;
-  if (!h || h.rows === 0) return null;
+  // nothing yet, or not this shape (an older app server): no card
+  if (!h || typeof h.rows !== "number" || h.rows === 0 || !h.languages || !h.lengths || !h.near || !h.short) return null;
   const n = (v: number) => formatNumber(v, i18n.language, 0);
   const pct = (v: number) => `${Math.round((v / Math.max(1, h.rows)) * 100)}%`;
   return (
