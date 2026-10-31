@@ -3607,5 +3607,11 @@
     "weak": "Quick test: only {{good}} of {{total}} answers had no problem. Look at the answers, then fix or add data for those questions.",
     "looks_good": "Nothing wrong found. Next: run the evaluation set or the forgetting check before using it.",
     "quick_test": "The losses look fine. Next: run the quick test to see real answers."
+  },
+  "compareVersions": {
+    "open": "See the versions side by side",
+    "title": "{{count}} versions of this answer",
+    "show": "Show this one",
+    "shown": "Shown in the chat"
   }
 }

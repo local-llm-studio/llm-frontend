@@ -320,6 +320,23 @@ describe("assistant message", () => {
     expect(p.onSwitchVersion).toHaveBeenCalledWith("z");
   });
 
+  it("shows every version side by side and puts the one picked in the chat", async () => {
+    const versions = [
+      { ...base, id: "x", content: "first answer", model: "llama3.2:1b" },
+      { ...base, id: "a1", content: "v2", model: "qwen3-4b", provider: "lmstudio" },
+    ];
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(versions))));
+    const p = renderItem({ content: "v2", version: { index: 2, count: 2, ids: ["x", "a1"] } });
+    fireEvent.click(screen.getByRole("button", { name: "See the versions side by side" }));
+    const dialog = await screen.findByRole("dialog", { name: "2 versions of this answer" });
+    expect(await within(dialog).findByText("first answer")).toBeInTheDocument();
+    expect(within(dialog).getByText("qwen3-4b")).toBeInTheDocument();
+    expect(within(dialog).getByText("Shown in the chat")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Show this one" }));
+    expect(p.onSwitchVersion).toHaveBeenCalledWith("x");
+    vi.unstubAllGlobals();
+  });
+
   it("has no Regenerate button under a finished answer (Retry stays for failed ones)", () => {
     renderItem({ content: "answer" });
     expect(screen.queryByRole("button", { name: "Regenerate" })).toBeNull();

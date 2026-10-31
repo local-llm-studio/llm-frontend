@@ -25,6 +25,7 @@ import { MessageAttachments } from "./Attachments";
 import { CopyButton } from "./CopyButton";
 import { DownloadItems } from "./DownloadMenu";
 import { CanvasButton } from "./CanvasPanel";
+import { CompareVersions } from "./CompareVersions";
 import { baseName } from "@/lib/exportAnswer";
 import { MemoryProposals } from "./MemoryProposals";
 import { ThinkingBlock } from "./ThinkingBlock";
@@ -423,6 +424,7 @@ export function MessageItem(props: Props) {
           <>
             {/* always shown: where you are among versions, and what happened to this answer */}
             <VersionSwitcher m={m} busy={busy} onSwitch={onSwitchVersion} />
+            <CompareVersions m={m} busy={busy} onSwitch={onSwitchVersion} />
             {m.status === "stopped" &&
               (m.error_code === "REPLY_REPEATING" ? (
                 // the app stopped a reply that kept repeating the same text

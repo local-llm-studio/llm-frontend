@@ -2884,6 +2884,26 @@
     "element": "tooltip",
     "maxLength": 132
   },
+  "compareVersions.open": {
+    "where": "Answer actions: open all versions of this answer side by side",
+    "element": "button",
+    "maxLength": 47
+  },
+  "compareVersions.show": {
+    "where": "Compare versions dialog: make this version the one shown in the chat",
+    "element": "button",
+    "maxLength": 21
+  },
+  "compareVersions.shown": {
+    "where": "Compare versions dialog: this version is the one in the chat",
+    "element": "label",
+    "maxLength": 28
+  },
+  "compareVersions.title": {
+    "where": "Compare versions dialog: title",
+    "element": "heading",
+    "maxLength": 53
+  },
   "compare.vramWarning": {
     "where": "Compare page (one prompt, several models side by side)",
     "element": "message",
