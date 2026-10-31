@@ -29,7 +29,7 @@ const CLIP_DB = -1;
 const METER_FLOOR_DB = -60;
 
 /** Recording sessions and takes of a voice. */
-export function VoiceRecorder({ voice }: { voice: Voice }) {
+export function VoiceRecorder({ voice, tab = "record" }: { voice: Voice; tab?: "record" | "takes" | "models" | "consent" }) {
   const { t } = useTranslation();
   const sessions = useVoiceSessions(voice.id);
   const [active, setActive] = useState<{ session: VoiceSession; mic: OpenMic; differences: SessionDifference[]; rec: MicRecorder } | null>(
@@ -40,8 +40,16 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
   useEffect(() => () => active?.rec.close(), [active]);
 
   if (!voice.consent_ok) return null;
+  // the parts sit in the voice page's tabs; all stay mounted (a recording goes on in another tab)
+  const panel = (id: "record" | "takes" | "models") => ({
+    id: `voice-tab-${id}`,
+    role: "tabpanel",
+    "aria-labelledby": `voice-tab-btn-${id}`,
+    className: tab === id ? "grid gap-3" : "hidden",
+  });
   return (
     <>
+      <div {...panel("record")}>
       {active ? (
         <Recorder
           voice={voice}
@@ -63,10 +71,15 @@ export function VoiceRecorder({ voice }: { voice: Voice }) {
         {sessions.data && sessions.data.items.length > 0 && <SessionTable items={sessions.data.items} />}
       </Card>
       <ImportTakes voice={voice} />
-      <TakeList voice={voice} onRepeat={(text, language) => setRepeat({ text, language })} />
-      <VoiceModels voice={voice} />
-      <CerTest voice={voice} />
-      <ListeningTest voice={voice} />
+      </div>
+      <div {...panel("takes")}>
+        <TakeList voice={voice} onRepeat={(text, language) => setRepeat({ text, language })} />
+      </div>
+      <div {...panel("models")}>
+        <VoiceModels voice={voice} />
+        <CerTest voice={voice} />
+        <ListeningTest voice={voice} />
+      </div>
     </>
   );
 }

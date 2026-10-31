@@ -18,6 +18,7 @@ import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { CreateVoiceForm } from "@/components/voicestudio/CreateVoiceForm";
 import { VoiceRecorder } from "@/components/voicestudio/VoiceRecorder";
 import { formatDateTime, formatGB, formatNumber } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 /** Voices (Create & Train): voices that belong to a named person, with their
  * consent; recording happens inside a voice. Nothing here leaves this PC. */
@@ -111,30 +112,44 @@ function VoiceCard({ voice, onOpen }: { voice: Voice; onOpen: () => void }) {
   const update = useUpdateVoice();
   const [deleting, setDeleting] = useState(false);
   return (
-    <Card className="grid gap-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <CardTitle className="min-w-0 flex-1 wrap-anywhere">{voice.name}</CardTitle>
-        <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
+    <Card className="grid gap-3">
+      <div className="flex flex-wrap items-start gap-3">
+        <Initial name={voice.name} />
+        <div className="grid min-w-0 flex-1 gap-0.5">
+          <CardTitle className="mb-0 text-base wrap-anywhere">{voice.name}</CardTitle>
+          <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="primary" onClick={onOpen}>
+            {t("voices.open")}
+          </Button>
+          <Button onClick={() => update.mutate({ id: voice.id, status: voice.status === "archived" ? "draft" : "archived" })}>
+            {voice.status === "archived" ? t("voices.unarchive") : t("voices.archive")}
+          </Button>
+          <Button variant="danger" onClick={() => setDeleting(true)}>
+            {t("voices.delete")}
+          </Button>
+        </div>
       </div>
       <Summary voice={voice} />
-      <div className="flex flex-wrap items-center gap-1 text-mute">
-        <code className="min-w-0 wrap-anywhere">{voice.folder}</code>
+      <div className="flex min-w-0 items-center gap-1.5 rounded-lg bg-panel-2 px-3 py-1.5 text-mute">
+        <code className="min-w-0 flex-1 truncate font-mono text-[12px]" title={voice.folder}>
+          {voice.folder}
+        </code>
         <CopyButton text={voice.folder} label={t("voices.copyPath")} />
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="primary" onClick={onOpen}>
-          {t("voices.open")}
-        </Button>
-        <Button size="sm" onClick={() => update.mutate({ id: voice.id, status: voice.status === "archived" ? "draft" : "archived" })}>
-          {voice.status === "archived" ? t("voices.unarchive") : t("voices.archive")}
-        </Button>
-        <Button size="sm" variant="danger" onClick={() => setDeleting(true)}>
-          {t("voices.delete")}
-        </Button>
       </div>
       {update.error && <p className="text-rec wrap-anywhere">{errorMessage(t, update.error)}</p>}
       {deleting && <DeleteVoice voice={voice} onDone={() => setDeleting(false)} />}
     </Card>
+  );
+}
+
+/** A voice's first letter in a soft square, like an AI's card. */
+function Initial({ name }: { name: string }) {
+  return (
+    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-acc-soft text-lg font-semibold text-acc">
+      {name.trim().charAt(0).toUpperCase() || "?"}
+    </span>
   );
 }
 
@@ -178,6 +193,8 @@ function DeleteVoice({ voice, onDone }: { voice: Voice; onDone: () => void }) {
   );
 }
 
+type VoiceTab = "record" | "takes" | "models" | "consent";
+
 function VoiceDetail({ voice }: { voice: Voice }) {
   const { t, i18n } = useTranslation();
   const addFile = useAddConsentFile();
@@ -192,59 +209,106 @@ function VoiceDetail({ voice }: { voice: Voice }) {
     const safe = new File([file], `consent-${Date.now()}.${ext}`, { type: file.type });
     addFile.mutate({ id: voice.id, file: safe });
   };
+  const [tab, setTab] = useState<VoiceTab>(voice.consent_ok ? "record" : "consent");
+  const tile = "grid content-start gap-0.5 rounded-xl border border-line bg-panel px-3.5 py-3 text-left shadow-card hover:border-acc";
+  const big = "text-[20px] leading-tight font-semibold tabular-nums";
+  const tabs: VoiceTab[] = voice.consent_ok ? ["record", "takes", "models", "consent"] : ["consent"];
   return (
     <>
-      <Card className="grid gap-2">
-        <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
-        <Summary voice={voice} />
+      <Card className="flex flex-wrap items-start gap-3">
+        <Initial name={voice.name} />
+        <div className="grid min-w-0 flex-1 gap-1.5">
+          <span className="text-mute wrap-anywhere">{t("voices.speaker", { name: voice.speaker_name })}</span>
+          <Summary voice={voice} />
+        </div>
       </Card>
-      <Card className="grid gap-2">
-        <CardTitle>{t("voices.consent.title")}</CardTitle>
-        {c.kind === "own" && c.confirmed_at && (
-          <p className="wrap-anywhere">{t("voices.consent.ownAt", { name: c.speaker_name, when: formatDateTime(c.confirmed_at, i18n.language) })}</p>
-        )}
-        {c.kind === "other" && (
-          <>
-            <p className="wrap-anywhere">{t("voices.consent.otherOn", { name: c.speaker_name, date: c.date })}</p>
-            {c.note && <p className="whitespace-pre-wrap wrap-anywhere text-mute">{c.note}</p>}
-            {(c.files ?? []).length > 0 && (
-              <ul className="grid gap-1 text-xs">
-                {(c.files ?? []).map((f) => (
-                  <li key={f} className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono wrap-anywhere">consent/{f}</span>
-                    {removing === f ? (
-                      <>
-                        <span className={lastProof ? "text-warn" : "text-mute"}>
-                          {lastProof ? t("voices.consent.removeLast") : t("voices.consent.removeAsk")}
-                        </span>
-                        <Button
-                          size="sm"
-                          variant="danger"
-                          disabled={removeFile.isPending}
-                          onClick={() => removeFile.mutate({ id: voice.id, name: f }, { onSuccess: () => setRemoving(null) })}
-                        >
-                          {t("voices.consent.removeYes")}
+      {/* the voice at a glance; a tile opens its tab */}
+      <div className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-4" aria-label={t("voiceTabs.glance")}>
+        <button type="button" className={tile} onClick={() => setTab("takes")} disabled={!voice.consent_ok}>
+          <span className="text-xs text-mute">{t("voiceTabs.accepted")}</span>
+          <span className={cn(big, "text-ok")}>{voice.takes.accepted}</span>
+          <span className="text-xs text-mute">{t("voiceTabs.minutes", { minutes: formatNumber(voice.accepted_ms / 60000, i18n.language, 1) })}</span>
+        </button>
+        <button type="button" className={tile} onClick={() => setTab("takes")} disabled={!voice.consent_ok}>
+          <span className="text-xs text-mute">{t("voiceTabs.unreviewed")}</span>
+          <span className={cn(big, voice.takes.unreviewed > 0 && "text-warn")}>{voice.takes.unreviewed}</span>
+        </button>
+        <button type="button" className={tile} onClick={() => setTab("takes")} disabled={!voice.consent_ok}>
+          <span className="text-xs text-mute">{t("voiceTabs.rejected")}</span>
+          <span className={big}>{voice.takes.rejected}</span>
+        </button>
+        <button type="button" className={tile} onClick={() => setTab("consent")}>
+          <span className="text-xs text-mute">{t("voices.consent.title")}</span>
+          <span className={cn(big, "text-[16px]", voice.consent_ok ? "text-ok" : "text-warn")}>
+            {voice.consent_ok ? t("voiceTabs.consentOk") : t("voiceTabs.consentMissing")}
+          </span>
+        </button>
+      </div>
+      <div role="tablist" aria-label={t("voiceTabs.label")} className="flex gap-1 border-b border-line">
+        {tabs.map((id) => (
+          <button
+            key={id}
+            id={`voice-tab-btn-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            aria-controls={`voice-tab-${id}`}
+            className={cn("-mb-px border-b-2 px-3.5 py-2 text-[13.5px]", tab === id ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink")}
+            onClick={() => setTab(id)}
+          >
+            {t(`voiceTabs.${id}`)}
+          </button>
+        ))}
+      </div>
+      <div id="voice-tab-consent" role="tabpanel" aria-labelledby="voice-tab-btn-consent" className={cn("grid gap-3", tab !== "consent" && "hidden")}>
+        <Card className="grid gap-2">
+          <CardTitle>{t("voices.consent.title")}</CardTitle>
+          {c.kind === "own" && c.confirmed_at && (
+            <p className="wrap-anywhere">{t("voices.consent.ownAt", { name: c.speaker_name, when: formatDateTime(c.confirmed_at, i18n.language) })}</p>
+          )}
+          {c.kind === "other" && (
+            <>
+              <p className="wrap-anywhere">{t("voices.consent.otherOn", { name: c.speaker_name, date: c.date })}</p>
+              {c.note && <p className="whitespace-pre-wrap wrap-anywhere text-mute">{c.note}</p>}
+              {(c.files ?? []).length > 0 && (
+                <ul className="grid gap-1 text-xs">
+                  {(c.files ?? []).map((f) => (
+                    <li key={f} className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono wrap-anywhere">consent/{f}</span>
+                      {removing === f ? (
+                        <>
+                          <span className={lastProof ? "text-warn" : "text-mute"}>
+                            {lastProof ? t("voices.consent.removeLast") : t("voices.consent.removeAsk")}
+                          </span>
+                          <Button
+                            size="sm"
+                            variant="danger"
+                            disabled={removeFile.isPending}
+                            onClick={() => removeFile.mutate({ id: voice.id, name: f }, { onSuccess: () => setRemoving(null) })}
+                          >
+                            {t("voices.consent.removeYes")}
+                          </Button>
+                          <Button size="sm" variant="ghost" onClick={() => setRemoving(null)}>
+                            {t("common.cancel")}
+                          </Button>
+                        </>
+                      ) : (
+                        <Button size="sm" variant="danger" aria-label={t("voices.consent.remove", { file: f })} onClick={() => setRemoving(f)}>
+                          {t("voices.consent.removeShort")}
                         </Button>
-                        <Button size="sm" variant="ghost" onClick={() => setRemoving(null)}>
-                          {t("common.cancel")}
-                        </Button>
-                      </>
-                    ) : (
-                      <Button size="sm" variant="danger" aria-label={t("voices.consent.remove", { file: f })} onClick={() => setRemoving(f)}>
-                        {t("voices.consent.removeShort")}
-                      </Button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <FileButton label={t("voices.consent.attach")} accept=".pdf,.png,.jpg,.jpeg,.txt" disabled={addFile.isPending} onFile={attach} />
-          </>
-        )}
-        {!voice.consent_ok && <p className="text-warn wrap-anywhere">{t("voices.consent.needed")}</p>}
-        {addFile.error && <p className="text-rec wrap-anywhere">{errorMessage(t, addFile.error)}</p>}
-      </Card>
-      <VoiceRecorder voice={voice} />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <FileButton label={t("voices.consent.attach")} accept=".pdf,.png,.jpg,.jpeg,.txt" disabled={addFile.isPending} onFile={attach} />
+            </>
+          )}
+          {!voice.consent_ok && <p className="text-warn wrap-anywhere">{t("voices.consent.needed")}</p>}
+          {addFile.error && <p className="text-rec wrap-anywhere">{errorMessage(t, addFile.error)}</p>}
+        </Card>
+      </div>
+      <VoiceRecorder voice={voice} tab={tab} />
     </>
   );
 }

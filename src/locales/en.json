@@ -3722,5 +3722,19 @@
   },
   "runBlocks": {
     "quick": "Quick test and grade"
+  },
+  "voiceTabs": {
+    "label": "Voice sections",
+    "record": "Record",
+    "takes": "Takes",
+    "models": "Models and tests",
+    "consent": "Consent",
+    "glance": "This voice at a glance",
+    "accepted": "Accepted takes",
+    "minutes": "{{minutes}} min of audio",
+    "unreviewed": "To review",
+    "rejected": "Rejected",
+    "consentOk": "Recorded",
+    "consentMissing": "Missing"
   }
 }

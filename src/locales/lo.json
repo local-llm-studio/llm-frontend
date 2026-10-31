@@ -3678,5 +3678,19 @@
   },
   "runBlocks": {
     "quick": "ທົດສອບດ່ວນ ແລະ ຄະແນນ"
+  },
+  "voiceTabs": {
+    "label": "ພາກສ່ວນຂອງສຽງ",
+    "record": "ອັດສຽງ",
+    "takes": "ເທັກ",
+    "models": "ໂມເດວ ແລະ ການທົດສອບ",
+    "consent": "ການຍິນຍອມ",
+    "glance": "ສຽງນີ້ໂດຍຫຍໍ້",
+    "accepted": "ເທັກທີ່ຜ່ານ",
+    "minutes": "ສຽງ {{minutes}} ນາທີ",
+    "unreviewed": "ລໍຖ້າກວດ",
+    "rejected": "ບໍ່ຜ່ານ",
+    "consentOk": "ບັນທຶກແລ້ວ",
+    "consentMissing": "ຍັງບໍ່ມີ"
   }
 }

@@ -15249,6 +15249,66 @@
     "element": "message",
     "maxLength": 240
   },
+  "voiceTabs.accepted": {
+    "where": "Voice tile: accepted takes",
+    "element": "label",
+    "maxLength": 23
+  },
+  "voiceTabs.consent": {
+    "where": "Voice page tab: the speaker's consent",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "voiceTabs.consentMissing": {
+    "where": "Voice tile: no consent yet",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voiceTabs.consentOk": {
+    "where": "Voice tile: the consent is recorded",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voiceTabs.glance": {
+    "where": "Voice page: the four summary tiles",
+    "element": "label",
+    "maxLength": 36
+  },
+  "voiceTabs.label": {
+    "where": "Voice page: the tab list",
+    "element": "tablist label",
+    "maxLength": 80
+  },
+  "voiceTabs.minutes": {
+    "where": "Voice tile: minutes of accepted audio",
+    "element": "label",
+    "maxLength": 40
+  },
+  "voiceTabs.models": {
+    "where": "Voice page tab: voice models, speech test, listening test",
+    "element": "tab",
+    "maxLength": 26
+  },
+  "voiceTabs.record": {
+    "where": "Voice page tab: sessions, sentence sets, recording, import",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "voiceTabs.rejected": {
+    "where": "Voice tile: rejected takes",
+    "element": "label",
+    "maxLength": 20
+  },
+  "voiceTabs.takes": {
+    "where": "Voice page tab: the recorded takes to review",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "voiceTabs.unreviewed": {
+    "where": "Voice tile: takes not reviewed yet",
+    "element": "label",
+    "maxLength": 20
+  },
   "voice.title": {
     "where": "Chat page voice controls / Settings > Voice",
     "element": "heading",

@@ -3678,5 +3678,19 @@
   },
   "runBlocks": {
     "quick": "ทดสอบด่วนและคะแนน"
+  },
+  "voiceTabs": {
+    "label": "ส่วนของเสียง",
+    "record": "อัดเสียง",
+    "takes": "เทค",
+    "models": "โมเดลและการทดสอบ",
+    "consent": "การยินยอม",
+    "glance": "เสียงนี้โดยสรุป",
+    "accepted": "เทคที่ผ่าน",
+    "minutes": "เสียง {{minutes}} นาที",
+    "unreviewed": "รอตรวจ",
+    "rejected": "ไม่ผ่าน",
+    "consentOk": "บันทึกแล้ว",
+    "consentMissing": "ยังไม่มี"
   }
 }
