@@ -3571,5 +3571,12 @@
     "to": "Translate into {{lang}}",
     "title": "In {{lang}} (translated on this PC)",
     "running": "Translating…"
+  },
+  "find": {
+    "label": "Find in this chat",
+    "placeholder": "Find… (Enter: next)",
+    "none": "Not found",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, PanelRight, PanelRightClose, Square } from "lucide-react";
+import { ArrowDown, ArrowUp, PanelRight, PanelRightClose, Search, Square } from "lucide-react";
 import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -27,6 +27,7 @@ import { Textarea } from "@/components/ui/input";
 import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
 import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
 import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
+import { FindInChat } from "@/components/chat/FindInChat";
 import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
 import { isDrawRequest } from "@/lib/drawIntent";
@@ -119,6 +120,18 @@ export function ChatPage() {
   const [dragging, setDragging] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
+  // Find in this chat (Ctrl+F)
+  const [finding, setFinding] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        setFinding(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   // text selected in an answer: a button by it asks about that part (it is quoted in the box)
   const [picked, setPicked] = useState<{ text: string; x: number; y: number } | null>(null);
   const pickSelection = () => {
@@ -328,6 +341,9 @@ export function ChatPage() {
         <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
+        <IconButton label={t("find.label")} shortcut="Ctrl+F" pressed={finding} onClick={() => setFinding(!finding)}>
+          <Search aria-hidden />
+        </IconButton>
         <IconButton
           label={t(panelShown ? "panel.hide" : "panel.show")}
           shortcut={CHAT_SHORTCUTS.togglePanel.label}
@@ -337,6 +353,7 @@ export function ChatPage() {
           {panelShown ? <PanelRightClose aria-hidden /> : <PanelRight aria-hidden />}
         </IconButton>
       </header>
+      {finding && <FindInChat key={chatId ?? ""} messages={messages} onClose={() => setFinding(false)} />}
 
       <div
         ref={scroller}

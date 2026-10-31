@@ -5594,6 +5594,31 @@
     "element": "label",
     "maxLength": 23
   },
+  "find.label": {
+    "where": "Chat: find words in this chat (Ctrl+F)",
+    "element": "button",
+    "maxLength": 80
+  },
+  "find.next": {
+    "where": "Find in chat: next match",
+    "element": "button",
+    "maxLength": 20
+  },
+  "find.none": {
+    "where": "Find in chat: no message holds the words",
+    "element": "status",
+    "maxLength": 20
+  },
+  "find.placeholder": {
+    "where": "Find in chat: input",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "find.previous": {
+    "where": "Find in chat: previous match",
+    "element": "button",
+    "maxLength": 20
+  },
   "folderPicker.change": {
     "where": "Project folder (desktop app): pick another folder",
     "element": "button",
