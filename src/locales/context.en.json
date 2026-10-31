@@ -10059,6 +10059,61 @@
     "element": "button",
     "maxLength": 20
   },
+  "runAdvice.eval_rose": {
+    "where": "Run advice: validation loss rose after its best step",
+    "element": "text",
+    "maxLength": 268
+  },
+  "runAdvice.few_data": {
+    "where": "Run advice: too little training data",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.gap": {
+    "where": "Run advice: big gap between validation and training loss",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.looks_good": {
+    "where": "Run advice: no problem found",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.memorized": {
+    "where": "Run advice: the model memorized its data",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.not_lao": {
+    "where": "Run advice: quick test answers mostly not in Lao",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.quick_test": {
+    "where": "Run advice: no quick test yet",
+    "element": "text",
+    "maxLength": 108
+  },
+  "runAdvice.repeating": {
+    "where": "Run advice: quick test answers looped",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.title": {
+    "where": "Training runs list: advice read from a finished run",
+    "element": "label",
+    "maxLength": 40
+  },
+  "runAdvice.underfit": {
+    "where": "Run advice: the model has hardly learned",
+    "element": "text",
+    "maxLength": 240
+  },
+  "runAdvice.weak": {
+    "where": "Run advice: few good quick-test answers",
+    "element": "text",
+    "maxLength": 240
+  },
   "runsList.again": {
     "where": "Training runs list: fill the training form with a cut-off run's settings",
     "element": "button",

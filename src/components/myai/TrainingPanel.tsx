@@ -4,6 +4,7 @@ import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
 import { useStartRun } from "@/api/evals";
 import {
+  type RunTip,
   type LossPoint,
   type QuickTest,
   type MyAI,
@@ -515,6 +516,8 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
       {runs.data?.length === 0 && <p className="text-mute">{t("myai.runs.none")}</p>}
       <ul className="grid gap-1.5">
         {page.items.map((r) => {
+          // the newest finished run shows its advice without being opened
+          const newestFinished = runs.data?.find((x) => x.status === "finished")?.run === r.run;
           const exp = exports.data?.find((x) => x.run === r.run);
           const expanded = open.has(r.run);
           const trained = r.status === "finished" && r.adapter && r.base_model;
@@ -613,6 +616,7 @@ function RunsSection({ ai, onPreset }: { ai: MyAI; onPreset: (body: Partial<Trai
                   </Button>
                 )}
               </div>
+              {(expanded || newestFinished) && <RunAdvice tips={r.advice} />}
               {expanded && (
                 <div className="grid gap-1.5 border-t border-line pt-1.5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -732,6 +736,25 @@ const SAMPLE_STEPS = 4; // the checkpoints shown side by side (the newest)
 
 /** The same questions answered at each checkpoint, side by side: how the answers changed while
  * it trained (what loss cannot show). Only for runs started with "ask at every checkpoint". */
+/** What to try in the next run, read from a finished run (rules of thumb, see run_advice.py). */
+function RunAdvice({ tips }: { tips?: RunTip[] }) {
+  const { t } = useTranslation();
+  if (!tips?.length) return null;
+  const ok = tips.length === 1 && tips[0].code === "looks_good";
+  return (
+    <div className="grid gap-0.5 rounded-md bg-acc-soft/40 px-2 py-1" role="note" aria-label={t("runAdvice.title")}>
+      <span className="text-xs font-semibold text-mute">{t("runAdvice.title")}</span>
+      <ul className="grid list-disc gap-0.5 ps-5">
+        {tips.map((tip) => (
+          <li key={tip.code} className={ok ? "text-ok wrap-anywhere" : "wrap-anywhere"}>
+            {t(`runAdvice.${tip.code}`, tip.params)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function SampleAnswers({ aiId, run }: { aiId: string; run: string }) {
   const { t } = useTranslation();
   const rows = (useSamples(aiId, run, true).data ?? []).slice(-SAMPLE_STEPS);

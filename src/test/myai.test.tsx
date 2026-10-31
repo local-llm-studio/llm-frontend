@@ -229,12 +229,16 @@ describe("Train panel", () => {
         }
         if (url.endsWith("/runs"))
           return json([{ run: "run-006", status: "finished", base_model: "x/y", checkpoints: 0, measured: null,
-            metrics: { train_loss: 0.002 }, exported: true, adapter: true, error: null, memorized: true, evaluated: false }]);
+            metrics: { train_loss: 0.002 }, exported: true, adapter: true, error: null, memorized: true, evaluated: false,
+            advice: [{ code: "memorized", params: { loss: 0.002 } }] }]);
         return base(url, init);
       }),
     );
     renderWith(<TrainingPanel ai={AI({})} />);
     expect(await screen.findByText(/Only 2 conversations \(fewer than 50\)/)).toBeInTheDocument();
+    // the newest finished run says what to try next, without being opened
+    const advice = await screen.findByRole("note", { name: "Next run: what to try" });
+    expect(advice).toHaveTextContent(/Training loss 0.002 is near zero/);
     expect(screen.getByText(/2 conversations → train 2, validation 0, test 0/)).toHaveTextContent(/seen about 2,400 times/);
     const startBtn = await screen.findByRole("button", { name: "Start anyway" });
     expect(startBtn).toBeDisabled();

@@ -3594,5 +3594,18 @@
     "hint": "Removes conversations whose question and answer are the same as an earlier one (spacing and case aside). The first one is kept. Questions that are only similar are not touched.",
     "done_one": "Removed {{count}} repeat",
     "done_other": "Removed {{count}} repeats"
+  },
+  "runAdvice": {
+    "title": "Next run: what to try",
+    "memorized": "Training loss {{loss}} is near zero: it learned the rows by heart. Train fewer epochs (e.g. 1–2) or add more varied data.",
+    "eval_rose": "Validation loss was lowest at step {{step}} ({{best}}) and rose to {{last}}: it got worse after that. Stop near step {{step}} next time, or start from that checkpoint.",
+    "gap": "Validation loss ({{eval}}) is far above training loss ({{train}}): it learned the training rows more than the task. Add more, and more varied, data.",
+    "underfit": "Both losses are still high (training {{train}}, validation {{eval}}): it has hardly learned yet. Train more epochs or a slightly higher learning rate.",
+    "few_data": "Only {{train}} training conversations (fewer than {{min}}): more data helps more than other settings.",
+    "not_lao": "Quick test: only {{lao}} of {{total}} answers were in Lao. Add Lao answers to the data (or translate them with the teacher).",
+    "repeating": "Quick test: {{count}} answer(s) kept repeating. Usually too many epochs or too few, too similar rows.",
+    "weak": "Quick test: only {{good}} of {{total}} answers had no problem. Look at the answers, then fix or add data for those questions.",
+    "looks_good": "Nothing wrong found. Next: run the evaluation set or the forgetting check before using it.",
+    "quick_test": "The losses look fine. Next: run the quick test to see real answers."
   }
 }

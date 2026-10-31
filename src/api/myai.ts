@@ -653,6 +653,13 @@ export interface TrainRun {
   /** the last quick test: answers without a problem, answers that looped, answers in Lao, and the
    * teacher's average score (1–5) when it was graded */
   quick_test?: { good: number; total: number; repeating: number; lao: number; at: string; grade?: number | null } | null;
+  /** what to try in the next run, read from this finished run (losses, data, quick test) */
+  advice?: RunTip[];
+}
+
+export interface RunTip {
+  code: "memorized" | "eval_rose" | "gap" | "underfit" | "few_data" | "not_lao" | "repeating" | "weak" | "looks_good" | "quick_test";
+  params: Record<string, number>;
 }
 
 /** A quick test that found problems: answers wrong, looping or mostly not in Lao. */

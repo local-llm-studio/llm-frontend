@@ -18,7 +18,7 @@ describe("health of the data", () => {
       short: { count: 0, examples: [] },
       tips: [{ code: "few_rows", rows: 7, min: 100 }, { code: "few_lao", lao: 2, rows: 7 }],
     };
-    const fetchMock = vi.fn(async (url: string) =>
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async (url) =>
       new Response(JSON.stringify(url.endsWith("/dedupe") ? { removed: 2, summary: {} } : url.includes("base-models") ? [] : health)),
     );
     vi.stubGlobal("fetch", fetchMock);
@@ -33,6 +33,6 @@ describe("health of the data", () => {
     expect(screen.getByText("“ລາຄາ” ≈ “ລາຄາບໍ”")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Remove 2 exact repeats" }));
     expect(await screen.findByText("Removed 2 repeats")).toBeInTheDocument();
-    expect(fetchMock.mock.calls.some(([url, init]) => String(url).endsWith("/api/myai/a1/dataset/dedupe") && (init as RequestInit)?.method === "POST")).toBe(true);
+    expect(fetchMock.mock.calls.some(([url, init]) => String(url).endsWith("/api/myai/a1/dataset/dedupe") && init?.method === "POST")).toBe(true);
   });
 });
