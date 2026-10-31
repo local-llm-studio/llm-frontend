@@ -142,7 +142,7 @@ export function useChatList() {
 /** The chat settings panel: hidden (the default: the model chip opens it) or shown, saved as
  * setting ui.chat_panel. */
 export function useChatPanel() {
-  const saved = useSettings().data?.values["ui.chat_panel"] ?? false;
+  const saved = useSettings().data?.values?.["ui.chat_panel"] ?? false;
   const local = useUi((s) => s.chatPanel);
   const { mutate } = useUpdateSettings();
   const set = (next: boolean) => {

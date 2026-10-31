@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MostLiked } from "@/components/chat/MostLiked";
@@ -16,6 +16,8 @@ import { ContextMeter } from "./ContextMeter";
 import { PivotSetting } from "./PivotSetting";
 import { ParamFields } from "./ParamFields";
 import { SystemPromptField } from "./SystemPromptField";
+import { useChatPanel } from "@/api/settings";
+import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
 import { useUi } from "@/stores/ui";
 
 const label = "grid gap-[3px] text-[12.5px] text-mute";
@@ -25,10 +27,23 @@ export function ChatSettingsPanel() {
   const { t } = useTranslation();
   const chatId = useUi((s) => s.selectedChatId);
   const chat = useChat(chatId);
+  const [, setPanelOpen] = useChatPanel();
 
   return (
     <aside aria-label={t("panel.label")} className="flex flex-col gap-3 overflow-auto border-l border-line bg-panel p-3.5">
-      <h3 className="text-[13px] font-semibold text-mute">{t("panel.title")}</h3>
+      <div className="flex items-center justify-between">
+        <h3 className="text-[13px] font-semibold text-mute">{t("panel.title")}</h3>
+        {/* wide windows: close it here (the model menu's All settings opens it); the phone drawer has its own ✕ */}
+        <button
+          type="button"
+          className="rounded p-1 text-mute hover:bg-acc-soft hover:text-ink max-[899px]:hidden"
+          aria-label={t("panel.hide")}
+          title={`${t("panel.hide")} (${CHAT_SHORTCUTS.togglePanel.label})`}
+          onClick={() => setPanelOpen(false)}
+        >
+          <X aria-hidden className="size-4" />
+        </button>
+      </div>
       {chat.data ? (
         <PanelFields key={chat.data.id} chat={chat.data} />
       ) : (

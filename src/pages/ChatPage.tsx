@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, PanelRight, PanelRightClose, Search, Square } from "lucide-react";
+import { ArrowDown, ArrowUp, Search, Square } from "lucide-react";
 import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -26,7 +26,7 @@ import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { MicButton, VoiceBanner } from "@/components/voice/VoiceControls";
 import { VoiceConversation, VoiceModeButton } from "@/components/voice/VoiceConversation";
-import { CHAT_SHORTCUTS, chatShortcut } from "@/lib/chatShortcuts";
+import { chatShortcut } from "@/lib/chatShortcuts";
 import { FindInChat } from "@/components/chat/FindInChat";
 import { ModelMenu } from "@/components/chat/ModelMenu";
 import { ChatCanvases } from "@/components/chat/CanvasPanel";
@@ -70,7 +70,6 @@ export function ChatPage() {
   // phones: the panel is a drawer over the chat, closed by default (the saved choice is for wide screens)
   const panelDrawer = useUi((s) => s.panelDrawer);
   const setPanelDrawer = useUi((s) => s.setPanelDrawer);
-  const panelShown = narrow ? panelDrawer : panelOpen;
   const togglePanel = () => (narrow ? setPanelDrawer(!panelDrawer) : setPanelOpen(!panelOpen));
   const chatId = useUi((s) => s.selectedChatId);
   const selectChat = useUi((s) => s.selectChat);
@@ -358,14 +357,6 @@ export function ChatPage() {
         <ChatCanvases chatId={chatId} />
         <IconButton label={t("find.label")} shortcut="Ctrl+F" pressed={finding} onClick={() => setFinding(!finding)}>
           <Search aria-hidden />
-        </IconButton>
-        <IconButton
-          label={t(panelShown ? "panel.hide" : "panel.show")}
-          shortcut={CHAT_SHORTCUTS.togglePanel.label}
-          pressed={panelShown}
-          onClick={togglePanel}
-        >
-          {panelShown ? <PanelRightClose aria-hidden /> : <PanelRight aria-hidden />}
         </IconButton>
       </header>
       {finding && <FindInChat key={chatId ?? ""} messages={messages} onClose={() => setFinding(false)} />}
