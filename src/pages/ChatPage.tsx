@@ -336,9 +336,9 @@ export function ChatPage() {
     <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
       <VoiceConversation />
       <CanvasHost />
-      <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
+      <header className="flex flex-wrap items-center gap-2.5 px-[18px] py-2.5">
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-base font-semibold">{data?.title || t("chat.untitled")}</h2>
+          <h2 className="truncate text-base font-medium">{data?.title || t("chat.untitled")}</h2>
           {data?.parent_chat_id && (
             <button
               type="button"
@@ -349,7 +349,16 @@ export function ChatPage() {
             </button>
           )}
         </div>
-        <Button onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
+        {/* the chat's model (or My AI): opens the settings panel at the model choice */}
+        <button
+          type="button"
+          className="max-w-56 truncate rounded-full border border-line bg-panel px-3 py-1 text-[13px] hover:border-acc"
+          title={t("chat.modelChipHint")}
+          onClick={chooseModel}
+        >
+          {chatAI?.name ?? data?.model ?? t("chat.pickModel")} ▾
+        </button>
+        <Button variant="ghost" onClick={() => useUi.getState().openDialog("share", chatId)} disabled={!data?.messages.length}>
           {t("chatMenu.share")}
         </Button>
         <ChatCanvases chatId={chatId} />
@@ -370,7 +379,7 @@ export function ChatPage() {
 
       <div
         ref={scroller}
-        className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto px-[18px] py-5"
+        className="flex min-h-0 flex-1 flex-col gap-6 overflow-auto px-[18px] py-5"
         onScroll={(e) => {
           const el = e.currentTarget;
           setAtBottom(el.scrollHeight - el.scrollTop - el.clientHeight < 48);
@@ -393,16 +402,32 @@ export function ChatPage() {
         {chat.isError && <ErrorBanner>{errorMessage(t, chat.error)}</ErrorBanner>}
         {branch.isError && <ErrorBanner>{errorMessage(t, branch.error)}</ErrorBanner>}
         {data && messages.length === 0 && (
-          <div className="m-auto max-w-sm text-center text-mute wrap-anywhere">
-            <p className="mb-1 font-semibold text-ink">{t("chat.emptyTitle")}</p>
-            <p>{t("chat.emptyBody")}</p>
+          // a new chat: a greeting and a few ways to start (a click puts the start in the box)
+          <div className="m-auto grid max-w-[640px] justify-items-center gap-4 text-center wrap-anywhere">
+            <p className="text-2xl font-semibold text-ink">{t("chat.greeting")}</p>
+            <p className="text-mute">{t("chat.emptyBody")}</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {(["email", "translate", "summary", "code"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className="rounded-full border border-line bg-panel px-3 py-1.5 text-[13px] hover:border-acc"
+                  onClick={() => {
+                    setDraft(t(`chat.starters.${k}.text`));
+                    requestAnimationFrame(() => composer.current?.focus());
+                  }}
+                >
+                  {t(`chat.starters.${k}.label`)}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         {messages.map((m) => (
           <div
             key={m.id}
             id={`msg-${m.id}`}
-            className="flex flex-col rounded-[10px]"
+            className="mx-auto w-full max-w-[760px] flex flex-col rounded-[10px]"
           >
           <MessageItem
             message={m}
@@ -565,7 +590,7 @@ export function ChatPage() {
       </div>
 
       <div
-        className={`grid gap-2 border-t bg-panel px-[18px] pt-2.5 pb-3 ${dragging ? "border-acc bg-acc-soft" : "border-line"}`}
+        className={`mx-auto w-full max-w-[760px] grid gap-2 px-[18px] pt-1 pb-4 ${dragging ? "rounded-3xl bg-acc-soft" : ""}`}
         onDragOver={(e) => {
           if (!e.dataTransfer.types.includes("Files")) return;
           e.preventDefault();
@@ -608,7 +633,7 @@ export function ChatPage() {
           {pickerOpen && (
             <PromptPicker items={pickerItems} total={savedPrompts.length + skills.length} active={pickerActive} onPick={pickPrompt} onClose={closePicker} />
           )}
-          <div className="flex items-end gap-1 rounded-md border border-line bg-panel px-2 py-1.5 focus-within:border-acc">
+          <div className="flex items-end gap-1 rounded-3xl border border-line bg-panel px-2.5 py-2 shadow-pop focus-within:border-acc">
             {data && (
               <ComposerMenu
                 chat={data}

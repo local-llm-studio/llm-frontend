@@ -260,9 +260,9 @@ describe("chat settings panel switch", () => {
       ),
     );
     renderShell(<Switch />);
-    fireEvent.click(await screen.findByText("open"));
+    fireEvent.click(await screen.findByText("closed")); // hidden by default (the model chip opens it)
     await new Promise((r) => setTimeout(r, 20)); // the refused save has come back
-    expect(screen.getByText("closed")).toBeInTheDocument();
+    expect(screen.getByText("open")).toBeInTheDocument();
   });
 
   it("hides and shows the panel at once and saves the choice", async () => {

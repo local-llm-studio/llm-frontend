@@ -118,7 +118,7 @@
   "chat": {
     "untitled": "New chat",
     "emptyTitle": "Start a conversation",
-    "emptyBody": "Choose a provider and model on the right, then type a message. Every chat is saved on this computer.",
+    "emptyBody": "Type a message below. The model is chosen at the top right; every chat is saved on this computer.",
     "providerOk": "{{provider}} connected",
     "providerDown": "{{provider}} not reachable",
     "branchedFrom": "Branched from: {{title}}",
@@ -135,7 +135,28 @@
     "previewClose": "Close preview",
     "citation": "Source {{n}}",
     "followups": "Suggested questions",
-    "temporaryNotice": "Temporary chat: it is not saved, not listed or searched, and uses no memories. It is deleted when you open another chat."
+    "temporaryNotice": "Temporary chat: it is not saved, not listed or searched, and uses no memories. It is deleted when you open another chat.",
+    "greeting": "Hello, how can I help today?",
+    "modelChipHint": "The model of this chat: open the chat settings",
+    "pickModel": "Choose a model",
+    "starters": {
+      "email": {
+        "label": "✍️ Write an email",
+        "text": "Write a short, polite email to "
+      },
+      "translate": {
+        "label": "🌐 Translate",
+        "text": "Translate into Lao, keeping the meaning natural:\n"
+      },
+      "summary": {
+        "label": "📄 Summarize",
+        "text": "Summarize this in 5 short points:\n"
+      },
+      "code": {
+        "label": "🐍 Help with Python",
+        "text": "Write a Python script that "
+      }
+    }
   },
   "composer": {
     "label": "Message",

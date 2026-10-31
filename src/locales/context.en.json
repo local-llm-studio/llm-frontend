@@ -2495,8 +2495,8 @@
     "maxLength": 20
   },
   "chat.emptyBody": {
-    "where": "Chat page, header and empty state",
-    "element": "message",
+    "where": "Empty chat: what to do",
+    "element": "text",
     "maxLength": 240
   },
   "chat.emptyTitle": {
@@ -2508,6 +2508,11 @@
     "where": "Chat: screen-reader name of the group of suggested next questions under the last answer",
     "element": "label",
     "maxLength": 31
+  },
+  "chat.greeting": {
+    "where": "New empty chat: greeting above the starters",
+    "element": "heading",
+    "maxLength": 45
   },
   "chatList.empty": {
     "where": "Chat list (left column)",
@@ -2634,6 +2639,16 @@
     "element": "button",
     "maxLength": 20
   },
+  "chat.modelChipHint": {
+    "where": "Chat header: the model chip",
+    "element": "tooltip",
+    "maxLength": 120
+  },
+  "chat.pickModel": {
+    "where": "Chat header: model chip when no model is chosen",
+    "element": "button",
+    "maxLength": 23
+  },
   "chat.preview": {
     "where": "Chat answer: button on an html/svg code block that shows it running, and the title of the side panel",
     "element": "button",
@@ -2663,6 +2678,46 @@
     "where": "Chat page, header and empty state",
     "element": "button",
     "maxLength": 36
+  },
+  "chat.starters.code.label": {
+    "where": "New chat: starter chip",
+    "element": "button",
+    "maxLength": 80
+  },
+  "chat.starters.code.text": {
+    "where": "New chat: text put in the box by the starter",
+    "element": "text",
+    "maxLength": 44
+  },
+  "chat.starters.email.label": {
+    "where": "New chat: starter chip",
+    "element": "button",
+    "maxLength": 80
+  },
+  "chat.starters.email.text": {
+    "where": "New chat: text put in the box by the starter",
+    "element": "text",
+    "maxLength": 50
+  },
+  "chat.starters.summary.label": {
+    "where": "New chat: starter chip",
+    "element": "button",
+    "maxLength": 80
+  },
+  "chat.starters.summary.text": {
+    "where": "New chat: text put in the box by the starter",
+    "element": "text",
+    "maxLength": 55
+  },
+  "chat.starters.translate.label": {
+    "where": "New chat: starter chip",
+    "element": "button",
+    "maxLength": 80
+  },
+  "chat.starters.translate.text": {
+    "where": "New chat: text put in the box by the starter",
+    "element": "text",
+    "maxLength": 79
   },
   "chat.summarizing": {
     "where": "Chat page, header and empty state",
