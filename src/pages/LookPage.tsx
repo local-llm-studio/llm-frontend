@@ -1,9 +1,10 @@
-// Look (rule V-2): show the camera or share a screen and ask about it, by text
-// or voice. Each question sends the frame on screen at that moment, as a picture, to the chat
-// model on this PC (it must be able to see images). The camera or the screen starts only on a
-// click, shows that it is on, and stops on leaving the page. The questions go to a temporary chat
+// Look (rule V-2): show the camera and/or share a screen and ask about it, by text
+// or voice. Both can be on: one is shown big, the other small under it (a click swaps them).
+// Each question sends the big picture at that moment, as a picture, to the chat model on this PC
+// (it must be able to see images). The camera and the screen each start only on a click, show
+// that they are on, and stop on leaving the page. The questions go to a temporary chat
 // ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
-import { ArrowUp, AudioLines, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
+import { ArrowLeftRight, ArrowUp, AudioLines, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
@@ -24,6 +25,7 @@ import { useUi } from "@/stores/ui";
 import { CONVERSATION_SILENCE_MS, useVoice } from "@/stores/voice";
 
 type Source = "camera" | "screen";
+const other = (kind: Source): Source => (kind === "camera" ? "screen" : "camera");
 const MAX_WIDTH = 1280; // frames are made smaller: enough for reading text, quick for the model
 
 /** The frame on screen now, as a JPEG file (null when the video has no picture yet). */
@@ -41,9 +43,26 @@ export async function captureFrame(video: HTMLVideoElement): Promise<File | null
 export function LookPage() {
   const { t } = useTranslation();
   const qc = useQueryClient();
-  const video = useRef<HTMLVideoElement>(null);
-  const media = useRef<MediaStream | null>(null);
-  const [source, setSource] = useState<Source | null>(null);
+  // one stream per source, shown in two fixed videos: the big one (sent with a question) and the
+  // small one under it; `main` is the source wanted big
+  const bigVideo = useRef<HTMLVideoElement>(null);
+  const smallVideo = useRef<HTMLVideoElement>(null);
+  const media = useRef<Record<Source, MediaStream | null>>({ camera: null, screen: null });
+  const [on, setOn] = useState<Record<Source, boolean>>({ camera: false, screen: false });
+  const [main, setMain] = useState<Source>("screen");
+  const source = on.camera || on.screen; // something is on: questions can be asked
+  const big: Source = on[main] ? main : other(main);
+  const small = other(big);
+  // each video shows the stream of its source (or nothing); re-attached when they swap
+  useEffect(() => {
+    for (const [ref, kind] of [[bigVideo, big], [smallVideo, small]] as const) {
+      const v = ref.current;
+      const want = on[kind] ? media.current[kind] : null;
+      if (!v || v.srcObject === want) continue;
+      v.srcObject = want;
+      if (want) void v.play().catch(() => {});
+    }
+  }, [big, small, on]);
   const [chatId, setChatId] = useState<string | null>(null);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -64,17 +83,21 @@ export function LookPage() {
     if (v.mode === "always") v.stopMic();
     v.stopSpeech();
   };
+  const stopOne = (kind: Source) => {
+    media.current[kind]?.getTracks().forEach((track) => track.stop());
+    media.current[kind] = null;
+    if (!media.current[other(kind)]) endTalk(); // nothing left to look at
+    setOn((o) => ({ ...o, [kind]: false }));
+  };
   const stop = () => {
     endTalk();
-    media.current?.getTracks().forEach((track) => track.stop());
-    media.current = null;
-    if (video.current) video.current.srcObject = null;
-    setSource(null);
+    stopOne("camera");
+    stopOne("screen");
   };
-  // leaving the page stops the camera or the screen share, and the live talk
+  // leaving the page stops the camera, the screen share and the live talk
   useEffect(
     () => () => {
-      media.current?.getTracks().forEach((track) => track.stop());
+      for (const m of Object.values(media.current)) m?.getTracks().forEach((track) => track.stop());
       const v = useVoice.getState();
       useVoice.setState({ speakReplies: false });
       if (v.mode === "always") v.stopMic();
@@ -82,22 +105,20 @@ export function LookPage() {
     [],
   );
 
+  /** A source's button: starts it (a screen goes big, a camera goes small while a screen is on), or stops it. */
   const start = async (kind: Source) => {
     setError(null);
-    stop();
+    if (on[kind]) return stopOne(kind);
     try {
       const got =
         kind === "camera"
           ? await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 } }, audio: false })
           : await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-      media.current = got;
+      media.current[kind] = got;
       // the browser's own "Stop sharing" button ends it too
-      got.getVideoTracks()[0]?.addEventListener("ended", stop);
-      if (video.current) {
-        video.current.srcObject = got;
-        await video.current.play().catch(() => {});
-      }
-      setSource(kind);
+      got.getVideoTracks()[0]?.addEventListener("ended", () => stopOne(kind));
+      if (kind === "screen" || !on[other(kind)]) setMain(kind);
+      setOn((o) => ({ ...o, [kind]: true }));
     } catch (e) {
       const name = (e as DOMException)?.name;
       setError(name === "NotAllowedError" ? t("look.denied") : name === "NotFoundError" ? t("look.noCamera") : t("look.failed"));
@@ -115,10 +136,11 @@ export function LookPage() {
 
   const ask = async (question: string, by: "text" | "voice") => {
     const q = question.trim();
-    if (!q || !video.current || streamingHere) return;
+    const shown = bigVideo.current;
+    if (!q || !shown || !on[big] || streamingHere) return;
     setError(null);
     try {
-      const frame = await captureFrame(video.current);
+      const frame = await captureFrame(shown);
       if (!frame) return setError(t("look.noPicture"));
       const id = await ensureChat();
       const file = await uploadAttachment(frame);
@@ -179,18 +201,37 @@ export function LookPage() {
     ? visibleMessages(chat.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
 
-  // the two ways to start: big in the empty frame, small in the bar under a running picture
-  const sources = (big: boolean) => (
+  // the two sources: big buttons in the empty frame, on/off buttons in the bar under a running picture
+  const sources = (large: boolean) => (
     <>
-      <Button size={big ? undefined : "sm"} variant={source === "camera" || big ? "primary" : "default"} className={big ? "px-4 py-2" : undefined} onClick={() => void start("camera")}>
+      <Button
+        size={large ? undefined : "sm"}
+        variant={on.camera || large ? "primary" : "default"}
+        className={large ? "px-4 py-2" : undefined}
+        aria-pressed={large ? undefined : on.camera}
+        onClick={() => void start("camera")}
+      >
         <Camera aria-hidden className="size-4" />
         {t("look.camera")}
       </Button>
-      <Button size={big ? undefined : "sm"} variant={source === "screen" ? "primary" : "default"} className={big ? "px-4 py-2" : undefined} onClick={() => void start("screen")}>
+      <Button
+        size={large ? undefined : "sm"}
+        variant={on.screen ? "primary" : "default"}
+        className={large ? "px-4 py-2" : undefined}
+        aria-pressed={large ? undefined : on.screen}
+        onClick={() => void start("screen")}
+      >
         <Monitor aria-hidden className="size-4" />
         {t("look.screen")}
       </Button>
     </>
+  );
+  const label = (k: Source) => t(k === "camera" ? "look.cameraOn" : "look.screenOn");
+  const onBadge = (k: Source) => (
+    <span role="status" className="flex items-center gap-1.5 rounded-full bg-rec px-2.5 py-0.5 text-xs font-semibold text-white">
+      <span aria-hidden className="size-2 rounded-full bg-white motion-safe:animate-pulse" />
+      {label(k)}
+    </span>
   );
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -205,12 +246,9 @@ export function LookPage() {
       {/* what the model sees */}
       <section className="grid min-h-0 content-start gap-3">
         <div className="relative overflow-hidden rounded-2xl border border-line bg-black shadow-card">
-          <video ref={video} muted playsInline className={cn("aspect-video w-full object-contain", !source && "invisible")} />
-          {source ? (
-            <span role="status" className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-rec px-2.5 py-0.5 text-xs font-semibold text-white">
-              <span aria-hidden className="size-2 rounded-full bg-white motion-safe:animate-pulse" />
-              {t(source === "camera" ? "look.cameraOn" : "look.screenOn")}
-            </span>
+          <video ref={bigVideo} muted playsInline className={cn("aspect-video w-full object-contain", !on[big] && "invisible")} />
+          {on[big] ? (
+            <div className="absolute top-3 left-3">{onBadge(big)}</div>
           ) : (
             <div className="absolute inset-0 grid place-content-center justify-items-center gap-4 p-6 text-center">
               <span aria-hidden className="grid size-16 place-items-center rounded-full bg-white/10 text-white/80">
@@ -235,35 +273,63 @@ export function LookPage() {
             </Button>
           </div>
         )}
-        {/* under the picture: ways to ask (a click puts the question in the box) and how it works */}
-        <div className="grid gap-3 min-[900px]:grid-cols-2">
-          <div className="grid content-start gap-2 rounded-xl border border-line bg-panel p-3.5 shadow-card">
-            <span className="text-[13px] font-semibold">{t("look.examples.title")}</span>
-            <div className="flex flex-wrap gap-2">
-              {(["what", "read", "translate", "error"] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="rounded-full border border-line bg-panel-2 px-3 py-1.5 text-[12.5px] hover:border-acc hover:bg-acc-soft"
-                  onClick={() => setText(t(`look.examples.${k}`))}
-                >
-                  {t(`look.examples.${k}`)}
-                </button>
-              ))}
-            </div>
+        {/* under the picture: the small one (a click shows it big), and one box with ways to ask
+            (a click puts the question in the box) and how it works */}
+        <div className="grid items-start gap-3 min-[900px]:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">
+          <div className="relative overflow-hidden rounded-xl border border-line bg-black shadow-card">
+            <video ref={smallVideo} muted playsInline className={cn("aspect-video w-full object-cover", !on[small] && "invisible")} />
+            {on[small] ? (
+              <button
+                type="button"
+                aria-label={t("look.swap")}
+                title={t("look.swap")}
+                className="group absolute inset-0 outline-none focus-visible:ring-2 focus-visible:ring-acc focus-visible:ring-inset"
+                onClick={() => setMain(small)}
+              >
+                <span className="absolute top-2 left-2">{onBadge(small)}</span>
+                <span className="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-black/60 text-white opacity-80 group-hover:opacity-100">
+                  <ArrowLeftRight aria-hidden className="size-4" />
+                </span>
+              </button>
+            ) : (
+              // empty: says which button above shows the other source here
+              <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 p-3 text-center">
+                <span aria-hidden className="grid size-10 place-items-center rounded-full bg-white/10 text-white/70">
+                  {small === "camera" ? <Camera className="size-5" /> : <Monitor className="size-5" />}
+                </span>
+                <span className="text-[12px] text-white/60">{t(small === "camera" ? "look.smallCamera" : "look.smallScreen")}</span>
+              </div>
+            )}
           </div>
-          <div className="grid content-start gap-2 rounded-xl border border-line bg-panel p-3.5 shadow-card">
-            <span className="text-[13px] font-semibold">{t("look.how.title")}</span>
-            <ol className="grid gap-1.5">
-              {(["open", "ask", "frame"] as const).map((k, i) => (
-                <li key={k} className="flex items-start gap-2 text-[12.5px]">
-                  <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-acc-soft text-[11px] font-semibold text-acc">
-                    {i + 1}
-                  </span>
-                  <span className="text-mute wrap-anywhere">{t(`look.how.${k}`)}</span>
-                </li>
-              ))}
-            </ol>
+          <div className="grid content-start gap-3 rounded-xl border border-line bg-panel p-3.5 shadow-card">
+            <div className="grid gap-2">
+              <span className="text-[13px] font-semibold">{t("look.examples.title")}</span>
+              <div className="flex flex-wrap gap-2">
+                {(["what", "read", "translate", "error"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className="rounded-full border border-line bg-panel-2 px-3 py-1.5 text-[12.5px] hover:border-acc hover:bg-acc-soft"
+                    onClick={() => setText(t(`look.examples.${k}`))}
+                  >
+                    {t(`look.examples.${k}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid gap-2 border-t border-line pt-3">
+              <span className="text-[13px] font-semibold">{t("look.how.title")}</span>
+              <ol className="grid gap-1.5">
+                {(["open", "ask", "frame"] as const).map((k, i) => (
+                  <li key={k} className="flex items-start gap-2 text-[12.5px]">
+                    <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-acc-soft text-[11px] font-semibold text-acc">
+                      {i + 1}
+                    </span>
+                    <span className="text-mute wrap-anywhere">{t(`look.how.${k}`)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

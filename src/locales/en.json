@@ -2790,7 +2790,10 @@
       "open": "Turn on the camera or share a screen (or a window).",
       "ask": "Ask by typing, with the mic, or turn on Talk live to keep talking.",
       "frame": "Each question sends the picture of that moment to the chat model on this PC, nowhere else."
-    }
+    },
+    "swap": "Show this one big",
+    "smallCamera": "Press Camera above to show your face here",
+    "smallScreen": "Press Share screen above to show it here"
   },
   "phone": {
     "title": "Phone over Wi-Fi",

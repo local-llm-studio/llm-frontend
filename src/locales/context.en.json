@@ -6719,6 +6719,16 @@
     "element": "status",
     "maxLength": 29
   },
+  "look.smallCamera": {
+    "where": "Look page: the empty small picture under the big one, when the camera is off",
+    "element": "hint text",
+    "maxLength": 66
+  },
+  "look.smallScreen": {
+    "where": "Look page: the empty small picture under the big one, when the camera is big and the screen is not shared",
+    "element": "hint text",
+    "maxLength": 64
+  },
   "look.startFirst": {
     "where": "Look page: placeholder of the disabled question box before a source is on",
     "element": "placeholder",
@@ -6728,6 +6738,11 @@
     "where": "Look page: button that stops the camera or screen sharing",
     "element": "button",
     "maxLength": 20
+  },
+  "look.swap": {
+    "where": "Look page: the small picture in the corner when both the camera and the screen are on; a click swaps it with the big one (the big one is sent with questions)",
+    "element": "button label / tooltip",
+    "maxLength": 28
   },
   "look.talk": {
     "where": "Look page: start a hands-free voice conversation about what the camera or screen shows",

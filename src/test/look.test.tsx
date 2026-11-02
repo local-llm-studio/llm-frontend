@@ -69,6 +69,23 @@ describe("Look page (camera and screen)", () => {
     expect(screen.getByText("How it works")).toBeInTheDocument();
   });
 
+  it("shows the screen big and the camera small at once, swaps them on a click, and stops each on its own", async () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+    await screen.findByText("Camera on");
+    expect(screen.getByText("Press Share screen above to show it here")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Share screen" }));
+    await screen.findByText("Sharing the screen");
+    expect(screen.getByText("Camera on")).toBeInTheDocument(); // both on
+    fireEvent.click(screen.getByRole("button", { name: "Show this one big" }));
+    expect(screen.getByRole("button", { name: "Show this one big" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Camera", pressed: true })); // the camera off, the screen stays
+    expect(screen.queryByText("Camera on")).toBeNull();
+    expect(screen.getByText("Sharing the screen")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Show this one big" })).toBeNull();
+    expect(screen.getByText("Press Camera above to show your face here")).toBeInTheDocument();
+  });
+
   it("starts only on a click, shows that it is on, and stops", async () => {
     show();
     expect(screen.getByText(/The camera and the screen are off/)).toBeInTheDocument();
