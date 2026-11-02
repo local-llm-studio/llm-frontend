@@ -1,11 +1,14 @@
 // Look (rule V-2): show the camera and/or share a screen and ask about it, by text
 // or voice. Both can be on: one is shown big, the other small under it (a click swaps them).
 // Each question sends one picture of that moment to the chat model on this PC (it must be able to
-// see images): the big one, with the small one in its bottom-right corner when both are on. The camera and the screen each start only on a click, show
-// that they are on, and stop on leaving the page. The questions go to a temporary chat
+// see images): the big one, with the small one in its bottom-right corner when both are on. The
+// camera and the screen each start only on a click and show that they are on. They, the live talk
+// and the chat keep going on other pages (a bar in the corner says so, with Stop), and stop when
+// the app closes. The questions go to a temporary chat
 // ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
 import { ArrowLeftRight, ArrowUp, AudioLines, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { attachmentUrl } from "@/api/attachments";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { uploadAttachment, useVision } from "@/api/attachments";
@@ -54,7 +57,8 @@ export async function captureFrame(video: HTMLVideoElement, inset?: HTMLVideoEle
   return blob ? new File([blob], `look-${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
 }
 
-export function LookPage() {
+/** Kept mounted once opened: `active` is false while another page is shown. */
+export function LookPage({ active = true }: { active?: boolean }) {
   const { t } = useTranslation();
   const qc = useQueryClient();
   // one stream per source, shown in two fixed videos: the big one (sent with a question) and the
@@ -108,7 +112,7 @@ export function LookPage() {
     stopOne("camera");
     stopOne("screen");
   };
-  // leaving the page stops the camera, the screen share and the live talk
+  // closing the app stops the camera, the screen share and the live talk
   useEffect(
     () => () => {
       for (const m of Object.values(media.current)) m?.getTracks().forEach((track) => track.stop());
@@ -214,6 +218,12 @@ export function LookPage() {
   const messages = chat
     ? visibleMessages(chat.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
+  const list = useRef<HTMLDivElement>(null);
+  const lastText = messages.at(-1)?.content ?? "";
+  useEffect(() => {
+    const el = list.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages.length, lastText, active]);
 
   // the two sources: big buttons in the empty frame, on/off buttons in the bar under a running picture
   const sources = (large: boolean) => (
@@ -248,7 +258,23 @@ export function LookPage() {
     </span>
   );
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+    <>
+    {!active && source && (
+      // on another page: what is still on, a way back, and Stop
+      <div role="status" className="fixed right-4 bottom-10 z-40 flex flex-wrap items-center gap-2 rounded-full border border-line bg-panel py-1.5 ps-2 pe-1.5 shadow-pop">
+        {(["camera", "screen"] as const).filter((k) => on[k]).map((k) => <span key={k}>{onBadge(k)}</span>)}
+        {talking && <span className="text-xs font-semibold text-acc">{t("look.talkOn")}</span>}
+        <Button size="sm" onClick={() => useUi.getState().setPage("look")}>
+          <Eye aria-hidden className="size-4" />
+          {t("look.back")}
+        </Button>
+        <Button size="sm" variant="danger" onClick={stop}>
+          <Square aria-hidden className="size-4" />
+          {t("look.stop")}
+        </Button>
+      </div>
+    )}
+    <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", !active && "hidden")}>
       <header className="flex flex-wrap items-center gap-2.5 border-b border-line bg-panel px-[18px] py-2.5">
         <h1 className="flex items-center gap-2 text-base font-semibold">
           <Eye aria-hidden className="size-5" />
@@ -376,7 +402,7 @@ export function LookPage() {
             </Button>
           )}
         </div>
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-3">
+        <div ref={list} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4">
         {talking && (
           <p role="status" className="text-[12.5px] text-acc wrap-anywhere">
             {streamingHere ? t("look.talkAnswering") : voice.speaking ? t("look.talkSpeaking") : voice.mic === "transcribing" ? t("look.talkHearing") : t("look.talkListening")}
@@ -387,14 +413,46 @@ export function LookPage() {
             {t("look.cannotSee")}
           </p>
         )}
-        <ol aria-label={t("look.answers")} className="grid gap-2">
-          {messages.map((m) => (
-            <li key={m.id} className={cn("rounded-lg px-3 py-2 text-[13.5px]", m.role === "user" ? "justify-self-end bg-acc-soft" : "border border-line")}>
-              {m.role === "user" ? m.content : <Markdown text={m.content || "…"} />}
-            </li>
-          ))}
+        <ol aria-label={t("look.answers")} className="grid gap-4">
+          {messages.map((m) =>
+            m.role === "user" ? (
+              // the question, with the picture it was asked about
+              <li key={m.id} className="grid max-w-[85%] justify-items-end gap-1.5 justify-self-end">
+                {m.attachments
+                  ?.filter((a) => a.kind === "image")
+                  .map((a) => (
+                    <img key={a.id} src={attachmentUrl(a.id)} alt={t("look.sentPicture")} className="max-h-28 rounded-xl border border-line object-cover shadow-card" />
+                  ))}
+                <span className="rounded-2xl rounded-br-md bg-acc px-3.5 py-2 text-[13.5px] text-acc-ink wrap-anywhere">{m.content}</span>
+              </li>
+            ) : (
+              <li key={m.id} className="flex items-start gap-2.5">
+                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-acc-soft text-acc">
+                  <Eye className="size-4" />
+                </span>
+                <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md bg-panel-2 px-3.5 py-2.5 text-[13.5px] leading-relaxed">
+                  {m.content ? (
+                    <Markdown text={m.content} />
+                  ) : (
+                    <span aria-label={t("look.talkAnswering")} className="flex gap-1 py-1.5">
+                      {[0, 1, 2].map((i) => (
+                        <span key={i} className="size-1.5 rounded-full bg-mute motion-safe:animate-bounce" style={{ animationDelay: `${i * 150}ms` }} />
+                      ))}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ),
+          )}
         </ol>
-        {messages.length === 0 && <p className="m-auto max-w-xs text-center text-[12.5px] text-mute wrap-anywhere">{t(source ? "look.askPlaceholder" : "look.startFirst")}</p>}
+        {messages.length === 0 && (
+          <div className="m-auto grid max-w-xs justify-items-center gap-3 text-center">
+            <span aria-hidden className="grid size-12 place-items-center rounded-full bg-acc-soft text-acc">
+              <Eye className="size-6" />
+            </span>
+            <p className="text-[12.5px] text-mute wrap-anywhere">{t(source ? "look.askPlaceholder" : "look.startFirst")}</p>
+          </div>
+        )}
         </div>
         <div className="grid gap-2 border-t border-line p-3">
         <form
@@ -448,5 +506,6 @@ export function LookPage() {
       </section>
       </div>
     </section>
+    </>
   );
 }

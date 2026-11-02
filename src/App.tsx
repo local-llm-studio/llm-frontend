@@ -188,6 +188,8 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
+  const [lookKept, setLookKept] = useState(false);
+  if (page === "look" && !lookKept) setLookKept(true);
   // the chat list is beside the chat only (Projects is a page of its own)
   const withListPage = isChat;
   const [panelOpen] = useChatPanel();
@@ -215,7 +217,11 @@ export function App() {
           <ListResizer width={listWidth} onWidth={setListWidth} />
         </div>
       )}
-      <main className="flex min-h-0 min-w-0 bg-bg">{isChat ? <ChatPage /> : <OtherPage page={page} />}</main>
+      <main className="flex min-h-0 min-w-0 bg-bg">
+        {isChat ? <ChatPage /> : page !== "look" && <OtherPage page={page} />}
+        {/* kept once opened: its camera, screen share, talk and chat go on while other pages are open */}
+        {lookKept && <LookPage active={page === "look"} />}
+      </main>
       <MenuDrawer withList={withListPage} />
       {isChat && <PanelDrawer />}
       {isChat && panelOpen && (
@@ -251,7 +257,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "tasks") return <TasksPage />;
   if (page === "customize") return <CustomizePage />;
   if (page === "projects") return <ProjectsPage />;
-  if (page === "look") return <LookPage />;
   if (page === "video") return <VideoPage />;
   return <SettingsPage />;
 }

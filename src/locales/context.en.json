@@ -6609,6 +6609,11 @@
     "element": "placeholder",
     "maxLength": 80
   },
+  "look.back": {
+    "where": "Small bar in the corner of other pages while the Look page's camera or screen share is still on: goes back to the Look page",
+    "element": "button",
+    "maxLength": 20
+  },
   "look.camera": {
     "where": "Look page: button that starts the camera",
     "element": "button",
@@ -6734,6 +6739,11 @@
     "element": "status",
     "maxLength": 29
   },
+  "look.sentPicture": {
+    "where": "Look page chat: the small picture above each question (alt text)",
+    "element": "image alt",
+    "maxLength": 56
+  },
   "look.smallCamera": {
     "where": "Look page: the empty small picture under the big one, when the camera is off",
     "element": "hint text",
@@ -6783,6 +6793,11 @@
     "where": "Look page live talk status: waiting for speech",
     "element": "status",
     "maxLength": 60
+  },
+  "look.talkOn": {
+    "where": "Small bar in the corner of other pages: the Look page's live talk is still on",
+    "element": "status text",
+    "maxLength": 20
   },
   "look.talkSpeaking": {
     "where": "Look page live talk status: the answer is read aloud",
@@ -9723,6 +9738,14 @@
     "where": "Other",
     "element": "button",
     "maxLength": 31
+  },
+  "projectTabs.allChats_one": {
+    "where": "Projects page, overview: button that opens the Chats tab",
+    "element": "button"
+  },
+  "projectTabs.allChats_other": {
+    "where": "Projects page, overview: button that opens the Chats tab",
+    "element": "button"
   },
   "projectTabs.edit": {
     "where": "Projects page, overview: button beside the instructions; opens the Settings tab",
@@ -15873,13 +15896,5 @@
     "where": "Weight option",
     "element": "option",
     "maxLength": 20
-  },
-  "projectTabs.allChats_one": {
-    "where": "Projects page, overview: button that opens the Chats tab",
-    "element": "button"
-  },
-  "projectTabs.allChats_other": {
-    "where": "Projects page, overview: button that opens the Chats tab",
-    "element": "button"
   }
 }

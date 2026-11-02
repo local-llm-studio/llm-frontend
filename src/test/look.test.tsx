@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { LookPage } from "@/pages/LookPage";
@@ -93,6 +93,24 @@ describe("Look page (camera and screen)", () => {
     expect(screen.getByText("Sharing the screen")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Show this one big" })).toBeNull();
     expect(screen.getByText("Press Camera above to show your face here")).toBeInTheDocument();
+  });
+
+  it("keeps the camera on while another page is open, with a bar to go back or stop", async () => {
+    const qc = new QueryClient();
+    const view = (active: boolean) => (
+      <QueryClientProvider client={qc}>
+        <LookPage active={active} />
+      </QueryClientProvider>
+    );
+    const { rerender } = render(view(true));
+    fireEvent.click(screen.getByRole("button", { name: "Camera" }));
+    await screen.findByText("Camera on");
+    rerender(view(false)); // another page
+    expect(stops).toEqual([]); // still on
+    const bar = screen.getByRole("button", { name: "Back to Look" }).parentElement!;
+    fireEvent.click(within(bar).getByRole("button", { name: "Stop" }));
+    expect(stops).toContain("track");
+    expect(screen.queryByRole("button", { name: "Back to Look" })).toBeNull();
   });
 
   it("starts only on a click, shows that it is on, and stops", async () => {

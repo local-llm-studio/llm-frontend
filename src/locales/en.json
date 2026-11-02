@@ -2804,7 +2804,10 @@
     },
     "swap": "Show this one big",
     "smallCamera": "Press Camera above to show your face here",
-    "smallScreen": "Press Share screen above to show it here"
+    "smallScreen": "Press Share screen above to show it here",
+    "back": "Back to Look",
+    "talkOn": "Talking live",
+    "sentPicture": "The picture sent with this question"
   },
   "phone": {
     "title": "Phone over Wi-Fi",
