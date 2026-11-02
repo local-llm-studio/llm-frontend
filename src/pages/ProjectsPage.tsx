@@ -1,18 +1,20 @@
 // Projects: a page of their own. Every chat folder is a project card; one project opens on four
-// tabs: an overview (its summary, instructions, newest chats and own memories), its chats, its
-// files (the documents its chats search and its folder on this PC) and its settings (name,
-// instructions, what its new chats start with).
+// tabs: an overview (its summary, instructions, newest chats and own memories), its chats (they
+// open here, beside the project's chat list; the Chats page does not list them), its files (the
+// documents its chats search and its folder on this PC) and its settings (name, instructions, what
+// its new chats start with, delete).
 import { ArrowLeft, FileText, FolderOpen, MessageSquare, Plus, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useChats, useCreateChat, useModels } from "@/api/chats";
-import { api, errorMessage } from "@/api/client";
+import { useChats, useModels } from "@/api/chats";
+import { errorMessage } from "@/api/client";
 import {
   type ChatFolder,
   type ProjectDefaults,
   useCreateFolder,
   useDeleteFolder,
   useFolders,
+  useNewChat,
   useSummarizeProject,
   useUpdateProject,
 } from "@/api/folders";
@@ -29,21 +31,19 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Pager, usePage } from "@/components/ui/Pager";
 import { formatDateTime, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { ChatPage } from "@/pages/ChatPage";
 import { ProjectMemories } from "@/pages/MemoryPage";
-import { useUi } from "@/stores/ui";
-import { useQueryClient } from "@tanstack/react-query";
+import { type ProjectTab, useUi } from "@/stores/ui";
 
-export const isProject = (f: ChatFolder) => !!f.instructions || f.document_ids != null || !!f.root_path;
-
-const TABS = ["overview", "chats", "files", "settings"] as const;
-type Tab = (typeof TABS)[number];
+const TABS: ProjectTab[] = ["overview", "chats", "files", "settings"];
 const RECENT = 5; // chats on the overview
 
 export function ProjectsPage() {
   const { t, i18n } = useTranslation();
   const folders = useFolders();
   const chats = useChats().data ?? [];
-  const [openId, setOpenId] = useState<string | null>(null);
+  const openId = useUi((s) => s.projectId);
+  const setOpenId = (id: string | null) => useUi.getState().openProject(id);
   const [query, setQuery] = useState("");
   const [naming, setNaming] = useState(false);
 
@@ -55,11 +55,11 @@ export function ProjectsPage() {
 
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+      {open ? (
+        <ProjectView key={open.id} folder={open} onBack={() => setOpenId(null)} />
+      ) : (
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
         <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
-          {open ? (
-            <ProjectView key={open.id} folder={open} onBack={() => setOpenId(null)} />
-          ) : (
             <>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="flex-1 text-xl font-semibold">{t("projects.title")}</h2>
@@ -112,9 +112,9 @@ export function ProjectsPage() {
               </ul>
               <Pager {...page.pager} />
             </>
-          )}
         </div>
       </div>
+      )}
       {naming && <NewProjectDialog onClose={() => setNaming(false)} onCreated={(id) => setOpenId(id)} />}
     </section>
   );
@@ -203,81 +203,66 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
 /** One project on four tabs (all kept mounted; the hidden ones keep what is typed in them). */
 function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => void }) {
   const { t } = useTranslation();
-  const qc = useQueryClient();
-  const selectChat = useUi((s) => s.selectChat);
-  const create = useCreateChat();
   const update = useUpdateProject();
-  const [tab, setTab] = useState<Tab>("overview");
-  const [error, setError] = useState<string | null>(null);
+  const tab = useUi((s) => s.projectTab);
+  const setTab = useUi((s) => s.setProjectTab);
   const chats = (useChats().data ?? []).filter((c) => c.folder_id === folder.id);
-
-  const newChat = () =>
-    create.mutate(undefined, {
-      onSuccess: async (c) => {
-        try {
-          // a project with its own documents: its new chats search them; and its chosen model or AI
-          const docs = !!folder.document_ids?.length;
-          const d = folder.defaults ?? {};
-          const start = d.ai_id ? { ai_id: d.ai_id } : d.provider && d.model ? { provider: d.provider, model: d.model } : {};
-          await api(`/api/chats/${c.id}`, {
-            method: "PATCH",
-            body: JSON.stringify({ folder_id: folder.id, ...(docs ? { use_knowledge: true } : {}), ...start }),
-          });
-          void qc.invalidateQueries({ queryKey: ["chats"] });
-          selectChat(c.id);
-        } catch (e) {
-          setError(errorMessage(t, e));
-        }
-      },
-    });
+  const open = (id: string) => useUi.getState().openProjectChat(folder.id, id);
 
   return (
     <>
-      <button type="button" onClick={onBack} className="flex w-fit items-center gap-1 text-[12.5px] text-mute hover:text-ink">
-        <ArrowLeft aria-hidden className="size-4" />
-        {t("projects.all")}
-      </button>
-      <div className="flex flex-wrap items-center gap-3">
-        <AvatarPicker name={folder.name} icon={folder.icon} onPick={(icon) => update.mutate({ id: folder.id, icon })} />
-        <h2 className="min-w-0 flex-1 truncate text-xl font-semibold">{folder.name}</h2>
-        <Button variant="primary" disabled={create.isPending} onClick={newChat}>
-          <Plus aria-hidden className="size-4" />
-          {t("projects.newChat")}
-        </Button>
-      </div>
-      {(error || create.isError) && (
-        <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
-          {error ?? errorMessage(t, create.error)}
-        </p>
-      )}
-      <div role="tablist" aria-label={t("projectTabs.label")} className="flex flex-wrap gap-1 border-b border-line">
-        {TABS.map((k) => (
+      <div className="border-b border-line bg-panel px-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <button
-            key={k}
             type="button"
-            role="tab"
-            aria-selected={tab === k}
-            className={cn(
-              "-mb-px border-b-2 px-3 py-2 text-[13px]",
-              tab === k ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink",
-            )}
-            onClick={() => setTab(k)}
+            onClick={onBack}
+            aria-label={t("projects.all")}
+            title={t("projects.all")}
+            className="grid size-8 place-items-center rounded-lg text-mute hover:bg-acc-soft hover:text-ink"
           >
-            {k === "chats" ? t("projects.chats", { count: chats.length }) : t(`projectTabs.${k}`)}
+            <ArrowLeft aria-hidden className="size-4" />
           </button>
-        ))}
+          <AvatarPicker name={folder.name} icon={folder.icon} size="sm" onPick={(icon) => update.mutate({ id: folder.id, icon })} />
+          <h2 className="min-w-0 max-w-72 truncate text-base font-semibold">{folder.name}</h2>
+          {update.isError && (
+            <span role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+              {errorMessage(t, update.error)}
+            </span>
+          )}
+          <div role="tablist" aria-label={t("projectTabs.label")} className="ms-3 flex flex-wrap gap-1 self-end">
+            {TABS.map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={tab === k}
+                className={cn(
+                  "-mb-px border-b-2 px-3 py-2 text-[13px]",
+                  tab === k ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink",
+                )}
+                onClick={() => setTab(k)}
+              >
+                {k === "chats" ? t("projects.chats", { count: chats.length }) : t(`projectTabs.${k}`)}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-      <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
-        <Overview folder={folder} chats={chats} onTab={setTab} />
+      <div role="tabpanel" className={cn("flex min-h-0 flex-1", tab !== "chats" && "hidden")}>
+        <ChatsTab folderId={folder.id} chats={chats} onOpen={open} />
       </div>
-      <div role="tabpanel" className={cn("grid gap-3", tab !== "chats" && "hidden")}>
-        <ChatsTab folderId={folder.id} chats={chats} />
-      </div>
-      <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
-        <FilesTab folder={folder} />
-      </div>
-      <div role="tabpanel" className={cn("grid gap-3", tab !== "settings" && "hidden")}>
-        <SettingsTab folder={folder} />
+      <div className={cn("min-h-0 flex-1 overflow-auto px-6 py-5", tab === "chats" && "hidden")}>
+        <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
+          <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
+            <Overview folder={folder} chats={chats} onTab={setTab} onOpen={open} />
+          </div>
+          <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
+            <FilesTab folder={folder} />
+          </div>
+          <div role="tabpanel" className={cn("grid gap-3", tab !== "settings" && "hidden")}>
+            <SettingsTab folder={folder} onDeleted={onBack} />
+          </div>
+        </div>
       </div>
     </>
   );
@@ -285,14 +270,13 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
 
 type ChatRow = ChatSummary;
 
-function ChatList({ chats }: { chats: ChatRow[] }) {
+function ChatList({ chats, onOpen }: { chats: ChatRow[]; onOpen: (id: string) => void }) {
   const { t, i18n } = useTranslation();
-  const selectChat = useUi((s) => s.selectChat);
   return (
     <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
       {chats.map((c) => (
         <li key={c.id}>
-          <button type="button" onClick={() => selectChat(c.id)} className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-acc-soft/60">
+          <button type="button" onClick={() => onOpen(c.id)} className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-acc-soft/60">
             <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
             <span className="min-w-0 flex-1 truncate">{c.title || t("chat.untitled")}</span>
             <span className="shrink-0 text-xs text-mute">{formatListDate(c.updated_at, i18n.language)}</span>
@@ -304,7 +288,8 @@ function ChatList({ chats }: { chats: ChatRow[] }) {
 }
 
 /** The project at a glance: its summary (on a click), instructions, newest chats and own memories. */
-function Overview({ folder, chats, onTab }: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: Tab) => void }) {
+function Overview(p: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: ProjectTab) => void; onOpen: (id: string) => void }) {
+  const { folder, chats, onTab } = p;
   const { t, i18n } = useTranslation();
   const summarize = useSummarizeProject();
   const recent = [...chats].sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1)).slice(0, RECENT);
@@ -370,7 +355,7 @@ function Overview({ folder, chats, onTab }: { folder: ChatFolder; chats: ChatRow
               </Button>
             )}
           </div>
-          {recent.length ? <ChatList chats={recent} /> : <p className="text-[12.5px] text-mute wrap-anywhere">{t("projects.noChats")}</p>}
+          {recent.length ? <ChatList chats={recent} onOpen={p.onOpen} /> : <p className="text-[12.5px] text-mute wrap-anywhere">{t("projects.noChats")}</p>}
         </Card>
         <Card className="grid gap-2 text-[13px]">
           <CardTitle className="mb-0">{t("projectTabs.memory")}</CardTitle>
@@ -381,26 +366,73 @@ function Overview({ folder, chats, onTab }: { folder: ChatFolder; chats: ChatRow
   );
 }
 
-/** All its chats, searchable by title. */
-function ChatsTab({ folderId, chats }: { folderId: string; chats: ChatRow[] }) {
-  const { t } = useTranslation();
+/** Its chats: the list (searchable by title) on the left, the open chat beside it. */
+function ChatsTab({ folderId, chats, onOpen }: { folderId: string; chats: ChatRow[]; onOpen: (id: string) => void }) {
+  const { t, i18n } = useTranslation();
+  const openId = useUi((s) => s.projectChatId);
+  const newChat = useNewChat();
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
-  const shown = chats.filter((c) => !q || (c.title || "").toLowerCase().includes(q));
-  const page = usePage(shown, `${folderId}|${q}`);
-  if (!chats.length) return <p className="text-mute wrap-anywhere">{t("projects.noChats")}</p>;
+  const shown = [...chats]
+    .sort((a, b) => ((a.last_message_at ?? a.updated_at) < (b.last_message_at ?? b.updated_at) ? 1 : -1))
+    .filter((c) => !q || (c.title || "").toLowerCase().includes(q));
   return (
     <>
-      <Input
-        type="search"
-        className="max-w-sm"
-        aria-label={t("projectTabs.searchChats")}
-        placeholder={t("projectTabs.searchChats")}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-      {shown.length === 0 ? <p className="text-mute">{t("projectTabs.noChatMatch")}</p> : <ChatList chats={page.items} />}
-      <Pager {...page.pager} />
+      <aside className="grid w-72 shrink-0 grid-rows-[auto_minmax(0,1fr)] border-r border-line bg-panel max-[899px]:hidden">
+        <div className="grid gap-2 p-2.5">
+          <Button variant="primary" className="w-full justify-center" disabled={newChat.pending} onClick={() => newChat.start(folderId, onOpen)}>
+            <Plus aria-hidden className="size-4" />
+            {t("projects.newChat")}
+          </Button>
+          {!!newChat.error && (
+            <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+              {errorMessage(t, newChat.error)}
+            </p>
+          )}
+          <div className="relative">
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-mute" />
+            <Input
+              type="search"
+              className="w-full pl-8"
+              aria-label={t("projectTabs.searchChats")}
+              placeholder={t("projectTabs.searchChats")}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+        </div>
+        <ul aria-label={t("projects.chats", { count: chats.length })} className="min-h-0 overflow-auto px-2 pb-2">
+          {chats.length === 0 && <li className="px-1.5 py-2 text-[12.5px] text-mute wrap-anywhere">{t("projects.noChats")}</li>}
+          {chats.length > 0 && shown.length === 0 && <li className="px-1.5 py-2 text-[12.5px] text-mute">{t("projectTabs.noChatMatch")}</li>}
+          {shown.map((c) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                aria-current={c.id === openId ? "page" : undefined}
+                onClick={() => onOpen(c.id)}
+                className={cn(
+                  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-acc-soft/60",
+                  c.id === openId && "bg-acc-soft hover:bg-acc-soft",
+                )}
+              >
+                <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
+                <span className="min-w-0 flex-1 truncate">{c.title || t("chat.untitled")}</span>
+                <span className="shrink-0 text-[11px] text-mute">{formatListDate(c.last_message_at ?? c.updated_at, i18n.language)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </aside>
+      {openId && chats.some((c) => c.id === openId) ? (
+        <ChatPage key={`${folderId}-${openId}`} />
+      ) : (
+        <div className="m-auto grid max-w-xs justify-items-center gap-3 p-6 text-center">
+          <span aria-hidden className="grid size-12 place-items-center rounded-full bg-acc-soft text-acc">
+            <MessageSquare className="size-6" />
+          </span>
+          <p className="text-[12.5px] text-mute wrap-anywhere">{t(chats.length ? "projectTabs.pickChat" : "projects.noChats")}</p>
+        </div>
+      )}
     </>
   );
 }
@@ -467,9 +499,11 @@ function FilesTab({ folder }: { folder: ChatFolder }) {
 }
 
 /** Its name, instructions, and what its new chats start with (a model, or one of My AIs). */
-function SettingsTab({ folder }: { folder: ChatFolder }) {
+function SettingsTab({ folder, onDeleted }: { folder: ChatFolder; onDeleted: () => void }) {
   const { t } = useTranslation();
   const update = useUpdateProject();
+  const remove = useDeleteFolder();
+  const [deleting, setDeleting] = useState(false);
   const ais = useMyAIs().data?.items ?? [];
   const [name, setName] = useState(folder.name);
   const [instructions, setInstructions] = useState(folder.instructions ?? "");
@@ -538,6 +572,24 @@ function SettingsTab({ folder }: { folder: ChatFolder }) {
         error={update.isError ? errorMessage(t, update.error) : null}
         onSave={save}
       />
+      <div className="grid gap-2 border-t border-line pt-3">
+        <span className="text-mute wrap-anywhere">{t("projects.deleteHint")}</span>
+        <div className="flex flex-wrap gap-2">
+          {deleting ? (
+            <>
+              <Button variant="danger" disabled={remove.isPending} onClick={() => remove.mutate(folder.id, { onSuccess: onDeleted })}>
+                {t("projects.deleteYes", { name: folder.name })}
+              </Button>
+              <Button onClick={() => setDeleting(false)}>{t("common.cancel")}</Button>
+            </>
+          ) : (
+            <Button variant="danger" onClick={() => setDeleting(true)}>
+              {t("projects.delete")}
+            </Button>
+          )}
+        </div>
+        {remove.isError && <span role="alert" className="text-rec wrap-anywhere">{errorMessage(t, remove.error)}</span>}
+      </div>
     </Card>
   );
 }

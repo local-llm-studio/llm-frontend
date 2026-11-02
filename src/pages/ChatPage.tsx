@@ -3,7 +3,8 @@ import { useAddRecord, useMyAIs } from "@/api/myai";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useBranch, useChat, useCreateChat, useModels, useProviders } from "@/api/chats";
+import { useActivateMessage, useBranch, useChat, useModels, useProviders } from "@/api/chats";
+import { useNewChat } from "@/api/folders";
 import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { usePinMessage, useRateMessage, useSaveCorrection } from "@/api/review";
@@ -35,7 +36,7 @@ import { useStream } from "@/stores/stream";
 import { useVoice } from "@/stores/voice";
 import { isDrawRequest } from "@/lib/drawIntent";
 import { useNarrow } from "@/lib/useNarrow";
-import { useUi } from "@/stores/ui";
+import { activeChatId, useUi } from "@/stores/ui";
 
 export const MODEL_SELECT_ID = "panel-model";
 const FLASH = ["ring-2", "ring-acc", "ring-offset-2", "ring-offset-bg"];
@@ -71,10 +72,14 @@ export function ChatPage() {
   const panelDrawer = useUi((s) => s.panelDrawer);
   const setPanelDrawer = useUi((s) => s.setPanelDrawer);
   const togglePanel = () => (narrow ? setPanelDrawer(!panelDrawer) : setPanelOpen(!panelOpen));
-  const chatId = useUi((s) => s.selectedChatId);
+  const chatId = useUi(activeChatId);
   const selectChat = useUi((s) => s.selectChat);
+  // shown inside a project (Projects page): the chats it opens or makes stay there
+  const projectId = useUi((s) => (s.page === "projects" ? s.projectId : null));
+  const openChat = (id: string, focus?: string | null) =>
+    projectId ? useUi.getState().openProjectChat(projectId, id, focus) : selectChat(id, focus);
   const chat = useChat(chatId);
-  const create = useCreateChat();
+  const create = useNewChat();
   const activate = useActivateMessage();
   const rate = useRateMessage();
   const pin = usePinMessage();
@@ -255,7 +260,7 @@ export function ChatPage() {
       if (!action) return;
       e.preventDefault();
       if (action === "newChat") {
-        if (!create.isPending) create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) });
+        if (!create.pending) create.start(projectId, openChat);
       } else if (action === "togglePanel") {
         togglePanel();
       } else if (chatId && !busy) {
@@ -325,7 +330,7 @@ export function ChatPage() {
       <section className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-mute">
         <p className="font-semibold text-ink">{t("chat.emptyTitle")}</p>
         <p className="max-w-sm wrap-anywhere">{t("chat.emptyBody")}</p>
-        <Button variant="primary" onClick={() => create.mutate(undefined, { onSuccess: (c) => selectChat(c.id) })}>
+        <Button variant="primary" onClick={() => create.start(projectId, openChat)}>
           {t("chatList.newChat")}
         </Button>
       </section>
@@ -343,7 +348,7 @@ export function ChatPage() {
             <button
               type="button"
               className="block max-w-full truncate text-xs text-acc underline"
-              onClick={() => selectChat(data.parent_chat_id, data.branched_from_message_id)}
+              onClick={() => openChat(data.parent_chat_id!, data.branched_from_message_id)}
             >
               {t("chat.branchedFrom", { title: data.parent_chat_title || t("chat.untitled") })}
             </button>
@@ -456,7 +461,7 @@ export function ChatPage() {
             onPin={(id, pinned) => pin.mutate({ id, pinned })}
             onAnswerWith={{ models: otherModels, answer: (id, provider, model) => void stream.regenerate(chatId, id, { provider, model }) }}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
-            onBranch={(id) => branch.mutate(id, { onSuccess: (c) => selectChat(c.id) })}
+            onBranch={(id) => branch.mutate(id, { onSuccess: (c) => openChat(c.id) })}
             onAddToAI={
               chatAI
                 ? {

@@ -8,7 +8,10 @@ import { useUi } from "@/stores/ui";
 beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  useUi.setState({ projectId: null, projectChatId: null, projectTab: "overview", page: "chat" }); // each test starts on the list
+});
 
 const chat = (id: string, title: string, folder_id: string | null) => ({
   id, title, folder_id, pinned: false, tags: [], updated_at: "2026-10-17T01:00:00Z", created_at: "2026-10-17T01:00:00Z",
@@ -54,7 +57,7 @@ describe("Projects page", () => {
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     expect(screen.getByRole("heading", { name: "Rice farm" })).toBeInTheDocument();
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[0];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
     expect(within(overview).getByText("Answer in Lao.")).toBeInTheDocument();
     expect(within(overview).getByRole("button", { name: /Harvest plan/ })).toBeInTheDocument();
     expect(screen.queryByText("Other")).toBeNull();
@@ -62,14 +65,25 @@ describe("Projects page", () => {
     expect(await screen.findByRole("button", { name: /1 chat/ })).toBeInTheDocument();
   });
 
-  it("starts a new chat inside the project and opens it", async () => {
+  it("starts a new chat inside the project and opens it there, not on the Chats page", async () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     fireEvent.click(screen.getByRole("button", { name: "New chat in this project" }));
-    await waitFor(() => expect(useUi.getState().selectedChatId).toBe("c9"));
+    await waitFor(() => expect(useUi.getState().projectChatId).toBe("c9"));
     expect(calls.find((c) => c.url === "/api/chats/c9" && c.method === "PATCH")?.body).toBe(JSON.stringify({ folder_id: "f1" }));
-    expect(useUi.getState().page).toBe("chat");
+    expect(useUi.getState()).toMatchObject({ page: "projects", projectId: "f1", projectTab: "chats" });
+    expect(useUi.getState().selectedChatId).not.toBe("c9"); // the Chats page keeps its own chat
+  });
+
+  it("a chat of the overview opens beside the project's chat list", async () => {
+    stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    fireEvent.click(within(overview).getByRole("button", { name: /Harvest plan/ }));
+    expect(useUi.getState()).toMatchObject({ projectChatId: "c1", projectTab: "chats", page: "projects" });
+    expect(screen.getByRole("tab", { name: "1 chat" })).toHaveAttribute("aria-selected", "true");
   });
 
   it("creates a project by name and opens it", async () => {
@@ -136,7 +150,7 @@ describe("Projects page", () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[0];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
     expect(await within(overview).findByText("The farm has 3 hectares")).toBeInTheDocument();
     expect(within(overview).queryByText("The user lives in Vientiane")).toBeNull();
     fireEvent.change(within(overview).getByRole("textbox", { name: "New fact" }), { target: { value: "Harvest is in October" } });

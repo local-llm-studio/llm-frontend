@@ -13,7 +13,7 @@ import { useHealth, useSettings } from "@/api/settings";
 import { useSystem } from "@/api/system";
 import { cn } from "@/lib/utils";
 import { ResourceReadouts } from "./ResourceReadouts";
-import { useUi } from "@/stores/ui";
+import { activeChatId, useUi } from "@/stores/ui";
 import { useVoice } from "@/stores/voice";
 
 const WAKE_HEARD_MS = 6000;
@@ -129,7 +129,7 @@ function ChatStatus() {
   const health = useHealth();
   const settings = useSettings();
   const providers = useProviders();
-  const chatId = useUi((s) => s.selectedChatId);
+  const chatId = useUi(activeChatId);
   const chat = useChat(chatId);
   const agent = useAgent();
   const folders = useFolders();

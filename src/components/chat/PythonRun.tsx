@@ -9,7 +9,7 @@ import { usePythonStatus } from "@/api/python";
 import { Button } from "@/components/ui/button";
 import { chatFiles } from "@/lib/pythonFiles";
 import { type PythonResult, runPython } from "@/lib/pythonSandbox";
-import { useUi } from "@/stores/ui";
+import { activeChatId, useUi } from "@/stores/ui";
 
 /** The message box listens for this (ChatPage) and adds the text to what is typed. */
 export const COMPOSER_INSERT = "composer-insert";
@@ -26,7 +26,7 @@ export function PythonRun({ code }: { code: string }) {
 function PythonRunInner({ code }: { code: string }) {
   const { t } = useTranslation();
   const status = usePythonStatus().data;
-  const chatId = useUi((s) => s.selectedChatId);
+  const chatId = useUi(activeChatId);
   const chat = useChat(chatId).data;
   const setPage = useUi((s) => s.setPage);
   const [state, setState] = useState<"idle" | "loading" | "running">("idle");

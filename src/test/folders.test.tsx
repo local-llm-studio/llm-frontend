@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChatList } from "@/components/shell/ChatList";
 import i18n from "@/i18n";
@@ -54,24 +54,14 @@ function renderList() {
   );
 }
 
-describe("chat folders", () => {
-  it("shows a folder's chats only in the folder, and it opens and closes", async () => {
+describe("chats of projects", () => {
+  it("are not in the chat list: they live on the Projects page", async () => {
     stub();
     renderList();
-    const folder = await screen.findByRole("region", { name: "Lao work" });
-    expect(within(folder).getByText("In the folder")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Today" })).not.toHaveTextContent("In the folder");
-    expect(screen.getByRole("region", { name: "Today" })).toHaveTextContent("Loose chat");
-    fireEvent.click(within(folder).getByRole("button", { expanded: true }));
-    expect(within(folder).queryByText("In the folder")).toBeNull();
-  });
-
-  it("has no New folder button: projects are made on the Projects page", async () => {
-    stub();
-    renderList();
-    await screen.findByRole("region", { name: "Lao work" });
-    expect(screen.queryByRole("button", { name: "New folder" })).toBeNull();
-    expect(screen.getByRole("button", { name: "Projects" })).toBeInTheDocument();
+    expect(await screen.findByText("Loose chat")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("In the folder")).toBeNull());
+    expect(screen.queryByRole("region", { name: "Lao work" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Projects" })).toBeNull(); // the left menu has it
   });
 });
 

@@ -1,4 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useCreateChat } from "./chats";
 import { api } from "./client";
 
 /** A folder in the chat list. Deleting it keeps its chats (they move out of it). */
@@ -89,4 +91,35 @@ export function useSummarizeProject() {
       api<ChatFolder>(`/api/folders/${id}/summary`, { method: "POST", body: JSON.stringify({ lang }) }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["folders"] }),
   });
+}
+
+/** A new chat, made inside a project when one is given: in its folder, searching its documents
+ * when it has its own, and starting with its model or AI. `onOpen` gets the chat's id. */
+export function useNewChat() {
+  const qc = useQueryClient();
+  const create = useCreateChat();
+  const folders = useFolders().data;
+  const [error, setError] = useState<unknown>(null);
+  const start = (projectId: string | null, onOpen: (id: string) => void) => {
+    setError(null);
+    create.mutate(undefined, {
+      onSuccess: async (c) => {
+        if (!projectId) return onOpen(c.id);
+        const folder = folders?.find((f) => f.id === projectId);
+        const d = folder?.defaults ?? {};
+        const own = d.ai_id ? { ai_id: d.ai_id } : d.provider && d.model ? { provider: d.provider, model: d.model } : {};
+        try {
+          await api(`/api/chats/${c.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ folder_id: projectId, ...(folder?.document_ids?.length ? { use_knowledge: true } : {}), ...own }),
+          });
+          void qc.invalidateQueries({ queryKey: ["chats"] });
+          onOpen(c.id);
+        } catch (e) {
+          setError(e);
+        }
+      },
+    });
+  };
+  return { start, pending: create.isPending, error: error ?? create.error };
 }

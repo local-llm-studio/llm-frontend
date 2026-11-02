@@ -35,7 +35,7 @@ import { DataPage } from "@/pages/DataPage";
 import { CustomizePage } from "@/pages/CustomizePage";
 import { TasksPage } from "@/pages/TasksPage";
 import { VoicesPage } from "@/pages/VoicesPage";
-import { type Page, useUi } from "@/stores/ui";
+import { activeChatId, type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
 
 // Header (mode switcher, Settings) on top; then labelled icon rail | chat list | main area |
@@ -188,6 +188,9 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
+  // a chat is on screen: the Chats page, or a chat open inside a project
+  const chatShown = useUi((s) => activeChatId(s) !== null && (s.page === "chat" || s.page === "projects"));
+  const withPanelPage = isChat || chatShown;
   const [lookKept, setLookKept] = useState(false);
   if (page === "look" && !lookKept) setLookKept(true);
   // the chat list is beside the chat only (Projects is a page of its own)
@@ -204,7 +207,7 @@ export function App() {
         "grid h-dvh grid-rows-[40px_minmax(0,1fr)_30px] overflow-hidden",
         // narrow windows and phones: the page alone; the icons and the chat list open from the menu
         // wide windows: icons, the chat list (unless hidden), the page, the chat's settings panel
-        COLUMNS[`${withList ? "list" : "nolist"}-${isChat && panelOpen ? "panel" : "nopanel"}`],
+        COLUMNS[`${withList ? "list" : "nolist"}-${withPanelPage && panelOpen ? "panel" : "nopanel"}`],
       )}
     >
       <Header />
@@ -223,8 +226,8 @@ export function App() {
         {lookKept && <LookPage active={page === "look"} />}
       </main>
       <MenuDrawer withList={withListPage} />
-      {isChat && <PanelDrawer />}
-      {isChat && panelOpen && (
+      {withPanelPage && <PanelDrawer />}
+      {withPanelPage && panelOpen && (
         <div className="hidden min-h-0 min-[900px]:contents">
           <ChatSettingsPanel />
         </div>

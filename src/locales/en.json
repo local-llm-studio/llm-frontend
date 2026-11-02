@@ -2337,14 +2337,6 @@
     "PROJECT_NO_CHATS": "\"{{project}}\" has no chats to summarize yet.",
     "PROJECT_SUMMARY_EMPTY": "{{model}} wrote nothing. Try again, or choose a bigger model in the project's Settings tab."
   },
-  "folders": {
-    "nameLabel": "Project name",
-    "menu": "Project menu: {{name}}",
-    "rename": "Rename",
-    "delete": "Delete project",
-    "deleteHint": "The chats in it are kept; they move out of the project.",
-    "empty": "No chats yet. Use “Move to project” in a chat's menu."
-  },
   "bench": {
     "title": "Readiness test",
     "intro": "Runs a model through {{count}} simple file tasks in a sandbox folder (find, read, create, edit, move) and checks the results. A model that passes {{percent}}% or more is marked ready for long tasks. Your own files are never touched.",
@@ -2458,10 +2450,6 @@
     "openSettings": "Open Settings"
   },
   "project": {
-    "open": "Project settings…",
-    "badge": "Project",
-    "title": "Project: {{name}}",
-    "intro": "Every chat in this project follows these instructions and searches these documents.",
     "instructions": "Instructions for the project's chats",
     "instructionsPlaceholder": "e.g. You help with our rice farm in Vientiane. Answer in Lao, briefly.",
     "documents": "Documents its chats search",
@@ -2626,7 +2614,10 @@
     "goalPlaceholder": "Describe your project, goals, subject, how the AI should answer…",
     "goalHint": "Every chat in the project follows this (you can change it later in Project settings).",
     "folderLabel": "Folder on this PC",
-    "folderHint": "The project works in this folder: with Agent mode on, its chats can read, search and list everything in it, and change or add files when you approve. Nothing is copied, and other chats do not get it."
+    "folderHint": "The project works in this folder: with Agent mode on, its chats can read, search and list everything in it, and change or add files when you approve. Nothing is copied, and other chats do not get it.",
+    "delete": "Delete project",
+    "deleteHint": "Its chats are kept and move to Chats. Its own documents and memories are deleted.",
+    "deleteYes": "Delete \"{{name}}\""
   },
   "skills": {
     "intro": "A skill is a set of instructions for one kind of task. When a message fits a skill, the AI follows it. Type /name at the start of a message to use a skill yourself. Skills are text only: nothing in them runs.",
@@ -3825,7 +3816,8 @@
     "memory": "This project's memories",
     "searchChats": "Search this project's chats",
     "noChatMatch": "No chat matches.",
-    "saved": "Saved"
+    "saved": "Saved",
+    "pickChat": "Choose a chat on the left, or start a new one."
   },
   "projectSummary": {
     "title": "Summary of the project",

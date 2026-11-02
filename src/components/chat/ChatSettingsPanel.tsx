@@ -18,14 +18,14 @@ import { ParamFields } from "./ParamFields";
 import { SystemPromptField } from "./SystemPromptField";
 import { useChatPanel } from "@/api/settings";
 import { CHAT_SHORTCUTS } from "@/lib/chatShortcuts";
-import { useUi } from "@/stores/ui";
+import { activeChatId, useUi } from "@/stores/ui";
 
 const label = "grid gap-[3px] text-[12.5px] text-mute";
 
 // Provider, model, system prompt and model settings for the open chat, plus the context meter.
 export function ChatSettingsPanel() {
   const { t } = useTranslation();
-  const chatId = useUi((s) => s.selectedChatId);
+  const chatId = useUi(activeChatId);
   const chat = useChat(chatId);
   const [, setPanelOpen] = useChatPanel();
 

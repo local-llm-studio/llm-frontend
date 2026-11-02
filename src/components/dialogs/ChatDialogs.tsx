@@ -153,6 +153,7 @@ function DeleteDialog({ chat, onDone }: { chat: ChatSummary; onDone: () => void 
     del.mutate(chat.id, {
       onSuccess: () => {
         if (selectedChatId === chat.id) selectChat(null);
+        if (useUi.getState().projectChatId === chat.id) useUi.setState({ projectChatId: null });
         onDone();
       },
     });

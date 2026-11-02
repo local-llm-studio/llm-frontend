@@ -5889,36 +5889,6 @@
     "element": "button",
     "maxLength": 28
   },
-  "folders.delete": {
-    "where": "Chat list: folder menu item",
-    "element": "button",
-    "maxLength": 21
-  },
-  "folders.deleteHint": {
-    "where": "Chat list: tooltip of Delete folder",
-    "element": "tooltip",
-    "maxLength": 120
-  },
-  "folders.empty": {
-    "where": "Chat list: shown inside an empty open folder",
-    "element": "message",
-    "maxLength": 84
-  },
-  "folders.menu": {
-    "where": "Chat list: name of the ⋯ button on a folder (screen readers)",
-    "element": "button",
-    "maxLength": 34
-  },
-  "folders.nameLabel": {
-    "where": "Chat list: label of the field for naming a folder",
-    "element": "label",
-    "maxLength": 80
-  },
-  "folders.rename": {
-    "where": "Chat list: folder menu item",
-    "element": "button",
-    "maxLength": 20
-  },
   "gen.accept": {
     "where": "Draft: adds it (as edited) to the training data",
     "element": "button",
@@ -9519,11 +9489,6 @@
     "element": "radio",
     "maxLength": 26
   },
-  "project.badge": {
-    "where": "Chat list: screen-reader name of the icon on a folder that has project settings",
-    "element": "label",
-    "maxLength": 20
-  },
   "projectDefaults.hint": {
     "where": "Projects page, Settings tab: under the model choice",
     "element": "hint text",
@@ -9579,20 +9544,10 @@
     "element": "placeholder",
     "maxLength": 112
   },
-  "project.intro": {
-    "where": "Project settings dialog: description under the title",
-    "element": "description",
-    "maxLength": 240
-  },
   "project.noDocuments": {
     "where": "Project settings dialog: when the Knowledge page has no documents",
     "element": "label",
     "maxLength": 55
-  },
-  "project.open": {
-    "where": "Chat list: item in a folder's ⋯ menu that opens its project settings",
-    "element": "menuitem",
-    "maxLength": 28
   },
   "projects.all": {
     "where": "Project view: back link to the list of projects",
@@ -9613,6 +9568,21 @@
     "where": "Create project dialog: title",
     "element": "title",
     "maxLength": 40
+  },
+  "projects.delete": {
+    "where": "Projects page, Settings tab: heading and button at the bottom",
+    "element": "button",
+    "maxLength": 23
+  },
+  "projects.deleteHint": {
+    "where": "Projects page, Settings tab: under Delete project",
+    "element": "hint text",
+    "maxLength": 130
+  },
+  "projects.deleteYes": {
+    "where": "Projects page, Settings tab: confirm button after pressing Delete project",
+    "element": "button",
+    "maxLength": 28
   },
   "projects.empty": {
     "where": "Projects page: shown when there are no projects",
@@ -9777,6 +9747,11 @@
     "element": "tab",
     "maxLength": 20
   },
+  "projectTabs.pickChat": {
+    "where": "Projects page, Chats tab: the right side before a chat is open",
+    "element": "empty text",
+    "maxLength": 74
+  },
   "projectTabs.recent": {
     "where": "Projects page, overview: heading of the card with the 5 newest chats",
     "element": "card title",
@@ -9796,11 +9771,6 @@
     "where": "Projects page, one project: tab with its name, instructions and what new chats start with",
     "element": "tab",
     "maxLength": 20
-  },
-  "project.title": {
-    "where": "Project settings dialog: title with the folder name",
-    "element": "title",
-    "maxLength": 40
   },
   "promptParts.chars": {
     "where": "Prompt breakdown: size of a part when the token count is unknown",

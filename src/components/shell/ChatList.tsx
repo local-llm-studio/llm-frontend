@@ -1,4 +1,4 @@
-import { FolderKanban, Ghost, PanelLeftClose, Search, SquarePen } from "lucide-react";
+import { Ghost, PanelLeftClose, Search, SquarePen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useCreateChat } from "@/api/chats";
@@ -9,7 +9,6 @@ import type { ChatSummary } from "@/api/types";
 import { IconButton } from "@/components/chat/IconButton";
 import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
-import { FolderSection } from "./ChatFolders";
 import { ChatMenu } from "./ChatMenu";
 import { ChatListMenu } from "./ImportExport";
 import { SearchResults } from "./SearchResults";
@@ -24,12 +23,13 @@ export function ChatList() {
   const { t, i18n } = useTranslation();
   const chats = useChats();
   const create = useCreateChat();
-  const { selectedChatId, selectChat, page, setPage } = useUi();
+  const { selectedChatId, selectChat, page } = useUi();
   const [, setListShown] = useChatList();
 
-  // Open the most recent chat on first load.
+  // Open the most recent chat on first load (not a project's: those open on the Projects page).
   useEffect(() => {
-    if (page === "chat" && !selectedChatId && chats.data?.length) selectChat(chats.data[0].id);
+    const first = chats.data?.find((c) => !c.folder_id);
+    if (page === "chat" && !selectedChatId && first) selectChat(first.id);
   }, [page, chats.data, selectedChatId, selectChat]);
 
   const [query, setQuery] = useState("");
@@ -43,7 +43,7 @@ export function ChatList() {
 
   const list = chats.data ?? [];
   const folderIds = new Set((folders.data ?? []).map((f) => f.id));
-  // a chat in a folder shows only there (a folder that no longer exists does not hide it)
+  // a project's chats live on the Projects page (a folder that no longer exists does not hide them)
   const loose = list.filter((c) => !c.folder_id || !folderIds.has(c.folder_id));
   const pinned = loose.filter((c) => c.pinned);
   const grouped = GROUPS.map((g) => ({
@@ -125,18 +125,6 @@ export function ChatList() {
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
           />
         </div>
-        <button
-          type="button"
-          onClick={() => setPage("projects")}
-          aria-current={page === "projects" ? "page" : undefined}
-          className={cn(
-            "flex items-center gap-2 rounded-md px-1.5 py-1 text-left font-medium hover:bg-acc-soft/60",
-            page === "projects" && "bg-acc-soft",
-          )}
-        >
-          <FolderKanban aria-hidden className="size-4 text-mute" />
-          {t("projects.title")}
-        </button>
         {notice && (
           <p role="status" className="text-[12.5px] wrap-anywhere">
             {notice}
@@ -157,16 +145,6 @@ export function ChatList() {
         {chats.isSuccess && list.length === 0 && (
           <p className="px-3.5 py-2 text-mute wrap-anywhere">{t("chatList.empty")}</p>
         )}
-        {(folders.data ?? []).map((f) => (
-          <FolderSection
-            key={f.id}
-            folder={f}
-            chats={list.filter((c) => c.folder_id === f.id)}
-            row={row}
-            renaming={false}
-            onRenamed={() => {}}
-          />
-        ))}
         {section("pinned", t("chatList.groups.pinned"), pinned)}
         {grouped.map((g) => section(g.group, t(`chatList.groups.${g.group}`), g.items))}
           </>

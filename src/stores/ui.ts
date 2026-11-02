@@ -9,6 +9,7 @@ export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare"
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "myai" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
+export type ProjectTab = "overview" | "chats" | "files" | "settings";
 
 export const CHAT_PAGES: Page[] = ["chat", "look", "video", "projects", "pinned", "memory", "knowledge", "review", "models", "customize"];
 export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "board", "tasks"];
@@ -24,6 +25,14 @@ interface UiState {
   /** Settings > Agent: the settings or the Activity log. */
   agentView: "settings" | "activity";
   selectedChatId: string | null;
+  /** Projects page: the open project, its tab, and the chat open in it (the Chats page keeps its own) */
+  projectId: string | null;
+  projectTab: ProjectTab;
+  projectChatId: string | null;
+  openProject: (id: string | null, tab?: ProjectTab) => void;
+  setProjectTab: (tab: ProjectTab) => void;
+  /** opens a project's chat on the Projects page (null: the project's chats, none open) */
+  openProjectChat: (projectId: string, chatId: string | null, focusMessageId?: string | null) => void;
   /** Open dialog for a chat from the chat menu, if any. */
   dialog: { kind: ChatDialog; chatId: string } | null;
   /** Message to scroll to after opening a chat from search. */
@@ -62,6 +71,23 @@ export const useUi = create<UiState>((set, get) => ({
   settingsTab: "general",
   agentView: "settings",
   selectedChatId: null,
+  projectId: null,
+  projectTab: "overview",
+  projectChatId: null,
+  openProject: (projectId, tab = "overview") => set({ projectId, projectTab: tab, projectChatId: null }),
+  setProjectTab: (projectTab) => set({ projectTab }),
+  openProjectChat: (projectId, projectChatId, focusMessageId = null) =>
+    set({
+      projectId,
+      projectChatId,
+      projectTab: "chats",
+      focusMessageId,
+      page: "projects",
+      mode: "chat",
+      lastPage: { ...get().lastPage, chat: "projects" },
+      listOpen: false,
+      panelDrawer: false,
+    }),
   dialog: null,
   focusMessageId: null,
   setPage: (page) => {
@@ -94,3 +120,7 @@ export const useUi = create<UiState>((set, get) => ({
   openDialog: (kind, chatId) => set({ dialog: { kind, chatId } }),
   closeDialog: () => set({ dialog: null }),
 }));
+
+/** The chat shown now: a project's on the Projects page, else the Chats page's. */
+export const activeChatId = (s: UiState): string | null =>
+  s.page === "projects" ? (s.projectId ? s.projectChatId : null) : s.selectedChatId;

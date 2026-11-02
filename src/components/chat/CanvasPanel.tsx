@@ -15,7 +15,7 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { saveBlob } from "@/lib/exportAnswer";
 import { lineDiff } from "@/lib/lineDiff";
 import { cn } from "@/lib/utils";
-import { useUi } from "@/stores/ui";
+import { activeChatId, useUi } from "@/stores/ui";
 import { CopyButton } from "./CopyButton";
 import { IconButton } from "./IconButton";
 import { canPreview, PreviewPanel, previewDocument } from "./PreviewPanel";
@@ -177,7 +177,7 @@ export function CanvasButton({ text, language, title, variant = "button" }: { te
 
 function CanvasButtonInner({ text, language, title, variant }: { text: string; language: string; title: string; variant: "button" | "icon" | "item" }) {
   const { t } = useTranslation();
-  const chatId = useUi((s) => s.selectedChatId);
+  const chatId = useUi(activeChatId);
   const open = useOpenInCanvas();
   const go = () => open({ chat_id: chatId, title, language, text });
   if (variant === "item")
