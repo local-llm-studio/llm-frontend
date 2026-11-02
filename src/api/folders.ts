@@ -137,6 +137,8 @@ export interface ProjectNote {
   icon?: string;
   title: string;
   body: string;
+  /** the editor's blocks (JSON); `body` is their Markdown */
+  doc?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -157,7 +159,7 @@ export function useCreateNote() {
 export function useSaveNote() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...body }: { id: string; icon?: string; title: string; body: string }) =>
+    mutationFn: ({ id, ...body }: { id: string; icon?: string; title: string; body: string; doc?: string }) =>
       api<ProjectNote>(`/api/notes/${id}`, { method: "PUT", body: JSON.stringify(body) }),
     // the saved note replaces the listed one (no refetch while typing)
     onSuccess: (n) =>

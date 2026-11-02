@@ -5,6 +5,13 @@ import i18n from "@/i18n";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { useUi } from "@/stores/ui";
 
+// the block editor (BlockNote) needs a real browser: a text box stands in, giving blocks and Markdown
+vi.mock("@/components/projects/NoteBlockEditor", () => ({
+  default: ({ markdown, onChange }: { markdown: string; onChange: (doc: string, md: string) => void }) => (
+    <textarea aria-label="Note" defaultValue={markdown} onChange={(e) => onChange(JSON.stringify([{ type: "paragraph", content: e.target.value }]), e.target.value)} />
+  ),
+}));
+
 beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
@@ -66,7 +73,7 @@ describe("Projects page", () => {
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     expect(screen.getByRole("heading", { name: "Rice farm" })).toBeInTheDocument();
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     expect(within(overview).getByText("Answer in Lao.")).toBeInTheDocument();
     expect(within(overview).getByRole("button", { name: /Harvest plan/ })).toBeInTheDocument();
     expect(screen.queryByText("Other")).toBeNull();
@@ -89,7 +96,7 @@ describe("Projects page", () => {
     stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     fireEvent.click(within(overview).getByRole("button", { name: /Harvest plan/ }));
     expect(useUi.getState()).toMatchObject({ projectChatId: "c1", projectTab: "chats", page: "projects" });
     expect(screen.getByRole("tab", { name: "1 chat" })).toHaveAttribute("aria-selected", "true");
@@ -159,7 +166,7 @@ describe("Projects page", () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     expect(await within(overview).findByText("The farm has 3 hectares")).toBeInTheDocument();
     expect(within(overview).queryByText("The user lives in Vientiane")).toBeNull();
     fireEvent.change(within(overview).getByRole("textbox", { name: "New fact" }), { target: { value: "Harvest is in October" } });
@@ -200,7 +207,7 @@ describe("Projects page", () => {
     const calls = stub({ links: [] });
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     expect(within(overview).getByText("Not linked to another project yet.")).toBeInTheDocument();
     fireEvent.change(within(overview).getByRole("combobox", { name: "Link a project…" }), { target: { value: "f3" } });
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
@@ -212,7 +219,7 @@ describe("Projects page", () => {
     renderPage();
     expect(await screen.findByText("Shares with 🏠 Rice shop")).toBeInTheDocument(); // on its card
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     fireEvent.click(within(overview).getByRole("button", { name: "Unlink Rice shop" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({ links: [] });
@@ -225,16 +232,24 @@ describe("Projects page", () => {
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
-    const panel = screen.getAllByRole("tabpanel", { hidden: true })[2];
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[1];
     expect(await within(panel).findByText("No notes yet.")).toBeInTheDocument();
     notes = [{ id: "n1", project_id: "f1", title: "", body: "", created_at: "2026-11-02T01:00:00Z", updated_at: "2026-11-02T01:00:00Z" }];
     fireEvent.click(within(panel).getAllByRole("button", { name: "New note" })[0]);
     fireEvent.change(await within(panel).findByRole("textbox", { name: "Note title" }), { target: { value: "Harvest" } });
-    fireEvent.change(within(panel).getByRole("textbox", { name: "Note" }), { target: { value: "rent a truck" } });
-    fireEvent.click(within(panel).getByRole("button", { name: "To-do" })); // the line becomes a to-do
+    fireEvent.change(await within(panel).findByRole("textbox", { name: "Note" }), { target: { value: "- [ ] rent a truck" } });
     await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "PUT")).toBe(true), { timeout: 3000 });
     const last = calls.filter((c) => c.url === "/api/notes/n1").at(-1)!;
-    expect(JSON.parse(last.body!)).toEqual({ icon: "", title: "Harvest", body: "- [ ] rent a truck" });
+    expect(JSON.parse(last.body!)).toEqual({
+      icon: "",
+      title: "Harvest",
+      body: "- [ ] rent a truck", // the Markdown a project chat reads
+      doc: JSON.stringify([{ type: "paragraph", content: "- [ ] rent a truck" }]), // the blocks
+    });
+    // deleting is on the page's row in the list
+    fireEvent.pointerDown(within(panel).getByRole("button", { name: /^More for / }), { button: 0, ctrlKey: false });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Delete note" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "DELETE")).toBe(true));
   });
 
   it("gives a linked project its part of the work from this project's overview", async () => {
@@ -242,12 +257,22 @@ describe("Projects page", () => {
     renderPage();
     expect(await screen.findByText("the farm work")).toBeInTheDocument(); // on its card
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
     expect(within(overview).getByText("Not set (it can do any part)")).toBeInTheDocument(); // the shop has none yet
     fireEvent.click(within(overview).getByRole("button", { name: "Give Rice shop its part of the work" }));
     fireEvent.change(within(overview).getByRole("textbox", { name: "Give Rice shop its part of the work" }), { target: { value: "selling the rice" } });
     fireEvent.click(within(overview).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f3" && c.method === "PATCH")).toBe(true));
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f3")!.body!)).toEqual({ role: "selling the rice" });
+  });
+
+  it("links at most 5 projects: then the list to link another is gone", async () => {
+    stub({ links: ["f3", "x1", "x2", "x3", "x4"] });
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[2];
+    expect(within(overview).getByText("5/5")).toBeInTheDocument();
+    expect(within(overview).queryByRole("combobox", { name: "Link a project…" })).toBeNull();
+    expect(within(overview).getByText(/links to 5 projects at most/)).toBeInTheDocument();
   });
 });

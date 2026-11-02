@@ -38,6 +38,7 @@ import { type ProjectTab, useUi } from "@/stores/ui";
 
 const TABS: ProjectTab[] = ["overview", "chats", "notes", "files", "settings"];
 const RECENT = 5; // chats on the overview
+const MAX_LINKS = 5; // linked projects of one project (the backend checks it on both sides)
 
 export function ProjectsPage() {
   const { t, i18n } = useTranslation();
@@ -266,13 +267,13 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
       <div role="tabpanel" className={cn("flex min-h-0 flex-1", tab !== "chats" && "hidden")}>
         <ChatsTab folderId={folder.id} chats={chats} onOpen={open} />
       </div>
-      <div className={cn("min-h-0 flex-1 overflow-auto px-6 py-5", tab === "chats" && "hidden")}>
+      <div role="tabpanel" className={cn("flex min-h-0 flex-1", tab !== "notes" && "hidden")}>
+        <ProjectNotes projectId={folder.id} />
+      </div>
+      <div className={cn("min-h-0 flex-1 overflow-auto px-6 py-5", (tab === "chats" || tab === "notes") && "hidden")}>
         <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
           <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
             <Overview folder={folder} chats={chats} onTab={setTab} onOpen={open} />
-          </div>
-          <div role="tabpanel" className={cn("grid gap-3", tab !== "notes" && "hidden")}>
-            <ProjectNotes projectId={folder.id} />
           </div>
           <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
             <FilesTab folder={folder} />
@@ -406,6 +407,7 @@ function LinkedProjects({ folder }: { folder: ChatFolder }) {
       <CardTitle className="mb-0 flex items-center gap-1.5">
         <Link2 aria-hidden className="size-4 text-acc" />
         {t("projectLinks.title")}
+        <span className="text-xs font-normal text-mute">{t("projectLinks.count", { count: ids.length, max: MAX_LINKS })}</span>
       </CardTitle>
       <p className="text-[12.5px] text-mute wrap-anywhere">{t("projectLinks.hint")}</p>
       {linked.length > 0 ? (
@@ -417,7 +419,9 @@ function LinkedProjects({ folder }: { folder: ChatFolder }) {
       ) : (
         <p className="text-[12.5px] text-mute">{t("projectLinks.none")}</p>
       )}
-      {others.length > 0 && (
+      {ids.length >= MAX_LINKS ? (
+        <p className="text-[12.5px] text-mute wrap-anywhere">{t("projectLinks.full", { max: MAX_LINKS })}</p>
+      ) : others.length > 0 && (
         <Select
           className="max-w-64"
           aria-label={t("projectLinks.add")}
@@ -426,11 +430,16 @@ function LinkedProjects({ folder }: { folder: ChatFolder }) {
           onChange={(e) => e.target.value && save([...ids, e.target.value])}
         >
           <option value="">{t("projectLinks.add")}</option>
-          {others.map((f) => (
-            <option key={f.id} value={f.id}>
-              {f.icon ? `${f.icon} ${f.name}` : f.name}
-            </option>
-          ))}
+          {others.map((f) => {
+            // a link counts on both sides: a project that has its 5 cannot take another
+            const full = (f.links?.length ?? 0) >= MAX_LINKS;
+            return (
+              <option key={f.id} value={f.id} disabled={full}>
+                {f.icon ? `${f.icon} ${f.name}` : f.name}
+                {full ? ` (${t("projectLinks.otherFull", { max: MAX_LINKS })})` : ""}
+              </option>
+            );
+          })}
         </Select>
       )}
       {update.isError && (

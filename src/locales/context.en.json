@@ -4494,6 +4494,11 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PROJECT_LINKS_FULL": {
+    "where": "Error when linking a project that (or whose other side) already has 5 linked projects",
+    "element": "error message",
+    "maxLength": 240
+  },
   "errors.PROJECT_NO_CHATS": {
     "where": "Error when summarizing a project without chats",
     "element": "error message",
@@ -9554,6 +9559,16 @@
     "element": "status text",
     "maxLength": 34
   },
+  "projectLinks.count": {
+    "where": "Projects page, Linked projects heading: how many are linked out of the most allowed",
+    "element": "counter",
+    "maxLength": 28
+  },
+  "projectLinks.full": {
+    "where": "Projects page, Linked projects: shown instead of the Link a project list when 5 are linked",
+    "element": "hint text",
+    "maxLength": 240
+  },
   "projectLinks.hint": {
     "where": "Projects page, overview: under the Linked projects heading",
     "element": "hint text",
@@ -9563,6 +9578,11 @@
     "where": "Projects page, overview: the Linked projects card when there is none",
     "element": "empty text",
     "maxLength": 55
+  },
+  "projectLinks.otherFull": {
+    "where": "Projects page, Link a project list: after a project that already has the most links (it cannot be chosen)",
+    "element": "option suffix",
+    "maxLength": 31
   },
   "projectLinks.remove": {
     "where": "Projects page, overview: the small x on a linked project",
@@ -9584,56 +9604,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "projectNotes.blocks.bullets": {
-    "where": "Notes: the / menu",
-    "element": "menu item",
-    "maxLength": 21
-  },
-  "projectNotes.blocks.codeBlock": {
-    "where": "Notes: the / menu (a code block)",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.blocks.h1": {
-    "where": "Notes: the / menu (a big heading)",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.blocks.h2": {
-    "where": "Notes: the / menu",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.blocks.h3": {
-    "where": "Notes: the / menu (a small heading)",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.blocks.numbers": {
-    "where": "Notes: the / menu",
-    "element": "menu item",
-    "maxLength": 21
-  },
-  "projectNotes.blocks.quote": {
-    "where": "Notes: the / menu",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.blocksTitle": {
-    "where": "Projects page, Notes tab: heading of the menu that opens when typing / at the start of a line",
-    "element": "menu title",
-    "maxLength": 40
-  },
-  "projectNotes.blocks.todo": {
-    "where": "Notes: the / menu (a checkbox line)",
-    "element": "menu item",
-    "maxLength": 20
-  },
-  "projectNotes.body": {
-    "where": "Projects page, Notes tab: the text box (screen readers)",
-    "element": "aria label",
-    "maxLength": 20
-  },
   "projectNotes.bodyPlaceholder": {
     "where": "Projects page, Notes tab: placeholder of the note's text",
     "element": "placeholder",
@@ -9642,11 +9612,6 @@
   "projectNotes.delete": {
     "where": "Projects page, Notes tab: the bin button",
     "element": "button label",
-    "maxLength": 20
-  },
-  "projectNotes.edit": {
-    "where": "Projects page, Notes tab: button (and the formatted note itself) that opens it for writing",
-    "element": "button",
     "maxLength": 20
   },
   "projectNotes.empty": {
@@ -9664,10 +9629,10 @@
     "element": "button label",
     "maxLength": 26
   },
-  "projectNotes.menu": {
-    "where": "Projects page, Notes tab: the … button at the top right of a note",
+  "projectNotes.menuFor": {
+    "where": "Projects page, Notes tab: the … button on a page in the list (shown on hover); opens Delete note",
     "element": "button label",
-    "maxLength": 20
+    "maxLength": 28
   },
   "projectNotes.new": {
     "where": "Projects page, Notes tab: button at the top of the list",
@@ -9693,31 +9658,6 @@
     "where": "Projects page, Notes tab: the big title box (screen readers)",
     "element": "aria label",
     "maxLength": 40
-  },
-  "projectNotes.toolbar": {
-    "where": "Projects page, Notes tab: the row of formatting buttons (screen readers)",
-    "element": "aria label",
-    "maxLength": 20
-  },
-  "projectNotes.tools.bold": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
-  "projectNotes.tools.code": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
-  "projectNotes.tools.italic": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
-  "projectNotes.tools.todo": {
-    "where": "Notes formatting button (a checkbox line)",
-    "element": "tooltip",
-    "maxLength": 20
   },
   "projectNotes.untitled": {
     "where": "Projects page, Notes tab: a note without a title, and the title box's placeholder",
