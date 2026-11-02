@@ -1,7 +1,7 @@
 // Look (rule V-2): show the camera and/or share a screen and ask about it, by text
 // or voice. Both can be on: one is shown big, the other small under it (a click swaps them).
-// Each question sends the big picture at that moment, as a picture, to the chat model on this PC
-// (it must be able to see images). The camera and the screen each start only on a click, show
+// Each question sends one picture of that moment to the chat model on this PC (it must be able to
+// see images): the big one, with the small one in its bottom-right corner when both are on. The camera and the screen each start only on a click, show
 // that they are on, and stop on leaving the page. The questions go to a temporary chat
 // ("Keep in chats" turns it into a normal one); nothing is recorded in the background.
 import { ArrowLeftRight, ArrowUp, AudioLines, Camera, Eye, Lock, Monitor, Square } from "lucide-react";
@@ -28,14 +28,28 @@ type Source = "camera" | "screen";
 const other = (kind: Source): Source => (kind === "camera" ? "screen" : "camera");
 const MAX_WIDTH = 1280; // frames are made smaller: enough for reading text, quick for the model
 
-/** The frame on screen now, as a JPEG file (null when the video has no picture yet). */
-export async function captureFrame(video: HTMLVideoElement): Promise<File | null> {
+const INSET = 0.3; // the small picture's width in the sent frame, as on screen
+
+/** The frame on screen now, as a JPEG file (null when the video has no picture yet). With `inset`
+ * (the small picture), it is drawn into the bottom-right corner so the model sees both at once. */
+export async function captureFrame(video: HTMLVideoElement, inset?: HTMLVideoElement | null): Promise<File | null> {
   if (!video.videoWidth) return null;
   const scale = Math.min(1, MAX_WIDTH / video.videoWidth);
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(video.videoWidth * scale);
   canvas.height = Math.round(video.videoHeight * scale);
-  canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
+  const ctx = canvas.getContext("2d");
+  ctx?.drawImage(video, 0, 0, canvas.width, canvas.height);
+  if (ctx && inset?.videoWidth) {
+    const w = Math.round(canvas.width * INSET);
+    const h = Math.round((w * inset.videoHeight) / inset.videoWidth);
+    const pad = Math.round(canvas.width * 0.015);
+    const x = canvas.width - w - pad;
+    const y = canvas.height - h - pad;
+    ctx.fillStyle = "#ffffff"; // a white edge: where one picture ends and the other begins
+    ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+    ctx.drawImage(inset, x, y, w, h);
+  }
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
   return blob ? new File([blob], `look-${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
 }
@@ -140,7 +154,7 @@ export function LookPage() {
     if (!q || !shown || !on[big] || streamingHere) return;
     setError(null);
     try {
-      const frame = await captureFrame(shown);
+      const frame = await captureFrame(shown, on[small] ? smallVideo.current : null);
       if (!frame) return setError(t("look.noPicture"));
       const id = await ensureChat();
       const file = await uploadAttachment(frame);

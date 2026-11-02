@@ -14,7 +14,9 @@ describe("Look page (camera and screen)", () => {
   const stops: string[] = [];
   const realStream = useStream.getState();
   let calls: { url: string; method: string; body?: unknown }[];
+  let drawn = 0; // pictures drawn into the sent frame
   beforeEach(() => {
+    drawn = 0;
     stops.length = 0;
     calls = [];
     const track = { stop: () => stops.push("track"), addEventListener: () => {} };
@@ -26,7 +28,7 @@ describe("Look page (camera and screen)", () => {
     Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: () => Promise.resolve() });
     Object.defineProperty(HTMLVideoElement.prototype, "videoWidth", { configurable: true, get: () => 1920 });
     Object.defineProperty(HTMLVideoElement.prototype, "videoHeight", { configurable: true, get: () => 1080 });
-    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { configurable: true, value: () => ({ drawImage: () => {} }) });
+    Object.defineProperty(HTMLCanvasElement.prototype, "getContext", { configurable: true, value: () => ({ drawImage: () => void drawn++, fillRect: () => {} }) });
     Object.defineProperty(HTMLCanvasElement.prototype, "toBlob", {
       configurable: true,
       value(cb: (b: Blob) => void) {
@@ -79,6 +81,13 @@ describe("Look page (camera and screen)", () => {
     expect(screen.getByText("Camera on")).toBeInTheDocument(); // both on
     fireEvent.click(screen.getByRole("button", { name: "Show this one big" }));
     expect(screen.getByRole("button", { name: "Show this one big" })).toBeInTheDocument();
+    // a question sends one picture with both: the big one and the small one in its corner
+    const send = vi.fn(async () => {});
+    act(() => useStream.setState({ send }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Ask about what is on screen" }), { target: { value: "Who is there?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Ask about what is on screen" }));
+    await waitFor(() => expect(send).toHaveBeenCalledWith("t1", "Who is there?", "text", ["a1"]));
+    expect(drawn).toBe(2);
     fireEvent.click(screen.getByRole("button", { name: "Camera", pressed: true })); // the camera off, the screen stays
     expect(screen.queryByText("Camera on")).toBeNull();
     expect(screen.getByText("Sharing the screen")).toBeInTheDocument();
