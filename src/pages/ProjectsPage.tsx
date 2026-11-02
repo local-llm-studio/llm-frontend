@@ -411,13 +411,13 @@ function ChatsTab({ folderId, chats, onOpen }: { folderId: string; chats: ChatRo
                 aria-current={c.id === openId ? "page" : undefined}
                 onClick={() => onOpen(c.id)}
                 className={cn(
-                  "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] hover:bg-acc-soft/60",
+                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-left text-[14.5px] hover:bg-acc-soft/60",
                   c.id === openId && "bg-acc-soft hover:bg-acc-soft",
                 )}
               >
-                <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
+                <MessageSquare aria-hidden className="size-[18px] shrink-0 text-mute" />
                 <span className="min-w-0 flex-1 truncate">{c.title || t("chat.untitled")}</span>
-                <span className="shrink-0 text-[11px] text-mute">{formatListDate(c.last_message_at ?? c.updated_at, i18n.language)}</span>
+                <span className="shrink-0 text-[12px] text-mute">{formatListDate(c.last_message_at ?? c.updated_at, i18n.language)}</span>
               </button>
             </li>
           ))}
