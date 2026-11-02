@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError, errorMessage } from "@/api/client";
+import { type ChatFolder, useFolders } from "@/api/folders";
 import { type MemoryFact, useDeleteMemory, useMemories, useSaveMemory } from "@/api/memories";
 import { useSettings, useUpdateSettings } from "@/api/settings";
 import { SecretWarning } from "@/components/chat/MemoryProposals";
 import { Button } from "@/components/ui/button";
 import { Card, Pill } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 import { useDebounced } from "@/lib/useDebounced";
 import { Pager, usePage } from "@/components/ui/Pager";
 
@@ -16,7 +17,11 @@ export function MemoryPage() {
   const [query, setQuery] = useState("");
   const q = useDebounced(query.trim(), 250);
   const memories = useMemories(q);
-  const page = usePage(memories.data, q);
+  const projects = useFolders().data ?? [];
+  // "" all, "global" every chat, else one project's own
+  const [where, setWhere] = useState("");
+  const shown = (memories.data ?? []).filter((m) => !where || (where === "global" ? !m.project_id : m.project_id === where));
+  const page = usePage(shown, `${q}|${where}`);
   const settings = useSettings().data?.values;
   const updateSettings = useUpdateSettings();
 
@@ -43,19 +48,32 @@ export function MemoryPage() {
             </label>
           )}
           <AddMemory />
-          <Input
-            type="search"
-            className="max-w-sm"
-            aria-label={t("memory.search")}
-            placeholder={t("memory.search")}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              type="search"
+              className="max-w-sm flex-1"
+              aria-label={t("memory.search")}
+              placeholder={t("memory.search")}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {projects.length > 0 && (
+              <Select aria-label={t("memory.where")} value={where} onChange={(e) => setWhere(e.target.value)}>
+                <option value="">{t("memory.whereAll")}</option>
+                <option value="global">{t("memory.everyChat")}</option>
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {projectName(p)}
+                  </option>
+                ))}
+              </Select>
+            )}
+          </div>
           {memories.isError && <p className="text-rec">{errorMessage(t, memories.error)}</p>}
-          {memories.isSuccess && memories.data.length === 0 && <p className="text-mute">{t("memory.empty")}</p>}
+          {memories.isSuccess && shown.length === 0 && <p className="text-mute">{t("memory.empty")}</p>}
           <ul className="grid gap-2">
             {page.items.map((m) => (
-              <MemoryRow key={m.id} fact={m} />
+              <MemoryRow key={m.id} fact={m} projects={projects} />
             ))}
           </ul>
           <Pager {...page.pager} />
@@ -71,12 +89,37 @@ function useSaveWithWarning() {
   return { save, secret, reasons: secret ? (save.error as ApiError).params.reasons : null };
 }
 
-function AddMemory() {
+const projectName = (p: ChatFolder) => (p.icon ? `${p.icon} ${p.name}` : p.name);
+
+/** A project's own memories (its page): add, edit, move to every chat, delete. */
+export function ProjectMemories({ projectId }: { projectId: string }) {
+  const { t } = useTranslation();
+  const memories = useMemories();
+  const projects = useFolders().data ?? [];
+  const own = (memories.data ?? []).filter((m) => m.project_id === projectId);
+  return (
+    <div className="grid gap-2">
+      <p className="text-[12.5px] text-mute wrap-anywhere">{t("memory.projectHint")}</p>
+      <AddMemory projectId={projectId} />
+      {memories.isSuccess && own.length === 0 && <p className="text-[12.5px] text-mute">{t("memory.projectEmpty")}</p>}
+      <ul className="grid gap-2">
+        {own.map((m) => (
+          <MemoryRow key={m.id} fact={m} projects={projects} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function AddMemory({ projectId }: { projectId?: string }) {
   const { t } = useTranslation();
   const [text, setText] = useState("");
   const { save, secret, reasons } = useSaveWithWarning();
   const submit = (confirm = false) =>
-    save.mutate({ draft: { text, confirm } }, { onSuccess: () => setText("") });
+    save.mutate(
+      { draft: { text, confirm, ...(projectId ? { project_id: projectId, set_project: true } : {}) } },
+      { onSuccess: () => setText("") },
+    );
   return (
     <Card className="grid gap-2 text-[12.5px]">
       <form
@@ -114,13 +157,16 @@ function AddMemory() {
   );
 }
 
-function MemoryRow({ fact }: { fact: MemoryFact }) {
+function MemoryRow({ fact, projects }: { fact: MemoryFact; projects: ChatFolder[] }) {
   const { t } = useTranslation();
   const { save, secret, reasons } = useSaveWithWarning();
   const del = useDeleteMemory();
   const [text, setText] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
-  const put = (changes: { text?: string; enabled?: boolean; confirm?: boolean }, onSuccess?: () => void) =>
+  const put = (
+    changes: { text?: string; enabled?: boolean; confirm?: boolean; project_id?: string | null; set_project?: boolean },
+    onSuccess?: () => void,
+  ) =>
     save.mutate(
       { id: fact.id, draft: { text: fact.text, tags: fact.tags, enabled: fact.enabled, ...changes } },
       { onSuccess },
@@ -135,15 +181,31 @@ function MemoryRow({ fact }: { fact: MemoryFact }) {
             <span className="sr-only">{t("memory.enabled")}</span>
           </label>
           {text === null ? (
-            <p className={fact.enabled ? "min-w-0 flex-1 wrap-anywhere" : "min-w-0 flex-1 text-mute line-through wrap-anywhere"}>
+            <p className={fact.enabled ? "min-w-48 flex-1 wrap-anywhere" : "min-w-48 flex-1 text-mute line-through wrap-anywhere"}>
               {fact.text}
             </p>
           ) : (
-            <Input className="min-w-0 flex-1" aria-label={t("memory.fact")} value={text} onChange={(e) => setText(e.target.value)} />
+            <Input className="min-w-48 flex-1" aria-label={t("memory.fact")} value={text} onChange={(e) => setText(e.target.value)} />
           )}
           {fact.tags.map((tag) => (
             <Pill key={tag}>{tag}</Pill>
           ))}
+          {projects.length > 0 && (
+            <Select
+              className="max-w-44 px-1.5 py-0.5 text-[12px]"
+              aria-label={t("memory.usedIn")}
+              title={t("memory.usedIn")}
+              value={fact.project_id ?? ""}
+              onChange={(e) => put({ project_id: e.target.value || null, set_project: true })}
+            >
+              <option value="">{t("memory.everyChat")}</option>
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {projectName(p)}
+                </option>
+              ))}
+            </Select>
+          )}
           {text === null ? (
             <Button size="sm" onClick={() => setText(fact.text)}>
               {t("memory.edit")}

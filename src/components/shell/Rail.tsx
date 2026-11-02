@@ -1,4 +1,4 @@
-import { BarChart3, ChartLine, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, LayoutDashboard, ListChecks, MessageSquare, Mic, Pin, SlidersHorizontal } from "lucide-react";
+import { BarChart3, ChartLine, BookOpen, Bot, Brain, Boxes, Clapperboard, ClipboardCheck, Columns3, Database, Eye, FlaskConical, FolderKanban, LayoutDashboard, ListChecks, MessageSquare, Mic, Pin, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { type Mode, type Page, useUi } from "@/stores/ui";
@@ -13,6 +13,7 @@ const GROUPS: Record<Mode, Item[][]> = {
   chat: [
     [
       { page: "chat", icon: MessageSquare, label: "chat" },
+      { page: "projects", icon: FolderKanban, label: "projects" },
       // show the camera or a screen and ask about it
       { page: "look", icon: Eye, label: "look" },
       // a short video from text or a picture

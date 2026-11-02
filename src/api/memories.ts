@@ -7,6 +7,8 @@ export interface MemoryFact {
   tags: string[];
   enabled: boolean;
   source_chat_id: string | null;
+  /** a project's memory: used only in that project's chats; null = every chat */
+  project_id: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -20,6 +22,9 @@ export interface MemoryDraft {
   /** Accepting a fact the model proposed under this reply. */
   from_message_id?: string;
   proposal?: string;
+  /** with set_project: the project it belongs to (null = every chat); otherwise kept as it is */
+  project_id?: string | null;
+  set_project?: boolean;
 }
 
 export function useMemories(q = "") {

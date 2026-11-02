@@ -1,25 +1,46 @@
-// Projects: every chat folder as a card. A project keeps its own instructions and
-// documents; opening one lists its chats and starts new chats inside it.
-import { ArrowLeft, FolderCog, FolderOpen, MessageSquare, Plus, Search, Settings2 } from "lucide-react";
+// Projects: a page of their own. Every chat folder is a project card; one project opens on four
+// tabs: an overview (its summary, instructions, newest chats and own memories), its chats, its
+// files (the documents its chats search and its folder on this PC) and its settings (name,
+// instructions, what its new chats start with).
+import { ArrowLeft, FileText, FolderOpen, MessageSquare, Plus, Search, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useChats, useCreateChat } from "@/api/chats";
+import { useChats, useCreateChat, useModels } from "@/api/chats";
 import { api, errorMessage } from "@/api/client";
-import { type ChatFolder, useCreateFolder, useDeleteFolder, useFolders, useUpdateProject } from "@/api/folders";
+import {
+  type ChatFolder,
+  type ProjectDefaults,
+  useCreateFolder,
+  useDeleteFolder,
+  useFolders,
+  useSummarizeProject,
+  useUpdateProject,
+} from "@/api/folders";
+import { useDocuments } from "@/api/knowledge";
+import { useMyAIs } from "@/api/myai";
+import type { ChatSummary, ProviderName } from "@/api/types";
+import { Markdown } from "@/components/chat/Markdown";
 import { FolderPicker } from "@/components/shell/FolderPicker";
-import { ProjectDialog } from "@/components/shell/ProjectDialog";
+import { Avatar, AvatarPicker } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/button";
+import { Card, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { Input, Textarea } from "@/components/ui/input";
-import { formatListDate } from "@/lib/format";
+import { Input, Select, Textarea } from "@/components/ui/input";
+import { Pager, usePage } from "@/components/ui/Pager";
+import { formatDateTime, formatListDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { ProjectMemories } from "@/pages/MemoryPage";
 import { useUi } from "@/stores/ui";
 import { useQueryClient } from "@tanstack/react-query";
-import { Pager, usePage } from "@/components/ui/Pager";
 
 export const isProject = (f: ChatFolder) => !!f.instructions || f.document_ids != null || !!f.root_path;
 
+const TABS = ["overview", "chats", "files", "settings"] as const;
+type Tab = (typeof TABS)[number];
+const RECENT = 5; // chats on the overview
+
 export function ProjectsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const folders = useFolders();
   const chats = useChats().data ?? [];
   const [openId, setOpenId] = useState<string | null>(null);
@@ -35,9 +56,9 @@ export function ProjectsPage() {
   return (
     <section className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-auto px-6 py-5">
-        <div className="mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)] gap-3">
+        <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
           {open ? (
-            <ProjectView folder={open} onBack={() => setOpenId(null)} />
+            <ProjectView key={open.id} folder={open} onBack={() => setOpenId(null)} />
           ) : (
             <>
               <div className="flex flex-wrap items-center gap-2">
@@ -62,28 +83,28 @@ export function ProjectsPage() {
               {folders.isError && <p className="text-rec wrap-anywhere">{errorMessage(t, folders.error)}</p>}
               {folders.isSuccess && list.length === 0 && <p className="text-mute wrap-anywhere">{t("projects.empty")}</p>}
               {list.length > 0 && shown.length === 0 && <p className="text-mute">{t("projects.noMatch")}</p>}
-              <ul className="grid gap-2.5 sm:grid-cols-2">
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {page.items.map((f) => {
-                  const count = chats.filter((c) => c.folder_id === f.id).length;
+                  const own = chats.filter((c) => c.folder_id === f.id);
+                  const last = own.reduce<string | null>((a, c) => (!a || c.updated_at > a ? c.updated_at : a), null);
                   return (
                     <li key={f.id}>
                       <button
                         type="button"
                         onClick={() => setOpenId(f.id)}
-                        className="flex h-full w-full flex-col gap-1 rounded-lg border border-line bg-panel p-3 text-left hover:border-acc"
+                        className="flex h-full w-full flex-col gap-2 rounded-xl border border-line bg-panel p-3.5 text-left shadow-card transition-colors hover:border-acc"
                       >
-                        <span className="flex items-center gap-2 font-semibold">
-                          {isProject(f) ? (
-                            <FolderCog aria-hidden className="size-4 shrink-0 text-acc" />
-                          ) : (
-                            <FolderOpen aria-hidden className="size-4 shrink-0 text-mute" />
-                          )}
-                          <span className="truncate">{f.name}</span>
+                        <span className="flex items-center gap-2.5">
+                          <Avatar name={f.name} icon={f.icon} className="size-9 text-base" />
+                          <span className="min-w-0 flex-1 truncate font-semibold">{f.name}</span>
                         </span>
                         <span className="line-clamp-2 text-[12.5px] text-mute wrap-anywhere">
                           {f.instructions?.trim() || t("projects.noInstructions")}
                         </span>
-                        <span className="text-xs text-mute">{t("projects.chats", { count })}</span>
+                        <span className="mt-auto text-xs text-mute">
+                          {t("projects.chats", { count: own.length })}
+                          {last && ` · ${formatListDate(last, i18n.language)}`}
+                        </span>
                       </button>
                     </li>
                   );
@@ -179,24 +200,29 @@ function NewProjectDialog({ onClose, onCreated }: { onClose: () => void; onCreat
   );
 }
 
-/** One project: its instructions, its chats, and a new chat started inside it. */
+/** One project on four tabs (all kept mounted; the hidden ones keep what is typed in them). */
 function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => void }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const selectChat = useUi((s) => s.selectChat);
   const create = useCreateChat();
-  const [settings, setSettings] = useState(false);
+  const update = useUpdateProject();
+  const [tab, setTab] = useState<Tab>("overview");
   const [error, setError] = useState<string | null>(null);
   const chats = (useChats().data ?? []).filter((c) => c.folder_id === folder.id);
-  const page = usePage(chats, folder.id);
 
   const newChat = () =>
     create.mutate(undefined, {
       onSuccess: async (c) => {
         try {
-          // a project with its own documents: its new chats search them
+          // a project with its own documents: its new chats search them; and its chosen model or AI
           const docs = !!folder.document_ids?.length;
-          await api(`/api/chats/${c.id}`, { method: "PATCH", body: JSON.stringify({ folder_id: folder.id, ...(docs ? { use_knowledge: true } : {}) }) });
+          const d = folder.defaults ?? {};
+          const start = d.ai_id ? { ai_id: d.ai_id } : d.provider && d.model ? { provider: d.provider, model: d.model } : {};
+          await api(`/api/chats/${c.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ folder_id: folder.id, ...(docs ? { use_knowledge: true } : {}), ...start }),
+          });
           void qc.invalidateQueries({ queryKey: ["chats"] });
           selectChat(c.id);
         } catch (e) {
@@ -211,54 +237,324 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
         <ArrowLeft aria-hidden className="size-4" />
         {t("projects.all")}
       </button>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-3">
+        <AvatarPicker name={folder.name} icon={folder.icon} onPick={(icon) => update.mutate({ id: folder.id, icon })} />
         <h2 className="min-w-0 flex-1 truncate text-xl font-semibold">{folder.name}</h2>
-        <Button onClick={() => setSettings(true)}>
-          <Settings2 aria-hidden className="size-4" />
-          {t("project.open")}
-        </Button>
         <Button variant="primary" disabled={create.isPending} onClick={newChat}>
           <Plus aria-hidden className="size-4" />
           {t("projects.newChat")}
         </Button>
-      </div>
-      <div className="rounded-lg border border-line bg-panel p-3 text-[12.5px]">
-        <h3 className="mb-1 font-semibold">{t("project.instructions")}</h3>
-        <p className="whitespace-pre-wrap text-mute wrap-anywhere">{folder.instructions?.trim() || t("projects.noInstructions")}</p>
-        {folder.root_path && (
-          <p className="mt-2 flex items-center gap-1.5 text-mute wrap-anywhere">
-            <FolderOpen aria-hidden className="size-4 shrink-0" />
-            <span>
-              <span className="font-semibold text-ink">{t("project.folder")}:</span> <span className="font-mono">{folder.root_path}</span>
-            </span>
-          </p>
-        )}
       </div>
       {(error || create.isError) && (
         <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
           {error ?? errorMessage(t, create.error)}
         </p>
       )}
-      <h3 className="font-semibold">{t("projects.chats", { count: chats.length })}</h3>
-      {chats.length === 0 ? (
-        <p className="text-mute wrap-anywhere">{t("projects.noChats")}</p>
-      ) : (
-        <>
-        <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
-          {page.items.map((c) => (
-            <li key={c.id}>
-              <button type="button" onClick={() => selectChat(c.id)} className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-acc-soft/60">
-                <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
-                <span className="min-w-0 flex-1 truncate">{c.title || t("chat.untitled")}</span>
-                <span className="shrink-0 text-xs text-mute">{formatListDate(c.updated_at, i18n.language)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <Pager {...page.pager} />
-      </>
-      )}
-      {settings && <ProjectDialog folder={folder} onClose={() => setSettings(false)} />}
+      <div role="tablist" aria-label={t("projectTabs.label")} className="flex flex-wrap gap-1 border-b border-line">
+        {TABS.map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            className={cn(
+              "-mb-px border-b-2 px-3 py-2 text-[13px]",
+              tab === k ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink",
+            )}
+            onClick={() => setTab(k)}
+          >
+            {k === "chats" ? t("projects.chats", { count: chats.length }) : t(`projectTabs.${k}`)}
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
+        <Overview folder={folder} chats={chats} onTab={setTab} />
+      </div>
+      <div role="tabpanel" className={cn("grid gap-3", tab !== "chats" && "hidden")}>
+        <ChatsTab folderId={folder.id} chats={chats} />
+      </div>
+      <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
+        <FilesTab folder={folder} />
+      </div>
+      <div role="tabpanel" className={cn("grid gap-3", tab !== "settings" && "hidden")}>
+        <SettingsTab folder={folder} />
+      </div>
     </>
+  );
+}
+
+type ChatRow = ChatSummary;
+
+function ChatList({ chats }: { chats: ChatRow[] }) {
+  const { t, i18n } = useTranslation();
+  const selectChat = useUi((s) => s.selectChat);
+  return (
+    <ul className="divide-y divide-line rounded-lg border border-line bg-panel">
+      {chats.map((c) => (
+        <li key={c.id}>
+          <button type="button" onClick={() => selectChat(c.id)} className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-acc-soft/60">
+            <MessageSquare aria-hidden className="size-4 shrink-0 text-mute" />
+            <span className="min-w-0 flex-1 truncate">{c.title || t("chat.untitled")}</span>
+            <span className="shrink-0 text-xs text-mute">{formatListDate(c.updated_at, i18n.language)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The project at a glance: its summary (on a click), instructions, newest chats and own memories. */
+function Overview({ folder, chats, onTab }: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: Tab) => void }) {
+  const { t, i18n } = useTranslation();
+  const summarize = useSummarizeProject();
+  const recent = [...chats].sort((a, b) => (a.updated_at < b.updated_at ? 1 : -1)).slice(0, RECENT);
+  return (
+    <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid gap-3">
+        <Card className="grid gap-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <CardTitle className="mb-0 flex flex-1 items-center gap-1.5">
+              <Sparkles aria-hidden className="size-4 text-acc" />
+              {t("projectSummary.title")}
+            </CardTitle>
+            <Button
+              size="sm"
+              variant={folder.summary ? "default" : "primary"}
+              disabled={summarize.isPending || chats.length === 0}
+              onClick={() => summarize.mutate({ id: folder.id, lang: i18n.language })}
+            >
+              {summarize.isPending ? t("projectSummary.making") : folder.summary ? t("projectSummary.again") : t("projectSummary.make")}
+            </Button>
+          </div>
+          {folder.summary ? (
+            <>
+              <Markdown text={folder.summary} />
+              {folder.summary_at && (
+                <span className="text-xs text-mute">{t("projectSummary.when", { when: formatDateTime(folder.summary_at, i18n.language) })}</span>
+              )}
+            </>
+          ) : (
+            <p className="text-[12.5px] text-mute wrap-anywhere">{t(chats.length ? "projectSummary.hint" : "projectSummary.noChats")}</p>
+          )}
+          {summarize.isError && (
+            <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+              {errorMessage(t, summarize.error)}
+            </p>
+          )}
+        </Card>
+        <Card className="grid gap-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <CardTitle className="mb-0 flex-1">{t("project.instructions")}</CardTitle>
+            <Button size="sm" variant="ghost" onClick={() => onTab("settings")}>
+              {t("projectTabs.edit")}
+            </Button>
+          </div>
+          <p className="whitespace-pre-wrap text-[12.5px] text-mute wrap-anywhere">{folder.instructions?.trim() || t("projects.noInstructions")}</p>
+          {folder.root_path && (
+            <p className="flex items-center gap-1.5 text-[12.5px] text-mute wrap-anywhere">
+              <FolderOpen aria-hidden className="size-4 shrink-0" />
+              <span>
+                <span className="font-semibold text-ink">{t("project.folder")}:</span> <span className="font-mono">{folder.root_path}</span>
+              </span>
+            </p>
+          )}
+        </Card>
+      </div>
+      <div className="grid gap-3">
+        <Card className="grid gap-2 text-[13px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <CardTitle className="mb-0 flex-1">{t("projectTabs.recent")}</CardTitle>
+            {chats.length > RECENT && (
+              <Button size="sm" variant="ghost" onClick={() => onTab("chats")}>
+                {t("projectTabs.allChats", { count: chats.length })}
+              </Button>
+            )}
+          </div>
+          {recent.length ? <ChatList chats={recent} /> : <p className="text-[12.5px] text-mute wrap-anywhere">{t("projects.noChats")}</p>}
+        </Card>
+        <Card className="grid gap-2 text-[13px]">
+          <CardTitle className="mb-0">{t("projectTabs.memory")}</CardTitle>
+          <ProjectMemories projectId={folder.id} />
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+/** All its chats, searchable by title. */
+function ChatsTab({ folderId, chats }: { folderId: string; chats: ChatRow[] }) {
+  const { t } = useTranslation();
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const shown = chats.filter((c) => !q || (c.title || "").toLowerCase().includes(q));
+  const page = usePage(shown, `${folderId}|${q}`);
+  if (!chats.length) return <p className="text-mute wrap-anywhere">{t("projects.noChats")}</p>;
+  return (
+    <>
+      <Input
+        type="search"
+        className="max-w-sm"
+        aria-label={t("projectTabs.searchChats")}
+        placeholder={t("projectTabs.searchChats")}
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+      {shown.length === 0 ? <p className="text-mute">{t("projectTabs.noChatMatch")}</p> : <ChatList chats={page.items} />}
+      <Pager {...page.pager} />
+    </>
+  );
+}
+
+/** The documents its chats search, and its folder on this PC (Agent mode, threat model T-20). */
+function FilesTab({ folder }: { folder: ChatFolder }) {
+  const { t } = useTranslation();
+  const listed = useDocuments(true, folder.id).data;
+  const docs = Array.isArray(listed) ? listed : [];
+  const update = useUpdateProject();
+  const [all, setAll] = useState(folder.document_ids == null);
+  const [chosen, setChosen] = useState<string[]>(folder.document_ids ?? []);
+  const [root, setRoot] = useState(folder.root_path ?? "");
+  const save = () =>
+    update.mutate({
+      id: folder.id,
+      ...(all ? { all_documents: true } : { document_ids: chosen }),
+      ...(root.trim() !== (folder.root_path ?? "") ? { root_path: root.trim() } : {}),
+    });
+  return (
+    <Card className="grid gap-3 text-[12.5px]">
+      <fieldset className="grid gap-1">
+        <legend className="mb-1 flex items-center gap-1.5 text-[13px] font-semibold">
+          <FileText aria-hidden className="size-4 text-acc" />
+          {t("project.documents")}
+        </legend>
+        <label className="flex items-center gap-2">
+          <input type="radio" name={`docs-${folder.id}`} checked={all} onChange={() => setAll(true)} />
+          {t("project.allDocuments")}
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="radio" name={`docs-${folder.id}`} checked={!all} onChange={() => setAll(false)} />
+          {t("project.someDocuments")}
+        </label>
+        {!all && (
+          <div className="ml-6 grid max-h-56 gap-1 overflow-auto">
+            {docs.length === 0 && <span className="text-mute">{t("project.noDocuments")}</span>}
+            {docs.map((d) => (
+              <label key={d.id} className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(d.id)}
+                  onChange={(e) => setChosen(e.target.checked ? [...chosen, d.id] : chosen.filter((x) => x !== d.id))}
+                />
+                <span className="wrap-anywhere">{d.name}</span>
+              </label>
+            ))}
+          </div>
+        )}
+        <span className="text-mute wrap-anywhere">{t("project.documentsHint")}</span>
+      </fieldset>
+      {/* T-20: a live folder for Agent mode, checked like the Agent's allowed folders */}
+      <div className="grid gap-1 border-t border-line pt-3">
+        <span className="flex items-center gap-1.5 text-[13px] font-semibold">
+          <FolderOpen aria-hidden className="size-4 text-acc" />
+          {t("project.folder")}
+        </span>
+        <FolderPicker value={root} onChange={setRoot} disabled={update.isPending} />
+        <span className="text-mute wrap-anywhere">{t("project.folderHint")}</span>
+      </div>
+      <SaveRow pending={update.isPending} done={update.isSuccess} error={update.isError ? errorMessage(t, update.error) : null} onSave={save} />
+    </Card>
+  );
+}
+
+/** Its name, instructions, and what its new chats start with (a model, or one of My AIs). */
+function SettingsTab({ folder }: { folder: ChatFolder }) {
+  const { t } = useTranslation();
+  const update = useUpdateProject();
+  const ais = useMyAIs().data?.items ?? [];
+  const [name, setName] = useState(folder.name);
+  const [instructions, setInstructions] = useState(folder.instructions ?? "");
+  const d0 = folder.defaults ?? {};
+  const [kind, setKind] = useState<"" | ProviderName | "myai">(d0.ai_id ? "myai" : ((d0.provider as ProviderName) ?? ""));
+  const [model, setModel] = useState(d0.ai_id ?? d0.model ?? "");
+  const models = useModels(kind && kind !== "myai" ? kind : null).data ?? [];
+  const defaults: ProjectDefaults = kind === "myai" ? (model ? { ai_id: model } : {}) : kind && model ? { provider: kind, model } : {};
+  const save = () => update.mutate({ id: folder.id, name: name.trim(), instructions, defaults });
+  return (
+    <Card className="grid gap-3 text-[12.5px]">
+      <label className="grid gap-1">
+        <span className="text-[13px] font-semibold">{t("projects.name")}</span>
+        <Input className="max-w-md" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+      </label>
+      <label className="grid gap-1">
+        <span className="text-[13px] font-semibold">{t("project.instructions")}</span>
+        <Textarea
+          rows={6}
+          maxLength={4000}
+          placeholder={t("project.instructionsPlaceholder")}
+          value={instructions}
+          onChange={(e) => setInstructions(e.target.value)}
+        />
+      </label>
+      <div className="grid gap-1 border-t border-line pt-3">
+        <span className="text-[13px] font-semibold">{t("projectDefaults.title")}</span>
+        <div className="flex flex-wrap gap-2">
+          <Select
+            aria-label={t("projectDefaults.source")}
+            value={kind}
+            onChange={(e) => {
+              setKind(e.target.value as typeof kind);
+              setModel("");
+            }}
+          >
+            <option value="">{t("projectDefaults.none")}</option>
+            <option value="ollama">{t("providers.ollama")}</option>
+            <option value="lmstudio">{t("providers.lmstudio")}</option>
+            <option value="myai">{t("providers.myai")}</option>
+          </Select>
+          {kind && (
+            <Select className="min-w-56" aria-label={t("projectDefaults.model")} value={model} onChange={(e) => setModel(e.target.value)}>
+              <option value="">{t("panel.selectModel")}</option>
+              {kind === "myai"
+                ? ais.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.icon ? `${a.icon} ${a.name}` : a.name}
+                    </option>
+                  ))
+                : // a saved model that is not installed any more stays in the list
+                  [...new Set([...(model ? [model] : []), ...models.map((m) => m.name)])].map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+            </Select>
+          )}
+        </div>
+        <span className="text-mute wrap-anywhere">{t("projectDefaults.hint")}</span>
+      </div>
+      <SaveRow
+        pending={update.isPending}
+        done={update.isSuccess}
+        disabled={!name.trim()}
+        error={update.isError ? errorMessage(t, update.error) : null}
+        onSave={save}
+      />
+    </Card>
+  );
+}
+
+function SaveRow(p: { pending: boolean; done: boolean; disabled?: boolean; error: string | null; onSave: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
+      <Button variant="primary" disabled={p.pending || p.disabled} onClick={p.onSave}>
+        {t("common.save")}
+      </Button>
+      {p.done && !p.pending && <span className="text-ok">{t("projectTabs.saved")}</span>}
+      {p.error && (
+        <span role="alert" className="text-rec wrap-anywhere">
+          {p.error}
+        </span>
+      )}
+    </div>
   );
 }

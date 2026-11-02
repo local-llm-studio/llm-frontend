@@ -12,6 +12,19 @@ export interface ChatFolder {
   document_ids?: string[] | null;
   /** T-20: a folder on this PC its Agent-mode chats may read (and, with approval, change) */
   root_path?: string | null;
+  /** an emoji shown before its name; "" = a folder icon */
+  icon?: string;
+  /** what its new chats start with: a model, or one of My AIs */
+  defaults?: ProjectDefaults;
+  /** "Summarize the project" (Markdown), and when it was made */
+  summary?: string | null;
+  summary_at?: string | null;
+}
+
+export interface ProjectDefaults {
+  provider?: string;
+  model?: string;
+  ai_id?: string;
 }
 
 export function useFolders() {
@@ -43,7 +56,10 @@ export function useUpdateProject() {
       ...body
     }: {
       id: string;
-      instructions: string;
+      name?: string;
+      instructions?: string;
+      icon?: string;
+      defaults?: ProjectDefaults;
       document_ids?: string[];
       all_documents?: boolean;
       /** "" removes it */
@@ -62,5 +78,15 @@ export function useDeleteFolder() {
       void qc.invalidateQueries({ queryKey: ["folders"] });
       void qc.invalidateQueries({ queryKey: ["chats"] }); // its chats are no longer in it
     },
+  });
+}
+
+/** "Summarize the project": a model on this PC reads its chats (only on this click). */
+export function useSummarizeProject() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, lang }: { id: string; lang: string }) =>
+      api<ChatFolder>(`/api/folders/${id}/summary`, { method: "POST", body: JSON.stringify({ lang }) }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["folders"] }),
   });
 }

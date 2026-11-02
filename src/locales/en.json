@@ -54,7 +54,8 @@
       "look": "Look",
       "video": "Video",
       "board": "Board",
-      "pinned": "Pinned"
+      "pinned": "Pinned",
+      "projects": "Projects"
     },
     "myai": "My AI",
     "data": "Training data",
@@ -64,7 +65,8 @@
     "look": "Look: show the camera or a screen and ask about it",
     "video": "Video: make a short video from text or a picture",
     "board": "Training board",
-    "pinned": "Pinned messages"
+    "pinned": "Pinned messages",
+    "projects": "Projects: chats, files and memories of one piece of work"
   },
   "chatList": {
     "label": "Chats",
@@ -1002,7 +1004,13 @@
       "email_password": "a login"
     },
     "useInChat": "Use memory",
-    "useInChatHint": "Approved facts from the Memory page go into this chat's prompt."
+    "useInChatHint": "Approved facts from the Memory page go into this chat's prompt.",
+    "where": "Where it is used",
+    "whereAll": "All memories",
+    "everyChat": "Every chat",
+    "usedIn": "Used in",
+    "projectHint": "Only this project's chats use these. Facts learnt in its chats come here.",
+    "projectEmpty": "No memories of this project yet."
   },
   "attach": {
     "add": "Attach files",
@@ -2324,7 +2332,10 @@
     "QUICK_TEST_NO_REFERENCE": "The quick test of {{run}} has no question from the data (only general ones), so there is nothing to grade against. Run the quick test again after training with a validation part.",
     "TOKENIZER_MISSING": "The tokenizer of {{base}} is not on this PC yet: download that base model first (train once, or the base model list).",
     "TOKENS_FAILED": "Counting tokens failed ({{detail}}).",
-    "GENERATE_NO_TEXT": "The document \"{{name}}\" has no text to write questions from."
+    "GENERATE_NO_TEXT": "The document \"{{name}}\" has no text to write questions from.",
+    "PROJECT_NO_MODEL": "Choose a model for \"{{project}}\" first (Settings tab), or use a model in one of its chats.",
+    "PROJECT_NO_CHATS": "\"{{project}}\" has no chats to summarize yet.",
+    "PROJECT_SUMMARY_EMPTY": "{{model}} wrote nothing. Try again, or choose a bigger model in the project's Settings tab."
   },
   "folders": {
     "nameLabel": "Project name",
@@ -3798,5 +3809,35 @@
   "avatar": {
     "change": "Change the picture of {{name}}",
     "letter": "Use the first letter"
+  },
+  "projectTabs": {
+    "label": "Project sections",
+    "overview": "Overview",
+    "files": "Files",
+    "settings": "Settings",
+    "edit": "Edit",
+    "recent": "Newest chats",
+    "allChats_one": "All {{count}} chat",
+    "allChats_other": "All {{count}} chats",
+    "memory": "This project's memories",
+    "searchChats": "Search this project's chats",
+    "noChatMatch": "No chat matches.",
+    "saved": "Saved"
+  },
+  "projectSummary": {
+    "title": "Summary of the project",
+    "make": "Summarize the project",
+    "again": "Summarize again",
+    "making": "Summarizing…",
+    "when": "Summarized {{when}}",
+    "hint": "A model on this PC reads this project's chats and writes what was done, what was decided and what is still to do. Only when you press the button.",
+    "noChats": "Start a chat in this project first: the summary is made from its chats."
+  },
+  "projectDefaults": {
+    "title": "New chats start with",
+    "source": "Model app or My AI",
+    "model": "Model",
+    "none": "As usual (the last one used)",
+    "hint": "Used by \"New chat in this project\". Each chat can still change it."
   }
 }

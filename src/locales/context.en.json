@@ -4494,6 +4494,21 @@
     "element": "error",
     "maxLength": 240
   },
+  "errors.PROJECT_NO_CHATS": {
+    "where": "Error when summarizing a project without chats",
+    "element": "error message",
+    "maxLength": 240
+  },
+  "errors.PROJECT_NO_MODEL": {
+    "where": "Error when summarizing a project with no model to use",
+    "element": "error message",
+    "maxLength": 240
+  },
+  "errors.PROJECT_SUMMARY_EMPTY": {
+    "where": "Error when the model returned an empty project summary",
+    "element": "error message",
+    "maxLength": 240
+  },
   "errors.PROMPT_NOT_FOUND": {
     "where": "Error: a saved prompt was deleted meanwhile",
     "element": "error",
@@ -6834,6 +6849,11 @@
     "element": "tooltip",
     "maxLength": 120
   },
+  "memory.everyChat": {
+    "where": "Memory page and project page: a fact used in every chat (not one project's)",
+    "element": "select option",
+    "maxLength": 20
+  },
   "memory.fact": {
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
     "element": "button",
@@ -6843,6 +6863,16 @@
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
     "element": "message",
     "maxLength": 327
+  },
+  "memory.projectEmpty": {
+    "where": "Projects page, overview: the memories card when empty",
+    "element": "empty text",
+    "maxLength": 52
+  },
+  "memory.projectHint": {
+    "where": "Projects page, overview: the memories card",
+    "element": "hint text",
+    "maxLength": 120
   },
   "memory.proposalLabel": {
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
@@ -6914,6 +6944,11 @@
     "element": "heading",
     "maxLength": 40
   },
+  "memory.usedIn": {
+    "where": "Memory page: the small select on each fact (every chat, or one project)",
+    "element": "select label",
+    "maxLength": 20
+  },
   "memory.useInChat": {
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
     "element": "button",
@@ -6923,6 +6958,16 @@
     "where": "Memory page, Remember this? card under an answer, Use memory switch in the chat panel",
     "element": "tooltip",
     "maxLength": 120
+  },
+  "memory.where": {
+    "where": "Memory page: filter beside the search (all, every chat, one project)",
+    "element": "select label",
+    "maxLength": 26
+  },
+  "memory.whereAll": {
+    "where": "Memory page: filter option",
+    "element": "select option",
+    "maxLength": 20
   },
   "message.branch": {
     "where": "Chat page, message and its buttons",
@@ -8699,6 +8744,11 @@
     "element": "tooltip",
     "maxLength": 24
   },
+  "nav.projects": {
+    "where": "Tooltip of the Projects icon in the left menu",
+    "element": "tooltip",
+    "maxLength": 90
+  },
   "nav.review": {
     "where": "Left icon rail",
     "element": "button",
@@ -8772,6 +8822,11 @@
   "nav.short.pinned": {
     "where": "Left rail: short label under the pin icon",
     "element": "label",
+    "maxLength": 20
+  },
+  "nav.short.projects": {
+    "where": "Label under the Projects icon in the left menu (very short)",
+    "element": "menu label",
     "maxLength": 20
   },
   "nav.short.review": {
@@ -9454,6 +9509,31 @@
     "element": "label",
     "maxLength": 20
   },
+  "projectDefaults.hint": {
+    "where": "Projects page, Settings tab: under the model choice",
+    "element": "hint text",
+    "maxLength": 120
+  },
+  "projectDefaults.model": {
+    "where": "Projects page, Settings tab: second select (the model, or which of My AIs)",
+    "element": "select label",
+    "maxLength": 20
+  },
+  "projectDefaults.none": {
+    "where": "Projects page, Settings tab: first option; the project does not choose a model",
+    "element": "select option",
+    "maxLength": 45
+  },
+  "projectDefaults.source": {
+    "where": "Projects page, Settings tab: first select (none, Ollama, LM Studio, My AI)",
+    "element": "select label",
+    "maxLength": 29
+  },
+  "projectDefaults.title": {
+    "where": "Projects page, Settings tab: heading of the choice of model or My AI for its new chats",
+    "element": "label",
+    "maxLength": 40
+  },
   "project.documents": {
     "where": "Project settings dialog: group title for choosing Knowledge documents",
     "element": "label",
@@ -9599,10 +9679,100 @@
     "element": "title",
     "maxLength": 40
   },
+  "projectSummary.again": {
+    "where": "Projects page, overview: the same button once there is a summary",
+    "element": "button",
+    "maxLength": 24
+  },
+  "projectSummary.hint": {
+    "where": "Projects page, overview: the summary card before there is a summary",
+    "element": "hint text",
+    "maxLength": 232
+  },
+  "projectSummary.make": {
+    "where": "Projects page, overview: button; a model on this PC reads the project's chats and writes what was done, decided and is still to do",
+    "element": "button",
+    "maxLength": 34
+  },
+  "projectSummary.making": {
+    "where": "Projects page, overview: the button while the model writes the summary",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projectSummary.noChats": {
+    "where": "Projects page, overview: the summary card of a project without chats",
+    "element": "hint text",
+    "maxLength": 240
+  },
+  "projectSummary.title": {
+    "where": "Projects page, overview: heading of the summary card",
+    "element": "card title",
+    "maxLength": 40
+  },
+  "projectSummary.when": {
+    "where": "Projects page, overview: under the summary; when it was made",
+    "element": "caption",
+    "maxLength": 31
+  },
   "projects.whatLabel": {
     "where": "Create project dialog: label of the name field",
     "element": "label",
     "maxLength": 80
+  },
+  "projectTabs.allChats": {
+    "where": "Other",
+    "element": "button",
+    "maxLength": 31
+  },
+  "projectTabs.edit": {
+    "where": "Projects page, overview: button beside the instructions; opens the Settings tab",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projectTabs.files": {
+    "where": "Projects page, one project: tab with the documents its chats search and its folder on this PC",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "projectTabs.label": {
+    "where": "Projects page, one project: name of the tab row (screen readers)",
+    "element": "aria label",
+    "maxLength": 80
+  },
+  "projectTabs.memory": {
+    "where": "Projects page, overview: heading of the card with the facts only this project's chats use",
+    "element": "card title",
+    "maxLength": 40
+  },
+  "projectTabs.noChatMatch": {
+    "where": "Projects page, Chats tab: nothing found",
+    "element": "empty text",
+    "maxLength": 26
+  },
+  "projectTabs.overview": {
+    "where": "Projects page, one project: first tab",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "projectTabs.recent": {
+    "where": "Projects page, overview: heading of the card with the 5 newest chats",
+    "element": "card title",
+    "maxLength": 20
+  },
+  "projectTabs.saved": {
+    "where": "Projects page, Files and Settings tabs: shown after Save worked",
+    "element": "status text",
+    "maxLength": 20
+  },
+  "projectTabs.searchChats": {
+    "where": "Projects page, Chats tab: search box (by title)",
+    "element": "input placeholder",
+    "maxLength": 44
+  },
+  "projectTabs.settings": {
+    "where": "Projects page, one project: tab with its name, instructions and what new chats start with",
+    "element": "tab",
+    "maxLength": 20
   },
   "project.title": {
     "where": "Project settings dialog: title with the folder name",
@@ -15703,5 +15873,13 @@
     "where": "Weight option",
     "element": "option",
     "maxLength": 20
+  },
+  "projectTabs.allChats_one": {
+    "where": "Projects page, overview: button that opens the Chats tab",
+    "element": "button"
+  },
+  "projectTabs.allChats_other": {
+    "where": "Projects page, overview: button that opens the Chats tab",
+    "element": "button"
   }
 }

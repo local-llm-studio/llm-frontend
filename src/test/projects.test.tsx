@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
 import { ProjectsPage } from "@/pages/ProjectsPage";
@@ -14,7 +14,9 @@ const chat = (id: string, title: string, folder_id: string | null) => ({
   id, title, folder_id, pinned: false, tags: [], updated_at: "2026-10-17T01:00:00Z", created_at: "2026-10-17T01:00:00Z",
 });
 
-function stub() {
+const FARM = { id: "f1", name: "Rice farm", created_at: "x", instructions: "Answer in Lao.", document_ids: null, root_path: "E:/Work/Farm" };
+
+function stub(project: Record<string, unknown> = {}) {
   const calls: { url: string; method: string; body?: string }[] = [];
   vi.stubGlobal(
     "fetch",
@@ -22,8 +24,14 @@ function stub() {
       const method = init?.method ?? "GET";
       calls.push({ url, method, body: init?.body as string | undefined });
       if (url === "/api/folders" && method === "POST") return new Response(JSON.stringify({ id: "f2", name: "Farm", created_at: "x" }));
-      if (url === "/api/folders")
-        return new Response(JSON.stringify([{ id: "f1", name: "Rice farm", created_at: "x", instructions: "Answer in Lao.", document_ids: null, root_path: "E:/Work/Farm" }]));
+      if (url === "/api/folders/f1/summary")
+        return new Response(JSON.stringify({ ...FARM, ...project, summary: "## Done\n- planted rice", summary_at: "2026-11-02T01:00:00Z" }));
+      if (url === "/api/folders") return new Response(JSON.stringify([{ ...FARM, ...project }]));
+      if (url.startsWith("/api/memories"))
+        return new Response(JSON.stringify([
+          { id: "m1", text: "The farm has 3 hectares", tags: [], enabled: true, source_chat_id: null, project_id: "f1", created_at: "", updated_at: "" },
+          { id: "m2", text: "The user lives in Vientiane", tags: [], enabled: true, source_chat_id: null, project_id: null, created_at: "", updated_at: "" },
+        ]));
       if (url === "/api/chats" && method === "POST") return new Response(JSON.stringify({ id: "c9", title: "" }));
       if (url.startsWith("/api/chats/c9")) return new Response(JSON.stringify({ id: "c9", folder_id: "f1" }));
       if (url === "/api/chats") return new Response(JSON.stringify([chat("c1", "Harvest plan", "f1"), chat("c2", "Other", null)]));
@@ -46,8 +54,9 @@ describe("Projects page", () => {
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     expect(screen.getByRole("heading", { name: "Rice farm" })).toBeInTheDocument();
-    expect(screen.getByText("Answer in Lao.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Harvest plan/ })).toBeInTheDocument();
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[0];
+    expect(within(overview).getByText("Answer in Lao.")).toBeInTheDocument();
+    expect(within(overview).getByRole("button", { name: /Harvest plan/ })).toBeInTheDocument();
     expect(screen.queryByText("Other")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "All projects" }));
     expect(await screen.findByRole("button", { name: /1 chat/ })).toBeInTheDocument();
@@ -105,10 +114,61 @@ describe("Projects page", () => {
     const calls = stub();
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
-    fireEvent.click(screen.getByRole("button", { name: "Project settings…" }));
-    fireEvent.click(screen.getByRole("button", { name: "Remove the folder" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Files" }));
+    const files = screen.getAllByRole("tabpanel", { hidden: true })[2];
+    fireEvent.click(within(files).getByRole("button", { name: "Remove the folder" }));
+    fireEvent.click(within(files).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toMatchObject({ root_path: "" });
+  });
+
+  it("opens on the overview: summarizes the project on a click, in the app's language", async () => {
+    const calls = stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
+    expect(calls.some((c) => c.url.endsWith("/summary"))).toBe(false); // nothing on its own
+    fireEvent.click(screen.getByRole("button", { name: "Summarize the project" }));
+    await waitFor(() => expect(calls.find((c) => c.url === "/api/folders/f1/summary")?.body).toBe(JSON.stringify({ lang: "en" })));
+  });
+
+  it("shows only this project's memories on its overview, and adds new ones to it", async () => {
+    const calls = stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[0];
+    expect(await within(overview).findByText("The farm has 3 hectares")).toBeInTheDocument();
+    expect(within(overview).queryByText("The user lives in Vientiane")).toBeNull();
+    fireEvent.change(within(overview).getByRole("textbox", { name: "New fact" }), { target: { value: "Harvest is in October" } });
+    fireEvent.click(within(overview).getByRole("button", { name: "Add" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/memories" && c.method === "POST")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/memories" && c.method === "POST")!.body!)).toMatchObject({
+      text: "Harvest is in October",
+      project_id: "f1",
+      set_project: true,
+    });
+  });
+
+  it("a new chat starts with the project's model, set in its Settings tab", async () => {
+    const calls = stub({ defaults: { provider: "ollama", model: "gemma3:4b" } });
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("button", { name: "New chat in this project" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/chats/c9" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/chats/c9" && c.method === "PATCH")!.body!)).toEqual({
+      folder_id: "f1",
+      provider: "ollama",
+      model: "gemma3:4b",
+    });
+    fireEvent.click(screen.getByRole("tab", { name: "Settings" }));
+    const settings = screen.getAllByRole("tabpanel", { hidden: true })[3];
+    fireEvent.change(within(settings).getByRole("combobox", { name: "Model app or My AI" }), { target: { value: "" } });
+    fireEvent.click(within(settings).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({
+      name: "Rice farm",
+      instructions: "Answer in Lao.",
+      defaults: {},
+    });
   });
 });

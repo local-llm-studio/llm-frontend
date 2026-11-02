@@ -75,3 +75,33 @@ describe("Memory page", () => {
     await waitFor(() => expect(calls.filter((c) => c.method === "POST").map((c) => c.body?.confirm)).toEqual([false, true]));
   });
 });
+
+describe("memories of one project", () => {
+  it("a fact can be moved from every chat to one project, and the list filtered by where it is used", async () => {
+    const calls: Call[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? "GET";
+        calls.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null });
+        if (url === "/api/folders") return new Response(JSON.stringify([{ id: "f1", name: "Farm", icon: "🌾", created_at: "x" }]));
+        if (url.startsWith("/api/memories") && method === "GET")
+          return new Response(JSON.stringify([
+            { id: "m1", text: "Lives in Vientiane", tags: [], enabled: true, source_chat_id: null, project_id: null, created_at: "", updated_at: "" },
+            { id: "m2", text: "3 hectares of rice", tags: [], enabled: true, source_chat_id: null, project_id: "f1", created_at: "", updated_at: "" },
+          ]));
+        if (url === "/api/settings") return new Response(JSON.stringify({ values: { "memory.propose": true }, data_dir: "C:/d" }));
+        return new Response(JSON.stringify({ id: "m1", text: "x", tags: [], enabled: true, project_id: "f1" }));
+      }),
+    );
+    wrap(<MemoryPage />);
+    expect(await screen.findByText("Lives in Vientiane")).toBeInTheDocument();
+    fireEvent.change(await screen.findByRole("combobox", { name: "Where it is used" }), { target: { value: "f1" } });
+    expect(screen.queryByText("Lives in Vientiane")).toBeNull();
+    expect(screen.getByText("3 hectares of rice")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", { name: "Where it is used" }), { target: { value: "" } });
+    fireEvent.change(screen.getAllByRole("combobox", { name: "Used in" })[0], { target: { value: "f1" } });
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/memories/m1" && c.method === "PUT")).toBe(true));
+    expect(calls.find((c) => c.url === "/api/memories/m1")?.body).toMatchObject({ text: "Lives in Vientiane", project_id: "f1", set_project: true });
+  });
+});

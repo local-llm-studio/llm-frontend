@@ -188,8 +188,8 @@ export function App() {
   useHistoryNav();
 
   const isChat = page === "chat";
-  // the chat list stays beside Projects too (its "Projects" row leads there)
-  const withListPage = isChat || page === "projects";
+  // the chat list is beside the chat only (Projects is a page of its own)
+  const withListPage = isChat;
   const [panelOpen] = useChatPanel();
   const [listShown] = useChatList();
   const withList = withListPage && listShown;
