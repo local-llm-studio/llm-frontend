@@ -9544,6 +9544,31 @@
     "element": "placeholder",
     "maxLength": 112
   },
+  "projectLinks.add": {
+    "where": "Projects page, overview: select listing the other projects; choosing one links it",
+    "element": "select placeholder",
+    "maxLength": 24
+  },
+  "projectLinks.hint": {
+    "where": "Projects page, overview: under the Linked projects heading",
+    "element": "hint text",
+    "maxLength": 178
+  },
+  "projectLinks.none": {
+    "where": "Projects page, overview: the Linked projects card when there is none",
+    "element": "empty text",
+    "maxLength": 55
+  },
+  "projectLinks.remove": {
+    "where": "Projects page, overview: the small x on a linked project",
+    "element": "button label",
+    "maxLength": 24
+  },
+  "projectLinks.title": {
+    "where": "Projects page, overview: heading of the card that links this project with others",
+    "element": "card title",
+    "maxLength": 40
+  },
   "project.noDocuments": {
     "where": "Project settings dialog: when the Knowledge page has no documents",
     "element": "label",

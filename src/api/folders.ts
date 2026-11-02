@@ -21,6 +21,8 @@ export interface ChatFolder {
   /** "Summarize the project" (Markdown), and when it was made */
   summary?: string | null;
   summary_at?: string | null;
+  /** linked projects (both ways): its chats also use their memories, summaries and documents */
+  links?: string[];
 }
 
 export interface ProjectDefaults {
@@ -62,6 +64,7 @@ export function useUpdateProject() {
       instructions?: string;
       icon?: string;
       defaults?: ProjectDefaults;
+      links?: string[];
       document_ids?: string[];
       all_documents?: boolean;
       /** "" removes it */

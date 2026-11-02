@@ -3,7 +3,7 @@
 // open here, beside the project's chat list; the Chats page does not list them), its files (the
 // documents its chats search and its folder on this PC) and its settings (name, instructions, what
 // its new chats start with, delete).
-import { ArrowLeft, FileText, FolderOpen, MessageSquare, Plus, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, FileText, FolderOpen, Link2, MessageSquare, Plus, Search, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useModels } from "@/api/chats";
@@ -344,6 +344,7 @@ function Overview(p: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: ProjectT
             </p>
           )}
         </Card>
+        <LinkedProjects folder={folder} />
       </div>
       <div className="grid gap-3">
         <Card className="grid gap-2 text-[13px]">
@@ -363,6 +364,74 @@ function Overview(p: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: ProjectT
         </Card>
       </div>
     </div>
+  );
+}
+
+/** Projects linked to this one (both ways): open one, unlink it, or link another. */
+function LinkedProjects({ folder }: { folder: ChatFolder }) {
+  const { t } = useTranslation();
+  const all = useFolders().data ?? [];
+  const update = useUpdateProject();
+  const ids = folder.links ?? [];
+  const linked = all.filter((f) => ids.includes(f.id));
+  const others = all.filter((f) => f.id !== folder.id && !ids.includes(f.id));
+  const save = (links: string[]) => update.mutate({ id: folder.id, links });
+  return (
+    <Card className="grid gap-2 text-[13px]">
+      <CardTitle className="mb-0 flex items-center gap-1.5">
+        <Link2 aria-hidden className="size-4 text-acc" />
+        {t("projectLinks.title")}
+      </CardTitle>
+      <p className="text-[12.5px] text-mute wrap-anywhere">{t("projectLinks.hint")}</p>
+      {linked.length > 0 ? (
+        <ul className="flex flex-wrap gap-2">
+          {linked.map((f) => (
+            <li key={f.id} className="flex items-center gap-1 rounded-full border border-line bg-panel-2 py-1 ps-1 pe-1.5">
+              <button
+                type="button"
+                className="flex items-center gap-1.5 rounded-full pe-1 hover:text-acc"
+                onClick={() => useUi.getState().openProject(f.id)}
+              >
+                <Avatar name={f.name} icon={f.icon} className="size-6 rounded-full text-xs" />
+                <span className="max-w-40 truncate">{f.name}</span>
+              </button>
+              <button
+                type="button"
+                aria-label={t("projectLinks.remove", { name: f.name })}
+                title={t("projectLinks.remove", { name: f.name })}
+                className="grid size-5 place-items-center rounded-full text-mute hover:bg-rec/15 hover:text-rec"
+                onClick={() => save(ids.filter((i) => i !== f.id))}
+              >
+                <X aria-hidden className="size-3.5" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-[12.5px] text-mute">{t("projectLinks.none")}</p>
+      )}
+      {others.length > 0 && (
+        <Select
+          className="max-w-64"
+          aria-label={t("projectLinks.add")}
+          value=""
+          disabled={update.isPending}
+          onChange={(e) => e.target.value && save([...ids, e.target.value])}
+        >
+          <option value="">{t("projectLinks.add")}</option>
+          {others.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.icon ? `${f.icon} ${f.name}` : f.name}
+            </option>
+          ))}
+        </Select>
+      )}
+      {update.isError && (
+        <p role="alert" className="text-[12.5px] text-rec wrap-anywhere">
+          {errorMessage(t, update.error)}
+        </p>
+      )}
+    </Card>
   );
 }
 

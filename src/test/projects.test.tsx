@@ -19,6 +19,8 @@ const chat = (id: string, title: string, folder_id: string | null) => ({
 
 const FARM = { id: "f1", name: "Rice farm", created_at: "x", instructions: "Answer in Lao.", document_ids: null, root_path: "E:/Work/Farm" };
 
+const SHOP = { id: "f3", name: "Rice shop", icon: "🏠", created_at: "x", instructions: "", document_ids: null, root_path: null };
+
 function stub(project: Record<string, unknown> = {}) {
   const calls: { url: string; method: string; body?: string }[] = [];
   vi.stubGlobal(
@@ -29,7 +31,7 @@ function stub(project: Record<string, unknown> = {}) {
       if (url === "/api/folders" && method === "POST") return new Response(JSON.stringify({ id: "f2", name: "Farm", created_at: "x" }));
       if (url === "/api/folders/f1/summary")
         return new Response(JSON.stringify({ ...FARM, ...project, summary: "## Done\n- planted rice", summary_at: "2026-11-02T01:00:00Z" }));
-      if (url === "/api/folders") return new Response(JSON.stringify([{ ...FARM, ...project }]));
+      if (url === "/api/folders") return new Response(JSON.stringify([{ ...FARM, ...project }, SHOP]));
       if (url.startsWith("/api/memories"))
         return new Response(JSON.stringify([
           { id: "m1", text: "The farm has 3 hectares", tags: [], enabled: true, source_chat_id: null, project_id: "f1", created_at: "", updated_at: "" },
@@ -184,5 +186,28 @@ describe("Projects page", () => {
       instructions: "Answer in Lao.",
       defaults: {},
     });
+  });
+
+  it("links another project from the overview, and opens or unlinks it there", async () => {
+    const calls = stub({ links: [] });
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    expect(within(overview).getByText("Not linked to another project yet.")).toBeInTheDocument();
+    fireEvent.change(within(overview).getByRole("combobox", { name: "Link a project…" }), { target: { value: "f3" } });
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({ links: ["f3"] });
+  });
+
+  it("a linked project can be opened from the overview or unlinked", async () => {
+    const calls = stub({ links: ["f3"] });
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    fireEvent.click(within(overview).getByRole("button", { name: "Unlink Rice shop" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({ links: [] });
+    fireEvent.click(within(overview).getByRole("button", { name: "Rice shop" }));
+    expect(useUi.getState().projectId).toBe("f3");
   });
 });
