@@ -202,6 +202,7 @@ describe("Projects page", () => {
   it("a linked project can be opened from the overview or unlinked", async () => {
     const calls = stub({ links: ["f3"] });
     renderPage();
+    expect(await screen.findByText("Shares with 🏠 Rice shop")).toBeInTheDocument(); // on its card
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
     fireEvent.click(within(overview).getByRole("button", { name: "Unlink Rice shop" }));

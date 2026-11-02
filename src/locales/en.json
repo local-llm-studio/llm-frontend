@@ -3840,6 +3840,7 @@
     "hint": "Linked both ways: the chats here also use their memories, summary and documents, and theirs use this project's.",
     "none": "Not linked to another project yet.",
     "add": "Link a project…",
-    "remove": "Unlink {{name}}"
+    "remove": "Unlink {{name}}",
+    "card": "Shares with {{names}}"
   }
 }

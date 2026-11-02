@@ -9549,6 +9549,11 @@
     "element": "select placeholder",
     "maxLength": 24
   },
+  "projectLinks.card": {
+    "where": "Projects page, a project card: the linked projects it shares memories, summaries and documents with",
+    "element": "status text",
+    "maxLength": 34
+  },
   "projectLinks.hint": {
     "where": "Projects page, overview: under the Linked projects heading",
     "element": "hint text",

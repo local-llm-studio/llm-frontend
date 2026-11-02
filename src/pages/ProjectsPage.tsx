@@ -3,7 +3,7 @@
 // open here, beside the project's chat list; the Chats page does not list them), its files (the
 // documents its chats search and its folder on this PC) and its settings (name, instructions, what
 // its new chats start with, delete).
-import { ArrowLeft, FileText, FolderOpen, Link2, MessageSquare, Plus, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, FileText, FolderOpen, Link2, MessageSquare, Plus, Search, Share2, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useModels } from "@/api/chats";
@@ -101,6 +101,17 @@ export function ProjectsPage() {
                         <span className="line-clamp-2 text-[12.5px] text-mute wrap-anywhere">
                           {f.instructions?.trim() || t("projects.noInstructions")}
                         </span>
+                        {/* linked projects: what this one shares with */}
+                        {!!f.links?.length && (
+                          <span className="flex min-w-0 items-center gap-1.5 text-xs text-acc" title={t("projectLinks.hint")}>
+                            <Share2 aria-hidden className="size-3.5 shrink-0" />
+                            <span className="truncate">
+                              {t("projectLinks.card", {
+                                names: list.filter((o) => f.links?.includes(o.id)).map((o) => (o.icon ? `${o.icon} ${o.name}` : o.name)).join(", "),
+                              })}
+                            </span>
+                          </span>
+                        )}
                         <span className="mt-auto text-xs text-mute">
                           {t("projects.chats", { count: own.length })}
                           {last && ` · ${formatListDate(last, i18n.language)}`}
