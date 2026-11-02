@@ -31,11 +31,12 @@ import { Input, Select, Textarea } from "@/components/ui/input";
 import { Pager, usePage } from "@/components/ui/Pager";
 import { formatDateTime, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { ProjectNotes } from "@/components/projects/ProjectNotes";
 import { ChatPage } from "@/pages/ChatPage";
 import { ProjectMemories } from "@/pages/MemoryPage";
 import { type ProjectTab, useUi } from "@/stores/ui";
 
-const TABS: ProjectTab[] = ["overview", "chats", "files", "settings"];
+const TABS: ProjectTab[] = ["overview", "chats", "notes", "files", "settings"];
 const RECENT = 5; // chats on the overview
 
 export function ProjectsPage() {
@@ -266,6 +267,9 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
         <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
           <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
             <Overview folder={folder} chats={chats} onTab={setTab} onOpen={open} />
+          </div>
+          <div role="tabpanel" className={cn("grid gap-3", tab !== "notes" && "hidden")}>
+            <ProjectNotes projectId={folder.id} />
           </div>
           <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
             <FilesTab folder={folder} />

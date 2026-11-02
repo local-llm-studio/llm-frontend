@@ -21,8 +21,11 @@ const FARM = { id: "f1", name: "Rice farm", created_at: "x", instructions: "Answ
 
 const SHOP = { id: "f3", name: "Rice shop", icon: "🏠", created_at: "x", instructions: "", document_ids: null, root_path: null };
 
+let notes: unknown[] = [];
+
 function stub(project: Record<string, unknown> = {}) {
   const calls: { url: string; method: string; body?: string }[] = [];
+  notes = [];
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
@@ -32,6 +35,10 @@ function stub(project: Record<string, unknown> = {}) {
       if (url === "/api/folders/f1/summary")
         return new Response(JSON.stringify({ ...FARM, ...project, summary: "## Done\n- planted rice", summary_at: "2026-11-02T01:00:00Z" }));
       if (url === "/api/folders") return new Response(JSON.stringify([{ ...FARM, ...project }, SHOP]));
+      if (url === "/api/folders/f1/notes" && method === "POST")
+        return new Response(JSON.stringify({ id: "n1", project_id: "f1", title: "", body: "", created_at: "2026-11-02T01:00:00Z", updated_at: "2026-11-02T01:00:00Z" }));
+      if (url === "/api/folders/f1/notes") return new Response(JSON.stringify(notes));
+      if (url === "/api/notes/n1") return new Response(JSON.stringify({ ...JSON.parse(String(init?.body)), id: "n1", project_id: "f1", created_at: "x", updated_at: "2026-11-02T02:00:00Z" }));
       if (url.startsWith("/api/memories"))
         return new Response(JSON.stringify([
           { id: "m1", text: "The farm has 3 hectares", tags: [], enabled: true, source_chat_id: null, project_id: "f1", created_at: "", updated_at: "" },
@@ -131,7 +138,7 @@ describe("Projects page", () => {
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
     fireEvent.click(screen.getByRole("tab", { name: "Files" }));
-    const files = screen.getAllByRole("tabpanel", { hidden: true })[2];
+    const files = screen.getAllByRole("tabpanel", { hidden: true })[3];
     fireEvent.click(within(files).getByRole("button", { name: "Remove the folder" }));
     fireEvent.click(within(files).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
@@ -177,7 +184,7 @@ describe("Projects page", () => {
       model: "gemma3:4b",
     });
     fireEvent.click(screen.getByRole("tab", { name: "Settings" }));
-    const settings = screen.getAllByRole("tabpanel", { hidden: true })[3];
+    const settings = screen.getAllByRole("tabpanel", { hidden: true })[4];
     fireEvent.change(within(settings).getByRole("combobox", { name: "Model app or My AI" }), { target: { value: "" } });
     fireEvent.click(within(settings).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
@@ -210,5 +217,22 @@ describe("Projects page", () => {
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({ links: [] });
     fireEvent.click(within(overview).getByRole("button", { name: "Rice shop" }));
     expect(useUi.getState().projectId).toBe("f3");
+  });
+
+  it("notes: a new note is made, written in and saved by itself", async () => {
+    const calls = stub();
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[2];
+    expect(await within(panel).findByText("No notes yet.")).toBeInTheDocument();
+    notes = [{ id: "n1", project_id: "f1", title: "", body: "", created_at: "2026-11-02T01:00:00Z", updated_at: "2026-11-02T01:00:00Z" }];
+    fireEvent.click(within(panel).getByRole("button", { name: "New note" }));
+    fireEvent.change(await within(panel).findByRole("textbox", { name: "Note title" }), { target: { value: "Harvest" } });
+    fireEvent.change(within(panel).getByRole("textbox", { name: "Note" }), { target: { value: "rent a truck" } });
+    fireEvent.click(within(panel).getByRole("button", { name: "To-do" })); // the line becomes a to-do
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "PUT")).toBe(true), { timeout: 3000 });
+    const last = calls.filter((c) => c.url === "/api/notes/n1").at(-1)!;
+    expect(JSON.parse(last.body!)).toEqual({ title: "Harvest", body: "- [ ] rent a truck" });
   });
 });

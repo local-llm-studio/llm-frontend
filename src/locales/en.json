@@ -2616,7 +2616,7 @@
     "folderLabel": "Folder on this PC",
     "folderHint": "The project works in this folder: with Agent mode on, its chats can read, search and list everything in it, and change or add files when you approve. Nothing is copied, and other chats do not get it.",
     "delete": "Delete project",
-    "deleteHint": "Its chats are kept and move to Chats. Its own documents and memories are deleted.",
+    "deleteHint": "Its chats are kept and move to Chats. Its own documents, memories and notes are deleted.",
     "deleteYes": "Delete \"{{name}}\""
   },
   "skills": {
@@ -3817,7 +3817,8 @@
     "searchChats": "Search this project's chats",
     "noChatMatch": "No chat matches.",
     "saved": "Saved",
-    "pickChat": "Choose a chat on the left, or start a new one."
+    "pickChat": "Choose a chat on the left, or start a new one.",
+    "notes": "Notes"
   },
   "projectSummary": {
     "title": "Summary of the project",
@@ -3842,5 +3843,32 @@
     "add": "Link a project…",
     "remove": "Unlink {{name}}",
     "card": "Shares with {{names}}"
+  },
+  "projectNotes": {
+    "new": "New note",
+    "empty": "No notes yet.",
+    "untitled": "Untitled",
+    "hint": "Write down plans, ideas and to-dos for this project. Headings, lists, checkboxes and quotes work (Markdown). Notes stay on this PC.",
+    "saving": "Saving…",
+    "saved": "Saved {{when}}",
+    "preview": "View",
+    "edit": "Edit",
+    "delete": "Delete note",
+    "deleteYes": "Delete this note",
+    "title": "Note title",
+    "toolbar": "Formatting",
+    "body": "Note",
+    "bodyPlaceholder": "Write here… (# heading, - list, - [ ] to-do)",
+    "tools": {
+      "h1": "Big heading",
+      "h2": "Heading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "bullets": "List",
+      "numbers": "Numbered list",
+      "todo": "To-do",
+      "quote": "Quote",
+      "code": "Code"
+    }
   }
 }

@@ -126,3 +126,47 @@ export function useNewChat() {
   };
   return { start, pending: create.isPending, error: error ?? create.error };
 }
+
+/** A note in a project's Notes tab: a title and Markdown, written by the user. */
+export interface ProjectNote {
+  id: string;
+  project_id: string;
+  title: string;
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export function useProjectNotes(projectId: string) {
+  return useQuery({ queryKey: ["notes", projectId], queryFn: () => api<ProjectNote[]>(`/api/folders/${projectId}/notes`) });
+}
+
+export function useCreateNote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ projectId, ...body }: { projectId: string; title: string; body: string }) =>
+      api<ProjectNote>(`/api/folders/${projectId}/notes`, { method: "POST", body: JSON.stringify(body) }),
+    onSuccess: (n) => void qc.invalidateQueries({ queryKey: ["notes", n.project_id] }),
+  });
+}
+
+export function useSaveNote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; title: string; body: string }) =>
+      api<ProjectNote>(`/api/notes/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+    // the saved note replaces the listed one (no refetch while typing)
+    onSuccess: (n) =>
+      qc.setQueryData<ProjectNote[]>(["notes", n.project_id], (old) =>
+        old ? [n, ...old.filter((x) => x.id !== n.id)] : [n],
+      ),
+  });
+}
+
+export function useDeleteNote() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (note: ProjectNote) => api<{ deleted: string }>(`/api/notes/${note.id}`, { method: "DELETE" }),
+    onSuccess: (_d, note) => void qc.invalidateQueries({ queryKey: ["notes", note.project_id] }),
+  });
+}

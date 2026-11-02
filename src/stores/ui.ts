@@ -9,7 +9,7 @@ export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare"
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "myai" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
-export type ProjectTab = "overview" | "chats" | "files" | "settings";
+export type ProjectTab = "overview" | "chats" | "notes" | "files" | "settings";
 
 export const CHAT_PAGES: Page[] = ["chat", "look", "video", "projects", "pinned", "memory", "knowledge", "review", "models", "customize"];
 export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "board", "tasks"];
