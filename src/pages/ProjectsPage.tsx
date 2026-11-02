@@ -237,7 +237,7 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
                 role="tab"
                 aria-selected={tab === k}
                 className={cn(
-                  "-mb-px border-b-2 px-3 py-2 text-[13px]",
+                  "-mb-px border-b-2 px-3.5 py-2.5 text-[14.5px]",
                   tab === k ? "border-acc font-semibold text-ink" : "border-transparent text-mute hover:text-ink",
                 )}
                 onClick={() => setTab(k)}
