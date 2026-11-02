@@ -322,3 +322,24 @@
 .note-editor .bn-side-menu {
   padding-right: 8px;
 }
+/* a picture's resize handles in a note: bigger, in the app's colour, and easier to catch (BlockNote's
+   are 8 x 30 px; its own rule is as specific as ".note-editor .x" and loads later, hence the extra class) */
+.note-editor.bn-container .bn-resize-handle {
+  width: 12px;
+  height: 64px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background-color: var(--acc);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.note-editor.bn-container .bn-resize-handle::before {
+  content: "";
+  position: absolute;
+  inset: -10px -12px; /* the area that catches the mouse, around the handle */
+}
+/* pressing on the picture itself (just off a handle) dragged the picture away: the browser's own
+   picture drag is off; blocks still move with the drag handle on the left */
+.note-editor.bn-container img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
