@@ -3851,24 +3851,41 @@
     "hint": "Write down plans, ideas and to-dos for this project. Headings, lists, checkboxes and quotes work (Markdown). Notes stay on this PC.",
     "saving": "Saving…",
     "saved": "Saved {{when}}",
-    "preview": "View",
     "edit": "Edit",
     "delete": "Delete note",
-    "deleteYes": "Delete this note",
     "title": "Note title",
     "toolbar": "Formatting",
     "body": "Note",
     "bodyPlaceholder": "Write here… (# heading, - list, - [ ] to-do)",
     "tools": {
-      "h1": "Big heading",
-      "h2": "Heading",
       "bold": "Bold",
       "italic": "Italic",
-      "bullets": "List",
-      "numbers": "Numbered list",
       "todo": "To-do",
-      "quote": "Quote",
       "code": "Code"
-    }
+    },
+    "menu": "Page menu",
+    "icon": "The page's emoji",
+    "addIcon": "Add an emoji",
+    "removeIcon": "No emoji",
+    "blocksTitle": "Blocks",
+    "blocks": {
+      "h1": "Heading 1",
+      "h2": "Heading 2",
+      "h3": "Heading 3",
+      "todo": "To-do list",
+      "bullets": "Bulleted list",
+      "numbers": "Numbered list",
+      "quote": "Quote",
+      "codeBlock": "Code"
+    },
+    "useInChat": "Use project notes",
+    "useInChatHint": "The AI reads the notes you wrote in this project (newest first, as many as fit). Only this project's notes; they stay on this PC."
+  },
+  "projectRole": {
+    "label": "Its part of the work",
+    "none": "Not set (it can do any part)",
+    "placeholder": "e.g. the backend and its API",
+    "hint": "Its chats keep to this part. Chats of linked projects leave this part to it and say so.",
+    "setFor": "Give {{name}} its part of the work"
   }
 }

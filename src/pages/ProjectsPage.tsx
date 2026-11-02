@@ -3,7 +3,7 @@
 // open here, beside the project's chat list; the Chats page does not list them), its files (the
 // documents its chats search and its folder on this PC) and its settings (name, instructions, what
 // its new chats start with, delete).
-import { ArrowLeft, FileText, FolderOpen, Link2, MessageSquare, Plus, Search, Share2, Sparkles, X } from "lucide-react";
+import { ArrowLeft, Briefcase, FileText, FolderOpen, Link2, MessageSquare, Pencil, Plus, Search, Share2, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useChats, useModels } from "@/api/chats";
@@ -97,7 +97,10 @@ export function ProjectsPage() {
                       >
                         <span className="flex items-center gap-2.5">
                           <Avatar name={f.name} icon={f.icon} className="size-9 text-base" />
-                          <span className="min-w-0 flex-1 truncate font-semibold">{f.name}</span>
+                          <span className="grid min-w-0 flex-1">
+                            <span className="truncate font-semibold">{f.name}</span>
+                            {f.role && <span className="truncate text-xs text-acc">{f.role}</span>}
+                          </span>
                         </span>
                         <span className="line-clamp-2 text-[12.5px] text-mute wrap-anywhere">
                           {f.instructions?.trim() || t("projects.noInstructions")}
@@ -349,6 +352,13 @@ function Overview(p: { folder: ChatFolder; chats: ChatRow[]; onTab: (t: ProjectT
               {t("projectTabs.edit")}
             </Button>
           </div>
+          <p className="flex items-start gap-1.5 text-[12.5px] wrap-anywhere">
+            <Briefcase aria-hidden className="mt-0.5 size-4 shrink-0 text-acc" />
+            <span>
+              <span className="font-semibold">{t("projectRole.label")}:</span>{" "}
+              <span className={folder.role ? "" : "text-mute"}>{folder.role || t("projectRole.none")}</span>
+            </span>
+          </p>
           <p className="whitespace-pre-wrap text-[12.5px] text-mute wrap-anywhere">{folder.instructions?.trim() || t("projects.noInstructions")}</p>
           {folder.root_path && (
             <p className="flex items-center gap-1.5 text-[12.5px] text-mute wrap-anywhere">
@@ -399,27 +409,9 @@ function LinkedProjects({ folder }: { folder: ChatFolder }) {
       </CardTitle>
       <p className="text-[12.5px] text-mute wrap-anywhere">{t("projectLinks.hint")}</p>
       {linked.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
+        <ul className="grid gap-2">
           {linked.map((f) => (
-            <li key={f.id} className="flex items-center gap-1 rounded-full border border-line bg-panel-2 py-1 ps-1 pe-1.5">
-              <button
-                type="button"
-                className="flex items-center gap-1.5 rounded-full pe-1 hover:text-acc"
-                onClick={() => useUi.getState().openProject(f.id)}
-              >
-                <Avatar name={f.name} icon={f.icon} className="size-6 rounded-full text-xs" />
-                <span className="max-w-40 truncate">{f.name}</span>
-              </button>
-              <button
-                type="button"
-                aria-label={t("projectLinks.remove", { name: f.name })}
-                title={t("projectLinks.remove", { name: f.name })}
-                className="grid size-5 place-items-center rounded-full text-mute hover:bg-rec/15 hover:text-rec"
-                onClick={() => save(ids.filter((i) => i !== f.id))}
-              >
-                <X aria-hidden className="size-3.5" />
-              </button>
-            </li>
+            <LinkedRow key={f.id} other={f} onUnlink={() => save(ids.filter((i) => i !== f.id))} />
           ))}
         </ul>
       ) : (
@@ -447,6 +439,69 @@ function LinkedProjects({ folder }: { folder: ChatFolder }) {
         </p>
       )}
     </Card>
+  );
+}
+
+/** A linked project: open it, give it its part of the work from here, or unlink it. */
+function LinkedRow({ other, onUnlink }: { other: ChatFolder; onUnlink: () => void }) {
+  const { t } = useTranslation();
+  const update = useUpdateProject();
+  const [role, setRole] = useState<string | null>(null);
+  const save = () => role !== null && update.mutate({ id: other.id, role: role.trim() }, { onSuccess: () => setRole(null) });
+  return (
+    <li className="grid gap-1.5 rounded-lg border border-line bg-panel-2 p-2.5">
+      <div className="flex items-center gap-2">
+        <button type="button" className="flex min-w-0 flex-1 items-center gap-2 hover:text-acc" onClick={() => useUi.getState().openProject(other.id)}>
+          <Avatar name={other.name} icon={other.icon} className="size-7 rounded-full text-xs" />
+          <span className="truncate font-semibold">{other.name}</span>
+        </button>
+        {role === null && (
+          <Button size="sm" variant="ghost" aria-label={t("projectRole.setFor", { name: other.name })} title={t("projectRole.setFor", { name: other.name })} onClick={() => setRole(other.role ?? "")}>
+            <Pencil aria-hidden className="size-3.5" />
+          </Button>
+        )}
+        <button
+          type="button"
+          aria-label={t("projectLinks.remove", { name: other.name })}
+          title={t("projectLinks.remove", { name: other.name })}
+          className="grid size-6 place-items-center rounded-full text-mute hover:bg-rec/15 hover:text-rec"
+          onClick={onUnlink}
+        >
+          <X aria-hidden className="size-3.5" />
+        </button>
+      </div>
+      {role === null ? (
+        <p className="flex items-start gap-1.5 text-[12.5px] wrap-anywhere">
+          <Briefcase aria-hidden className="mt-0.5 size-3.5 shrink-0 text-acc" />
+          <span className={other.role ? "" : "text-mute"}>{other.role || t("projectRole.none")}</span>
+        </p>
+      ) : (
+        <form
+          className="flex flex-wrap gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            save();
+          }}
+        >
+          <Input
+            autoFocus
+            className="min-w-48 flex-1"
+            maxLength={500}
+            aria-label={t("projectRole.setFor", { name: other.name })}
+            placeholder={t("projectRole.placeholder")}
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          />
+          <Button size="sm" type="submit" variant="primary" disabled={update.isPending}>
+            {t("common.save")}
+          </Button>
+          <Button size="sm" onClick={() => setRole(null)}>
+            {t("common.cancel")}
+          </Button>
+        </form>
+      )}
+      {update.isError && <p className="text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, update.error)}</p>}
+    </li>
   );
 }
 
@@ -591,17 +646,23 @@ function SettingsTab({ folder, onDeleted }: { folder: ChatFolder; onDeleted: () 
   const ais = useMyAIs().data?.items ?? [];
   const [name, setName] = useState(folder.name);
   const [instructions, setInstructions] = useState(folder.instructions ?? "");
+  const [role, setRole] = useState(folder.role ?? "");
   const d0 = folder.defaults ?? {};
   const [kind, setKind] = useState<"" | ProviderName | "myai">(d0.ai_id ? "myai" : ((d0.provider as ProviderName) ?? ""));
   const [model, setModel] = useState(d0.ai_id ?? d0.model ?? "");
   const models = useModels(kind && kind !== "myai" ? kind : null).data ?? [];
   const defaults: ProjectDefaults = kind === "myai" ? (model ? { ai_id: model } : {}) : kind && model ? { provider: kind, model } : {};
-  const save = () => update.mutate({ id: folder.id, name: name.trim(), instructions, defaults });
+  const save = () => update.mutate({ id: folder.id, name: name.trim(), role: role.trim(), instructions, defaults });
   return (
     <Card className="grid gap-3 text-[12.5px]">
       <label className="grid gap-1">
         <span className="text-[13px] font-semibold">{t("projects.name")}</span>
         <Input className="max-w-md" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} />
+      </label>
+      <label className="grid gap-1">
+        <span className="text-[13px] font-semibold">{t("projectRole.label")}</span>
+        <Input maxLength={500} placeholder={t("projectRole.placeholder")} value={role} onChange={(e) => setRole(e.target.value)} />
+        <span className="text-mute wrap-anywhere">{t("projectRole.hint")}</span>
       </label>
       <label className="grid gap-1">
         <span className="text-[13px] font-semibold">{t("project.instructions")}</span>

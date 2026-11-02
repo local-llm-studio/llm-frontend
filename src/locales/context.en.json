@@ -9579,6 +9579,56 @@
     "element": "label",
     "maxLength": 55
   },
+  "projectNotes.addIcon": {
+    "where": "Projects page, Notes tab: small button above the title of a note without an emoji",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.bullets": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 21
+  },
+  "projectNotes.blocks.codeBlock": {
+    "where": "Notes: the / menu (a code block)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h1": {
+    "where": "Notes: the / menu (a big heading)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h2": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h3": {
+    "where": "Notes: the / menu (a small heading)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.numbers": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 21
+  },
+  "projectNotes.blocks.quote": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocksTitle": {
+    "where": "Projects page, Notes tab: heading of the menu that opens when typing / at the start of a line",
+    "element": "menu title",
+    "maxLength": 40
+  },
+  "projectNotes.blocks.todo": {
+    "where": "Notes: the / menu (a checkbox line)",
+    "element": "menu item",
+    "maxLength": 20
+  },
   "projectNotes.body": {
     "where": "Projects page, Notes tab: the text box (screen readers)",
     "element": "aria label",
@@ -9593,11 +9643,6 @@
     "where": "Projects page, Notes tab: the bin button",
     "element": "button label",
     "maxLength": 20
-  },
-  "projectNotes.deleteYes": {
-    "where": "Projects page, Notes tab: confirm button after the bin",
-    "element": "button",
-    "maxLength": 26
   },
   "projectNotes.edit": {
     "where": "Projects page, Notes tab: button (and the formatted note itself) that opens it for writing",
@@ -9614,14 +9659,24 @@
     "element": "hint text",
     "maxLength": 210
   },
+  "projectNotes.icon": {
+    "where": "Projects page, Notes tab: the big emoji above a note's title (opens the emoji list)",
+    "element": "button label",
+    "maxLength": 26
+  },
+  "projectNotes.menu": {
+    "where": "Projects page, Notes tab: the … button at the top right of a note",
+    "element": "button label",
+    "maxLength": 20
+  },
   "projectNotes.new": {
     "where": "Projects page, Notes tab: button at the top of the list",
     "element": "button",
     "maxLength": 20
   },
-  "projectNotes.preview": {
-    "where": "Projects page, Notes tab: button that shows the note formatted",
-    "element": "button",
+  "projectNotes.removeIcon": {
+    "where": "Projects page, Notes tab: last item of the emoji list",
+    "element": "menu item",
     "maxLength": 20
   },
   "projectNotes.saved": {
@@ -9649,37 +9704,12 @@
     "element": "tooltip",
     "maxLength": 20
   },
-  "projectNotes.tools.bullets": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
   "projectNotes.tools.code": {
     "where": "Notes formatting button",
     "element": "tooltip",
     "maxLength": 20
   },
-  "projectNotes.tools.h1": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
-  "projectNotes.tools.h2": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
   "projectNotes.tools.italic": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 20
-  },
-  "projectNotes.tools.numbers": {
-    "where": "Notes formatting button",
-    "element": "tooltip",
-    "maxLength": 21
-  },
-  "projectNotes.tools.quote": {
     "where": "Notes formatting button",
     "element": "tooltip",
     "maxLength": 20
@@ -9693,6 +9723,41 @@
     "where": "Projects page, Notes tab: a note without a title, and the title box's placeholder",
     "element": "placeholder",
     "maxLength": 40
+  },
+  "projectNotes.useInChat": {
+    "where": "Chat composer + menu, only in a project's chat: the AI reads the notes written in the project's Notes tab",
+    "element": "menu checkbox",
+    "maxLength": 28
+  },
+  "projectNotes.useInChatHint": {
+    "where": "Chat composer + menu: tooltip of Use project notes",
+    "element": "tooltip",
+    "maxLength": 207
+  },
+  "projectRole.hint": {
+    "where": "Projects page, Settings tab: under the role box",
+    "element": "hint text",
+    "maxLength": 140
+  },
+  "projectRole.label": {
+    "where": "Projects page: the project's role (overview and Settings tab label)",
+    "element": "label",
+    "maxLength": 80
+  },
+  "projectRole.none": {
+    "where": "Projects page: a project without a role",
+    "element": "empty text",
+    "maxLength": 45
+  },
+  "projectRole.placeholder": {
+    "where": "Projects page: placeholder of the role box",
+    "element": "placeholder",
+    "maxLength": 80
+  },
+  "projectRole.setFor": {
+    "where": "Projects page, overview, Linked projects: pencil button and box on a linked project",
+    "element": "button label",
+    "maxLength": 55
   },
   "projects.all": {
     "where": "Project view: back link to the list of projects",

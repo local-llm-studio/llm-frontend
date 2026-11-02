@@ -16,6 +16,8 @@ export interface ChatFolder {
   root_path?: string | null;
   /** an emoji shown before its name; "" = a folder icon */
   icon?: string;
+  /** its part of the work: its chats keep to it, linked projects' chats leave it to it */
+  role?: string;
   /** what its new chats start with: a model, or one of My AIs */
   defaults?: ProjectDefaults;
   /** "Summarize the project" (Markdown), and when it was made */
@@ -63,6 +65,7 @@ export function useUpdateProject() {
       name?: string;
       instructions?: string;
       icon?: string;
+      role?: string;
       defaults?: ProjectDefaults;
       links?: string[];
       document_ids?: string[];
@@ -131,6 +134,7 @@ export function useNewChat() {
 export interface ProjectNote {
   id: string;
   project_id: string;
+  icon?: string;
   title: string;
   body: string;
   created_at: string;
@@ -144,7 +148,7 @@ export function useProjectNotes(projectId: string) {
 export function useCreateNote() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ projectId, ...body }: { projectId: string; title: string; body: string }) =>
+    mutationFn: ({ projectId, ...body }: { projectId: string; icon?: string; title: string; body: string }) =>
       api<ProjectNote>(`/api/folders/${projectId}/notes`, { method: "POST", body: JSON.stringify(body) }),
     onSuccess: (n) => void qc.invalidateQueries({ queryKey: ["notes", n.project_id] }),
   });
@@ -153,7 +157,7 @@ export function useCreateNote() {
 export function useSaveNote() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, ...body }: { id: string; title: string; body: string }) =>
+    mutationFn: ({ id, ...body }: { id: string; icon?: string; title: string; body: string }) =>
       api<ProjectNote>(`/api/notes/${id}`, { method: "PUT", body: JSON.stringify(body) }),
     // the saved note replaces the listed one (no refetch while typing)
     onSuccess: (n) =>

@@ -41,6 +41,7 @@ export interface ChatPatch {
   /** Auto mode: reading and opening run without asking (needs Agent mode). */
   agent_auto?: boolean;
   use_memory?: boolean;
+  use_notes?: boolean;
   pivot_lang?: "" | "en" | "th";
   /** Use this AI (My AI); null goes back to a plain chat. */
   ai_id?: string | null;

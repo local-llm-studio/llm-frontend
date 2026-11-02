@@ -1,7 +1,7 @@
 // One "+" button in the message box: attach files, the prompt
 // library, and the switches for this chat and the next message. Modes that change only the next
 // message (deep research, drawing a picture) show as chips beside it. Think is its own button.
-import { AudioLines, BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, Telescope, X } from "lucide-react";
+import { AudioLines, BookOpen, BookText, Brain, Database, Globe, Image as ImageIcon, Paperclip, Plus, StickyNote, Telescope, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ATTACH_ACCEPT } from "@/api/attachments";
@@ -115,6 +115,18 @@ export function ComposerMenu({ chat, onFiles, onPrompts, research, onResearch, i
             <BookOpen aria-hidden className={icon} />
             {t("memory.useInChat")}
           </DropdownMenuCheckboxItem>
+          {/* only a project's chat: what the user wrote in the project's Notes tab */}
+          {chat.folder_id && (
+            <DropdownMenuCheckboxItem
+              checked={chat.use_notes ?? true}
+              title={t("projectNotes.useInChatHint")}
+              onCheckedChange={(on) => update.mutate({ use_notes: on })}
+              onSelect={keepOpen}
+            >
+              <StickyNote aria-hidden className={icon} />
+              {t("projectNotes.useInChat")}
+            </DropdownMenuCheckboxItem>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuItem className="flex items-center gap-2" onSelect={() => setVoiceOpen(true)}>
             <AudioLines aria-hidden className={icon} />

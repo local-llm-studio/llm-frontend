@@ -190,6 +190,7 @@ describe("Projects page", () => {
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));
     expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f1")!.body!)).toEqual({
       name: "Rice farm",
+      role: "",
       instructions: "Answer in Lao.",
       defaults: {},
     });
@@ -227,12 +228,26 @@ describe("Projects page", () => {
     const panel = screen.getAllByRole("tabpanel", { hidden: true })[2];
     expect(await within(panel).findByText("No notes yet.")).toBeInTheDocument();
     notes = [{ id: "n1", project_id: "f1", title: "", body: "", created_at: "2026-11-02T01:00:00Z", updated_at: "2026-11-02T01:00:00Z" }];
-    fireEvent.click(within(panel).getByRole("button", { name: "New note" }));
+    fireEvent.click(within(panel).getAllByRole("button", { name: "New note" })[0]);
     fireEvent.change(await within(panel).findByRole("textbox", { name: "Note title" }), { target: { value: "Harvest" } });
     fireEvent.change(within(panel).getByRole("textbox", { name: "Note" }), { target: { value: "rent a truck" } });
     fireEvent.click(within(panel).getByRole("button", { name: "To-do" })); // the line becomes a to-do
     await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "PUT")).toBe(true), { timeout: 3000 });
     const last = calls.filter((c) => c.url === "/api/notes/n1").at(-1)!;
-    expect(JSON.parse(last.body!)).toEqual({ title: "Harvest", body: "- [ ] rent a truck" });
+    expect(JSON.parse(last.body!)).toEqual({ icon: "", title: "Harvest", body: "- [ ] rent a truck" });
+  });
+
+  it("gives a linked project its part of the work from this project's overview", async () => {
+    const calls = stub({ links: ["f3"], role: "the farm work" });
+    renderPage();
+    expect(await screen.findByText("the farm work")).toBeInTheDocument(); // on its card
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    const overview = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    expect(within(overview).getByText("Not set (it can do any part)")).toBeInTheDocument(); // the shop has none yet
+    fireEvent.click(within(overview).getByRole("button", { name: "Give Rice shop its part of the work" }));
+    fireEvent.change(within(overview).getByRole("textbox", { name: "Give Rice shop its part of the work" }), { target: { value: "selling the rice" } });
+    fireEvent.click(within(overview).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f3" && c.method === "PATCH")).toBe(true));
+    expect(JSON.parse(calls.find((c) => c.url === "/api/folders/f3")!.body!)).toEqual({ role: "selling the rice" });
   });
 });

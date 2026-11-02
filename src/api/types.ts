@@ -91,6 +91,8 @@ export interface ChatSummary {
   agent_mode: boolean;
   /** Approved long-term memories go into this chat's system prompt. */
   use_memory: boolean;
+  /** In a project: the user's notes of the project go into this chat's system prompt. */
+  use_notes?: boolean;
   /** Lao pivot translation: "" off, or the language the model works in. */
   pivot_lang: "" | "en" | "th";
   /** "Allow for this chat" choices made in the confirmation dialog. */
