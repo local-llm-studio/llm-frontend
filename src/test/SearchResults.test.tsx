@@ -22,8 +22,11 @@ describe("search", () => {
   it("lists results with highlighted matches and never renders HTML", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(
+      vi.fn(async (url: string) =>
+        // the projects' notes found as well: a picture's HTML in a note is never rendered either
+        url.startsWith("/api/search/notes")
+          ? new Response(JSON.stringify([{ note_id: "n1", project_id: "f1", title: "Plan", updated_at: "2026-10-07T10:00:00", snippet: "<img src=y>rent ບາຍ" }]))
+          : new Response(
           JSON.stringify([
             {
               chat_id: "c1",
@@ -46,6 +49,8 @@ describe("search", () => {
     expect(await screen.findByText("1 result")).toBeInTheDocument();
     expect(screen.getByText("<b>Letter</b>")).toBeInTheDocument();
     expect(container.querySelector("mark")).toHaveTextContent("ບາຍ");
+    expect(await screen.findByText("1 note")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Plan/ })).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
   });
 });

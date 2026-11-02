@@ -29,7 +29,10 @@ interface UiState {
   projectId: string | null;
   projectTab: ProjectTab;
   projectChatId: string | null;
+  /** the note to open on the project's Notes tab (a search result) */
+  projectNoteId: string | null;
   openProject: (id: string | null, tab?: ProjectTab) => void;
+  openProjectNote: (projectId: string, noteId: string) => void;
   setProjectTab: (tab: ProjectTab) => void;
   /** opens a project's chat on the Projects page (null: the project's chats, none open) */
   openProjectChat: (projectId: string, chatId: string | null, focusMessageId?: string | null) => void;
@@ -74,7 +77,18 @@ export const useUi = create<UiState>((set, get) => ({
   projectId: null,
   projectTab: "overview",
   projectChatId: null,
+  projectNoteId: null,
   openProject: (projectId, tab = "overview") => set({ projectId, projectTab: tab, projectChatId: null }),
+  openProjectNote: (projectId, projectNoteId) =>
+    set({
+      projectId,
+      projectNoteId,
+      projectTab: "notes",
+      page: "projects",
+      mode: "chat",
+      lastPage: { ...get().lastPage, chat: "projects" },
+      listOpen: false,
+    }),
   setProjectTab: (projectTab) => set({ projectTab }),
   openProjectChat: (projectId, projectChatId, focusMessageId = null) =>
     set({

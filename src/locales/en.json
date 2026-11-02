@@ -108,7 +108,9 @@
     "role": {
       "user": "You",
       "assistant": "Model"
-    }
+    },
+    "notes_one": "{{count}} note",
+    "notes_other": "{{count}} notes"
   },
   "io": {
     "importLabel": "Import chats from a JSON, Markdown or HTML file",
@@ -928,7 +930,8 @@
       "voices": "Voice Studio (recordings, consent, voices: a person's voice, off by default)",
       "images": "Generated images",
       "myai": "My AI folders (data, runs, adapters)",
-      "myai_models": "with model files (GGUF)"
+      "myai_models": "with model files (GGUF)",
+      "notes": "Pictures in projects' notes"
     },
     "folder": "Backup folder",
     "folderHint": "Leave empty for the default folder. A folder on another drive protects against a disk failure.",
@@ -2336,7 +2339,10 @@
     "PROJECT_NO_MODEL": "Choose a model for \"{{project}}\" first (Settings tab), or use a model in one of its chats.",
     "PROJECT_NO_CHATS": "\"{{project}}\" has no chats to summarize yet.",
     "PROJECT_SUMMARY_EMPTY": "{{model}} wrote nothing. Try again, or choose a bigger model in the project's Settings tab.",
-    "PROJECT_LINKS_FULL": "\"{{project}}\" already links to {{max}} projects, the most allowed. Unlink one first."
+    "PROJECT_LINKS_FULL": "\"{{project}}\" already links to {{max}} projects, the most allowed. Unlink one first.",
+    "NOTE_NOT_FOUND": "This note was not found. It may have been deleted.",
+    "NOTE_FILE_NOT_FOUND": "This picture of a note was not found.",
+    "NOTE_AI_EMPTY": "Write or select some text first."
   },
   "bench": {
     "title": "Readiness test",
@@ -3863,7 +3869,24 @@
     "removeIcon": "No emoji",
     "useInChat": "Use project notes",
     "useInChatHint": "The AI reads the notes you wrote in this project (newest first, as many as fit). Only this project's notes; they stay on this PC.",
-    "menuFor": "More for {{name}}"
+    "menuFor": "More for {{name}}",
+    "search": "Search notes",
+    "noMatch": "No note matches.",
+    "ai": {
+      "menu": "AI",
+      "hint": "The project's model works on the selected text, or the whole page, and puts the result under it. Only on your click.",
+      "writing": "AI is writing…",
+      "summarize": "Summarize",
+      "continue": "Continue writing",
+      "improve": "Improve the writing",
+      "toLao": "Translate into Lao",
+      "toThai": "Translate into Thai",
+      "toEnglish": "Translate into English"
+    },
+    "saveAnswer": "Save as a note",
+    "sendTo": "Send to a linked project",
+    "savedTo": "Saved in the notes of {{name}}",
+    "fromProject": "From {{name}}: {{title}}"
   },
   "projectRole": {
     "label": "Its part of the work",

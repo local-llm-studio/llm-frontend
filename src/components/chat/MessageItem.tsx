@@ -1,4 +1,4 @@
-import { Check, DatabaseZap, Download, Ellipsis, Info, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, Shuffle, StepForward, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
+import { Check, DatabaseZap, Download, Ellipsis, Info, Languages, GitBranch, Pencil, Pin, PinOff, RefreshCw, Send, Shuffle, StepForward, StickyNote, ThumbsDown, ThumbsUp, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api, errorMessage, errorText } from "@/api/client";
@@ -54,6 +54,8 @@ interface Props {
   onCorrect?: (messageId: string, draft: CorrectionDraft) => Promise<unknown>;
   /** Copy the conversation up to this message into a new chat. */
   onBranch?: (messageId: string) => void;
+  /** A project's chat: save the answer as a note of the project, or send it to a linked one */
+  notes?: NoteTargets;
   /** Change a picture made here ("Describe edits"): its attachment id and the change */
   onEditImage?: (attachmentId: string, change: string) => void;
   /** The last message of the chat (Alt+R answers it again). */
@@ -271,6 +273,55 @@ function UserMessage({
         </div>
       </div>
     </div>
+  );
+}
+
+/** Where an answer of a project's chat can go as a note: its project first, then the linked ones. */
+export type NoteTargets = {
+  own: { id: string; name: string };
+  linked: { id: string; name: string; icon?: string }[];
+  save: (messageId: string, projectId: string) => Promise<unknown>;
+};
+
+/** "Save as a note" (this project) and "Send to …" (a linked project), in the answer's ⋯ menu. */
+function NoteItems({ m, notes }: { m: Message; notes: NoteTargets }) {
+  const { t } = useTranslation();
+  const [done, setDone] = useState<string | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const go = (projectId: string, name: string) => {
+    setFailed(null);
+    notes.save(m.id, projectId).then(
+      () => setDone(name),
+      (e: unknown) => setFailed(errorMessage(t, e)),
+    );
+  };
+  return (
+    <>
+      <DropdownMenuItem className="flex items-center gap-2" onSelect={() => go(notes.own.id, notes.own.name)}>
+        <StickyNote aria-hidden className="size-4 text-mute" />
+        {t("projectNotes.saveAnswer")}
+      </DropdownMenuItem>
+      {notes.linked.length > 0 && (
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
+            <Send aria-hidden className="size-4 text-mute" />
+            {t("projectNotes.sendTo")}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {notes.linked.map((p) => (
+              <DropdownMenuItem key={p.id} onSelect={() => go(p.id, p.name)}>
+                {p.icon ? `${p.icon} ${p.name}` : p.name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      )}
+      {(done || failed) && (
+        <p role="status" className={cn("px-2.5 py-1 text-xs wrap-anywhere", failed ? "text-rec" : "text-ok")}>
+          {failed ?? t("projectNotes.savedTo", { name: done })}
+        </p>
+      )}
+    </>
   );
 }
 
@@ -494,6 +545,7 @@ export function MessageItem(props: Props) {
                   {props.onAnswerWith && !!m.provider && (m.status === "complete" || m.status === "stopped") && (
                     <AnswerWith m={m} busy={busy} target={props.onAnswerWith} />
                   )}
+                  {reviewable && props.notes && !!m.content && <NoteItems m={m} notes={props.notes} />}
                   {m.status !== "error" && props.onBranch && (
                     <DropdownMenuItem className="flex items-center gap-2" disabled={busy} onSelect={() => props.onBranch?.(m.id)}>
                       <GitBranch aria-hidden className="size-4 text-mute" />

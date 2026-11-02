@@ -169,6 +169,16 @@ export function useSaveNote() {
   });
 }
 
+export type NoteAIAction = "summarize" | "continue" | "improve" | "translate";
+
+/** AI help in a note, with the project's model (only on the user's click): the text to put in it. */
+export function useNoteAI() {
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; action: NoteAIAction; text: string; target?: string }) =>
+      api<{ text: string }>(`/api/notes/${id}/ai`, { method: "POST", body: JSON.stringify(body) }),
+  });
+}
+
 export function useDeleteNote() {
   const qc = useQueryClient();
   return useMutation({

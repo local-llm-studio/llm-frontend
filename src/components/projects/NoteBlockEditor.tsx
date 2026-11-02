@@ -1,7 +1,7 @@
 // The Notion-like editor of a note (BlockNote): "/" for blocks, + and a handle to drag each block,
-// code blocks with a language and VS Code's colours, tables, to-dos. Loaded only when a note is open.
-// No image, video, audio or file blocks: a link would make the app fetch from the internet, and
-// notes keep everything on this PC.
+// code blocks with a language and VS Code's colours, tables, to-dos, pictures. Loaded only when a
+// note is open. Pictures are uploaded to this PC; a picture's web link is never loaded (the app would
+// fetch from the internet). No video, audio or file blocks.
 import "@blocknote/mantine/style.css";
 import { codeBlockOptions } from "@blocknote/code-block";
 import { BlockNoteSchema, createCodeBlockSpec, defaultBlockSpecs } from "@blocknote/core";
@@ -15,8 +15,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { cn } from "@/lib/utils";
 import { vscodeHighlighter } from "./noteHighlighter";
 
-const { audio, video, image, file, ...kept } = defaultBlockSpecs; // media blocks are left out (see above)
-void [audio, video, image, file];
+const { audio, video, file, ...kept } = defaultBlockSpecs; // video, audio and file blocks are left out (see above)
+void [audio, video, file];
+const OWN_FILES = "/api/note-files/"; // the only pictures a note shows: those kept on this PC
 const schema = BlockNoteSchema.create({
   blockSpecs: { ...kept, codeBlock: createCodeBlockSpec(codeBlockOptions) },
 });
@@ -32,7 +33,17 @@ function useDark() {
   return dark;
 }
 
+/** What the note page asks of the editor (its AI menu). */
+export type NoteEditorApi = {
+  /** the selected text, else the whole note, as Markdown */
+  text: () => string;
+  /** Markdown put under the selection (or the cursor's block, or at the end) */
+  insert: (markdown: string) => void;
+};
+
 type Props = {
+  projectId: string;
+  onReady?: (api: NoteEditorApi) => void;
   /** the saved blocks (JSON), or none: then `markdown` is turned into blocks (older notes) */
   doc: string | null | undefined;
   markdown: string;
@@ -41,18 +52,33 @@ type Props = {
   onChange: (doc: string, markdown: string) => void;
 };
 
-export default function NoteBlockEditor({ doc, markdown, placeholder, onChange }: Props) {
+export default function NoteBlockEditor({ projectId, onReady, doc, markdown, placeholder, onChange }: Props) {
   const dark = useDark();
   const editor = useCreateBlockNote({
     schema,
     extensions: [vscodeHighlighter],
+    uploadFile: async (file: File) => {
+      const res = await fetch(`/api/folders/${projectId}/note-files`, { method: "POST", body: file });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.url) throw new Error(data?.error?.code ?? "UPLOAD_FAILED");
+      return data.url as string;
+    },
+    resolveFileUrl: async (url: string) => (url.startsWith(OWN_FILES) ? url : ""),
     dictionary: { ...en, placeholders: { ...en.placeholders, default: placeholder, emptyDocument: placeholder } },
     initialContent: parse(doc),
   });
-  // an older note (Markdown only) becomes blocks once
+  // an older note (Markdown only) becomes blocks once; the page gets what its AI menu needs
   useEffect(() => {
-    if (doc || !markdown.trim()) return;
-    editor.replaceBlocks(editor.document, editor.tryParseMarkdownToBlocks(markdown));
+    if (!doc && markdown.trim()) editor.replaceBlocks(editor.document, editor.tryParseMarkdownToBlocks(markdown));
+    onReady?.({
+      text: () => editor.getSelectedText().trim() || editor.blocksToMarkdownLossy(editor.document),
+      insert: (md) => {
+        const blocks = editor.tryParseMarkdownToBlocks(md);
+        const picked = editor.getSelection()?.blocks;
+        const at = picked?.length ? picked[picked.length - 1] : editor.getTextCursorPosition().block;
+        editor.insertBlocks(blocks, at ?? editor.document[editor.document.length - 1], "after");
+      },
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the note opens
   }, []);
   // Each code block's language: the app's own button at the block's top right, always shown.

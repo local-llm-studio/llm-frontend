@@ -275,4 +275,19 @@ describe("Projects page", () => {
     expect(within(overview).queryByRole("combobox", { name: "Link a project…" })).toBeNull();
     expect(within(overview).getByText(/links to 5 projects at most/)).toBeInTheDocument();
   });
+
+  it("notes are searched by their title and text", async () => {
+    stub();
+    notes = [
+      { id: "n1", project_id: "f1", title: "Harvest", body: "rent a truck", created_at: "x", updated_at: "2026-11-02T01:00:00Z" },
+      { id: "n2", project_id: "f1", title: "Prices", body: "rice 9000 kip", created_at: "x", updated_at: "2026-11-02T01:00:00Z" },
+    ];
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    fireEvent.change(await within(panel).findByRole("searchbox", { name: "Search notes" }), { target: { value: "truck" } });
+    expect(within(panel).getByRole("button", { name: "Harvest" })).toBeInTheDocument();
+    expect(within(panel).queryByRole("button", { name: "Prices" })).toBeNull();
+  });
 });

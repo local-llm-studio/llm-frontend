@@ -166,6 +166,17 @@ export interface SearchResult {
   role: "user" | "assistant" | null;
   /** Matches are wrapped in  …  */
   snippet: string | null;
+  /** a project's chat: it opens in that project */
+  project_id?: string | null;
+}
+
+/** A project's note found by the chat list's search. */
+export interface NoteSearchResult {
+  note_id: string;
+  project_id: string;
+  title: string;
+  updated_at: string;
+  snippet: string;
 }
 
 export type CorrectionKind = "wrong_answer" | "wrong_translation" | "other";

@@ -62,6 +62,7 @@ export interface SettingsValues {
   "backup.include_chat_logs": boolean;
   "backup.include_knowledge": boolean;
   "backup.include_attachments": boolean;
+  "backup.include_notes": boolean;
   /** To move to another PC */
   "backup.include_voices": boolean;
   "backup.include_images": boolean;

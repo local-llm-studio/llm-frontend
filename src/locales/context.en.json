@@ -1294,6 +1294,11 @@
     "element": "checkbox",
     "maxLength": 40
   },
+  "backup.parts.notes": {
+    "where": "Settings > Backups: Also include (the notes themselves are always in the backup)",
+    "element": "checkbox label",
+    "maxLength": 44
+  },
   "backup.parts.voices": {
     "where": "Backup: include Voice Studio's folder",
     "element": "checkbox",
@@ -4387,6 +4392,21 @@
   "errors.NOT_AN_ANSWER": {
     "where": "Error banners and messages",
     "element": "error",
+    "maxLength": 240
+  },
+  "errors.NOTE_AI_EMPTY": {
+    "where": "Error: the AI menu of a note was used on an empty page",
+    "element": "error message",
+    "maxLength": 240
+  },
+  "errors.NOTE_FILE_NOT_FOUND": {
+    "where": "Error: a note's picture that is missing",
+    "element": "error message",
+    "maxLength": 240
+  },
+  "errors.NOTE_NOT_FOUND": {
+    "where": "Error: a note that no longer exists",
+    "element": "error message",
     "maxLength": 240
   },
   "errors.NOT_FOUND": {
@@ -9604,6 +9624,51 @@
     "element": "button",
     "maxLength": 20
   },
+  "projectNotes.ai.continue": {
+    "where": "Notes: AI menu item",
+    "element": "menu item",
+    "maxLength": 26
+  },
+  "projectNotes.ai.hint": {
+    "where": "Projects page, Notes tab: tooltip of the AI button",
+    "element": "tooltip",
+    "maxLength": 186
+  },
+  "projectNotes.ai.improve": {
+    "where": "Notes: AI menu item (clearer, correct, same meaning)",
+    "element": "menu item",
+    "maxLength": 31
+  },
+  "projectNotes.ai.menu": {
+    "where": "Projects page, Notes tab: button at the top right of a page; opens what the AI can do with the text",
+    "element": "button",
+    "maxLength": 20
+  },
+  "projectNotes.ai.summarize": {
+    "where": "Notes: AI menu item",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.ai.toEnglish": {
+    "where": "Notes: AI menu item",
+    "element": "menu item",
+    "maxLength": 36
+  },
+  "projectNotes.ai.toLao": {
+    "where": "Notes: AI menu item",
+    "element": "menu item",
+    "maxLength": 29
+  },
+  "projectNotes.ai.toThai": {
+    "where": "Notes: AI menu item",
+    "element": "menu item",
+    "maxLength": 31
+  },
+  "projectNotes.ai.writing": {
+    "where": "Projects page, Notes tab: the AI button while the model writes",
+    "element": "button",
+    "maxLength": 23
+  },
   "projectNotes.bodyPlaceholder": {
     "where": "Projects page, Notes tab: placeholder of the note's text",
     "element": "placeholder",
@@ -9618,6 +9683,11 @@
     "where": "Projects page, Notes tab: the list when empty",
     "element": "empty text",
     "maxLength": 21
+  },
+  "projectNotes.fromProject": {
+    "where": "Title of a note sent from another project's chat (its question)",
+    "element": "note title",
+    "maxLength": 40
   },
   "projectNotes.hint": {
     "where": "Projects page, Notes tab: the right side before a note is open",
@@ -9639,20 +9709,45 @@
     "element": "button",
     "maxLength": 20
   },
+  "projectNotes.noMatch": {
+    "where": "Projects page, Notes tab: the search found nothing",
+    "element": "empty text",
+    "maxLength": 26
+  },
   "projectNotes.removeIcon": {
     "where": "Projects page, Notes tab: last item of the emoji list",
     "element": "menu item",
     "maxLength": 20
+  },
+  "projectNotes.saveAnswer": {
+    "where": "A project chat: an answer's … menu; the answer becomes a note of the project",
+    "element": "menu item",
+    "maxLength": 23
   },
   "projectNotes.saved": {
     "where": "Projects page, Notes tab: above the open note, when it was last saved",
     "element": "status text",
     "maxLength": 23
   },
+  "projectNotes.savedTo": {
+    "where": "A project chat: shown in the … menu after an answer was saved as a note",
+    "element": "status text",
+    "maxLength": 48
+  },
   "projectNotes.saving": {
     "where": "Projects page, Notes tab: above the open note while it is being saved",
     "element": "status text",
     "maxLength": 20
+  },
+  "projectNotes.search": {
+    "where": "Projects page, Notes tab: search box above the list of pages (titles and text)",
+    "element": "input placeholder",
+    "maxLength": 20
+  },
+  "projectNotes.sendTo": {
+    "where": "A project chat: an answer's … menu; opens the linked projects, the answer becomes a note there",
+    "element": "menu item",
+    "maxLength": 40
   },
   "projectNotes.title": {
     "where": "Projects page, Notes tab: the big title box (screen readers)",
@@ -10986,6 +11081,11 @@
     "where": "Chat list, search results",
     "element": "heading",
     "maxLength": 40
+  },
+  "search.notes": {
+    "where": "Chat list, search results",
+    "element": "button",
+    "maxLength": 24
   },
   "search.results": {
     "where": "Chat list, search results",
@@ -16021,5 +16121,13 @@
     "where": "Weight option",
     "element": "option",
     "maxLength": 20
+  },
+  "search.notes_one": {
+    "where": "Chat list search: heading of the projects' notes found",
+    "element": "heading"
+  },
+  "search.notes_other": {
+    "where": "Chat list search: heading of the projects' notes found",
+    "element": "heading"
   }
 }

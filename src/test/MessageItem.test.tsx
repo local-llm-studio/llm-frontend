@@ -540,3 +540,30 @@ describe("live Markdown", () => {
     expect(screen.queryByText(/a fact/)).toBeNull();
   });
 });
+
+describe("an answer of a project's chat as a note", () => {
+  it("is saved in the project, or sent to a linked one, from the ⋯ menu", async () => {
+    const save = vi.fn(() => Promise.resolve());
+    render(
+      <MessageItem
+        message={{ ...base, content: "Plant rice in June." }}
+        busy={false}
+        onStop={vi.fn()}
+        onRegenerate={vi.fn()}
+        onEdit={vi.fn()}
+        onSwitchVersion={vi.fn()}
+        onChooseModel={vi.fn()}
+        onRate={vi.fn()}
+        notes={{ own: { id: "f1", name: "Farm" }, linked: [{ id: "f2", name: "Shop", icon: "🏠" }], save }}
+      />,
+    );
+    openMore();
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Save as a note" }));
+    await waitFor(() => expect(save).toHaveBeenCalledWith(base.id, "f1"));
+    openMore();
+    fireEvent.pointerMove(await screen.findByRole("menuitem", { name: "Send to a linked project" }));
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Send to a linked project" }), { key: "ArrowRight" });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "🏠 Shop" }));
+    await waitFor(() => expect(save).toHaveBeenCalledWith(base.id, "f2"));
+  });
+});

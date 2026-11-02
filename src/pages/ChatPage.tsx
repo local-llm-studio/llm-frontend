@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useActivateMessage, useBranch, useChat, useModels, useProviders } from "@/api/chats";
-import { useNewChat } from "@/api/folders";
+import { useFolders, useNewChat } from "@/api/folders";
 import { api, errorMessage } from "@/api/client";
 import { useChatPanel } from "@/api/settings";
 import { usePinMessage, useRateMessage, useSaveCorrection } from "@/api/review";
@@ -21,7 +21,7 @@ import { usePrompts } from "@/api/prompts";
 import { usableSkills, useSkills } from "@/api/skills";
 import { useImageStatus, useMakeImage } from "@/api/images";
 import { COMPOSER_INSERT } from "@/components/chat/PythonRun";
-import { MessageItem } from "@/components/chat/MessageItem";
+import { MessageItem, type NoteTargets } from "@/components/chat/MessageItem";
 import { Button } from "@/components/ui/button";
 import { Pill } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
@@ -180,6 +180,20 @@ export function ChatPage() {
     ? visibleMessages(data.messages, streamingHere ? stream.userMessage : null, streamingHere ? stream.assistant : null)
     : [];
   const lastText = messages.at(-1)?.content;
+  // a project's chat: its answers can become notes there, or in a linked project
+  const folders = useFolders().data;
+  const project = data?.folder_id ? folders?.find((f) => f.id === data.folder_id) : undefined;
+  const noteTargets: NoteTargets | undefined = project && {
+    own: { id: project.id, name: project.name },
+    linked: (folders ?? []).filter((f) => project.links?.includes(f.id)).map((f) => ({ id: f.id, name: f.name, icon: f.icon })),
+    save: (messageId, projectId) => {
+      const answer = messages.find((x) => x.id === messageId);
+      const question = messages.find((x) => x.id === answer?.parent_id)?.content ?? "";
+      const head = question.split("\n")[0].trim().slice(0, 80) || t("projectNotes.untitled");
+      const title = projectId === project.id ? head : t("projectNotes.fromProject", { name: project.name, title: head });
+      return api(`/api/folders/${projectId}/notes`, { method: "POST", body: JSON.stringify({ title, body: answer?.content ?? "" }) });
+    },
+  };
   // "/name " with a skill's name closes the list; the message then uses that skill
   const skills = usableSkills(useSkills(draft.startsWith("/") || promptsOpen).data ?? []);
   const slash = skillCommand(draft, new Set(skills.map((s) => s.name))) ? null : slashQuery(draft);
@@ -462,6 +476,7 @@ export function ChatPage() {
             onAnswerWith={{ models: otherModels, answer: (id, provider, model) => void stream.regenerate(chatId, id, { provider, model }) }}
             onCorrect={(id, draft) => saveCorrection.mutateAsync({ message_id: id, ...draft })}
             onBranch={(id) => branch.mutate(id, { onSuccess: (c) => openChat(c.id) })}
+            notes={noteTargets}
             onAddToAI={
               chatAI
                 ? {

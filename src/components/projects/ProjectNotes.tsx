@@ -2,15 +2,19 @@
 // the rest with its emoji, a big title and a block editor ("/" for blocks, drag handles, code
 // blocks; NoteBlockEditor). A page is saved by itself a moment after the typing stops, as blocks
 // and as Markdown (what a project chat reads with "Use project notes" on). Notes stay on this PC.
-import { FileText, MoreHorizontal, Plus, SmilePlus, Trash2 } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+// The pages can be searched (titles and text); the AI menu (the project's model, only on a click)
+// summarizes, continues, improves or translates the selected text, or the whole page.
+import { FileText, MoreHorizontal, Plus, Search, SmilePlus, Sparkles, Trash2 } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/api/client";
-import { type ProjectNote, useCreateNote, useDeleteNote, useProjectNotes, useSaveNote } from "@/api/folders";
+import { type NoteAIAction, type ProjectNote, useCreateNote, useDeleteNote, useNoteAI, useProjectNotes, useSaveNote } from "@/api/folders";
+import type { NoteEditorApi } from "@/components/projects/NoteBlockEditor";
 import { AVATAR_EMOJIS } from "@/components/ui/Avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useUi } from "@/stores/ui";
 
 const SAVE_AFTER_MS = 700; // a pause in typing saves
 const NoteBlockEditor = lazy(() => import("@/components/projects/NoteBlockEditor"));
@@ -21,8 +25,18 @@ export function ProjectNotes({ projectId }: { projectId: string }) {
   const create = useCreateNote();
   const remove = useDeleteNote();
   const [openId, setOpenId] = useState<string | null>(null);
-  const list = notes.data ?? [];
-  const open = list.find((n) => n.id === openId) ?? list[0] ?? null;
+  // a note found by the chat list's search opens here
+  const wanted = useUi((s) => s.projectNoteId);
+  const [seen, setSeen] = useState(wanted);
+  if (wanted !== seen) {
+    setSeen(wanted);
+    if (wanted) setOpenId(wanted);
+  }
+  const [query, setQuery] = useState("");
+  const all = notes.data ?? [];
+  const q = query.trim().toLowerCase();
+  const list = q ? all.filter((n) => `${n.title}\n${n.body}`.toLowerCase().includes(q)) : all;
+  const open = all.find((n) => n.id === openId) ?? all[0] ?? null;
 
   const add = () => create.mutate({ projectId, icon: "", title: "", body: "" }, { onSuccess: (n) => setOpenId(n.id) });
 
@@ -43,6 +57,20 @@ export function ProjectNotes({ projectId }: { projectId: string }) {
             <Plus aria-hidden className="size-4" />
           </button>
         </div>
+        {all.length > 0 && (
+          <div className="relative mb-1">
+            <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-mute" />
+            <input
+              type="search"
+              aria-label={t("projectNotes.search")}
+              placeholder={t("projectNotes.search")}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full rounded-md border border-line bg-panel py-1 ps-7 pe-2 text-[13px] outline-none focus:border-acc"
+            />
+          </div>
+        )}
+        {q && list.length === 0 && <p className="px-2 py-1 text-[12.5px] text-mute">{t("projectNotes.noMatch")}</p>}
         <ul aria-label={t("projectTabs.notes")} className="grid gap-0.5">
           {list.map((n) => (
             <li
@@ -100,7 +128,7 @@ export function ProjectNotes({ projectId }: { projectId: string }) {
         {notes.isError && <p className="px-2 text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, notes.error)}</p>}
       </aside>
       {open ? (
-        <NotePage key={open.id} note={open} />
+        <NotePage key={open.id} note={open} projectId={projectId} />
       ) : (
         <div className="grid place-content-center justify-items-center gap-3 p-8 text-center">
           <span aria-hidden className="grid size-12 place-items-center rounded-full bg-acc-soft text-acc">
@@ -114,9 +142,25 @@ export function ProjectNotes({ projectId }: { projectId: string }) {
   );
 }
 
-function NotePage({ note }: { note: ProjectNote }) {
+const AI_ITEMS: { action: NoteAIAction; target?: string; label: string }[] = [
+  { action: "summarize", label: "projectNotes.ai.summarize" },
+  { action: "continue", label: "projectNotes.ai.continue" },
+  { action: "improve", label: "projectNotes.ai.improve" },
+  { action: "translate", target: "lo", label: "projectNotes.ai.toLao" },
+  { action: "translate", target: "th", label: "projectNotes.ai.toThai" },
+  { action: "translate", target: "en", label: "projectNotes.ai.toEnglish" },
+];
+
+function NotePage({ note, projectId }: { note: ProjectNote; projectId: string }) {
   const { t, i18n } = useTranslation();
   const save = useSaveNote();
+  const ai = useNoteAI();
+  const editor = useRef<NoteEditorApi | null>(null);
+  const askAI = (action: NoteAIAction, target?: string) => {
+    const text = editor.current?.text() ?? "";
+    if (!text.trim()) return;
+    ai.mutate({ id: note.id, action, text, target }, { onSuccess: (r) => editor.current?.insert(r.text) });
+  };
   const [icon, setIcon] = useState(note.icon ?? "");
   const [title, setTitle] = useState(note.title);
   // what the editor holds: its blocks and their Markdown (null: not changed yet)
@@ -139,13 +183,35 @@ function NotePage({ note }: { note: ProjectNote }) {
 
   return (
     <div className="relative min-h-0 min-w-0 overflow-auto">
-      {/* top bar: when it was saved */}
-      <div className="sticky top-0 z-10 flex items-center gap-1 bg-panel/90 px-4 py-2 backdrop-blur">
+      {/* top bar: when it was saved, and the AI menu */}
+      <div className="sticky top-0 z-10 flex items-center gap-2 bg-panel/90 px-4 py-2 backdrop-blur">
         <span role="status" className="flex-1 text-xs text-mute">
           {save.isPending || changed
             ? t("projectNotes.saving")
             : t("projectNotes.saved", { when: formatDateTime(note.updated_at, i18n.language) })}
         </span>
+        {ai.isError && (
+          <span role="alert" className="max-w-md truncate text-xs text-rec" title={errorMessage(t, ai.error)}>
+            {errorMessage(t, ai.error)}
+          </span>
+        )}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            disabled={ai.isPending}
+            title={t("projectNotes.ai.hint")}
+            className="flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12.5px] text-mute outline-none hover:bg-acc-soft hover:text-ink disabled:opacity-60"
+          >
+            <Sparkles aria-hidden className="size-4 text-acc" />
+            {ai.isPending ? t("projectNotes.ai.writing") : t("projectNotes.ai.menu")}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {AI_ITEMS.map((x) => (
+              <DropdownMenuItem key={x.label} onSelect={() => askAI(x.action, x.target)}>
+                {t(x.label)}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {/* the page across the whole width (Notion's "full width") */}
@@ -191,6 +257,8 @@ function NotePage({ note }: { note: ProjectNote }) {
         <div className="mt-2">
           <Suspense fallback={<p className="ms-[54px] text-[12.5px] text-mute">{t("common.loading")}</p>}>
             <NoteBlockEditor
+              projectId={projectId}
+              onReady={(api) => (editor.current = api)}
               doc={note.doc}
               markdown={note.body}
               placeholder={t("projectNotes.bodyPlaceholder")}

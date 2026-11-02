@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { useActivateMessage, useSearch } from "@/api/chats";
+import { FileText } from "lucide-react";
+import { useActivateMessage, useSearch, useSearchNotes } from "@/api/chats";
 import { errorMessage } from "@/api/client";
 import type { SearchResult } from "@/api/types";
 import { formatListDate } from "@/lib/format";
@@ -44,12 +45,15 @@ export function Highlighted({ text }: { text: string }) {
 export function SearchResults({ query, onOpen }: { query: string; onOpen: () => void }) {
   const { t, i18n } = useTranslation();
   const search = useSearch(query);
+  const notes = useSearchNotes(query).data ?? [];
   const activate = useActivateMessage();
   const selectChat = useUi((s) => s.selectChat);
 
   const open = (r: SearchResult) => {
     const done = () => {
-      selectChat(r.chat_id, r.message_id);
+      // a project's chat opens in its project
+      if (r.project_id) useUi.getState().openProjectChat(r.project_id, r.chat_id, r.message_id);
+      else selectChat(r.chat_id, r.message_id);
       onOpen();
     };
     // A match may sit on another version of the chat: switch to it first.
@@ -81,6 +85,34 @@ export function SearchResults({ query, onOpen }: { query: string; onOpen: () => 
           </li>
         ))}
       </ul>
+      {notes.length > 0 && (
+        <>
+          <h3 className="px-3.5 pt-3 pb-0.5 text-xs font-semibold text-mute">{t("search.notes", { count: notes.length })}</h3>
+          <ul aria-label={t("search.notes", { count: notes.length })}>
+            {notes.map((n) => (
+              <li key={n.note_id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    useUi.getState().openProjectNote(n.project_id, n.note_id);
+                    onOpen();
+                  }}
+                  className="block w-full px-3.5 py-2 text-left hover:bg-acc-soft"
+                >
+                  <b className="flex items-center gap-1.5 truncate font-medium">
+                    <FileText aria-hidden className="size-3.5 shrink-0 text-mute" />
+                    {n.title || t("projectNotes.untitled")}
+                  </b>
+                  <small className="block text-mute">{formatListDate(n.updated_at, i18n.language)}</small>
+                  <span className="line-clamp-3 text-[12.5px] wrap-anywhere">
+                    <Highlighted text={n.snippet} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

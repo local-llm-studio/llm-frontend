@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { ChatDetail, ChatParams, ChatSummary, ModelInfo, ProviderInfo, ProviderName, SearchResult } from "./types";
+import type { ChatDetail, ChatParams, ChatSummary, ModelInfo, NoteSearchResult, ProviderInfo, ProviderName, SearchResult } from "./types";
 
 export function useChats() {
   return useQuery({ queryKey: ["chats"], queryFn: () => api<ChatSummary[]>("/api/chats") });
@@ -125,6 +125,17 @@ export function useActivateMessage() {
   return useMutation({
     mutationFn: (messageId: string) => api<ChatDetail>(`/api/messages/${messageId}/activate`, { method: "POST" }),
     onSuccess: (chat) => qc.setQueryData(["chat", chat.id], chat),
+  });
+}
+
+/** Projects' notes holding the words (the chat list's search shows them too). */
+export function useSearchNotes(q: string) {
+  const query = q.trim();
+  return useQuery({
+    queryKey: ["search-notes", query],
+    queryFn: () => api<NoteSearchResult[]>(`/api/search/notes?q=${encodeURIComponent(query)}`),
+    enabled: query.length > 0,
+    placeholderData: (prev) => prev,
   });
 }
 
