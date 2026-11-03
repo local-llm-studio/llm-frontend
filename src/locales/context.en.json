@@ -9784,6 +9784,16 @@
     "element": "button label",
     "maxLength": 28
   },
+  "projectNotes.moveDown": {
+    "where": "Note picture or code box: move it one place down the page",
+    "element": "tooltip",
+    "maxLength": 20
+  },
+  "projectNotes.moveUp": {
+    "where": "Note picture or code box: move it one place up the page",
+    "element": "tooltip",
+    "maxLength": 20
+  },
   "projectNotes.new": {
     "where": "Projects page, Notes tab: button at the top of the list",
     "element": "button",

@@ -274,6 +274,46 @@ describe("Projects page", () => {
     expect(await within(panel).findByRole("textbox", { name: "Code (Plain text)" })).toBeInTheDocument();
   });
 
+  it("notes: to-dos tick while reading; code boxes indent, move, and come from VS Code with their language", async () => {
+    const calls = stub();
+    notes = [
+      {
+        id: "n1",
+        project_id: "f1",
+        title: "Plan",
+        body: "- [ ] rent a truck\n- [ ] call Noy\n```python\ndef go():\n```",
+        created_at: "2026-11-02T01:00:00Z",
+        updated_at: "2026-11-02T01:00:00Z",
+      },
+    ];
+    const lastBody = () => JSON.parse(calls.filter((c) => c.url === "/api/notes/n1").at(-1)!.body!).body as string;
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    // reading: the second to-do's box ticks it (and the page stays to read)
+    const boxes = await within(panel).findAllByRole("checkbox");
+    fireEvent.click(boxes[1]);
+    await waitFor(() => expect(lastBody()).toBe("- [ ] rent a truck\n- [x] call Noy\n```python\ndef go():\n```"), { timeout: 3000 });
+    expect(within(panel).queryByRole("textbox", { name: "Note" })).toBeNull();
+
+    fireEvent.click(within(panel).getAllByRole("button", { name: "Edit" })[0]);
+    // Enter after "def go():" goes one step deeper (Python's four spaces)
+    const code = within(panel).getByRole("textbox", { name: "Code (python)" }) as HTMLTextAreaElement;
+    code.setSelectionRange(9, 9);
+    fireEvent.keyDown(code, { key: "Enter" });
+    await waitFor(() => expect(lastBody()).toContain("```python\ndef go():\n    \n```"), { timeout: 3000 });
+    // the code box goes up past the to-dos
+    fireEvent.click(within(panel).getByRole("button", { name: "Move up" }));
+    await waitFor(() => expect(lastBody().startsWith("```python")).toBe(true), { timeout: 3000 });
+
+    // code copied from VS Code becomes a code box in its language
+    const text = within(panel).getAllByRole("textbox", { name: "Note" }).at(-1)!;
+    const data: Record<string, string> = { "text/plain": "const a = 1;\nconst b = 2;", "vscode-editor-data": JSON.stringify({ mode: "typescriptreact" }) };
+    fireEvent.paste(text, { clipboardData: { files: [], getData: (k: string) => data[k] ?? "" } });
+    expect(await within(panel).findByRole("textbox", { name: "Code (tsx)" })).toHaveValue("const a = 1;\nconst b = 2;");
+  });
+
   it("gives a linked project its part of the work from this project's overview", async () => {
     const calls = stub({ links: ["f3"], role: "the farm work" });
     renderPage();

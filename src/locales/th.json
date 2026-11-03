@@ -3872,7 +3872,9 @@
       "remove": "ลบกล่องโค้ด",
       "box": "โค้ด ({{language}})"
     },
-    "pictureRemove": "ลบรูป"
+    "pictureRemove": "ลบรูป",
+    "moveUp": "เลื่อนขึ้น",
+    "moveDown": "เลื่อนลง"
   },
   "projectRole": {
     "label": "หน้าที่ของโปรเจกต์",

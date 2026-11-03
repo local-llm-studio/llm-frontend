@@ -14,6 +14,7 @@ import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { CiteContext, rehypeCitations } from "@/lib/citations";
+import { codeLanguage } from "@/lib/codeColors";
 import { prepareMath } from "@/lib/mathText";
 import { CopyButton } from "./CopyButton";
 import { Diagram } from "./Diagram";
@@ -85,7 +86,7 @@ function Cite({ n, children }: { n: number; children: ReactNode }) {
   );
 }
 
-/** Inline code, or a code block (coloured by highlight.js, or like VS Code for `vscode`). */
+/** Inline code, or a code block (like VS Code; for `vscode` also when its language is unknown: plain). */
 function codeRenderer(vscode: boolean): Components["code"] {
   return function CodeRender({ className, children }) {
     const match = /language-([\w+#-]+)/.exec(className ?? "");
@@ -94,7 +95,8 @@ function codeRenderer(vscode: boolean): Components["code"] {
     if (!isBlock) return <code className="rounded bg-acc-soft px-1 font-mono text-[0.92em]">{children}</code>;
     const language = match?.[1] ?? null;
     if (language === "mermaid") return <Diagram code={code} codeBlock={<CodeBlock language={null} code={code} />} />;
-    return <CodeBlock language={language} code={code} vscode={vscode} />;
+    // the languages VS Code's grammars are bundled for are coloured like VS Code; others by highlight.js
+    return <CodeBlock language={language} code={code} vscode={vscode || codeLanguage(language) !== null} />;
   };
 }
 
@@ -137,6 +139,9 @@ const SIZES = new Set(["25%", "50%", "75%", "100%"]);
 const noteComponents: Components = {
   ...components,
   code: codeRenderer(true), // a note's code like VS Code (as while writing it)
+  // a to-do's box can be ticked (the note page changes its text)
+  input: ({ type, checked }) =>
+    type === "checkbox" ? <input type="checkbox" checked={!!checked} readOnly className="cursor-pointer accent-acc" /> : null,
   img: ({ src, alt, title }) =>
     typeof src === "string" && src.startsWith(OWN_PICTURES) ? (
       <img

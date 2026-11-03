@@ -3872,7 +3872,9 @@
       "remove": "ລຶບກ່ອງໂຄດ",
       "box": "ໂຄດ ({{language}})"
     },
-    "pictureRemove": "ລຶບຮູບ"
+    "pictureRemove": "ລຶບຮູບ",
+    "moveUp": "ຍ້າຍຂຶ້ນ",
+    "moveDown": "ຍ້າຍລົງ"
   },
   "projectRole": {
     "label": "ໜ້າທີ່ຂອງໂປຣເຈັກ",

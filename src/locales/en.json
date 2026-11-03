@@ -3918,7 +3918,9 @@
       "remove": "Remove the code box",
       "box": "Code ({{language}})"
     },
-    "pictureRemove": "Remove the picture"
+    "pictureRemove": "Remove the picture",
+    "moveUp": "Move up",
+    "moveDown": "Move down"
   },
   "projectRole": {
     "label": "Its part of the work",

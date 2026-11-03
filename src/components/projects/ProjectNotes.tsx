@@ -8,6 +8,8 @@
 // The pages can be searched (titles and text); the AI menu (the project's model, only on a click)
 // summarizes, continues, improves or translates the selected text, or the whole page.
 import {
+  ArrowDown,
+  ArrowUp,
   Bold,
   BookOpen,
   CheckSquare,
@@ -44,12 +46,13 @@ import {
   useSaveNote,
   useUploadNotePicture,
 } from "@/api/folders";
+import { CopyButton } from "@/components/chat/CopyButton";
 import { Markdown } from "@/components/chat/Markdown";
 import { VsCodeText } from "@/components/chat/VsCodeText";
 import { AVATAR_EMOJIS } from "@/components/ui/Avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { formatDateTime } from "@/lib/format";
-import { CODE_LANGUAGES } from "@/lib/codeColors";
+import { CODE_LANGUAGES, languageName } from "@/lib/codeColors";
 import { cn } from "@/lib/utils";
 import { useUi } from "@/stores/ui";
 
@@ -296,7 +299,36 @@ function slashAt(text: string, caret: number): { start: number; query: string; l
 
 // a code box's languages ("" is plain text): the names written after the three backticks
 // (VS Code's ids, with "bash" for its shell scripts)
-const LANGUAGES = ["", ...CODE_LANGUAGES.map((l) => (l === "shellscript" ? "bash" : l))];
+const LANGUAGES = ["", ...CODE_LANGUAGES.map(languageName)];
+
+// a to-do in the text: "- [ ] ", "1. [x] ", also in a quote ("> - [ ] ")
+const TASK = /^((?:[ \t]*>)*[ \t]*(?:[-*+]|\d+[.)])[ \t]+)\[([ xX])\]/gm;
+
+/** The note with its `n`th to-do (in the order they are shown) ticked or unticked. */
+function toggleTask(body: string, n: number): string {
+  let seen = 0;
+  const parts = parse(body).map((p) =>
+    p.kind === "text" ? { ...p, text: p.text.replace(TASK, (m, lead: string, mark: string) => (seen++ === n ? `${lead}[${mark === " " ? "x" : " "}]` : m)) } : p,
+  );
+  return join(parts);
+}
+
+/** The language VS Code put on code copied from it (its "vscode-editor-data"), or null. */
+function vsCodeMode(data: string): string | null {
+  if (!data) return null;
+  try {
+    const mode = (JSON.parse(data) as { mode?: unknown }).mode;
+    return typeof mode === "string" ? mode : null;
+  } catch {
+    return null;
+  }
+}
+
+/** How deep a code box's line is indented, and one step more after ":" { ( [ (Enter). */
+function indentAfter(line: string, unit: string): string {
+  const lead = /^[ \t]*/.exec(line)?.[0] ?? "";
+  return /[:{([]\s*$/.test(line) ? lead + unit : lead;
+}
 
 
 /** A file's name as a picture's Markdown text (no brackets, no extension). */
@@ -354,6 +386,14 @@ function NotePage({ note, projectId }: { note: ProjectNote; projectId: string })
     }
   };
   const setPart = (i: number, p: Part | null) => setParts(p ? parts.map((x, j) => (j === i ? p : x)) : parts.filter((_, j) => j !== i));
+  /** A picture or code box one place up or down the page (past the text or block next to it). */
+  const move = (i: number, by: -1 | 1) => {
+    const j = i + by;
+    if (j < 0 || j >= parts.length) return;
+    const next = [...parts];
+    [next[i], next[j]] = [next[j], next[i]];
+    setParts(next);
+  };
 
   const tool = (before: string, after = "", line = false) => {
     if (!spot || active === null) return;
@@ -457,9 +497,25 @@ function NotePage({ note, projectId }: { note: ProjectNote; projectId: string })
           onFocus={(e) => remember(e.currentTarget)}
           onPaste={(e) => {
             const files = filesOf(e.clipboardData.files);
-            if (!files.length) return;
+            if (files.length) {
+              e.preventDefault();
+              void addPictures(files);
+              return;
+            }
+            // code copied from VS Code (or an editor built on it) says its language: it becomes a code box
+            const mode = vsCodeMode(e.clipboardData.getData("vscode-editor-data"));
+            const code = e.clipboardData.getData("text/plain").replace(/\r\n?/g, "\n").replace(/\n$/, "");
+            if (mode === null || !code.includes("\n")) return;
             e.preventDefault();
-            void addPictures(files);
+            const box: Part = { kind: "code", lang: languageName(mode), code };
+            const el = e.currentTarget;
+            const { next, at } =
+              i === null
+                ? { next: [...parts.slice(0, slot), box, ...parts.slice(slot)], at: slot }
+                : splitAt(parts, i, el.selectionEnd, [box], el.selectionStart);
+            setParts(next);
+            setSpot(null);
+            focusBox(`${scope}-c${at}`, code.length);
           }}
           onDrop={(e) => {
             const files = filesOf(e.dataTransfer.files);
@@ -527,9 +583,11 @@ function NotePage({ note, projectId }: { note: ProjectNote; projectId: string })
     const part = parts[p];
     const i = p;
     if (part.kind === "text") page.push(textBox(i, part.text, p));
-    else if (part.kind === "pic")
-      page.push(<NotePicture key={`${scope}-p${i}`} part={part} onChange={(x) => setPart(i, x)} />);
-    else page.push(<CodeBox key={`${scope}-c${i}`} id={`${scope}-c${i}`} part={part} onChange={(x) => setPart(i, x)} />);
+    else {
+      const moves = { canUp: i > 0, canDown: i < parts.length - 1, onMove: (by: -1 | 1) => move(i, by) };
+      if (part.kind === "pic") page.push(<NotePicture key={`${scope}-p${i}`} part={part} onChange={(x) => setPart(i, x)} {...moves} />);
+      else page.push(<CodeBox key={`${scope}-c${i}`} id={`${scope}-c${i}`} part={part} onChange={(x) => setPart(i, x)} {...moves} />);
+    }
   }
 
   const toolButton = "grid size-7 place-items-center rounded-md text-mute hover:bg-acc-soft hover:text-ink disabled:opacity-50";
@@ -679,7 +737,14 @@ function NotePage({ note, projectId }: { note: ProjectNote; projectId: string })
             aria-label={t("projectNotes.edit")}
             className="vs-code mt-3 min-h-[320px] cursor-text text-[16px] leading-relaxed"
             onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a, button, input")) return;
+              const target = e.target as HTMLElement;
+              // a to-do's box ticks (or unticks) it right here, as in Notion
+              if (target instanceof HTMLInputElement && target.type === "checkbox") {
+                const boxes = [...e.currentTarget.querySelectorAll('input[type="checkbox"]')];
+                setBody(toggleTask(body, boxes.indexOf(target)));
+                return;
+              }
+              if (target.closest("a, button, input")) return;
               setEditing(true);
             }}
             onKeyDown={(e) => e.target === e.currentTarget && e.key === "Enter" && setEditing(true)}
@@ -697,10 +762,35 @@ function NotePage({ note, projectId }: { note: ProjectNote; projectId: string })
   );
 }
 
-/** A picture while writing: shown as it will be, with its sizes and Remove on top when pointed at. */
-function NotePicture({ part, onChange }: { part: Extract<Part, { kind: "pic" }>; onChange: (p: Part | null) => void }) {
+type Moves = { canUp: boolean; canDown: boolean; onMove: (by: -1 | 1) => void };
+
+/** Up and down for a picture or a code box (it goes past the text or block next to it). */
+function MoveButtons({ canUp, canDown, onMove, className }: Moves & { className: string }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <button type="button" aria-label={t("projectNotes.moveUp")} title={t("projectNotes.moveUp")} disabled={!canUp} onClick={() => onMove(-1)} className={className}>
+        <ArrowUp aria-hidden className="size-3.5" />
+      </button>
+      <button
+        type="button"
+        aria-label={t("projectNotes.moveDown")}
+        title={t("projectNotes.moveDown")}
+        disabled={!canDown}
+        onClick={() => onMove(1)}
+        className={className}
+      >
+        <ArrowDown aria-hidden className="size-3.5" />
+      </button>
+    </>
+  );
+}
+
+/** A picture while writing: shown as it will be, with its sizes, moves and Remove on top when pointed at. */
+function NotePicture({ part, onChange, ...moves }: { part: Extract<Part, { kind: "pic" }>; onChange: (p: Part | null) => void } & Moves) {
   const { t } = useTranslation();
   const size = part.size ?? "100%";
+  const icon = "grid size-6 place-items-center rounded text-mute hover:bg-acc-soft hover:text-ink disabled:opacity-40";
   return (
     <figure className="group relative my-1 w-fit max-w-full" style={{ width: size }}>
       <img src={part.url} alt={part.alt} draggable={false} className="block w-full rounded-lg" />
@@ -720,12 +810,13 @@ function NotePicture({ part, onChange }: { part: Extract<Part, { kind: "pic" }>;
             {s}
           </button>
         ))}
+        <MoveButtons {...moves} className={icon} />
         <button
           type="button"
           aria-label={t("projectNotes.pictureRemove")}
           title={t("projectNotes.pictureRemove")}
           onClick={() => onChange(null)}
-          className="grid size-6 place-items-center rounded text-mute hover:bg-acc-soft hover:text-rec"
+          className={cn(icon, "hover:text-rec")}
         >
           <Trash2 aria-hidden className="size-3.5" />
         </button>
@@ -735,66 +826,87 @@ function NotePicture({ part, onChange }: { part: Extract<Part, { kind: "pic" }>;
 }
 
 /** A code box while writing, like VS Code: dark, coloured as it is typed, its language at the top
- * right. The colours (VS Code's own grammars, lib/codeColors) are a copy under a see-through text box. */
-function CodeBox({ id, part, onChange }: { id: string; part: Extract<Part, { kind: "code" }>; onChange: (p: Part | null) => void }) {
+ * right. The colours (VS Code's own grammars, lib/codeColors) are a copy under a see-through text
+ * box. Tab and Shift+Tab indent and outdent; Enter keeps the line's indent (one more after ":" { ( [). */
+function CodeBox({ id, part, onChange, ...moves }: { id: string; part: Extract<Part, { kind: "code" }>; onChange: (p: Part | null) => void } & Moves) {
   const { t } = useTranslation();
   const label = part.lang || t("projectNotes.code.plain");
+  const unit = /^(py|python)$/i.test(part.lang) ? "    " : "  "; // Python's own four spaces
+  const icon = "grid size-7 place-items-center rounded-md text-[#c5c5c5] hover:bg-white/10 disabled:opacity-40";
+  /** The code with `from`..`to` replaced, and the caret put at `caret`. */
+  const edit = (el: HTMLTextAreaElement, from: number, to: number, text: string, caret: number) => {
+    onChange({ ...part, code: part.code.slice(0, from) + text + part.code.slice(to) });
+    requestAnimationFrame(() => el.setSelectionRange(caret, caret));
+  };
   return (
     <div className="vs-code my-1.5">
       <div className="code-box overflow-hidden rounded-lg border border-[#2b2b2b]">
         <div className="flex min-h-10 items-center justify-end gap-1 border-b border-white/10 px-3">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            aria-label={t("projectNotes.code.language")}
-            className="flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-[#c5c5c5] outline-none hover:bg-white/10"
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={t("projectNotes.code.language")}
+              className="flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-[#c5c5c5] outline-none hover:bg-white/10"
+            >
+              {label}
+              <ChevronDown aria-hidden className="size-3.5" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="max-h-72 overflow-auto">
+              {LANGUAGES.map((l) => (
+                <DropdownMenuItem key={l || "plain"} onSelect={() => onChange({ ...part, lang: l })}>
+                  {l || t("projectNotes.code.plain")}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <CopyButton text={part.code} iconOnly className="size-7 text-[#c5c5c5] hover:bg-white/10" />
+          <MoveButtons {...moves} className={icon} />
+          <button
+            type="button"
+            aria-label={t("projectNotes.code.remove")}
+            title={t("projectNotes.code.remove")}
+            onClick={() => onChange(null)}
+            className={cn(icon, "hover:text-rec")}
           >
-            {label}
-            <ChevronDown aria-hidden className="size-3.5" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="max-h-72 overflow-auto">
-            {LANGUAGES.map((l) => (
-              <DropdownMenuItem key={l || "plain"} onSelect={() => onChange({ ...part, lang: l })}>
-                {l || t("projectNotes.code.plain")}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <button
-          type="button"
-          aria-label={t("projectNotes.code.remove")}
-          title={t("projectNotes.code.remove")}
-          onClick={() => onChange(null)}
-          className="grid size-7 place-items-center rounded-md text-[#c5c5c5] hover:bg-white/10 hover:text-rec"
-        >
-          <Trash2 aria-hidden className="size-3.5" />
-        </button>
-      </div>
-      <div className="grid font-mono text-[13px] leading-5 *:[grid-area:1/1]">
-        <pre aria-hidden className="pointer-events-none m-0 px-4 py-3 whitespace-pre-wrap wrap-anywhere">
-          {/* the extra line keeps the copy as tall as the box when the code ends with a new line */}
-          <code>
-            <VsCodeText code={part.code} language={part.lang} />
-            {"\n"}
-          </code>
-        </pre>
-        <textarea
-          id={id}
-          aria-label={t("projectNotes.code.box", { language: label })}
-          value={part.code}
-          spellCheck={false}
-          maxLength={100_000}
-          onChange={(e) => onChange({ ...part, code: e.target.value })}
-          onKeyDown={(e) => {
-            if (e.key !== "Tab" || e.shiftKey) return;
-            e.preventDefault(); // Tab indents, as in an editor
-            const el = e.currentTarget;
-            const a = el.selectionStart;
-            onChange({ ...part, code: `${part.code.slice(0, a)}  ${part.code.slice(el.selectionEnd)}` });
-            requestAnimationFrame(() => el.setSelectionRange(a + 2, a + 2));
-          }}
-          className="resize-none overflow-hidden bg-transparent px-4 py-3 whitespace-pre-wrap text-transparent caret-white outline-none wrap-anywhere selection:bg-[#264f78]"
-        />
-      </div>
+            <Trash2 aria-hidden className="size-3.5" />
+          </button>
+        </div>
+        <div className="grid font-mono text-[13px] leading-5 *:[grid-area:1/1]">
+          <pre aria-hidden className="pointer-events-none m-0 px-4 py-3 whitespace-pre-wrap wrap-anywhere">
+            {/* the extra line keeps the copy as tall as the box when the code ends with a new line */}
+            <code>
+              <VsCodeText code={part.code} language={part.lang} />
+              {"\n"}
+            </code>
+          </pre>
+          <textarea
+            id={id}
+            aria-label={t("projectNotes.code.box", { language: label })}
+            value={part.code}
+            spellCheck={false}
+            maxLength={100_000}
+            onChange={(e) => onChange({ ...part, code: e.target.value })}
+            onKeyDown={(e) => {
+              const el = e.currentTarget;
+              const a = el.selectionStart;
+              const b = el.selectionEnd;
+              const lineStart = part.code.lastIndexOf("\n", a - 1) + 1;
+              if (e.key === "Tab" && !e.shiftKey) {
+                e.preventDefault(); // Tab indents, as in an editor
+                edit(el, a, b, unit, a + unit.length);
+              } else if (e.key === "Tab") {
+                e.preventDefault(); // Shift+Tab: the line one step back
+                const lead = /^ */.exec(part.code.slice(lineStart))?.[0].length ?? 0;
+                const cut = Math.min(lead, unit.length);
+                if (cut) edit(el, lineStart, lineStart + cut, "", Math.max(lineStart, a - cut));
+              } else if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault(); // the new line starts as deep as this one
+                const indent = indentAfter(part.code.slice(lineStart, a), unit);
+                edit(el, a, b, `\n${indent}`, a + 1 + indent.length);
+              }
+            }}
+            className="resize-none overflow-hidden bg-transparent px-4 py-3 whitespace-pre-wrap text-transparent caret-white outline-none wrap-anywhere selection:bg-[#264f78]"
+          />
+        </div>
       </div>
     </div>
   );
