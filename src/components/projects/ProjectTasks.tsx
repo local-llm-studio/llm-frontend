@@ -2,7 +2,7 @@
 // folder inside it) and follow its plan, steps and report. The project's folder is the task's
 // only folder; the folders in Agent settings are not used. A project without a folder says where
 // to link one.
-import { CheckCircle2, Circle, CircleDot, FolderOpen } from "lucide-react";
+import { Bot, CheckCircle2, Circle, CircleDot, FileCog, FileText, FolderOpen, ListChecks, ShieldCheck, Undo2 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -41,19 +41,21 @@ export function ProjectTasks({ folder }: { folder: ChatFolder }) {
 
   if (agent?.settings && !agent.settings.enabled)
     return (
-      <Card className="grid gap-2">
-        <CardTitle className="mb-0">{t("projectTabs.tasks")}</CardTitle>
-        <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.agentOff")}</p>
-        <Button className="justify-self-start" onClick={() => useUi.getState().openSettings("agent")}>
-          {t("tasks.openAgentSettings")}
-        </Button>
-      </Card>
+      <div className="grid min-w-0 flex-1 place-content-center p-6">
+        <Card className="grid max-w-md gap-2">
+          <CardTitle className="mb-0">{t("projectTabs.tasks")}</CardTitle>
+          <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.agentOff")}</p>
+          <Button className="justify-self-start" onClick={() => useUi.getState().openSettings("agent")}>
+            {t("tasks.openAgentSettings")}
+          </Button>
+        </Card>
+      </div>
     );
 
   return (
-    <div className="grid gap-4 min-[1000px]:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
-      <div className="grid min-w-0 content-start gap-4">
-        <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.intro")}</p>
+    <div className="grid min-h-0 min-w-0 flex-1 content-start bg-panel max-lg:overflow-auto lg:grid-cols-[400px_minmax(0,1fr)] lg:content-stretch">
+      {/* on the left: a new task, and the project's tasks */}
+      <aside className="grid content-start gap-4 border-line bg-panel-2 p-4 max-lg:border-b lg:min-h-0 lg:overflow-auto lg:border-r">
         {folder.root_path ? (
           <NewTaskForm folder={folder} onCreated={setSelected} />
         ) : (
@@ -67,6 +69,7 @@ export function ProjectTasks({ folder }: { folder: ChatFolder }) {
         <Card className="grid gap-1.5">
           <CardTitle>{t("tasks.list")}</CardTitle>
           {tasks.isSuccess && list.length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.none")}</p>}
+          {tasks.isError && <p className="text-[12.5px] text-rec wrap-anywhere">{errorMessage(t, tasks.error)}</p>}
           <ul className="grid gap-1">
             {page.items.map((task) => (
               <li key={task.id}>
@@ -87,8 +90,48 @@ export function ProjectTasks({ folder }: { folder: ChatFolder }) {
           </ul>
           <Pager {...page.pager} />
         </Card>
+      </aside>
+      {/* on the right: the open task, or how a task works */}
+      <div className="min-w-0 p-6 max-sm:p-4 lg:min-h-0 lg:overflow-auto">{current ? <TaskDetail id={current} /> : <TaskGuide />}</div>
+    </div>
+  );
+}
+
+// what a task does, step by step (shown until there is a task to open)
+const GUIDE = [
+  { key: "plan", icon: ListChecks },
+  { key: "work", icon: FileCog },
+  { key: "ask", icon: ShieldCheck },
+  { key: "report", icon: FileText },
+  { key: "undo", icon: Undo2 },
+] as const;
+
+function TaskGuide() {
+  const { t } = useTranslation();
+  return (
+    <div className="mx-auto grid max-w-3xl content-start gap-5 py-6">
+      <div className="grid justify-items-center gap-2 text-center">
+        <span aria-hidden className="grid size-14 place-items-center rounded-2xl bg-acc-soft text-acc">
+          <Bot className="size-7" />
+        </span>
+        <h3 className="text-lg font-semibold">{t("tasks.how.title")}</h3>
+        <p className="max-w-xl text-[13px] text-mute wrap-anywhere">{t("tasks.intro")}</p>
       </div>
-      {current ? <TaskDetail id={current} /> : null}
+      <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {GUIDE.map((g, i) => (
+          <li key={g.key} className="flex gap-3 rounded-xl border border-line bg-panel-2 p-4">
+            <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-acc-soft text-acc">
+              <g.icon className="size-4.5" />
+            </span>
+            <span className="grid min-w-0 content-start gap-0.5">
+              <span className="text-[13.5px] font-semibold">
+                {i + 1}. {t(`tasks.how.${g.key}`)}
+              </span>
+              <span className="text-[12.5px] text-mute wrap-anywhere">{t(`tasks.how.${g.key}Text`)}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

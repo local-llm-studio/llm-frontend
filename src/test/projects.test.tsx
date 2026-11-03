@@ -185,7 +185,7 @@ describe("Projects page", () => {
       model: "gemma3:4b",
     });
     fireEvent.click(screen.getByRole("tab", { name: "Settings" }));
-    const settings = screen.getAllByRole("tabpanel", { hidden: true })[5];
+    const settings = screen.getAllByRole("tabpanel", { hidden: true })[4];
     fireEvent.change(within(settings).getByRole("combobox", { name: "Model app or My AI" }), { target: { value: "" } });
     fireEvent.click(within(settings).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));

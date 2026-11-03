@@ -2422,7 +2422,20 @@
     "steps": "Steps",
     "noSteps": "No steps yet.",
     "noProjectFolder": "Tasks work in the project's folder. Link a folder on this PC in the Settings tab first.",
-    "openProjectSettings": "Open the Settings tab"
+    "openProjectSettings": "Open the Settings tab",
+    "how": {
+      "title": "How a task works",
+      "plan": "It plans",
+      "planText": "The model reads your goal and writes a short checklist, ticked off as it goes.",
+      "work": "It works step by step",
+      "workText": "It reads, searches and changes files, only in this project's folder.",
+      "ask": "It asks first",
+      "askText": "Changes to files wait for your OK (unless you allow new files); deleting always asks.",
+      "report": "It reports",
+      "reportText": "At the end it says what it did; every step is listed here.",
+      "undo": "You can undo it all",
+      "undoText": "Files are copied before each change, so \"Undo all changes\" puts them back."
+    }
   },
   "web": {
     "useInChat": "Search the web",

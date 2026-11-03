@@ -12449,6 +12449,61 @@
     "element": "label",
     "maxLength": 144
   },
+  "tasks.how.ask": {
+    "where": "How a task works: step title",
+    "element": "label",
+    "maxLength": 21
+  },
+  "tasks.how.askText": {
+    "where": "How a task works: step text",
+    "element": "text",
+    "maxLength": 240
+  },
+  "tasks.how.plan": {
+    "where": "How a task works: step title",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.how.planText": {
+    "where": "How a task works: step text",
+    "element": "text",
+    "maxLength": 240
+  },
+  "tasks.how.report": {
+    "where": "How a task works: step title",
+    "element": "label",
+    "maxLength": 20
+  },
+  "tasks.how.reportText": {
+    "where": "How a task works: step text",
+    "element": "text",
+    "maxLength": 93
+  },
+  "tasks.how.title": {
+    "where": "Project Tasks tab, right side before any task: heading of the steps",
+    "element": "heading",
+    "maxLength": 40
+  },
+  "tasks.how.undo": {
+    "where": "How a task works: step title",
+    "element": "label",
+    "maxLength": 31
+  },
+  "tasks.how.undoText": {
+    "where": "How a task works: step text",
+    "element": "text",
+    "maxLength": 103
+  },
+  "tasks.how.work": {
+    "where": "How a task works: step title",
+    "element": "label",
+    "maxLength": 34
+  },
+  "tasks.how.workText": {
+    "where": "How a task works: step text",
+    "element": "text",
+    "maxLength": 109
+  },
   "tasks.intro": {
     "where": "Tasks page: explanation",
     "element": "message",

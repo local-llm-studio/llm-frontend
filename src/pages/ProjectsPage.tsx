@@ -271,7 +271,7 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
       <div role="tabpanel" className={cn("flex min-h-0 flex-1", tab !== "notes" && "hidden")}>
         <ProjectNotes projectId={folder.id} />
       </div>
-      <div className={cn("min-h-0 flex-1 overflow-auto px-6 py-5", (tab === "chats" || tab === "notes") && "hidden")}>
+      <div className={cn("min-h-0 flex-1 overflow-auto px-6 py-5", (tab === "chats" || tab === "notes" || tab === "tasks") && "hidden")}>
         <div className="mx-auto grid max-w-[1040px] grid-cols-[minmax(0,1fr)] gap-3">
           <div role="tabpanel" className={cn("grid gap-3", tab !== "overview" && "hidden")}>
             <Overview folder={folder} chats={chats} onTab={setTab} onOpen={open} />
@@ -279,13 +279,14 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
           <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
             <FilesTab folder={folder} />
           </div>
-          <div role="tabpanel" className={cn("grid gap-3", tab !== "tasks" && "hidden")}>
-            <ProjectTasks folder={folder} />
-          </div>
           <div role="tabpanel" className={cn("grid gap-3", tab !== "settings" && "hidden")}>
             <SettingsTab folder={folder} onDeleted={onBack} />
           </div>
         </div>
+      </div>
+      {/* the tasks across the whole width, like the notes: the list on the left, the open task on the right */}
+      <div role="tabpanel" className={cn("flex min-h-0 flex-1", tab !== "tasks" && "hidden")}>
+        <ProjectTasks folder={folder} />
       </div>
     </>
   );
