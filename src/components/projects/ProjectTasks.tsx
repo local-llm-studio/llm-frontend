@@ -1,10 +1,15 @@
-import { CheckCircle2, Circle, CircleDot } from "lucide-react";
+// A project's Tasks tab (threat model T-20c): give the Agent a goal in the project's folder (or a
+// folder inside it) and follow its plan, steps and report. The project's folder is the task's
+// only folder; the folders in Agent settings are not used. A project without a folder says where
+// to link one.
+import { CheckCircle2, Circle, CircleDot, FolderOpen } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAgent, useAgentCalls, useBench } from "@/api/agent";
 import { useModels } from "@/api/chats";
 import { errorMessage, errorText } from "@/api/client";
+import type { ChatFolder } from "@/api/folders";
 import { type AgentTaskInfo, type NewTask, useCreateTask, useTask, useTaskAction, useTasks } from "@/api/tasks";
 import { ToolCallCard } from "@/components/agent/ToolCallCard";
 import { Markdown } from "@/components/chat/Markdown";
@@ -12,10 +17,10 @@ import { isReady } from "@/components/settings/BenchCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle, Pill } from "@/components/ui/card";
 import { Input, Select, Textarea } from "@/components/ui/input";
+import { Pager, usePage } from "@/components/ui/Pager";
 import { formatDateTime } from "@/lib/format";
 import { useStream } from "@/stores/stream";
 import { useUi } from "@/stores/ui";
-import { Pager, usePage } from "@/components/ui/Pager";
 
 const TONE: Record<AgentTaskInfo["status"], "ok" | "warn" | "default"> = {
   running: "warn",
@@ -25,35 +30,43 @@ const TONE: Record<AgentTaskInfo["status"], "ok" | "warn" | "default"> = {
   stopped: "default",
 };
 
-/** Long tasks in one folder: a goal, a plan, steps, a report. */
-export function TasksPage() {
+export function ProjectTasks({ folder }: { folder: ChatFolder }) {
   const { t } = useTranslation();
   const agent = useAgent().data;
-  const tasks = useTasks();
+  const tasks = useTasks(folder.id);
+  const list = tasks.data ?? [];
   const [selected, setSelected] = useState<string | null>(null);
-  const current = selected ?? tasks.data?.[0]?.id ?? null;
-  const page = usePage(tasks.data);
+  const current = selected ?? list[0]?.id ?? null;
+  const page = usePage(list);
 
-  if (agent && !agent.settings.enabled)
+  if (agent?.settings && !agent.settings.enabled)
     return (
-      <section className="grid flex-1 content-start gap-3 overflow-auto p-6">
-        <h2 className="text-lg font-semibold">{t("tasks.title")}</h2>
-        <p className="text-mute wrap-anywhere">{t("tasks.agentOff")}</p>
+      <Card className="grid gap-2">
+        <CardTitle className="mb-0">{t("projectTabs.tasks")}</CardTitle>
+        <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.agentOff")}</p>
         <Button className="justify-self-start" onClick={() => useUi.getState().openSettings("agent")}>
           {t("tasks.openAgentSettings")}
         </Button>
-      </section>
+      </Card>
     );
 
   return (
-    <section className="grid min-h-0 flex-1 gap-4 overflow-auto p-4 min-[1100px]:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-      <div className="grid content-start gap-4">
-        <h2 className="text-lg font-semibold">{t("tasks.title")}</h2>
+    <div className="grid gap-4 min-[1000px]:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+      <div className="grid min-w-0 content-start gap-4">
         <p className="text-[12.5px] text-mute wrap-anywhere">{t("tasks.intro")}</p>
-        <NewTaskForm roots={agent?.settings.roots ?? []} onCreated={setSelected} />
+        {folder.root_path ? (
+          <NewTaskForm folder={folder} onCreated={setSelected} />
+        ) : (
+          <Card className="grid gap-2">
+            <p className="text-[12.5px] text-warn wrap-anywhere">{t("tasks.noProjectFolder")}</p>
+            <Button className="justify-self-start" onClick={() => useUi.getState().setProjectTab("settings")}>
+              {t("tasks.openProjectSettings")}
+            </Button>
+          </Card>
+        )}
         <Card className="grid gap-1.5">
           <CardTitle>{t("tasks.list")}</CardTitle>
-          {tasks.data?.length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.none")}</p>}
+          {tasks.isSuccess && list.length === 0 && <p className="text-[12.5px] text-mute">{t("tasks.none")}</p>}
           <ul className="grid gap-1">
             {page.items.map((task) => (
               <li key={task.id}>
@@ -76,29 +89,34 @@ export function TasksPage() {
         </Card>
       </div>
       {current ? <TaskDetail id={current} /> : null}
-    </section>
+    </div>
   );
 }
 
-function NewTaskForm({ roots, onCreated }: { roots: string[]; onCreated: (id: string) => void }) {
+function NewTaskForm({ folder, onCreated }: { folder: ChatFolder; onCreated: (id: string) => void }) {
   const { t } = useTranslation();
-  const create = useCreateTask();
+  const create = useCreateTask(folder.id);
   const bench = useBench().data;
-  const [form, setForm] = useState<NewTask>({ goal: "", folder: "", provider: "lmstudio", model: "", allow_edits: false, force: false });
-  const [root, setRoot] = useState("");
-  const [sub, setSub] = useState("");
+  // the project's own model, when it has one from LM Studio or Ollama
+  const own = folder.defaults?.provider === "ollama" || folder.defaults?.provider === "lmstudio" ? folder.defaults : null;
+  const [form, setForm] = useState<NewTask>({
+    goal: "",
+    subfolder: "",
+    provider: (own?.provider as NewTask["provider"]) ?? "lmstudio",
+    model: own?.model ?? "",
+    allow_edits: false,
+    force: false,
+  });
   const models = useModels(form.provider);
-  const base = root || roots[0] || "";
-  const folder = sub.trim() ? `${base.replace(/[\\/]+$/, "")}\\${sub.trim().replace(/^[\\/]+/, "")}` : base;
   // the model's latest finished readiness test
-  const latest = bench?.runs.find((r) => r.provider === form.provider && r.model === form.model && r.status === "finished");
+  const latest = bench?.runs?.find((r) => r.provider === form.provider && r.model === form.model && r.status === "finished");
   const ready = !!latest && isReady(latest, bench?.ready_ratio ?? 0.8);
+  const field = "grid min-w-0 gap-1 text-[12.5px]";
 
-  if (roots.length === 0) return <p className="text-[12.5px] text-warn wrap-anywhere">{t("tasks.noRoots")}</p>;
   return (
     <Card className="grid gap-2">
       <CardTitle>{t("tasks.new")}</CardTitle>
-      <label className="grid gap-1 text-[12.5px]">
+      <label className={field}>
         {t("tasks.goal")}
         <Textarea
           className="min-h-[80px]"
@@ -107,32 +125,37 @@ function NewTaskForm({ roots, onCreated }: { roots: string[]; onCreated: (id: st
           onChange={(e) => setForm({ ...form, goal: e.target.value })}
         />
       </label>
-      <div className="grid gap-2 min-[500px]:grid-cols-2">
-        <label className="grid gap-1 text-[12.5px]">
-          {t("tasks.root")}
-          <Select value={base} onChange={(e) => setRoot(e.target.value)}>
-            {roots.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </Select>
-        </label>
-        <label className="grid gap-1 text-[12.5px]">
-          {t("tasks.subfolder")}
-          <Input value={sub} placeholder={t("tasks.subfolderPlaceholder")} onChange={(e) => setSub(e.target.value)} />
-        </label>
-        <label className="grid gap-1 text-[12.5px]">
+      <div className="grid min-w-0 gap-1 text-[12.5px]">
+        {t("project.folder")}
+        <span className="flex min-w-0 items-center gap-1.5 rounded-md border border-line bg-panel-2 px-2.5 py-1.5 text-mute">
+          <FolderOpen aria-hidden className="size-4 shrink-0" />
+          <span className="min-w-0 truncate font-mono" title={folder.root_path ?? ""}>
+            {folder.root_path}
+          </span>
+        </span>
+      </div>
+      <label className={field}>
+        {t("tasks.subfolder")}
+        <Input value={form.subfolder} placeholder={t("tasks.subfolderPlaceholder")} onChange={(e) => setForm({ ...form, subfolder: e.target.value })} />
+      </label>
+      <div className="grid gap-2 min-[500px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+        <label className={field}>
           {t("bench.provider")}
-          <Select value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value as NewTask["provider"], model: "" })}>
+          <Select
+            className="w-full min-w-0"
+            value={form.provider}
+            onChange={(e) => setForm({ ...form, provider: e.target.value as NewTask["provider"], model: "" })}
+          >
             <option value="lmstudio">{t("providers.lmstudio")}</option>
             <option value="ollama">{t("providers.ollama")}</option>
           </Select>
         </label>
-        <label className="grid gap-1 text-[12.5px]">
+        <label className={field}>
           {t("bench.model")}
-          <Select value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })}>
+          <Select className="w-full min-w-0" value={form.model} onChange={(e) => setForm({ ...form, model: e.target.value })}>
             <option value="">{t("bench.pickModel")}</option>
+            {/* the project's model, also before the list has loaded */}
+            {form.model && !(models.data ?? []).some((m) => m.name === form.model) && <option value={form.model}>{form.model}</option>}
             {(models.data ?? []).map((m) => (
               <option key={m.name} value={m.name}>
                 {m.name}
@@ -162,7 +185,7 @@ function NewTaskForm({ roots, onCreated }: { roots: string[]; onCreated: (id: st
         variant="primary"
         className="justify-self-start"
         disabled={!form.goal.trim() || !form.model || create.isPending || (!ready && !form.force)}
-        onClick={() => create.mutate({ ...form, folder }, { onSuccess: (task) => onCreated(task.id) })}
+        onClick={() => create.mutate({ ...form, subfolder: form.subfolder.trim() }, { onSuccess: (task) => onCreated(task.id) })}
       >
         {t("tasks.start")}
       </Button>

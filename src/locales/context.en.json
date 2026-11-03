@@ -4524,6 +4524,11 @@
     "element": "error message",
     "maxLength": 240
   },
+  "errors.PROJECT_NO_FOLDER": {
+    "where": "Error when a task is started in a project without a folder",
+    "element": "error",
+    "maxLength": 240
+  },
   "errors.PROJECT_NO_MODEL": {
     "where": "Error when summarizing a project with no model to use",
     "element": "error message",
@@ -8869,11 +8874,6 @@
     "element": "button",
     "maxLength": 20
   },
-  "nav.tasks": {
-    "where": "Navigation rail: full name of the Tasks page",
-    "element": "label",
-    "maxLength": 20
-  },
   "nav.video": {
     "where": "Left rail tooltip for the Video page",
     "element": "tooltip",
@@ -10151,6 +10151,11 @@
   },
   "projectTabs.settings": {
     "where": "Projects page, one project: tab with its name, instructions and what new chats start with",
+    "element": "tab",
+    "maxLength": 20
+  },
+  "projectTabs.tasks": {
+    "where": "Project page tab: the Agent's long tasks in the project's folder",
     "element": "tab",
     "maxLength": 20
   },
@@ -12469,10 +12474,10 @@
     "element": "message",
     "maxLength": 55
   },
-  "tasks.noRoots": {
-    "where": "Tasks page: new task form without allowed folders",
-    "element": "message",
-    "maxLength": 93
+  "tasks.noProjectFolder": {
+    "where": "Project Tasks tab when the project has no folder",
+    "element": "hint",
+    "maxLength": 240
   },
   "tasks.noSteps": {
     "where": "Tasks page: no tool calls yet",
@@ -12493,6 +12498,11 @@
     "where": "Tasks page: button when Agent mode is off",
     "element": "button",
     "maxLength": 31
+  },
+  "tasks.openProjectSettings": {
+    "where": "Project Tasks tab: button to the project's Settings tab",
+    "element": "button",
+    "maxLength": 34
   },
   "tasks.plan": {
     "where": "Tasks page: the model's plan section",
@@ -12533,11 +12543,6 @@
     "where": "Tasks page: continue a paused or stopped task",
     "element": "button",
     "maxLength": 20
-  },
-  "tasks.root": {
-    "where": "Tasks page: root picker",
-    "element": "label",
-    "maxLength": 23
   },
   "tasks.start": {
     "where": "Tasks page: start button",
@@ -12593,11 +12598,6 @@
     "where": "Tasks page: subfolder field example",
     "element": "label",
     "maxLength": 80
-  },
-  "tasks.title": {
-    "where": "Tasks page: title",
-    "element": "heading",
-    "maxLength": 40
   },
   "tasks.tryAnyway": {
     "where": "Tasks page: start a task on a model that is not ready",

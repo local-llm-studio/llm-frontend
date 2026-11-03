@@ -33,7 +33,6 @@ import { BoardPage } from "@/pages/BoardPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { DataPage } from "@/pages/DataPage";
 import { CustomizePage } from "@/pages/CustomizePage";
-import { TasksPage } from "@/pages/TasksPage";
 import { VoicesPage } from "@/pages/VoicesPage";
 import { activeChatId, type Page, useUi } from "@/stores/ui";
 import { applyTheme } from "@/theme";
@@ -257,7 +256,6 @@ function OtherPage({ page }: { page: Page }) {
   if (page === "myai") return <MyAIPage />;
   if (page === "data") return <DataPage />;
   if (page === "voices") return <VoicesPage />;
-  if (page === "tasks") return <TasksPage />;
   if (page === "customize") return <CustomizePage />;
   if (page === "projects") return <ProjectsPage />;
   if (page === "video") return <VideoPage />;

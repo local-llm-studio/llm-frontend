@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { PendingCall } from "./agent";
 import { api } from "./client";
 
-/** A long task in one folder, run in the background (Tasks page). */
+/** A long task in a project's folder, run in the background (its Tasks tab, T-20c). */
 export interface PlanItem {
   text: string;
   status: "todo" | "doing" | "done";
@@ -21,6 +21,8 @@ export interface AgentTaskInfo {
   max_steps: number;
   max_minutes: number;
   allow_edits: boolean;
+  /** the project it was started from (older tasks: none) */
+  project_id: string | null;
   report: string;
   error: { code: string; params: Record<string, unknown> } | null;
   created_at: string;
@@ -32,7 +34,8 @@ export interface AgentTaskInfo {
 
 export interface NewTask {
   goal: string;
-  folder: string;
+  /** a folder inside the project's folder; "" = the project's folder */
+  subfolder: string;
   provider: "ollama" | "lmstudio";
   model: string;
   allow_edits: boolean;
@@ -42,10 +45,11 @@ export interface NewTask {
 const running = (t?: AgentTaskInfo | AgentTaskInfo[] | null) =>
   Array.isArray(t) ? t.some((x) => x.status === "running") : t?.status === "running";
 
-export function useTasks() {
+/** A project's tasks (and older ones whose folder is in the project's folder). */
+export function useTasks(projectId: string) {
   return useQuery({
-    queryKey: ["agent-tasks"],
-    queryFn: () => api<AgentTaskInfo[]>("/api/agent/tasks"),
+    queryKey: ["agent-tasks", projectId],
+    queryFn: () => api<AgentTaskInfo[]>(`/api/folders/${projectId}/tasks`),
     refetchInterval: (q) => (running(q.state.data) ? 1500 : false),
   });
 }
@@ -68,10 +72,11 @@ function useRefresh() {
   };
 }
 
-export function useCreateTask() {
+export function useCreateTask(projectId: string) {
   const refresh = useRefresh();
   return useMutation({
-    mutationFn: (body: NewTask) => api<AgentTaskInfo>("/api/agent/tasks", { method: "POST", body: JSON.stringify(body) }),
+    mutationFn: (body: NewTask) =>
+      api<AgentTaskInfo>(`/api/folders/${projectId}/tasks`, { method: "POST", body: JSON.stringify(body) }),
     onSuccess: refresh,
   });
 }

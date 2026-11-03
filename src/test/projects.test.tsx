@@ -38,6 +38,7 @@ function stub(project: Record<string, unknown> = {}) {
       if (url === "/api/folders/f1/notes" && method === "POST")
         return new Response(JSON.stringify({ id: "n1", project_id: "f1", title: "", body: "", created_at: "2026-11-02T01:00:00Z", updated_at: "2026-11-02T01:00:00Z" }));
       if (url === "/api/folders/f1/notes") return new Response(JSON.stringify(notes));
+      if (/^\/api\/folders\/f\d\/tasks$/.test(url)) return new Response(JSON.stringify([]));
       if (url === "/api/notes/n1") return new Response(JSON.stringify({ ...JSON.parse(String(init?.body)), id: "n1", project_id: "f1", created_at: "x", updated_at: "2026-11-02T02:00:00Z" }));
       if (url.startsWith("/api/memories"))
         return new Response(JSON.stringify([
@@ -184,7 +185,7 @@ describe("Projects page", () => {
       model: "gemma3:4b",
     });
     fireEvent.click(screen.getByRole("tab", { name: "Settings" }));
-    const settings = screen.getAllByRole("tabpanel", { hidden: true })[4];
+    const settings = screen.getAllByRole("tabpanel", { hidden: true })[5];
     fireEvent.change(within(settings).getByRole("combobox", { name: "Model app or My AI" }), { target: { value: "" } });
     fireEvent.click(within(settings).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/folders/f1" && c.method === "PATCH")).toBe(true));

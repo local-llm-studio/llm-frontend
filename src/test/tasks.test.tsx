@@ -2,7 +2,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import i18n from "@/i18n";
-import { TasksPage } from "@/pages/TasksPage";
+import type { ChatFolder } from "@/api/folders";
+import { ProjectTasks } from "@/components/projects/ProjectTasks";
 import { useStream } from "@/stores/stream";
 
 const settings = (enabled: boolean) => ({
@@ -29,8 +30,8 @@ function stub(opts: { enabled?: boolean; tasks?: object[]; ready?: boolean } = {
       calls.push({ url, method, body: init?.body ? JSON.parse(String(init.body)) : null });
       const json = (d: unknown) => new Response(JSON.stringify(d));
       if (url === "/api/agent") return json(settings(opts.enabled ?? true));
-      if (url === "/api/agent/tasks" && method === "POST") return json(task({ id: "t2" }));
-      if (url === "/api/agent/tasks") return json(opts.tasks ?? [task()]);
+      if (url === "/api/folders/p1/tasks" && method === "POST") return json(task({ id: "t2" }));
+      if (url === "/api/folders/p1/tasks") return json(opts.tasks ?? [task()]);
       if (url.startsWith("/api/agent/tasks/")) return json((opts.tasks ?? [task()])[0]);
       if (url.startsWith("/api/agent/calls")) return json({ items: [], total: 0 });
       if (url === "/api/agent/bench")
@@ -43,10 +44,14 @@ function stub(opts: { enabled?: boolean; tasks?: object[]; ready?: boolean } = {
   return calls;
 }
 
-function renderPage() {
+const project = (o: Partial<ChatFolder> = {}): ChatFolder => ({
+  id: "p1", name: "Farm", created_at: "2026-10-16T10:00:00Z", root_path: "E:\\Work", ...o,
+});
+
+function renderPage(folder: ChatFolder = project()) {
   return render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
-      <TasksPage />
+      <ProjectTasks folder={folder} />
     </QueryClientProvider>,
   );
 }
@@ -57,7 +62,14 @@ beforeAll(async () => {
 beforeEach(() => act(() => useStream.setState({ pending: [] })));
 afterEach(() => vi.unstubAllGlobals());
 
-describe("Tasks page", () => {
+describe("a project's Tasks tab", () => {
+  it("says to link a folder when the project has none", async () => {
+    stub({ tasks: [] });
+    renderPage(project({ root_path: null }));
+    expect(await screen.findByText(/Link a folder on this PC in the Settings tab first/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Start the task" })).toBeNull();
+  });
+
   it("says to switch Agent mode on when it is off", async () => {
     stub({ enabled: false });
     renderPage();
@@ -76,8 +88,8 @@ describe("Tasks page", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: /Try anyway/ }));
     fireEvent.click(start);
     await waitFor(() =>
-      expect(calls.find((c) => c.url === "/api/agent/tasks" && c.method === "POST")?.body).toEqual({
-        goal: "Tidy up", folder: "E:\\Work\\docs", provider: "lmstudio", model: "qwen3-8b", allow_edits: false, force: true,
+      expect(calls.find((c) => c.url === "/api/folders/p1/tasks" && c.method === "POST")?.body).toEqual({
+        goal: "Tidy up", subfolder: "docs", provider: "lmstudio", model: "qwen3-8b", allow_edits: false, force: true,
       }),
     );
   });

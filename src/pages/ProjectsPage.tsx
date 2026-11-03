@@ -32,11 +32,12 @@ import { Pager, usePage } from "@/components/ui/Pager";
 import { formatDateTime, formatListDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ProjectNotes } from "@/components/projects/ProjectNotes";
+import { ProjectTasks } from "@/components/projects/ProjectTasks";
 import { ChatPage } from "@/pages/ChatPage";
 import { ProjectMemories } from "@/pages/MemoryPage";
 import { type ProjectTab, useUi } from "@/stores/ui";
 
-const TABS: ProjectTab[] = ["overview", "chats", "notes", "files", "settings"];
+const TABS: ProjectTab[] = ["overview", "chats", "notes", "files", "tasks", "settings"];
 const RECENT = 5; // chats on the overview
 const MAX_LINKS = 5; // linked projects of one project (the backend checks it on both sides)
 
@@ -277,6 +278,9 @@ function ProjectView({ folder, onBack }: { folder: ChatFolder; onBack: () => voi
           </div>
           <div role="tabpanel" className={cn("grid gap-3", tab !== "files" && "hidden")}>
             <FilesTab folder={folder} />
+          </div>
+          <div role="tabpanel" className={cn("grid gap-3", tab !== "tasks" && "hidden")}>
+            <ProjectTasks folder={folder} />
           </div>
           <div role="tabpanel" className={cn("grid gap-3", tab !== "settings" && "hidden")}>
             <SettingsTab folder={folder} onDeleted={onBack} />

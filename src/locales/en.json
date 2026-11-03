@@ -60,7 +60,6 @@
     "myai": "My AI",
     "data": "Training data",
     "voices": "Voices",
-    "tasks": "Agent tasks",
     "customize": "Customize",
     "look": "Look: show the camera or a screen and ask about it",
     "video": "Video: make a short video from text or a picture",
@@ -2342,7 +2341,8 @@
     "PROJECT_LINKS_FULL": "\"{{project}}\" already links to {{max}} projects, the most allowed. Unlink one first.",
     "NOTE_NOT_FOUND": "This note was not found. It may have been deleted.",
     "NOTE_FILE_NOT_FOUND": "This picture of a note was not found.",
-    "NOTE_AI_EMPTY": "Write or select some text first."
+    "NOTE_AI_EMPTY": "Write or select some text first.",
+    "PROJECT_NO_FOLDER": "This project has no folder. Link one in its Settings tab first."
   },
   "bench": {
     "title": "Readiness test",
@@ -2375,15 +2375,12 @@
     "delete": "Delete"
   },
   "tasks": {
-    "title": "Agent tasks",
     "intro": "Give the agent a goal in one folder: it plans, works step by step with the file tools and reports. Changes to files ask first (unless you allow edits below), and every change can be undone.",
     "agentOff": "Agent mode is off. Switch it on and choose the folders it may use in Settings > Agent.",
     "openAgentSettings": "Open Agent settings",
-    "noRoots": "No allowed folders yet. Add one in Settings > Agent first.",
     "new": "New task",
     "goal": "What should it do?",
     "goalPlaceholder": "e.g. Sort the PDFs in this folder into one subfolder per year and write a list in index.md",
-    "root": "Allowed folder",
     "subfolder": "Subfolder (optional)",
     "subfolderPlaceholder": "e.g. Projects\\report",
     "readyScore": "Ready: passed {{passed}} of {{total}} readiness tasks.",
@@ -2423,7 +2420,9 @@
     },
     "report": "Report",
     "steps": "Steps",
-    "noSteps": "No steps yet."
+    "noSteps": "No steps yet.",
+    "noProjectFolder": "Tasks work in the project's folder. Link a folder on this PC in the Settings tab first.",
+    "openProjectSettings": "Open the Settings tab"
   },
   "web": {
     "useInChat": "Search the web",
@@ -3825,7 +3824,8 @@
     "noChatMatch": "No chat matches.",
     "saved": "Saved",
     "pickChat": "Choose a chat on the left, or start a new one.",
-    "notes": "Notes"
+    "notes": "Notes",
+    "tasks": "Tasks"
   },
   "projectSummary": {
     "title": "Summary of the project",

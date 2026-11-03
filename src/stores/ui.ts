@@ -5,14 +5,14 @@ import { create } from "zustand";
 export type Mode = "chat" | "studio";
 export const MODES: Mode[] = ["chat", "studio"];
 export type ChatPageName = "chat" | "look" | "video" | "projects" | "pinned" | "memory" | "knowledge" | "review" | "models" | "customize";
-export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "board" | "tasks";
+export type StudioPageName = "overview" | "myai" | "data" | "voices" | "compare" | "evals" | "stats" | "board";
 export type Page = ChatPageName | StudioPageName | "settings";
 export type SettingsTab = "general" | "providers" | "myai" | "voice" | "system" | "agent" | "data" | "updates";
 export type ChatDialog = "rename" | "tags" | "delete" | "share";
-export type ProjectTab = "overview" | "chats" | "notes" | "files" | "settings";
+export type ProjectTab = "overview" | "chats" | "notes" | "files" | "tasks" | "settings";
 
 export const CHAT_PAGES: Page[] = ["chat", "look", "video", "projects", "pinned", "memory", "knowledge", "review", "models", "customize"];
-export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "board", "tasks"];
+export const STUDIO_PAGES: Page[] = ["overview", "myai", "data", "voices", "compare", "evals", "stats", "board"];
 export const modeOf = (page: Page): Mode | null => (page === "settings" ? null : STUDIO_PAGES.includes(page) ? "studio" : "chat");
 
 interface UiState {
