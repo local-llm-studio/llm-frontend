@@ -1,6 +1,7 @@
 // Renders model output as Markdown. Raw HTML in the text is never rendered (react-markdown
 // ignores it without rehype-raw), unsafe link schemes are dropped by its default urlTransform,
-// and images are shown as links so no remote request is made without the user clicking.
+// and images are shown as links so no remote request is made without the user clicking (a note's
+// own pictures, kept on this PC, are shown: `pictures`).
 // Math: KaTeX builds the formula itself; \href and other trusted commands
 // stay off (trust: false), and a formula that does not parse is shown as its source.
 import hljs from "highlight.js/lib/common";
@@ -19,6 +20,7 @@ import { Diagram } from "./Diagram";
 import { CanvasButton } from "./CanvasPanel";
 import { canPreview, PreviewPanel, previewDocument } from "./PreviewPanel";
 import { PythonRun } from "./PythonRun";
+import { VsCodeText } from "./VsCodeText";
 import { Button } from "@/components/ui/button";
 
 function textOf(node: ReactNode): string {
@@ -27,12 +29,12 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-function CodeBlock({ language, code }: { language: string | null; code: string }) {
+function CodeBlock({ language, code, vscode = false }: { language: string | null; code: string; vscode?: boolean }) {
   const { t } = useTranslation();
   const [preview, setPreview] = useState(false);
   // highlight.js escapes the code it returns, so its HTML output is safe to insert.
   const html =
-    language && hljs.getLanguage(language)
+    !vscode && language && hljs.getLanguage(language)
       ? hljs.highlight(code, { language, ignoreIllegals: true }).value
       : null;
   const previewable = canPreview(language, code);
@@ -51,7 +53,15 @@ function CodeBlock({ language, code }: { language: string | null; code: string }
       <pre
         className={`overflow-auto rounded-md bg-code px-3 py-2.5 font-mono text-[12.5px] leading-normal text-code-ink ${previewable ? "pr-52" : "pr-36"}`}
       >
-        {html ? <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} /> : <code>{code}</code>}
+        {vscode ? (
+          <code>
+            <VsCodeText code={code} language={language} />
+          </code>
+        ) : html ? (
+          <code className="hljs bg-transparent p-0" dangerouslySetInnerHTML={{ __html: html }} />
+        ) : (
+          <code>{code}</code>
+        )}
       </pre>
       {(language === "python" || language === "py") && <PythonRun code={code} />}
     </div>
@@ -75,32 +85,41 @@ function Cite({ n, children }: { n: number; children: ReactNode }) {
   );
 }
 
+/** Inline code, or a code block (coloured by highlight.js, or like VS Code for `vscode`). */
+function codeRenderer(vscode: boolean): Components["code"] {
+  return function CodeRender({ className, children }) {
+    const match = /language-([\w+#-]+)/.exec(className ?? "");
+    const code = textOf(children).replace(/\n$/, "");
+    const isBlock = !!match || code.includes("\n");
+    if (!isBlock) return <code className="rounded bg-acc-soft px-1 font-mono text-[0.92em]">{children}</code>;
+    const language = match?.[1] ?? null;
+    if (language === "mermaid") return <Diagram code={code} codeBlock={<CodeBlock language={null} code={code} />} />;
+    return <CodeBlock language={language} code={code} vscode={vscode} />;
+  };
+}
+
+/** A picture's address as a link: nothing is loaded until it is clicked. */
+function PictureLink({ src, alt }: { src?: unknown; alt?: string }) {
+  return typeof src === "string" && src ? (
+    <a href={src} target="_blank" rel="noopener noreferrer" className="text-acc underline">
+      {alt || src}
+    </a>
+  ) : null;
+}
+
 const components: Components = {
   sup: ({ children, ...props }) => {
     const n = Number((props as Record<string, unknown>)["data-cite"]);
     return n ? <Cite n={n}>{children}</Cite> : <sup>{children}</sup>;
   },
   pre: ({ children }) => <>{children}</>,
-  code: ({ className, children }) => {
-    const match = /language-([\w+-]+)/.exec(className ?? "");
-    const code = textOf(children).replace(/\n$/, "");
-    const isBlock = !!match || code.includes("\n");
-    if (!isBlock) return <code className="rounded bg-acc-soft px-1 font-mono text-[0.92em]">{children}</code>;
-    const language = match?.[1] ?? null;
-    if (language === "mermaid") return <Diagram code={code} codeBlock={<CodeBlock language={null} code={code} />} />;
-    return <CodeBlock language={language} code={code} />;
-  },
+  code: codeRenderer(false),
   a: ({ href, children }) => (
     <a href={href} target="_blank" rel="noopener noreferrer" className="text-acc underline">
       {children}
     </a>
   ),
-  img: ({ src, alt }) =>
-    typeof src === "string" && src ? (
-      <a href={src} target="_blank" rel="noopener noreferrer" className="text-acc underline">
-        {alt || src}
-      </a>
-    ) : null,
+  img: ({ src, alt }) => <PictureLink src={src} alt={alt} />,
   table: ({ children }) => (
     // rounded frame, shaded header, lines between rows only (wide tables scroll inside the frame)
     <div className="my-3 overflow-auto rounded-lg border border-line">
@@ -111,14 +130,35 @@ const components: Components = {
   ),
 };
 
+const OWN_PICTURES = "/api/note-files/"; // pictures put in a note, served by this app
+const SIZES = new Set(["25%", "50%", "75%", "100%"]);
+
+// a note shows its own pictures; their title ("50%") is the width
+const noteComponents: Components = {
+  ...components,
+  code: codeRenderer(true), // a note's code like VS Code (as while writing it)
+  img: ({ src, alt, title }) =>
+    typeof src === "string" && src.startsWith(OWN_PICTURES) ? (
+      <img
+        src={src}
+        alt={alt ?? ""}
+        draggable={false}
+        style={{ width: title && SIZES.has(title) ? title : undefined }}
+        className="my-2 block max-w-full rounded-lg"
+      />
+    ) : (
+      <PictureLink src={src} alt={alt} />
+    ),
+};
+
 const REMARK: Options["remarkPlugins"] = [remarkGfm, remarkMath];
 const REHYPE: Options["rehypePlugins"] = [
   rehypeCitations,[rehypeKatex, { throwOnError: false, trust: false, strict: "ignore", errorColor: "var(--rec)" }]];
 
-export const Markdown = memo(function Markdown({ text }: { text: string }) {
+export const Markdown = memo(function Markdown({ text, pictures = false }: { text: string; pictures?: boolean }) {
   return (
     <div className="prose-chat wrap-anywhere">
-      <ReactMarkdown remarkPlugins={REMARK} rehypePlugins={REHYPE} components={components}>
+      <ReactMarkdown remarkPlugins={REMARK} rehypePlugins={REHYPE} components={pictures ? noteComponents : components}>
         {prepareMath(text)}
       </ReactMarkdown>
     </div>

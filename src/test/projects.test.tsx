@@ -5,13 +5,6 @@ import i18n from "@/i18n";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { useUi } from "@/stores/ui";
 
-// the block editor (BlockNote) needs a real browser: a text box stands in, giving blocks and Markdown
-vi.mock("@/components/projects/NoteBlockEditor", () => ({
-  default: ({ markdown, onChange }: { markdown: string; onChange: (doc: string, md: string) => void }) => (
-    <textarea aria-label="Note" defaultValue={markdown} onChange={(e) => onChange(JSON.stringify([{ type: "paragraph", content: e.target.value }]), e.target.value)} />
-  ),
-}));
-
 beforeAll(async () => {
   await i18n.changeLanguage("en");
 });
@@ -244,12 +237,41 @@ describe("Projects page", () => {
       icon: "",
       title: "Harvest",
       body: "- [ ] rent a truck", // the Markdown a project chat reads
-      doc: JSON.stringify([{ type: "paragraph", content: "- [ ] rent a truck" }]), // the blocks
     });
     // deleting is on the page's row in the list
     fireEvent.pointerDown(within(panel).getByRole("button", { name: /^More for / }), { button: 0, ctrlKey: false });
     fireEvent.click(await screen.findByRole("menuitem", { name: "Delete note" }));
     await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "DELETE")).toBe(true));
+  });
+
+  it("notes: shows its own pictures (never a web one) and sizes the one the caret is on", async () => {
+    const pic = "![field](/api/note-files/f1/ab12.png)";
+    const calls = stub();
+    notes = [
+      {
+        id: "n1",
+        project_id: "f1",
+        title: "Field",
+        body: `${pic}\n\n![web](https://example.com/x.png)`,
+        created_at: "2026-11-02T01:00:00Z",
+        updated_at: "2026-11-02T01:00:00Z",
+      },
+    ];
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /Rice farm/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Notes" }));
+    const panel = screen.getAllByRole("tabpanel", { hidden: true })[1];
+    // reading: the note's own picture is shown, a web picture stays a link (nothing is loaded)
+    expect(await within(panel).findByRole("img", { name: "field" })).toHaveAttribute("src", "/api/note-files/f1/ab12.png");
+    expect(within(panel).getByRole("link", { name: "web" })).toHaveAttribute("href", "https://example.com/x.png");
+    fireEvent.click(within(panel).getAllByRole("button", { name: "Edit" })[0]); // the top bar's
+    // writing: the picture is shown with its sizes on it; a code box comes from the toolbar
+    fireEvent.click(within(panel).getByRole("button", { name: "50%" }));
+    await waitFor(() => expect(calls.some((c) => c.url === "/api/notes/n1" && c.method === "PUT")).toBe(true), { timeout: 3000 });
+    const saved = JSON.parse(calls.filter((c) => c.url === "/api/notes/n1").at(-1)!.body!);
+    expect(saved.body.split("\n")[0]).toBe('![field](/api/note-files/f1/ab12.png "50%")');
+    fireEvent.click(within(panel).getByRole("button", { name: "Code box" }));
+    expect(await within(panel).findByRole("textbox", { name: "Code (Plain text)" })).toBeInTheDocument();
   });
 
   it("gives a linked project its part of the work from this project's overview", async () => {

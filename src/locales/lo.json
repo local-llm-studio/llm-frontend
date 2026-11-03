@@ -3840,7 +3840,39 @@
     "saveAnswer": "ບັນທຶກເປັນໂນ້ດ",
     "sendTo": "ສົ່ງໄປໂປຣເຈັກທີ່ເຊື່ອມກັນ",
     "savedTo": "ບັນທຶກໄວ້ໃນໂນ້ດຂອງ {{name}} ແລ້ວ",
-    "fromProject": "ຈາກ {{name}}: {{title}}"
+    "fromProject": "ຈາກ {{name}}: {{title}}",
+    "edit": "ແກ້ໄຂ",
+    "toolbar": "ຈັດຮູບແບບ",
+    "body": "ໂນ້ດ",
+    "tools": {
+      "bold": "ຕົວໜາ",
+      "italic": "ຕົວອຽງ",
+      "todo": "ສິ່ງທີ່ຕ້ອງເຮັດ",
+      "code": "ໂຄດ",
+      "picture": "ເພີ່ມຮູບ",
+      "codeBox": "ກ່ອງໂຄດ"
+    },
+    "blocksTitle": "ບລັອກ",
+    "blocks": {
+      "h1": "ຫົວຂໍ້ 1",
+      "h2": "ຫົວຂໍ້ 2",
+      "h3": "ຫົວຂໍ້ 3",
+      "todo": "ລາຍການສິ່ງທີ່ຕ້ອງເຮັດ",
+      "bullets": "ລາຍການແບບຈຸດ",
+      "numbers": "ລາຍການມີເລກ",
+      "quote": "ຄຳອ້າງອີງ",
+      "codeBlock": "ໂຄດ"
+    },
+    "read": "ອ່ານ",
+    "pictureSize": "ຂະໜາດຮູບ",
+    "addingPicture": "ກຳລັງເພີ່ມຮູບ…",
+    "code": {
+      "plain": "ຂໍ້ຄວາມທຳມະດາ",
+      "language": "ພາສາຂອງໂຄດ",
+      "remove": "ລຶບກ່ອງໂຄດ",
+      "box": "ໂຄດ ({{language}})"
+    },
+    "pictureRemove": "ລຶບຮູບ"
   },
   "projectRole": {
     "label": "ໜ້າທີ່ຂອງໂປຣເຈັກ",

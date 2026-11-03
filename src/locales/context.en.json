@@ -9624,6 +9624,11 @@
     "element": "button",
     "maxLength": 20
   },
+  "projectNotes.addingPicture": {
+    "where": "Notes page status while a picture uploads",
+    "element": "status",
+    "maxLength": 31
+  },
   "projectNotes.ai.continue": {
     "where": "Notes: AI menu item",
     "element": "menu item",
@@ -9669,14 +9674,89 @@
     "element": "button",
     "maxLength": 23
   },
+  "projectNotes.blocks.bullets": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 21
+  },
+  "projectNotes.blocks.codeBlock": {
+    "where": "Notes: the / menu (a code block)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h1": {
+    "where": "Notes: the / menu (a big heading)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h2": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.h3": {
+    "where": "Notes: the / menu (a small heading)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocks.numbers": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 21
+  },
+  "projectNotes.blocks.quote": {
+    "where": "Notes: the / menu",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.blocksTitle": {
+    "where": "Projects page, Notes tab: heading of the menu that opens when typing / at the start of a line",
+    "element": "menu title",
+    "maxLength": 40
+  },
+  "projectNotes.blocks.todo": {
+    "where": "Notes: the / menu (a checkbox line)",
+    "element": "menu item",
+    "maxLength": 20
+  },
+  "projectNotes.body": {
+    "where": "Projects page, Notes tab: the text box (screen readers)",
+    "element": "aria label",
+    "maxLength": 20
+  },
   "projectNotes.bodyPlaceholder": {
     "where": "Projects page, Notes tab: placeholder of the note's text",
     "element": "placeholder",
     "maxLength": 80
   },
+  "projectNotes.code.box": {
+    "where": "Note code box: the text box (screen readers)",
+    "element": "aria label",
+    "maxLength": 31
+  },
+  "projectNotes.code.language": {
+    "where": "Note code box: the language button at its top right (screen readers)",
+    "element": "aria label",
+    "maxLength": 31
+  },
+  "projectNotes.code.plain": {
+    "where": "Note code box: the language list's 'no language' choice",
+    "element": "option",
+    "maxLength": 20
+  },
+  "projectNotes.code.remove": {
+    "where": "Note code box: remove button",
+    "element": "tooltip",
+    "maxLength": 31
+  },
   "projectNotes.delete": {
     "where": "Projects page, Notes tab: the bin button",
     "element": "button label",
+    "maxLength": 20
+  },
+  "projectNotes.edit": {
+    "where": "Projects page, Notes tab: button (and the formatted note itself) that opens it for writing",
+    "element": "button",
     "maxLength": 20
   },
   "projectNotes.empty": {
@@ -9713,6 +9793,21 @@
     "where": "Projects page, Notes tab: the search found nothing",
     "element": "empty text",
     "maxLength": 26
+  },
+  "projectNotes.pictureRemove": {
+    "where": "Note picture: remove button shown when pointed at",
+    "element": "tooltip",
+    "maxLength": 29
+  },
+  "projectNotes.pictureSize": {
+    "where": "Notes page top bar: sizes for the picture the caret is on (screen readers)",
+    "element": "aria label",
+    "maxLength": 20
+  },
+  "projectNotes.read": {
+    "where": "Notes page top bar: leave writing and show the page formatted",
+    "element": "button",
+    "maxLength": 20
   },
   "projectNotes.removeIcon": {
     "where": "Projects page, Notes tab: last item of the emoji list",
@@ -9753,6 +9848,41 @@
     "where": "Projects page, Notes tab: the big title box (screen readers)",
     "element": "aria label",
     "maxLength": 40
+  },
+  "projectNotes.toolbar": {
+    "where": "Projects page, Notes tab: the row of formatting buttons (screen readers)",
+    "element": "aria label",
+    "maxLength": 20
+  },
+  "projectNotes.tools.bold": {
+    "where": "Notes formatting button",
+    "element": "tooltip",
+    "maxLength": 20
+  },
+  "projectNotes.tools.code": {
+    "where": "Notes formatting button",
+    "element": "tooltip",
+    "maxLength": 20
+  },
+  "projectNotes.tools.codeBox": {
+    "where": "Notes toolbar button: add a code box (several lines, a language, colours)",
+    "element": "tooltip",
+    "maxLength": 20
+  },
+  "projectNotes.tools.italic": {
+    "where": "Notes formatting button",
+    "element": "tooltip",
+    "maxLength": 20
+  },
+  "projectNotes.tools.picture": {
+    "where": "Notes formatting button: upload a picture into the note",
+    "element": "tooltip",
+    "maxLength": 21
+  },
+  "projectNotes.tools.todo": {
+    "where": "Notes formatting button (a checkbox line)",
+    "element": "tooltip",
+    "maxLength": 20
   },
   "projectNotes.untitled": {
     "where": "Projects page, Notes tab: a note without a title, and the title box's placeholder",
@@ -9953,14 +10083,6 @@
     "where": "Other",
     "element": "button",
     "maxLength": 31
-  },
-  "projectTabs.allChats_one": {
-    "where": "Projects page, overview: button that opens the Chats tab",
-    "element": "button"
-  },
-  "projectTabs.allChats_other": {
-    "where": "Projects page, overview: button that opens the Chats tab",
-    "element": "button"
   },
   "projectTabs.edit": {
     "where": "Projects page, overview: button beside the instructions; opens the Settings tab",
@@ -16121,13 +16243,5 @@
     "where": "Weight option",
     "element": "option",
     "maxLength": 20
-  },
-  "search.notes_one": {
-    "where": "Chat list search: heading of the projects' notes found",
-    "element": "heading"
-  },
-  "search.notes_other": {
-    "where": "Chat list search: heading of the projects' notes found",
-    "element": "heading"
   }
 }

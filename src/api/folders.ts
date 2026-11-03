@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useCreateChat } from "./chats";
-import { api } from "./client";
+import { ApiError, api } from "./client";
 
 /** A folder in the chat list. Deleting it keeps its chats (they move out of it). */
 export interface ChatFolder {
@@ -176,6 +176,26 @@ export function useNoteAI() {
   return useMutation({
     mutationFn: ({ id, ...body }: { id: string; action: NoteAIAction; text: string; target?: string }) =>
       api<{ text: string }>(`/api/notes/${id}/ai`, { method: "POST", body: JSON.stringify(body) }),
+  });
+}
+
+/** A picture put in a note: kept on this PC (the backend checks it is a picture and strips its
+ * metadata); the answer is the Markdown link's address. */
+export function useUploadNotePicture() {
+  return useMutation({
+    mutationFn: async ({ projectId, file }: { projectId: string; file: File }) => {
+      let res: Response;
+      try {
+        res = await fetch(`/api/folders/${projectId}/note-files`, { method: "POST", body: file });
+      } catch {
+        throw new ApiError("NETWORK");
+      }
+      const data = await res.json().catch(() => null);
+      if (!res.ok || typeof data?.url !== "string") {
+        throw new ApiError(data?.error?.code ?? "UNKNOWN", data?.error?.params ?? { code: res.status }, res.status);
+      }
+      return data.url as string;
+    },
   });
 }
 

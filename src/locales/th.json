@@ -3840,7 +3840,39 @@
     "saveAnswer": "บันทึกเป็นโน้ต",
     "sendTo": "ส่งไปโปรเจกต์ที่เชื่อมกัน",
     "savedTo": "บันทึกไว้ในโน้ตของ {{name}} แล้ว",
-    "fromProject": "จาก {{name}}: {{title}}"
+    "fromProject": "จาก {{name}}: {{title}}",
+    "edit": "แก้ไข",
+    "toolbar": "จัดรูปแบบ",
+    "body": "โน้ต",
+    "tools": {
+      "bold": "ตัวหนา",
+      "italic": "ตัวเอียง",
+      "todo": "สิ่งที่ต้องทำ",
+      "code": "โค้ด",
+      "picture": "เพิ่มรูปภาพ",
+      "codeBox": "กล่องโค้ด"
+    },
+    "blocksTitle": "บล็อก",
+    "blocks": {
+      "h1": "หัวข้อ 1",
+      "h2": "หัวข้อ 2",
+      "h3": "หัวข้อ 3",
+      "todo": "รายการสิ่งที่ต้องทำ",
+      "bullets": "รายการแบบจุด",
+      "numbers": "รายการมีตัวเลข",
+      "quote": "คำพูดอ้างอิง",
+      "codeBlock": "โค้ด"
+    },
+    "read": "อ่าน",
+    "pictureSize": "ขนาดรูป",
+    "addingPicture": "กำลังเพิ่มรูป…",
+    "code": {
+      "plain": "ข้อความธรรมดา",
+      "language": "ภาษาของโค้ด",
+      "remove": "ลบกล่องโค้ด",
+      "box": "โค้ด ({{language}})"
+    },
+    "pictureRemove": "ลบรูป"
   },
   "projectRole": {
     "label": "หน้าที่ของโปรเจกต์",

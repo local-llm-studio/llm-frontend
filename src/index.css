@@ -249,97 +249,11 @@
   }
 }
 
-/* the notes editor (BlockNote) in the app's colours and font (Inter has no Lao or Thai letters) */
-.note-editor.bn-container[data-color-scheme] {
-  --bn-colors-editor-background: transparent;
-  --bn-colors-editor-text: var(--ink);
-  --bn-colors-menu-background: var(--panel);
-  --bn-colors-menu-text: var(--ink);
-  --bn-colors-hovered-background: var(--acc-soft);
-  --bn-colors-hovered-text: var(--ink);
-  --bn-colors-selected-background: var(--acc);
-  --bn-colors-selected-text: var(--acc-ink);
-  --bn-colors-border: var(--line);
-  --bn-colors-side-menu: var(--mute);
-  --bn-font-family: inherit;
-  --bn-border-radius: 8px;
-}
-.note-editor .bn-default-styles {
-  font-family: inherit;
-  font-size: 16px;
-}
-/* the code block's language list follows the app's theme (it was white in the dark theme) */
-.note-editor select {
-  color-scheme: inherit;
-  background: var(--panel-2);
-  color: var(--ink);
-}
-.note-editor select option {
-  background: var(--panel);
-  color: var(--ink);
-}
-:root.dark .note-editor select {
-  color-scheme: dark;
-}
-/* a note's code block like VS Code: its language on a bar above the code, room around the code,
-   and space between blocks (BlockNote puts the language over the code's top edge) */
-.note-editor .bn-block-content[data-content-type="codeBlock"] {
-  display: flex;
-  flex-direction: column;
-  /* space below only: a margin above would push the box below the + and drag handle */
-  margin-block: 0 12px;
-  border: 1px solid var(--line);
-  background-color: #1e1e1e;
+/* a note's code like VS Code / Antigravity: Dark+'s background and text (the colours of each word
+   come from VS Code's own grammars and theme, lib/codeColors), for the code boxes while writing
+   and the code shown when reading */
+.vs-code pre,
+.vs-code .code-box {
+  background-color: #1f1f1f;
   color: #d4d4d4;
-}
-.note-editor .bn-block-content[data-content-type="codeBlock"] > div {
-  display: flex;
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
-  padding: 0 16px;
-}
-/* BlockNote's own language list is replaced by the app's button at the bar's right (it closed by
-   itself while open): the bar keeps its height */
-/* room above and below the language button (it sits in the middle of the bar) */
-.note-editor .bn-block-content[data-content-type="codeBlock"] > div {
-  min-height: 40px;
-}
-.note-editor .bn-block-content[data-content-type="codeBlock"] > div > select {
-  display: none;
-}
-.note-editor .bn-block-content[data-content-type="codeBlock"] > pre {
-  padding: 20px 26px 24px;
-  font-size: 14px;
-  line-height: 1.7;
-}
-:root:not(.dark) .note-editor .bn-block-content[data-content-type="codeBlock"] {
-  background-color: #ffffff;
-  color: #1f1f1f;
-}
-:root:not(.dark) .note-editor .bn-block-content[data-content-type="codeBlock"] > div {
-  border-bottom-color: var(--line);
-}
-/* room between the + / drag handle and the block (they sat on its edge) */
-.note-editor .bn-side-menu {
-  padding-right: 8px;
-}
-/* a picture's resize handles in a note: bigger, in the app's colour, and easier to catch (BlockNote's
-   are 8 x 30 px; its own rule is as specific as ".note-editor .x" and loads later, hence the extra class) */
-.note-editor.bn-container .bn-resize-handle {
-  width: 12px;
-  height: 64px;
-  border: 2px solid #fff;
-  border-radius: 6px;
-  background-color: var(--acc);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
-}
-.note-editor.bn-container .bn-resize-handle::before {
-  content: "";
-  position: absolute;
-  inset: -10px -12px; /* the area that catches the mouse, around the handle */
-}
-/* pressing on the picture itself (just off a handle) dragged the picture away: the browser's own
-   picture drag is off; blocks still move with the drag handle on the left */
-.note-editor.bn-container img {
-  -webkit-user-drag: none;
-  user-select: none;
 }
